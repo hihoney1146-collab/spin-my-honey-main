@@ -6,46 +6,36 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { LayoutWrapper } from "@/components/LayoutWrapper";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ScrollToTop } from "@/components/ScrollToTop";
-import { lazy, Suspense, useLayoutEffect, type ElementType } from "react";
+import { Suspense, useLayoutEffect, type ElementType } from "react";
 import Index from "./pages/Index";
 import BlogPost from "./pages/BlogPost";
 import AuthorRajaJahangir from "./pages/AuthorRajaJahangir";
 import AuthorFaisalZahir from "./pages/AuthorFaisalZahir";
 import AuthorArmghanaZeeshan from "./pages/AuthorArmghanaZeeshan";
 import AuthorZohaZeeshan from "./pages/AuthorZohaZeeshan";
-// Lazy load non-critical pages for better initial load performance
-const About = lazy(() => import("./pages/About"));
-const Contact = lazy(() => import("./pages/Contact"));
-const Privacy = lazy(() => import("./pages/Privacy"));
-const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
-const TutorialAddingImagesToSpinWheels = lazy(
-  () => import("./pages/TutorialAddingImagesToSpinWheels")
-);
-const CaseStudySchoolUsingSpinWheels = lazy(
-  () => import("./pages/CaseStudySchoolUsingSpinWheels")
-);
-const CaseStudyCommunityEventUsingSpinWheels = lazy(
-  () => import("./pages/CaseStudyCommunityEventUsingSpinWheels")
-);
-const ComparisonSpinWheelVsTraditionalMethods = lazy(
-  () => import("./pages/ComparisonSpinWheelVsTraditionalMethods")
-);
-const WheelOfNamesAlternative = lazy(
-  () => import("./pages/WheelOfNamesAlternative")
-);
-const SpinWheelFairnessStudy = lazy(
-  () => import("./pages/SpinWheelFairnessStudy")
-);
-const PressKit = lazy(() => import("./pages/PressKit"));
-const HowRandomnessWorks = lazy(() => import("./pages/HowRandomnessWorks"));
-const Terms = lazy(() => import("./pages/Terms"));
-const Disclaimer = lazy(() => import("./pages/Disclaimer"));
-const AllSpinWheelsPage = lazy(() => import("./pages/AllSpinWheelsPage"));
-const BlogIndex = lazy(() => import("./pages/BlogIndex"));
+// Lazy pages live in lazyPages.ts so main.tsx can preload the current one before hydrating (see lazyWithPreload).
+import {
+  About,
+  Contact,
+  Privacy,
+  CookiePolicy,
+  TutorialAddingImagesToSpinWheels,
+  CaseStudySchoolUsingSpinWheels,
+  CaseStudyCommunityEventUsingSpinWheels,
+  ComparisonSpinWheelVsTraditionalMethods,
+  WheelOfNamesAlternative,
+  SpinWheelFairnessStudy,
+  PressKit,
+  HowRandomnessWorks,
+  Terms,
+  Disclaimer,
+  AllSpinWheelsPage,
+  BlogIndex,
+  NotFound,
+  Embed,
+  ResultPage,
+} from "./lazyPages";
 import WheelProgrammaticPage from "./pages/WheelProgrammaticPage";
-const NotFound = lazy(() => import("./pages/NotFound"));
-const Embed = lazy(() => import("./pages/Embed"));
-const ResultPage = lazy(() => import("./pages/ResultPage"));
 import { ReferralTracker } from "./components/ReferralTracker";
 import { CookieConsent } from "./components/CookieConsent";
 import { PageLoadingFallback } from "./components/PageLoadingFallback";
