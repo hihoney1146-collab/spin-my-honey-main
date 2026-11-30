@@ -34,3 +34,9 @@ docs/SEO_EXPERIMENTS.md
 
 # Temporary Chrome profile created by Lighthouse runs
 .tmp-lh/
+
+# Local handover notes and editor launch config (private, this repo is public)
+CLAUDE_CODE_PROJECT_HANDOVER.md
+MIGRATION_VERIFICATION_REPORT.md
+PREVIOUS_CONVERSATION_INDEX.md
+.claude/launch.json
