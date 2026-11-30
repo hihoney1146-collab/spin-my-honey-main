@@ -464,7 +464,7 @@ const BlogPost = () => {
                   ) : null}
                   {block.download?.href ? (
                     <div className="my-8 rounded-xl border border-border bg-card p-6">
-                      <Button asChild size="lg" className="gap-2">
+                      <Button asChild size="lg" className="gap-2 h-auto min-h-11 max-w-full whitespace-normal text-left py-2">
                         <a href={block.download.href} download>
                           <Download className="h-4 w-4" />
                           {block.download.label}

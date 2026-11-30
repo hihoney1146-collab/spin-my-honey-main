@@ -1429,15 +1429,21 @@ export const SpinWheel = ({
           disabled={isSpinning || activeEntries.length < 2}
           aria-label="Spin the wheel"
         >
-          <canvas
-            ref={canvasRef}
-            role="img"
-            aria-label="Spin wheel showing your entries. Use the Spin the Wheel button below to spin."
-            className={`w-full h-auto max-w-full aspect-square block rounded-full touch-manipulation [transform-origin:center] [image-rendering:auto] ${isSpinning || activeEntries.length < 2
-              ? "cursor-not-allowed"
-              : "cursor-pointer"
-              }`}
-          />
+          {/* The canvas spins with a CSS rotate(). A rotated square's bounding box is up to
+              1.41x wider than the square, which made phones scroll sideways. This wrapper is
+              exactly the canvas's size and clips only the transparent corners of the rotated box.
+              The pointer below stays outside it on purpose, so it is not clipped. */}
+          <span className="block w-full overflow-hidden rounded-full">
+            <canvas
+              ref={canvasRef}
+              role="img"
+              aria-label="Spin wheel showing your entries. Use the Spin the Wheel button below to spin."
+              className={`w-full h-auto max-w-full aspect-square block rounded-full touch-manipulation [transform-origin:center] [image-rendering:auto] ${isSpinning || activeEntries.length < 2
+                ? "cursor-not-allowed"
+                : "cursor-pointer"
+                }`}
+            />
+          </span>
           {/* Pointer, pure HTML, bounces on each tick */}
           <div
             ref={pointerRef}

@@ -167,7 +167,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
             {/* Logo. Larger on small screens for readability */}
             <Link
               to="/"
-              className="flex items-center gap-2 sm:gap-2.5 group relative flex-shrink-0 min-w-0"
+              className="flex items-center gap-2 sm:gap-2.5 group relative shrink min-w-0"
             >
               <div className="relative flex items-center justify-center flex-shrink-0">
                 <div className="will-change-transform motion-safe:animate-spin motion-safe:[animation-duration:12s] motion-safe:[animation-timing-function:linear]">

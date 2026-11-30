@@ -186,7 +186,7 @@ const Contact = () => {
                     {errorMessage} You can also email us at{" "}
                     <a
                       href={`mailto:${CONTACT_EMAIL}`}
-                      className="font-semibold underline underline-offset-2"
+                      className="font-semibold underline underline-offset-2 [overflow-wrap:anywhere]"
                     >
                       {CONTACT_EMAIL}
                     </a>
@@ -295,14 +295,15 @@ const Contact = () => {
                 <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
                   <Mail className="h-6 w-6 text-white" />
                 </div>
-                <div>
+                {/* min-w-0 lets this column shrink next to the icon on narrow phones */}
+                <div className="min-w-0">
                   <h3 className="font-semibold text-lg mb-2">Email Us</h3>
                   <p className="text-muted-foreground mb-2">
                     For general inquiries, feedback, or support:
                   </p>
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="text-primary underline underline-offset-2 font-semibold"
+                    className="text-primary underline underline-offset-2 font-semibold [overflow-wrap:anywhere]"
                   >
                     {CONTACT_EMAIL}
                   </a>

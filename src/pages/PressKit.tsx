@@ -83,7 +83,7 @@ const PressKit = () => {
               </Link>{" "}
               and scroll to the &quot;Embed this wheel&quot; section to copy the code.
             </p>
-            <Button asChild variant="outline">
+            <Button asChild variant="outline" className="h-auto min-h-10 max-w-full whitespace-normal text-center">
               <Link to="/">See the embed snippet on the home wheel</Link>
             </Button>
           </Card>
@@ -120,7 +120,7 @@ const PressKit = () => {
               A free printable PDF of classroom spinner game setup cards, useful for a
               substitute teacher or when the projector is not available.
             </p>
-            <Button asChild className="gap-2" variant="outline">
+            <Button asChild className="gap-2 h-auto min-h-10 max-w-full whitespace-normal text-left" variant="outline">
               <a href="/downloads/classroom-spin-wheel-game-cards.pdf" download>
                 <Download className="h-4 w-4" />
                 Download printable game cards (PDF)

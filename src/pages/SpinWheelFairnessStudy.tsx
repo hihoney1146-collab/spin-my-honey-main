@@ -103,7 +103,7 @@ const SpinWheelFairnessStudy = () => {
             </li>
             <li>Data as of: {studyData.generatedAt}</li>
           </ul>
-          <Button asChild className="mt-4 gap-2" variant="secondary">
+          <Button asChild className="mt-4 gap-2 h-auto min-h-10 max-w-full whitespace-normal text-left" variant="secondary">
             <a href={studyData.csvUrl} download>
               <Download className="h-4 w-4" />
               Download CSV ({studyData.summaries.reduce((n, s) => n + s.distribution.length, 0)} rows, aggregated from {studyData.totalSpins.toLocaleString()} spins)
@@ -191,7 +191,8 @@ const SpinWheelFairnessStudy = () => {
 
         <section className="mb-8">
           <h2 className="text-2xl font-bold mb-4">How to cite</h2>
-          <p className="text-muted-foreground leading-relaxed">
+          {/* The citation carries two long URLs; let them wrap on narrow phones instead of widening the page */}
+          <p className="text-muted-foreground leading-relaxed [overflow-wrap:anywhere]">
             Raja Jahangir, Online Spin Wheel Fairness Study ({studyData.generatedAt}),{" "}
             {studyData.totalSpins.toLocaleString()} simulated spins,{" "}
             {SITE_ORIGIN}/spin-wheel-fairness-study, CSV: {SITE_ORIGIN}
