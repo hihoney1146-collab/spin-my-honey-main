@@ -1436,11 +1436,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "alphabet-spinner-wheel": {
     directAnswer:
-      "The A to Z alphabet wheel (also called a random letter spinner or alphabet letter spin wheel) picks one letter for phonics drills, Scattergories rounds, and spelling bees. Exclude letters already used so the next spin only shows remaining consonants and vowels. Kindergarten teachers project it on smartboards, ESL tutors randomize vocabulary starts, and party hosts spin before naming categories.",
+      "The A to Z alphabet wheel (also called a random letter spinner or alphabet letter spin wheel) picks one letter for phonics drills, Scattergories rounds, and spelling bees. One tap switches the wheel between all 26 letters, the 5 vowels or the 21 consonants, and another switches capitals to lowercase. Exclude letters already used so the next spin only offers the ones left. Kindergarten teachers project it on smartboards, ESL tutors randomize vocabulary starts, and party hosts spin before naming categories.",
     title: "A to Z Alphabet Wheel, Random Letter Spinner",
     h1: "A to Z Alphabet Wheel, Random Letter Spinner",
     metaDescription:
-      "Spin an A to Z alphabet wheel for phonics, word games, and letter-of-the-day picks. Exclude used letters and call the random letter on a smartboard.",
+      "Spin an A to Z alphabet wheel in capitals or lowercase, or only vowels or consonants. Exclude used letters and call a random letter on a smartboard.",
     useCases: [
       {
         heading: "Kindergarten letter-of-the-day",
@@ -1452,7 +1452,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
       {
         heading: "Spelling bee warm-ups",
-        body: "To drill vowels, uncheck every consonant so only A, E, I, O and U remain, each with a 20% chance. It takes a few clicks, so set it up before the session starts, then spin once per word.",
+        body: "To drill vowels, press Vowels so only A, E, I, O and U remain, each with a 20% chance, then spin once per word. Press Consonants for the other 21 letters when the class moves on to consonant blends.",
       },
       {
         heading: "Password game nights",
@@ -1464,7 +1464,9 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
     ],
     howToSteps: [
-      "Open the page. The wheel starts with all 26 letters, and the line under the checkboxes reads \"26 letters active on the wheel\".",
+      "Open the page. The wheel starts with all 26 capital letters, and the line under the checkboxes reads \"26 letters active on the wheel\".",
+      "Under Set, press All letters, Vowels or Consonants. The wheel and the checkboxes switch to that set at once, with every letter in it checked.",
+      "Under Case, press a to z for lowercase letters or A to Z for capitals. The letters you unchecked stay unchecked when you switch case.",
       "Uncheck any letter you want to leave out. The wheel rebuilds at once and the count updates. Every letter that stays has the same chance.",
       "Keep at least two letters checked. With fewer than two, the wheel is replaced by a message asking you to enable at least two letters.",
       "Optional: press Projector fullscreen for a classroom screen. The spin button becomes a large TAP TO SPIN control, and Exit projector returns to the normal page.",
@@ -1474,7 +1476,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
     supplementalSections: [
       {
         heading: "How the odds work",
-        body: "Every active letter has a slice of the same size, so its chance is 1 divided by the number of active letters. With all 26 letters that is about 3.8% each. With 20 letters it is 5% each, with 5 vowels 20% each, and with only two letters left it is a plain 50/50. Unchecking a letter never favours any other letter: the remaining letters simply share the odds equally.",
+        body: "Every active letter has a slice of the same size, so its chance is 1 divided by the number of active letters. With all 26 letters that is about 3.8% each. The Consonants set has 21 letters, about 4.8% each, and the Vowels set has 5, so 20% each. With 20 letters it is 5% each, and with only two letters left it is a plain 50/50. Switching between capitals and lowercase changes how the letters look, not the odds. Unchecking a letter never favours any other letter: the remaining letters simply share the odds equally.",
       },
       {
         heading: "How each spin is decided",
@@ -1489,7 +1491,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "How does exclude-letters work?",
         answer:
-          "Uncheck a letter and it leaves the wheel immediately, so the next spin only considers the letters that are still checked. The line under the checkboxes shows how many letters are active.",
+          "Uncheck a letter and it leaves the wheel immediately, so the next spin only considers the letters that are still checked. The checkboxes list only the letters in the current set, and the line under them shows how many are active. Pressing a set button again checks all of its letters.",
       },
       {
         question: "Are all letters equally likely?",
@@ -1504,12 +1506,17 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "Does it remember my unchecked letters?",
         answer:
-          "Not after a reload. The unchecked letters live only on the page you have open, so keep your own list if a game runs across several sessions.",
+          "Not after a reload. The set, the case and the unchecked letters live only on the page you have open, and a reload goes back to all 26 capitals. Keep your own list if a game runs across several sessions.",
       },
       {
         question: "Can I spin lowercase letters?",
         answer:
-          "Yes. Under the wheel, press Expand on the Entries List, then change the text of any entry, for example from A to a, if young readers need lowercase practice. Checking or unchecking letters rebuilds the wheel from the capital letters again.",
+          "Yes. Under Case, press a to z and every letter on the wheel and in the checkboxes turns lowercase. Press A to Z to go back to capitals. It works with all three sets.",
+      },
+      {
+        question: "Is Y a vowel or a consonant on this wheel?",
+        answer:
+          "The Consonants set includes Y and the Vowels set does not, so Vowels gives exactly A, E, I, O and U. Y does work as a vowel in words such as gym and fly, so if your lesson counts it, press All letters and uncheck every consonant except Y. That leaves six letters, each with about a 16.7% chance.",
       },
       {
         question: "Is it smartboard friendly?",

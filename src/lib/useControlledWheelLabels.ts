@@ -14,6 +14,8 @@ export function useControlledWheelLabels(computedLabels: string[]) {
   return {
     entryLabels,
     onEntryLabelsChange: setOverrideLabels,
+    /** Drop manual list edits and show the computed pool again, even if the pool did not change. */
+    resetOverride: () => setOverrideLabels(null),
     hideBulkPaste: true as const,
   };
 }
