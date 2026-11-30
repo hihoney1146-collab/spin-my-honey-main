@@ -2196,90 +2196,98 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "self-care-wheel": {
     directAnswer:
-      "The Self Care Wheel rebuilds its pool from four filter chips, 5 minutes, No spend, Evening, and Movement, each loading 6 prompts the moment you tap it. Pick a chip, spin for a random pick or just read the list and choose, and take the highlighted ritual during a break when deciding feels harder than resting. Edits to the slice text stick as long as you stay on the same filter, and are replaced the moment you switch to a different one.",
-    title: "Self Care Wheel, Daily Wellness Nudge",
+      "The Self Care Wheel opens on the six areas of self-care that counselling centres often print as a wheel: Physical, Psychological, Emotional, Spiritual, Personal and Professional. Spin to pick an area, or read the six and choose the one that needs attention, then press Spin ideas in that area to let the wheel pick one of its 4 everyday ideas. A second wheel, Quick breaks, keeps the 5 minutes, No spend, Evening and Movement filters, 6 prompts each, for when you only want a fast reset.",
+    title: "Self Care Wheel: Six Areas of Self-Care, Spin for Ideas",
     metaDescription:
-      "Filter self-care prompts by 5-minute, no-spend, evening, or movement, then spin a matching wellness action for your break.",
+      "Spin the six areas of self-care, physical, psychological, emotional, spiritual, personal and professional, then an idea for that area, or a quick break.",
     useCases: [
       {
+        heading: "A weekly check-in across the six areas",
+        body: "Read the six area cards and ask which one has had the least attention this week. Press Spin ideas in that area and do the idea it lands on. If you cannot decide which area needs it most, spin the six areas first and let the wheel choose.",
+      },
+      {
+        heading: "Counselling homework and group sessions",
+        body: "A facilitator can project the six areas, spin once for the group, then spin that area's ideas. Everyone can see that the area and the idea were picked at random, which keeps the choice from feeling like it was aimed at anyone.",
+      },
+      {
         heading: "Pomodoro breaks",
-        body: "After a focus sprint, tap 5 minutes and spin for a quick reset from its 6 prompts, things like a box-breathing minute or stepping outside for fresh air, nothing that eats into the next sprint.",
+        body: "Switch to Quick breaks and keep the 5 minutes filter for a reset that fits between focus sprints, such as a minute of box breathing or stepping outside for fresh air.",
       },
       {
         heading: "Budget burnout days",
-        body: "No spend swaps in 6 free-only prompts, a walk around the block, a library browse, cooking with what is already in the kitchen, so money stress is not added to decision stress.",
+        body: "Quick breaks, then No spend, swaps in 6 free-only prompts, a walk around the block, a library browse, cooking with what is already in the kitchen, so money stress is not added to decision stress.",
       },
       {
         heading: "Evening wind-down",
-        body: "Evening favors low-light rituals before bed, such as dimming screens thirty minutes early or herbal tea with a chapter of a book, instead of another scroll session.",
+        body: "Quick breaks, then Evening, favours low-light rituals before bed, such as dimming screens thirty minutes early or herbal tea with a chapter of a book.",
       },
       {
-        heading: "Movement snacks",
-        body: "Movement rebuilds the wheel with a ten-minute walk, a bodyweight circuit, or stairs instead of the elevator, short enough to fit between meetings.",
-      },
-      {
-        heading: "Personalizing one filter without losing it on the next visit",
-        body: "Edit any of the 6 slices under a filter to your own activity, then keep spinning that same chip across the session. Re-selecting the same already-active chip does not reset your edits, only switching to a different filter does.",
-      },
-      {
-        heading: "A quick read instead of a spin",
-        body: "Tapping a filter alone already shows all 6 of its prompts in the entries list under the wheel, so reading the list and picking one by hand is a valid way to use the tool without spinning at all.",
+        heading: "Making an area your own",
+        body: "After Spin ideas in an area, edit any of its 4 slices in the entries list under the wheel to an activity that suits you better. The edit stays while you keep spinning that area and is reset when you go back to the six areas or pick another area.",
       },
     ],
     howToSteps: [
-      "Tap a filter chip, 5 minutes, No spend, Evening, or Movement. Its 6 prompts load onto the wheel immediately, before you spin.",
-      "Spin for a random pick, or skip spinning and read the 6 prompts listed under the wheel to choose one yourself.",
-      "Edit any slice's text if a built-in prompt does not fit, for a personal coping strategy or a ritual specific to your routine.",
-      "Keep spinning the same filter as much as you like; your edits stay in place as long as you do not switch chips.",
-      "Switch to a different filter chip only when you want a different type of prompt. Doing so replaces the entire list, including any edits you made, with that filter's own 6 prompts.",
-      "There is no built-in streak or completion tracker, so note what you actually did in a journal or habit app if tracking matters to you.",
+      "Open the page. The wheel shows the six areas: Physical, Psychological, Emotional, Spiritual, Personal and Professional, and Six areas is selected.",
+      "Spin to let the wheel pick an area. When it stops, the card for that area is highlighted below the wheel, with its 4 ideas.",
+      "Or skip the first spin: read the six area cards and choose the one that needs attention.",
+      "Press Spin ideas in that area. The wheel reloads with that area's 4 ideas. Spin again for one idea.",
+      "Press Back to six areas to return to the areas wheel.",
+      "For a fast reset instead, press Quick breaks and pick 5 minutes, No spend, Evening or Movement. Each loads 6 prompts.",
+      "Edit any slice in the entries list if an idea does not fit. Edits stay until you change area, change filter or press a button that reloads the wheel.",
     ],
     supplementalSections: [
       {
-        heading: "What is on each filter, in exact counts",
-        body: "Each of the 4 filters loads exactly 6 prompts, 24 prompts in the full dataset. 5 minutes: a glass of water, a minute of box breathing, a neck and shoulder stretch, stepping outside, a kind text to someone, tidying one surface. No spend: a walk around the block, a library browse or ebook, cooking with what is on hand, journaling three gratitudes, calling a friend, a free stretch video. Evening: dimming screens thirty minutes early, a warm shower and stretch, prepping tomorrow's clothes, herbal tea with a chapter, a five-minute tidy, a lights-out playlist. Movement: a ten-minute walk, a bodyweight circuit, dancing to two songs, yoga sun salutations, taking the stairs, hip mobility work.",
+        heading: "What is on each wheel, in exact counts",
+        body: "Six areas: 6 slices, one per area. Each area has 4 ideas of its own, 24 in total. Physical: a glass of water, a ten-minute walk outside, bed 30 minutes earlier, a meal away from screens. Psychological: writing what is on your mind for 5 minutes, muting notifications for an hour, reading something unrelated to work, learning one small new thing. Emotional: naming the feeling you have right now, messaging someone you miss, watching something that makes you laugh, saying no to one request. Spiritual: sitting quietly for 5 minutes, time somewhere green, writing down one thing you are grateful for, thinking about what matters most this week. Personal: 20 minutes on a hobby, planning something to look forward to, tidying one small space, doing one thing just because you enjoy it. Professional: a real lunch break, one clear priority for tomorrow, closing work apps at a set time, asking for help with one task. Quick breaks: 4 filters of 6 prompts, another 24.",
       },
       {
-        heading: "Edits stick only until you change filters",
-        body: "Tested directly: editing a slice's text, then pressing the same already-selected filter chip again, left the edit in place. Pressing a different chip immediately replaced it with that filter's own prompt. The rule is simple: the filter you are currently on keeps whatever you typed, the moment you leave it the edit is gone.",
+        heading: "How this compares with a printable self-care wheel",
+        body: "Many counselling centres and universities hand out a printed wheel with the same six areas and a list of ideas in each, meant for reflection: you look at each area and choose what you need. This page keeps that reflection step, since all six areas and their ideas are listed under the wheel, and adds a random pick for days when choosing is the hard part. The ideas here are this site's own short suggestions, not a copy of any published wheel, and the page has no printable version.",
       },
       {
-        heading: "Filters replace the pool, they do not combine",
-        body: "Only one filter's 6 prompts are on the wheel at a time. There is no way to mix, for example, 2 Evening prompts with 4 Movement prompts in a single spin; selecting a filter always loads that filter's full list and nothing from another one. Build a combined list by editing the 6 slices under any one filter to whatever mix you want instead.",
+        heading: "How the odds work",
+        body: "Every slice is the same size. On the six areas wheel each area has a 1 in 6 chance, about 16.7%. On an area's ideas each idea has a 1 in 4 chance, 25%. On a Quick breaks filter each prompt has a 1 in 6 chance. Spinning the areas and then an area's ideas gives any single idea a 1 in 24 chance, about 4.2%.",
       },
       {
         heading: "What this wheel is not",
-        body: "The prompts are everyday wellness nudges, not a treatment plan, and nothing here screens for or responds to a mental health crisis. If you are dealing with more than an ordinary rough day, a real person, whether a friend, a doctor, or a crisis line, is the right next step, not a spin.",
+        body: "The ideas are everyday wellness nudges, not a treatment plan, and nothing here screens for or responds to a mental health crisis. If you are dealing with more than an ordinary rough day, a real person, whether a friend, a doctor, or a crisis line, is the right next step, not a spin.",
       },
     ],
     faqs: [
       {
-        question: "What do the filter chips do?",
-        answer: "Each chip replaces the entire wheel pool with that filter's own 6 prompts: 5 minutes, No spend, Evening, or Movement.",
+        question: "What are the six areas of self-care?",
+        answer:
+          "This wheel uses the six areas many printed self-care wheels use: Physical, Psychological, Emotional, Spiritual, Personal and Professional. Each has 4 ideas listed under the wheel.",
       },
       {
-        question: "How many prompts are in each filter?",
-        answer: "Exactly 6 per filter, 24 across all 4 filters combined, though only one filter's 6 are on the wheel at any time.",
+        question: "Do I have to spin, or can I choose?",
+        answer:
+          "Either. All six areas and their ideas are listed under the wheel, so you can read them and choose. The spin is there for when deciding feels harder than resting.",
       },
       {
-        question: "Can I still customize slices?",
-        answer: "Yes. After a filter loads, edit any slice's text for a personal coping strategy, the same as any other spinner on this site.",
+        question: "How do I get ideas for one area?",
+        answer:
+          "Press Spin ideas in that area on its card. The wheel reloads with that area's 4 ideas. Press Back to six areas to return.",
       },
       {
-        question: "Does re-clicking the same filter undo my edits?",
-        answer: "No. Edits only reset when you switch to a different filter chip. Pressing the filter you are already on leaves your edits exactly as you left them.",
+        question: "Where did the 5 minutes and Evening filters go?",
+        answer:
+          "Press Quick breaks. The 5 minutes, No spend, Evening and Movement filters are there, 6 prompts each, the same as before.",
       },
       {
-        question: "Can I combine two filters at once, like Evening and Movement?",
-        answer: "Not automatically. Only one filter's prompts load at a time. Edit the slices under one filter by hand if you want a custom mix.",
+        question: "Can I change the ideas?",
+        answer:
+          "Yes. Edit any slice in the entries list under the wheel. The edit stays while you keep spinning that list and is reset when you press a button that reloads the wheel.",
       },
       {
-        question: "Are activities clinical treatment?",
-        answer: "No. These are gentle, everyday suggestions, not medical advice or a crisis response. Follow your own care team or a crisis line for anything more serious than an ordinary rough day.",
+        question: "Is there a printable self-care wheel?",
+        answer:
+          "Not on this page. It is an interactive wheel. The six areas and all 24 ideas are listed under it, so you can copy them into your own notes.",
       },
       {
-        question: "Does it track streaks?",
-        answer: "No built-in habit tracker. Mark completions in your own journal or habit app if you want to track a streak.",
+        question: "Are the ideas clinical treatment?",
+        answer:
+          "No. These are gentle, everyday suggestions, not medical advice or a crisis response. Follow your own care team or a crisis line for anything more serious than an ordinary rough day.",
       },
     ],
     relatedWheels: [

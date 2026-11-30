@@ -65,7 +65,7 @@ https://onlinespinwheel.fun/raffle-wheel, Raffle Wheel: Run prize-wheel style gi
 https://onlinespinwheel.fun/secret-santa-wheel-generator, Secret Santa Wheel Generator: Draw Secret Santa or Kris Kringle names with no signup and no email addresses. Set exclusions for couples, then copy every reveal link or download a CSV.
 
 ## Food & Lifestyle (1)
-https://onlinespinwheel.fun/self-care-wheel, Self Care Wheel: Filter self-care prompts by 5-minute, no-spend, evening, or movement, then spin a matching wellness action for your break.
+https://onlinespinwheel.fun/self-care-wheel, Self Care Wheel: Spin the six areas of self-care, physical, psychological, emotional, spiritual, personal and professional, then an idea for that area, or a quick break.
 
 ## Games & Fun (1)
 https://onlinespinwheel.fun/pokemon-randomizer-wheel, Pokemon Randomizer Wheel: Filter starter, type, nuzlocke-style, or generation-vibe challenge rules, then spin a fair constraint for your next run or stream.

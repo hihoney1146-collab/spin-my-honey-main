@@ -1154,7 +1154,7 @@ const WHEEL_MODE_FEATURES = {
   "chinese-zodiac-wheel":
     "Birth-year calculator highlights the matching Chinese zodiac animal and reorders the wheel so that animal is ready to spin (Gregorian approximation noted on-page).",
   "self-care-wheel":
-    "Filter chips rebuild the wheel from structured pools: 5-minute, no-spend, evening, or movement prompts.",
+    "Spin the six areas of self-care (physical, psychological, emotional, spiritual, personal, professional), then spin 4 ideas for the area you landed on, or switch to quick-break filters: 5-minute, no-spend, evening, or movement prompts.",
   "pokemon-randomizer-wheel":
     "Challenge-pool filters (starters, types, nuzlocke-style rules, generation vibe) rebuild the wheel from rule labels rather than a static character list.",
   "outfit-picker-wheel":
