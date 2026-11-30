@@ -2386,9 +2386,9 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
   "secret-santa-wheel-generator": {
     directAnswer:
       "The Secret Santa Wheel Generator spins the same participant list for a quick single pick, or switches to assignment mode to pair every participant with exactly one other person using an unbiased shuffle, exclusions for couples or last year's match, and a private reveal link per giver. Paste names once, add exclusion rules if you need them, then spin for a casual pick or press Generate assignments for a full exchange. For a large group, Copy all links and Download CSV hand out every link in one step. No account and no email address is needed at any point.",
-    title: "Secret Santa Wheel, Assignments and Exclusions",
+    title: "Secret Santa Generator Wheel: Draw Names Free, No Email",
     metaDescription:
-      "Draw Secret Santa names with no signup and no email addresses. Set exclusions for couples, then copy every private reveal link at once or download a CSV.",
+      "Draw Secret Santa or Kris Kringle names with no signup and no email addresses. Set exclusions for couples, then copy every reveal link or download a CSV.",
     useCases: [
       {
         heading: "Office holiday parties with manager exclusions",
