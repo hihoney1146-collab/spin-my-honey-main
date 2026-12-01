@@ -1401,7 +1401,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       "The NFL Team Picker Wheel assigns a franchise, from Chiefs to Cowboys to Ravens, for Madden tournaments, fantasy draft order, and friendly wagers. Spin before kickoff to decide which team you must win with, or randomize draft slots so nobody grabs the same powerhouse every season. Edit slices each year to match current rosters or trim to playoff contenders only.",
     title: "NFL Team Picker Wheel, Madden Draft Randomizer",
     metaDescription:
-      "Setting up a Madden bracket or fantasy draft order? Spin all 32 NFL teams, or your custom list, and play whoever the wheel assigns.",
+      "Setting up a Madden bracket or fantasy draft order? Spin 10 popular teams by default, add the rest of the league, or load your own list.",
     useCases: [
       {
         heading: "Madden house rules",
@@ -1424,12 +1424,12 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "Are all 32 teams included?",
         answer:
-          "The default wheel lists every active NFL franchise; delete any you do not want before spinning.",
+          "No. The default wheel loads 10 popular teams; add any franchise the list is missing, or paste your own 32-team roster, before spinning.",
       },
       {
         question: "Can I limit to AFC West only?",
         answer:
-          "Remove other divisions and keep Chiefs, Chargers, Raiders, and Broncos slices active.",
+          "Yes, but add Chargers, Raiders, and Broncos first since only Chiefs ships by default, then delete every other division's slices.",
       },
       {
         question: "Does it update when teams relocate?",
