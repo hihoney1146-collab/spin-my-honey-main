@@ -127,6 +127,8 @@ const MAX_SPIN_DURATION_SECONDS = 60;
 /** Logical coordinate space for all drawing; buffer is this × DPR × display scale. */
 const WHEEL_LOGICAL_PX = 480;
 const MAX_CANVAS_DPR = 3;
+/** Hard ceiling on the canvas backing store (largest wheel 660 CSS px x DPR 3 is 1,980). */
+const MAX_CANVAS_BACKING_PX = 2048;
 
 const formatSpinDuration = (seconds: number) => {
   if (seconds >= 60) {
@@ -152,8 +154,10 @@ const readSavedSpinDurationSeconds = () => {
 };
 
 function syncCanvasPhysicalSize(canvas: HTMLCanvasElement): number {
-  const rect = canvas.getBoundingClientRect();
-  const cssW = rect.width;
+  // clientWidth is the layout width, which a CSS rotate() does not change. The rotated
+  // bounding box (getBoundingClientRect) is up to 1.41x wider, which made the backing
+  // size depend on the wheel's resting angle.
+  const cssW = canvas.clientWidth;
   if (!cssW || !Number.isFinite(cssW) || cssW < 1) {
     return 0;
   }
@@ -161,7 +165,7 @@ function syncCanvasPhysicalSize(canvas: HTMLCanvasElement): number {
     typeof window !== "undefined"
       ? Math.min(window.devicePixelRatio || 1, MAX_CANVAS_DPR)
       : 1;
-  const px = Math.max(2, Math.round(cssW * dpr));
+  const px = Math.min(MAX_CANVAS_BACKING_PX, Math.max(2, Math.round(cssW * dpr)));
   if (canvas.width !== px || canvas.height !== px) {
     canvas.width = px;
     canvas.height = px;
@@ -824,7 +828,7 @@ export const SpinWheel = ({
 
     const scale = syncCanvasPhysicalSize(canvas);
     if (scale <= 0) return;
-    const cssW = canvas.getBoundingClientRect().width;
+    const cssW = canvas.clientWidth;
     const minLabelFont =
       cssW > 0 && cssW < WHEEL_LOGICAL_PX
         ? MIN_LABEL_FONT_COMPACT
@@ -1438,6 +1442,9 @@ export const SpinWheel = ({
               ref={canvasRef}
               role="img"
               aria-label="Spin wheel showing your entries. Use the Spin the Wheel button below to spin."
+              // Inline width keeps the layout size independent of the backing size even if the
+              // stylesheet fails to load; without it each redraw doubled the canvas (DPR 2).
+              style={{ width: "100%" }}
               className={`w-full h-auto max-w-full aspect-square block rounded-full touch-manipulation [transform-origin:center] [image-rendering:auto] ${isSpinning || activeEntries.length < 2
                 ? "cursor-not-allowed"
                 : "cursor-pointer"
