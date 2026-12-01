@@ -1,7 +1,7 @@
 /** Real tool behavior for differentiated wheels — must match shipped UI only. */
 export const WHEEL_MODE_FEATURES: Record<string, string> = {
   "team-generator-wheel":
-    "Paste participant names once to drive both the spin wheel (quick random pick) and balanced team generation. Choose how many teams you need; the generator shuffles and distributes names round-robin so squad sizes stay within one person.",
+    "Paste participant names once to drive both the spin wheel (quick random pick) and balanced team generation. Split by number of teams or by people per team; the generator shuffles, deals names round-robin so team sizes stay within one person, and Copy teams puts the result on your clipboard.",
   "secret-santa-wheel-generator":
     "Paste participants once to drive both the spin wheel (quick random draw) and full Secret Santa assignment mode with optional exclusion pairs. Each participant can get a private reveal link so they see only their match, and the whole set can be copied at once or downloaded as a CSV for a large exchange.",
   "random-number-wheel":

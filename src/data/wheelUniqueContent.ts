@@ -1113,10 +1113,10 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "team-generator-wheel": {
     directAnswer:
-      "The Team Generator Wheel spins from your participant list for a quick random pick, and also splits that same roster into balanced teams with an unbiased shuffle and round-robin dealing, so team sizes never differ by more than one person. Paste PE, workshop, or gaming names once, spin or generate squads, and skip captains arguing over who picks first.",
-    title: "Team Generator Wheel, Balanced Group Splits",
+      "The Team Generator Wheel splits a pasted list of names into random teams, either by how many teams you want or by how many people you want on each team, and also spins the same list for a single random pick. It shuffles with an unbiased draw and deals names round-robin, so team sizes never differ by more than one person, and a preview shows the sizes before you generate. Paste PE, workshop, or gaming names once, generate the teams, copy them as text, and skip captains arguing over who picks first.",
+    title: "Team Picker Wheel: Random Teams or Groups of Any Size",
     metaDescription:
-      "Split PE classes, office workshops, or gaming lobbies into balanced teams from one name list, spin for a quick pick or generate squads.",
+      "Paste names and split them into random teams, by number of teams or people per team. Sizes never differ by more than one. Copy the teams or spin for one pick.",
     useCases: [
       {
         heading: "PE class scrimmages",
@@ -1135,19 +1135,27 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "Teachers generate random judge pairs so no student knows who evaluates their board beforehand. Judges with uneven pairs (an odd roster split into pairs) see one team of three rather than a half pair, since round-robin dealing never leaves a team short by more than one person.",
       },
       {
+        heading: "Project groups of three",
+        body: "A teacher with 26 students wants groups of about three. Choosing Per team and typing 3 shows the plan before anything is shuffled: 26 names, 9 teams: 3, 3, 3, 3, 3, 3, 3, 3, 2. No group is ever bigger than the number typed; when the class does not divide evenly, the leftover is spread so the smaller groups have one person fewer, never a group of one stranded at the end.",
+      },
+      {
         heading: "A roster bigger than the field's visible maximum",
         body: "The Number of teams field's spinner arrows stop at 20, but typing a larger number directly still works for a big roster; the real ceiling is always your participant count, not the number shown next to the spinner.",
       },
     ],
     howToSteps: [
       "Paste the roster into Participant names, one person per line. Duplicate names are not merged here, each line is its own team slot, so give two people the same label only if you want them treated as separate participants with that label.",
-      "Set Number of teams. Typing 1, 0, or a negative number still produces 2 teams, since the tool never generates fewer than 2. Requesting more teams than you have participants is capped at one team per participant.",
+      "Choose how to split: Teams to set the number of teams, or Per team to set how many people go on each team. In Teams mode, typing 1 or 0 still produces 2 teams, and asking for more teams than people is capped at one team per person. In Per team mode, the tool makes just enough teams that none is bigger than your number, and always at least 2. The line under the field shows the resulting team sizes before you generate.",
       "Press Generate teams. The roster is shuffled with the same unbiased draw used elsewhere on the site, then dealt round-robin so team sizes differ by at most one person.",
-      "Read the team cards: with n participants split into k teams, the remainder of n divided by k tells you how many teams get one extra person, the rest split evenly.",
-      "Need just one random pick instead of full teams? Spin the wheel shown above the Generate button; it draws from the same roster without creating any teams.",
+      "Read the team cards, or press Copy teams to put every team on your clipboard as plain text, one line per team, ready to paste into a chat or a document. With n participants split into k teams, the remainder of n divided by k tells you how many teams get one extra person.",
+      "Need just one random pick instead of full teams? Spin the wheel shown below the team controls; it draws from the same roster without creating any teams.",
       "Edit the roster, either in the Participant names box or the wheel's own entry list, and press Generate teams again. Any previously generated teams clear automatically the moment you change a name.",
     ],
     supplementalSections: [
+      {
+        heading: "Splitting by people per team",
+        body: "In Per team mode the number of teams is the roster size divided by your number, rounded up, so no team ends up larger than you asked for. 10 people in teams of 3 gives 4 teams of 3, 3, 2 and 2, rather than 3 teams with one team of 4. If your number is as large as the whole roster, you still get 2 teams, because one team of everyone is not a split. Typing 1 puts every person on their own team.",
+      },
       {
         heading: "Exactly how team sizes are decided",
         body: "After the shuffle, names are dealt one at a time into each team in turn, so with n participants and k teams, n divided by k teams get one extra person and the rest get the even share. Testing the underlying split function directly confirms the exact counts: 8 participants into 2 teams gives 4 and 4, and 7 participants into 3 teams gives 3, 2 and 2, never a team left with zero or a team stacked unfairly larger than the rest.",
@@ -1174,12 +1182,22 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "How many teams can I create?",
         answer:
-          "At least 2 and at most one team per participant. The field's spinner arrows stop at 20, but typing a larger number works for bigger rosters; the real limit is always your participant count.",
+          "At least 2 and at most one team per participant. In Teams mode the field's arrows stop at 20, but typing a larger number works for bigger rosters; the real limit is always your participant count. In Per team mode you set the team size instead and the tool works out the number of teams.",
       },
       {
         question: "What happens if I type 1 or 0 for the number of teams?",
         answer:
           "The tool still creates 2 teams. It never generates fewer than 2, regardless of what number you type.",
+      },
+      {
+        question: "Can I choose how many people go on each team instead?",
+        answer:
+          "Yes. Choose Per team and type the size, for example 4. The tool makes enough teams that none has more than 4 people, spreads any leftover so team sizes differ by at most one, and shows the sizes under the field before you press Generate teams.",
+      },
+      {
+        question: "Can I copy the teams?",
+        answer:
+          "Yes. After generating, press Copy teams. Each team goes on its own line, such as Team 1 (3): Alex, Sam, Riley, so you can paste the list into a group chat, an email, or a slide.",
       },
       {
         question: "Does it balance skill levels automatically?",
@@ -1204,7 +1222,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "Can I still just spin for one random pick instead of full teams?",
         answer:
-          "Yes. The spin wheel above the Generate button uses the same roster and gives a single random result without creating any teams.",
+          "Yes. The spin wheel below the team controls uses the same roster and gives a single random result without creating any teams.",
       },
     ],
     relatedWheels: [
