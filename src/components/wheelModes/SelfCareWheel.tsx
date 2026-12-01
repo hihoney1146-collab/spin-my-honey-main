@@ -14,6 +14,7 @@ import {
   type SelfCareArea,
   type SelfCareView,
 } from "@/lib/selfCareAreas";
+import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 type SelfCareWheelProps = {
   presetOptionLabels?: string[];
@@ -41,10 +42,11 @@ export function SelfCareWheel({ presetOptionLabels: _presetOptionLabels }: SelfC
   const onWinner = (name: string) => {
     if (view.mode === "areas" && view.focus === null && isSelfCareArea(name)) setLandedArea(name);
   };
+  const opaqueStyle = useStreamerOpaqueStyle();
 
   return (
     <div className="space-y-4">
-      <Card className="p-4 md:p-5 space-y-4">
+      <Card className="p-4 md:p-5 space-y-4" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Heart className="h-5 w-5" />
           <span>Choose a wheel</span>
@@ -125,7 +127,7 @@ export function SelfCareWheel({ presetOptionLabels: _presetOptionLabels }: SelfC
       />
 
       {view.mode === "areas" && view.focus === null ? (
-        <Card className="p-4 md:p-5 space-y-3">
+        <Card className="p-4 md:p-5 space-y-3" style={opaqueStyle}>
           <h3 className="font-bold">The six areas and ideas for each</h3>
           <p className="text-sm text-muted-foreground" aria-live="polite">
             {landedArea

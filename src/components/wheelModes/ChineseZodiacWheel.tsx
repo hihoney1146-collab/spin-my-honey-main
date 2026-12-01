@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Sparkles } from "lucide-react";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
+import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 type ChineseZodiacWheelProps = {
   presetOptionLabels?: string[];
@@ -54,10 +55,11 @@ export function ChineseZodiacWheel({
     }
     setHighlight(animalForYear(year));
   };
+  const opaqueStyle = useStreamerOpaqueStyle();
 
   return (
     <div className="space-y-4">
-      <Card className="p-4 md:p-5 space-y-3">
+      <Card className="p-4 md:p-5 space-y-3" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Sparkles className="h-5 w-5" />
           <span>Birth-year → animal</span>

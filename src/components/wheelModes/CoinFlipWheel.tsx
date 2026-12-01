@@ -47,6 +47,7 @@ import {
 } from "@/lib/coinFlipSound";
 import { CoinFlipProofActions } from "./CoinFlipProofActions";
 import { toast } from "sonner";
+import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 type CoinFlipWheelProps = {
   presetOptionLabels?: string[];
@@ -235,6 +236,7 @@ function CoinFaceUpload({
 }
 
 export function CoinFlipWheel({ presetOptionLabels }: CoinFlipWheelProps) {
+  const opaqueStyle = useStreamerOpaqueStyle();
   const prefersReducedMotion = usePrefersReducedMotion();
   const rotationRef = useRef(0);
   const lastSideIndexRef = useRef<CoinSideIndex | null>(null);
@@ -679,7 +681,7 @@ export function CoinFlipWheel({ presetOptionLabels }: CoinFlipWheelProps) {
 
   return (
     <div className="space-y-4">
-      <Card className="p-4 md:p-5 space-y-4">
+      <Card className="p-4 md:p-5 space-y-4" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Coins className="h-5 w-5" />
           <span>Coin flip controls</span>
@@ -848,7 +850,7 @@ export function CoinFlipWheel({ presetOptionLabels }: CoinFlipWheelProps) {
         </div>
       </Card>
 
-      <Card className="p-4 md:p-5">
+      <Card className="p-4 md:p-5" style={opaqueStyle}>
         <div className="grid grid-cols-3 gap-4 text-center">
           <div data-testid="tally-0">
             <p className="text-2xl font-bold text-primary">{counts[0]}</p>
@@ -877,7 +879,7 @@ export function CoinFlipWheel({ presetOptionLabels }: CoinFlipWheelProps) {
         ) : null}
       </Card>
 
-      <Card className="p-6 md:p-8">
+      <Card className="p-6 md:p-8" style={opaqueStyle}>
         <div
           className="flex flex-col items-center gap-5"
           style={{ perspective: "1000px" }}
@@ -1033,7 +1035,7 @@ export function CoinFlipWheel({ presetOptionLabels }: CoinFlipWheelProps) {
       </Card>
 
       {journal.length > 0 ? (
-        <Card className="p-4 md:p-5 space-y-3" data-testid="coin-journal">
+        <Card className="p-4 md:p-5 space-y-3" data-testid="coin-journal" style={opaqueStyle}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-bold text-lg">
               Session journal ({journal.length} decision
@@ -1086,7 +1088,7 @@ export function CoinFlipWheel({ presetOptionLabels }: CoinFlipWheelProps) {
       ) : null}
 
       {lastSnapshot ? (
-        <Card className="p-4 md:p-5 space-y-4" data-testid="coin-result-card">
+        <Card className="p-4 md:p-5 space-y-4" data-testid="coin-result-card" style={opaqueStyle}>
           <h3 className="font-bold text-lg">Result card</h3>
           {lastSnapshot.question ? (
             <p className="text-muted-foreground" data-testid="result-card-question">
@@ -1182,7 +1184,7 @@ export function CoinFlipWheel({ presetOptionLabels }: CoinFlipWheelProps) {
       ) : null}
 
       {sequence.length > 0 ? (
-        <Card className="p-4 md:p-5">
+        <Card className="p-4 md:p-5" style={opaqueStyle}>
           <h3 className="font-bold mb-3">Multi-flip sequence</h3>
           <p className="text-sm text-muted-foreground mb-2">
             {sequence.length} flips, {sideLabels[0]}:{" "}

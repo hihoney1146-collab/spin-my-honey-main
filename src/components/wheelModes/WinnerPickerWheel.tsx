@@ -13,6 +13,7 @@ import {
   labelsToMultiline,
   parseEntryLines,
 } from "@/lib/wheelEntryLabels";
+import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 type WinnerPickerWheelProps = {
   presetOptionLabels?: string[];
@@ -85,9 +86,11 @@ export function WinnerPickerWheel({
     }
   };
 
+  const opaqueStyle = useStreamerOpaqueStyle();
+
   return (
     <div className="space-y-4">
-      <Card className="p-4 md:p-5 space-y-4">
+      <Card className="p-4 md:p-5 space-y-4" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Trophy className="h-5 w-5" />
           <span>Multi-winner giveaway draw</span>

@@ -48,34 +48,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { getWheelBulkPlaceholder } from "@/data/wheelBulkPlaceholders";
-
-/**
- * Manage Entries contains several controls that keep their own opaque
- * surface (textarea, outline buttons, the spin timer box, entry rows) so
- * they stay readable no matter which chroma color is picked. Streamer mode
- * otherwise makes text on this card follow the chroma background's
- * contrast-adaptive color, which these controls must not inherit since
- * their own background never changes with the chroma color. Applying this
- * (the site's real, un-adapted theme colors) on each of those controls
- * restores their normal, always-correct theme contrast. Values mirror
- * src/index.css's :root and .dark tokens.
- */
-const REAL_THEME_FOREGROUND_STYLE: Record<"light" | "dark", React.CSSProperties> = {
-  light: {
-    color: "hsl(240 10% 15%)",
-    "--foreground": "240 10% 15%",
-    "--card-foreground": "240 10% 15%",
-    "--popover-foreground": "240 10% 15%",
-    "--muted-foreground": "240 4% 46%",
-  } as React.CSSProperties,
-  dark: {
-    color: "hsl(0 0% 98%)",
-    "--foreground": "0 0% 98%",
-    "--card-foreground": "0 0% 98%",
-    "--popover-foreground": "0 0% 98%",
-    "--muted-foreground": "240 5% 70%",
-  } as React.CSSProperties,
-};
+import { REAL_THEME_FOREGROUND_STYLE } from "@/lib/streamerOpaqueStyle";
 import {
   contrastForeground,
   contrastForegroundHslTriplet,

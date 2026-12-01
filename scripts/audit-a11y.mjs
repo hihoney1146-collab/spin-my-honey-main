@@ -31,6 +31,14 @@ const PAGES = [
     path: "/dinner-picker-wheel?stream=1",
     label: "wheel: dinner-picker (streamer mode)",
   },
+  {
+    path: "/classroom-spinner?stream=1",
+    label: "wheel: classroom-spinner (streamer mode, tabs)",
+  },
+  {
+    path: "/winner-picker-wheel?stream=1",
+    label: "wheel: winner-picker (streamer mode, own toggle)",
+  },
   { path: "/all-spin-wheels", label: "hub" },
   {
     path: "/blog/best-icebreaker-games-office-meetings",

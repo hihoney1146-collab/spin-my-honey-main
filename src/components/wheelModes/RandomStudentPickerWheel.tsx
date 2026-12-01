@@ -5,6 +5,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Maximize2, Minimize2, History, GraduationCap } from "lucide-react";
+import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 type RandomStudentPickerWheelProps = {
   presetOptionLabels?: string[];
@@ -20,6 +21,7 @@ export function RandomStudentPickerWheel({
   const handleWinner = (name: string) => {
     setHistory((prev) => [name, ...prev]);
   };
+  const opaqueStyle = useStreamerOpaqueStyle();
 
   const wheel = (
     <SpinWheel
@@ -33,7 +35,7 @@ export function RandomStudentPickerWheel({
 
   return (
     <div className={fullscreen ? "fixed inset-0 z-50 bg-background p-4 overflow-auto" : "space-y-4"}>
-      <Card className="p-4 md:p-5 flex flex-wrap items-center justify-between gap-4">
+      <Card className="p-4 md:p-5 flex flex-wrap items-center justify-between gap-4" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <GraduationCap className="h-5 w-5" />
           <span>Classroom mode</span>
@@ -72,7 +74,7 @@ export function RandomStudentPickerWheel({
       {wheel}
 
       {history.length > 0 ? (
-        <Card className="p-4 md:p-5">
+        <Card className="p-4 md:p-5" style={opaqueStyle}>
           <h3 className="font-bold mb-3 flex items-center gap-2">
             <History className="h-4 w-4 text-primary" />
             Session history

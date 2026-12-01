@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Maximize2, Minimize2, History, ListChecks } from "lucide-react";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
+import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 const LETTER_POOL = ["A", "B", "C", "D", "E"];
 const LETTER_COUNTS = [2, 3, 4, 5];
@@ -17,6 +18,7 @@ export function AbcdSpinWheel() {
   const [removeAfterPick, setRemoveAfterPick] = useState(false);
   const [history, setHistory] = useState<string[]>([]);
   const [fullscreen, setFullscreen] = useState(false);
+  const opaqueStyle = useStreamerOpaqueStyle();
 
   const chooseLetterCount = (count: number) => {
     setLetterCount(count);
@@ -31,7 +33,7 @@ export function AbcdSpinWheel() {
           : "space-y-4"
       }
     >
-      <Card className="p-4 md:p-5 flex flex-wrap items-center justify-between gap-4">
+      <Card className="p-4 md:p-5 flex flex-wrap items-center justify-between gap-4" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <ListChecks className="h-5 w-5" />
           <span>Multiple-choice quiz mode</span>
@@ -98,7 +100,7 @@ export function AbcdSpinWheel() {
       />
 
       {history.length > 0 ? (
-        <Card className="p-4 md:p-5">
+        <Card className="p-4 md:p-5" style={opaqueStyle}>
           <h3 className="font-bold mb-3 flex items-center gap-2">
             <History className="h-4 w-4 text-primary" />
             Answers called

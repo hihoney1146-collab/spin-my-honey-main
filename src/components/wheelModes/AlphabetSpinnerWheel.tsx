@@ -12,6 +12,7 @@ import {
   type LetterCase,
   type LetterSet,
 } from "@/lib/alphabetLetters";
+import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 const LETTER_SETS: { id: LetterSet; label: string }[] = [
   { id: "all", label: "All letters" },
@@ -69,6 +70,7 @@ export function AlphabetSpinnerWheel({
 
   const show = (letter: string) =>
     letterCase === "lower" ? letter.toLowerCase() : letter;
+  const opaqueStyle = useStreamerOpaqueStyle();
 
   return (
     <div
@@ -78,7 +80,7 @@ export function AlphabetSpinnerWheel({
           : "space-y-4"
       }
     >
-      <Card className="p-4 md:p-5">
+      <Card className="p-4 md:p-5" style={opaqueStyle}>
         <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
           <div className="flex items-center gap-2 text-primary font-semibold">
             <Type className="h-5 w-5" />
@@ -192,7 +194,7 @@ export function AlphabetSpinnerWheel({
           spinButtonLabel={fullscreen ? "TAP TO SPIN" : undefined}
         />
       ) : (
-        <Card className="p-6 text-center text-muted-foreground">
+        <Card className="p-6 text-center text-muted-foreground" style={opaqueStyle}>
           Enable at least two letters to spin.
         </Card>
       )}

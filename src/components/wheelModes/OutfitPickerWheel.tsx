@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Shirt } from "lucide-react";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
+import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 type OutfitPickerWheelProps = {
   presetOptionLabels?: string[];
@@ -65,10 +66,11 @@ export function OutfitPickerWheel({
 
   const labels = useMemo(() => filterOutfits(occasion, weather), [occasion, weather]);
   const wheelSync = useControlledWheelLabels(labels);
+  const opaqueStyle = useStreamerOpaqueStyle();
 
   return (
     <div className="space-y-4">
-      <Card className="p-4 md:p-5 space-y-4">
+      <Card className="p-4 md:p-5 space-y-4" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Shirt className="h-5 w-5" />
           <span>Occasion &amp; weather filters</span>

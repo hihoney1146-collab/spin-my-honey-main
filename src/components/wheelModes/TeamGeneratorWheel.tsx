@@ -20,6 +20,7 @@ import {
   labelsToMultiline,
   parseEntryLines,
 } from "@/lib/wheelEntryLabels";
+import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 const DEFAULT_NAMES =
   "Alex\nJordan\nSam\nTaylor\nCasey\nMorgan\nRiley\nQuinn";
@@ -91,10 +92,11 @@ export function TeamGeneratorWheel() {
     setNamesText(labelsToMultiline(labels));
     setTeams(null);
   };
+  const opaqueStyle = useStreamerOpaqueStyle();
 
   return (
     <div className="space-y-6">
-      <Card className="p-5 md:p-6 space-y-4">
+      <Card className="p-5 md:p-6 space-y-4" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Users className="h-5 w-5" />
           <span>Balanced team generator</span>
@@ -208,7 +210,7 @@ export function TeamGeneratorWheel() {
           </Button>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {teams.map((team, i) => (
-              <Card key={i} className="p-4 border-primary/20">
+              <Card key={i} className="p-4 border-primary/20" style={opaqueStyle}>
                 <h3 className="font-bold text-lg mb-3 text-primary">
                   Team {i + 1} ({team.length})
                 </h3>
