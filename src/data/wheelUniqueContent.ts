@@ -509,7 +509,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       { slug: "dinner-picker-wheel", anchor: "Dinner before date night" },
       { slug: "movie-picker-wheel", anchor: "Movie after your date" },
       { slug: "self-care-wheel", anchor: "Couples self-care wheel" },
-      { slug: "random-travel-destination-wheel", anchor: "Dream trip destination wheel" },
+      { slug: "zodiac-sign-wheel", anchor: "Check your date's zodiac sign" },
       { slug: "yes-or-no-wheel", anchor: "Go-out-or-stay-in wheel" },
       { slug: "outfit-picker-wheel", anchor: "What to wear on date night" },
     ],
@@ -2314,7 +2314,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       { slug: "outfit-picker-wheel", anchor: "Outfit for a walk outside" },
       { slug: "should-i-text-him-wheel", anchor: "Pause before texting" },
       { slug: "exercise-picker-wheel", anchor: "Movement break workout picker" },
-      { slug: "dinner-picker-wheel", anchor: "Simple dinner decision" },
+      { slug: "zodiac-sign-wheel", anchor: "Check today's zodiac vibe" },
     ],
   },
 
