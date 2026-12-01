@@ -2573,7 +2573,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "Can I remove gore-heavy genres?",
         answer:
-          "Delete slices like Found Footage and keep Supernatural or Classic Monster instead.",
+          "Delete slices like Found Footage and keep Paranormal or Monster instead.",
       },
       {
         question: "Does it know streaming availability?",
@@ -2709,7 +2709,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       { slug: "self-care-wheel", anchor: "Parent wind-down rituals" },
       { slug: "random-color-wheel", anchor: "Color-themed story night" },
       { slug: "what-to-draw-wheel", anchor: "Draw tomorrow's story scene" },
-      { slug: "horror-movie-picker-wheel", anchor: "Teen scary movie wheel" },
+      { slug: "movie-picker-wheel", anchor: "Teen scary movie wheel" },
     ],
   },
 
@@ -3001,7 +3001,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       { slug: "random-country-wheel", anchor: "Country geography wheel" },
       { slug: "random-hobby-generator-wheel", anchor: "Travel hobby ideas" },
       { slug: "date-night-wheel", anchor: "Local date adventure wheel" },
-      { slug: "fast-food-wheel", anchor: "Airport food picker" },
+      { slug: "dinner-picker-wheel", anchor: "Airport food picker" },
       { slug: "self-care-wheel", anchor: "Travel self-care breaks" },
       { slug: "movie-picker-wheel", anchor: "Inflight movie picker" },
     ],
