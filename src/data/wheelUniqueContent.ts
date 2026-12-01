@@ -2437,7 +2437,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
       {
         heading: "A quick single pick without full assignments",
-        body: "When the goal is just one random person, such as who presents first or who opens gifts first, the same participant list also feeds the ordinary spin wheel shown above the Generate button. Spinning once skips assignment mode entirely.",
+        body: "When the goal is just one random person, such as who presents first or who opens gifts first, the same participant list also feeds the ordinary spin wheel shown below the Generate assignments button. Spinning once skips assignment mode entirely.",
       },
       {
         heading: "Re-running after someone drops out",
@@ -2468,7 +2468,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
       {
         heading: "Duplicate names behave differently in each mode",
-        body: "The quick-spin wheel above the Generate button treats every line as its own slice, so a name entered twice gets two slices and double the chance on a single spin. Assignment mode works differently: it collapses repeated names, matched case-insensitively, into one participant before pairing, because a real gift exchange needs exactly one assignment per person. Give participants distinct labels if two of them share a first name.",
+        body: "The quick-spin wheel below the Generate assignments button treats every line as its own slice, so a name entered twice gets two slices and double the chance on a single spin. Assignment mode works differently: it collapses repeated names, matched case-insensitively, into one participant before pairing, because a real gift exchange needs exactly one assignment per person. Give participants distinct labels if two of them share a first name.",
       },
       {
         heading: "What the reveal link does and does not protect",
@@ -2508,7 +2508,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "Can I still just spin for one random name instead of generating assignments?",
         answer:
-          "Yes. The same participant list feeds the ordinary spin wheel shown above the Generate button, so one tap and spin picks a single name without creating a full set of pairings.",
+          "Yes. The same participant list feeds the ordinary spin wheel shown below the Generate assignments button, so one tap and spin picks a single name without creating a full set of pairings.",
       },
       {
         question: "What happens to the reveal links if I edit the participant list after generating?",
