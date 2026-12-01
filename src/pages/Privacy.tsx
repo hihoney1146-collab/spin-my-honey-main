@@ -43,7 +43,7 @@ const Privacy = () => {
               use our website and tools at{" "}
               <a
                 href="https://onlinespinwheel.fun"
-                className="text-primary hover:underline font-medium"
+                className="text-primary underline underline-offset-2 font-medium"
               >
                 https://onlinespinwheel.fun
               </a>
@@ -191,7 +191,7 @@ const Privacy = () => {
               sent to <strong className="text-foreground">Web3Forms</strong> (
               <a
                 href="https://web3forms.com"
-                className="text-primary hover:underline"
+                className="text-primary underline underline-offset-2"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -269,7 +269,7 @@ const Privacy = () => {
                   Google Ad and Content Network privacy policy at:{" "}
                   <a
                     href="https://policies.google.com/technologies/ads"
-                    className="text-primary hover:underline break-all"
+                    className="text-primary underline underline-offset-2 break-all"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -316,7 +316,7 @@ const Privacy = () => {
                   <strong className="text-foreground">Google Ads Settings:</strong>{" "}
                   <a
                     href="https://myadcenter.google.com/"
-                    className="text-primary hover:underline break-all"
+                    className="text-primary underline underline-offset-2 break-all"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -332,7 +332,7 @@ const Privacy = () => {
                   </strong>{" "}
                   <a
                     href="https://optout.networkadvertising.org/"
-                    className="text-primary hover:underline break-all"
+                    className="text-primary underline underline-offset-2 break-all"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -348,7 +348,7 @@ const Privacy = () => {
                   </strong>{" "}
                   <a
                     href="https://optout.aboutads.info/"
-                    className="text-primary hover:underline break-all"
+                    className="text-primary underline underline-offset-2 break-all"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -542,7 +542,7 @@ const Privacy = () => {
                   <strong className="text-foreground">Email:</strong>{" "}
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="text-primary hover:underline font-semibold"
+                    className="text-primary underline underline-offset-2 font-semibold"
                   >
                     {CONTACT_EMAIL}
                   </a>
@@ -554,7 +554,7 @@ const Privacy = () => {
                   <strong className="text-foreground">Website:</strong>{" "}
                   <a
                     href="https://onlinespinwheel.fun"
-                    className="text-primary hover:underline break-all"
+                    className="text-primary underline underline-offset-2 break-all"
                   >
                     https://onlinespinwheel.fun
                   </a>

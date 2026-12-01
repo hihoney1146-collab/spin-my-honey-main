@@ -39,6 +39,11 @@ const PAGES = [
     path: "/winner-picker-wheel?stream=1",
     label: "wheel: winner-picker (streamer mode, own toggle)",
   },
+  {
+    path: "/movie-picker-wheel",
+    label: "wheel: movie-picker (>10 default entries, pagination text)",
+  },
+  { path: "/privacy-policy", label: "privacy policy (in-text links)" },
   { path: "/all-spin-wheels", label: "hub" },
   {
     path: "/blog/best-icebreaker-games-office-meetings",

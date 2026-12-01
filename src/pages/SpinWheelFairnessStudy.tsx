@@ -80,7 +80,7 @@ const SpinWheelFairnessStudy = () => {
         <p className="text-lg text-muted-foreground leading-relaxed mb-6 max-w-3xl">
           We ran {studyData.totalSpins.toLocaleString()} automated spins on equal-size wheel
           slices using the same landing-angle geometry as our live{" "}
-          <Link to="/" className="text-primary hover:underline">
+          <Link to="/" className="text-primary underline underline-offset-2">
             spin wheel
           </Link>
           .{" "}

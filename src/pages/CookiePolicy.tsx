@@ -45,7 +45,7 @@ const CookiePolicy = () => {
               our website at{" "}
               <a
                 href="https://onlinespinwheel.fun"
-                className="text-primary hover:underline font-medium break-all"
+                className="text-primary underline underline-offset-2 font-medium break-all"
               >
                 https://onlinespinwheel.fun
               </a>
@@ -194,7 +194,7 @@ const CookiePolicy = () => {
                   uses this data and opt out by visiting the{" "}
                   <a
                     href="https://policies.google.com/technologies/ads"
-                    className="text-primary hover:underline break-all"
+                    className="text-primary underline underline-offset-2 break-all"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -253,7 +253,7 @@ const CookiePolicy = () => {
                       <span>
                         <a
                           href="https://myadcenter.google.com/"
-                          className="text-primary hover:underline break-all"
+                          className="text-primary underline underline-offset-2 break-all"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -266,7 +266,7 @@ const CookiePolicy = () => {
                       <span>
                         <a
                           href="https://optout.networkadvertising.org/"
-                          className="text-primary hover:underline break-all"
+                          className="text-primary underline underline-offset-2 break-all"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -279,7 +279,7 @@ const CookiePolicy = () => {
                       <span>
                         <a
                           href="https://optout.aboutads.info/"
-                          className="text-primary hover:underline break-all"
+                          className="text-primary underline underline-offset-2 break-all"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -339,7 +339,7 @@ const CookiePolicy = () => {
                   <strong className="text-foreground">Email:</strong>{" "}
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="text-primary hover:underline font-semibold"
+                    className="text-primary underline underline-offset-2 font-semibold"
                   >
                     {CONTACT_EMAIL}
                   </a>
@@ -351,7 +351,7 @@ const CookiePolicy = () => {
                   <strong className="text-foreground">Website:</strong>{" "}
                   <a
                     href="https://onlinespinwheel.fun"
-                    className="text-primary hover:underline break-all"
+                    className="text-primary underline underline-offset-2 break-all"
                   >
                     https://onlinespinwheel.fun
                   </a>
@@ -368,7 +368,7 @@ const CookiePolicy = () => {
             <p className="text-muted-foreground leading-relaxed">
               For more detailed information on how we handle your data, please read
               our full{" "}
-              <Link to="/privacy-policy" className="text-primary hover:underline font-medium">
+              <Link to="/privacy-policy" className="text-primary underline underline-offset-2 font-medium">
                 Privacy Policy
               </Link>
               .

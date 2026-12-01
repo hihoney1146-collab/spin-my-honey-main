@@ -1859,7 +1859,7 @@ export const SpinWheel = ({
                     </Button>
                     <span className="text-[10px] lg:text-[11px] font-semibold text-muted-foreground tabular-nums">
                       Page {entriesPageIndex + 1} of {entriesTotalPages}
-                      <span className="text-muted-foreground/70 font-normal">
+                      <span className="text-muted-foreground font-normal">
                         {" "}
                         · {entriesPageIndex * ENTRIES_PAGE_SIZE + 1} to{" "}
                         {Math.min(
