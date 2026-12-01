@@ -2194,7 +2194,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "Can I exclude neutrals?",
         answer:
-          "Delete black, white, and gray slices when you need vibrant results only.",
+          "Delete the black and white slices when you need vibrant results only.",
       },
       {
         question: "Will custom palettes save?",
