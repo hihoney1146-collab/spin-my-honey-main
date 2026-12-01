@@ -1,12 +1,12 @@
 {
   "routes": {
     "/": {
-      "hash": "e0f0df94636ba9e1",
-      "lastmod": "2026-10-12"
+      "hash": "d371d654b2c7ae4f",
+      "lastmod": "2026-12-01"
     },
     "/all-spin-wheels": {
-      "hash": "b04c37c601a16823",
-      "lastmod": "2026-10-12"
+      "hash": "8140d5cdda2037bb",
+      "lastmod": "2026-12-01"
     },
     "/blog": {
       "hash": "776f3155f24f0ec8",
@@ -73,8 +73,8 @@
       "lastmod": "2026-10-09"
     },
     "/wheel-of-names-alternative": {
-      "hash": "46ab40af81ee4d7d",
-      "lastmod": "2026-10-12"
+      "hash": "db4c26f2164d3112",
+      "lastmod": "2026-12-01"
     },
     "/spin-wheel-fairness-study": {
       "hash": "3132dc1d421dc35a",
@@ -109,8 +109,8 @@
       "lastmod": "2026-10-11"
     },
     "/dinner-picker-wheel": {
-      "hash": "efd98ab64c37d00b",
-      "lastmod": "2026-10-11"
+      "hash": "e9c790f3eaf9aa78",
+      "lastmod": "2026-12-01"
     },
     "/movie-picker-wheel": {
       "hash": "1580e45717e05f73",
@@ -133,16 +133,16 @@
       "lastmod": "2026-10-11"
     },
     "/exercise-picker-wheel": {
-      "hash": "3225bd22913e0494",
-      "lastmod": "2026-10-12"
+      "hash": "590913abc143bcf6",
+      "lastmod": "2026-12-01"
     },
     "/zodiac-sign-wheel": {
       "hash": "1f9be39100c7a646",
       "lastmod": "2026-10-11"
     },
     "/daily-horoscope-wheel": {
-      "hash": "03da15fe5b404410",
-      "lastmod": "2026-09-03"
+      "hash": "0ddbc911480af43a",
+      "lastmod": "2026-12-01"
     },
     "/chinese-zodiac-wheel": {
       "hash": "0eb4d3498c259c84",
@@ -173,48 +173,48 @@
       "lastmod": "2026-12-01"
     },
     "/alphabet-spinner-wheel": {
-      "hash": "86c287dc6a510c9a",
-      "lastmod": "2026-11-30"
+      "hash": "d556029eb436c27c",
+      "lastmod": "2026-12-01"
     },
     "/random-word-generator-wheel": {
-      "hash": "5b7e9c90c6ee8437",
-      "lastmod": "2026-09-03"
+      "hash": "2739ca8fa1dde99b",
+      "lastmod": "2026-12-01"
     },
     "/random-country-wheel": {
-      "hash": "9100c17b25483594",
-      "lastmod": "2026-09-03"
+      "hash": "03ac93de61fdd3cf",
+      "lastmod": "2026-12-01"
     },
     "/random-animal-picker-wheel": {
-      "hash": "2214df1bcc6bb1da",
-      "lastmod": "2026-09-03"
+      "hash": "8ad8fdbfe38af8a9",
+      "lastmod": "2026-12-01"
     },
     "/random-day-picker-wheel": {
-      "hash": "414a6cdc91c76a3c",
-      "lastmod": "2026-10-12"
+      "hash": "e79131f7cfadb48c",
+      "lastmod": "2026-12-01"
     },
     "/random-student-picker": {
       "hash": "376c447c65d6a8c7",
       "lastmod": "2026-10-10"
     },
     "/what-to-draw-wheel": {
-      "hash": "5952e0c4888488fa",
-      "lastmod": "2026-09-03"
+      "hash": "ce04d464052de5ce",
+      "lastmod": "2026-12-01"
     },
     "/abcd-spin-wheel": {
       "hash": "22dd96b42d12128f",
       "lastmod": "2026-10-23"
     },
     "/twister-spinner-online": {
-      "hash": "a4c6b7b8da355e7d",
-      "lastmod": "2026-10-12"
+      "hash": "c72cc9dc790edcb7",
+      "lastmod": "2026-12-01"
     },
     "/fast-food-wheel": {
-      "hash": "f4ef7aad8dc08f5d",
-      "lastmod": "2026-09-03"
+      "hash": "b87f0fac22287ca1",
+      "lastmod": "2026-12-01"
     },
     "/random-color-wheel": {
-      "hash": "5e877237b370000d",
-      "lastmod": "2026-09-03"
+      "hash": "a2d913cb7466d91a",
+      "lastmod": "2026-12-01"
     },
     "/self-care-wheel": {
       "hash": "104c372c66ac41fb",
@@ -229,15 +229,15 @@
       "lastmod": "2026-12-01"
     },
     "/horror-movie-picker-wheel": {
-      "hash": "49dbea873deaab35",
+      "hash": "ffb574d156d9a416",
       "lastmod": "2026-12-01"
     },
     "/family-game-night-picker-wheel": {
-      "hash": "b4188afd9a48a70d",
-      "lastmod": "2026-09-03"
+      "hash": "d4ddcafc705b19d1",
+      "lastmod": "2026-12-01"
     },
     "/bedtime-story-picker-wheel": {
-      "hash": "70d70479104b217b",
+      "hash": "e7f9afc467ffcae1",
       "lastmod": "2026-12-01"
     },
     "/instagram-wheel-picker": {
@@ -249,28 +249,28 @@
       "lastmod": "2026-09-03"
     },
     "/roblox-game-picker-wheel": {
-      "hash": "09eb6848c92b2a2f",
-      "lastmod": "2026-09-03"
+      "hash": "4cc1b7fa40290bb1",
+      "lastmod": "2026-12-01"
     },
     "/truth-or-dare-spinner-online": {
-      "hash": "b94623c195e81b8c",
-      "lastmod": "2026-09-03"
+      "hash": "34563cf1ba7d48d2",
+      "lastmod": "2026-12-01"
     },
     "/random-travel-destination-wheel": {
-      "hash": "c179a6f3b195e3ae",
+      "hash": "5f6de0a0dde65a1c",
       "lastmod": "2026-12-01"
     },
     "/random-hobby-generator-wheel": {
-      "hash": "f2cfe6a9cfe76e86",
-      "lastmod": "2026-10-12"
+      "hash": "636b9bb48743991b",
+      "lastmod": "2026-12-01"
     },
     "/raffle-wheel": {
       "hash": "09cf6c46e53d5632",
       "lastmod": "2026-10-10"
     },
     "/prize-wheel": {
-      "hash": "c1d46d0d70c95bd2",
-      "lastmod": "2026-09-03"
+      "hash": "87b066caad95ca5c",
+      "lastmod": "2026-12-01"
     },
     "/classroom-spinner": {
       "hash": "ff86443eb96dac5a",

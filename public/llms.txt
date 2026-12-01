@@ -17,7 +17,7 @@ Last updated: 2026-12-01
 - Small independent team dedicated solely to Online Spin Wheel
 
 ## What this site is
-Interactive WebApplication tools using cryptographic randomness (crypto.getRandomValues). No login required for core spinning. The indexed set is 22 specialty wheels with real controls plus the homepage spinner; other tool URLs stay available but are kept out of search.
+Interactive WebApplication tools using cryptographic randomness (crypto.getRandomValues). No login required for core spinning. The indexed set is 27 specialty wheels with real controls plus the homepage spinner; other tool URLs stay available but are kept out of search.
 
 ## Primary entry points
 - [Homepage](https://onlinespinwheel.fun/)
@@ -54,10 +54,11 @@ Directory hub: [All Spin Wheels](https://onlinespinwheel.fun/all-spin-wheels)
 - [Should I Text Him Wheel](https://onlinespinwheel.fun/should-i-text-him-wheel): Pick a texting context to swap outcomes, spin once, then wait out the cooldown before another roll so overthinking slows down.
 - [Yes or No Wheel](https://onlinespinwheel.fun/yes-or-no-wheel): Weighing a simple yes-or-no call? Spin for Yes, No, or Maybe in seconds and move on without another group chat debate.
 
-## Education & Learning (4)
+## Education & Learning (5)
 - [Alphabet Spinner Wheel](https://onlinespinwheel.fun/alphabet-spinner-wheel): Spin an A to Z alphabet wheel in capitals or lowercase, or only vowels or consonants. Exclude used letters and call a random letter on a smartboard.
 - [ABCD Spin Wheel](https://onlinespinwheel.fun/abcd-spin-wheel): Spin a random answer letter for 2, 3, 4 or 5 choice questions. Remove letters after each pick and use projector fullscreen for the class.
 - [Classroom Spinner](https://onlinespinwheel.fun/classroom-spinner): Teacher hub with three tabs: student spinner, team maker, and countdown timer, plus fullscreen mode for smartboards.
+- [Random Country Wheel](https://onlinespinwheel.fun/random-country-wheel): Brushing up on capitals or picking your next trip? Spin countries from around the globe and quiz yourself on flags, maps, and facts.
 - [Random Student Picker](https://onlinespinwheel.fun/random-student-picker): Paste your class roster, spin in fullscreen mode, auto-remove picked students, and review session history so every kid gets a turn.
 
 ## Events & Parties (2)
@@ -67,10 +68,18 @@ Directory hub: [All Spin Wheels](https://onlinespinwheel.fun/all-spin-wheels)
 ## Food & Lifestyle (1)
 - [Self Care Wheel](https://onlinespinwheel.fun/self-care-wheel): Spin the six areas of self-care, physical, psychological, emotional, spiritual, personal and professional, then an idea for that area, or a quick break.
 
-## Games & Fun (1)
+## Games & Fun (2)
 - [Pokemon Randomizer Wheel](https://onlinespinwheel.fun/pokemon-randomizer-wheel): Filter starter, type, nuzlocke-style, or generation-vibe challenge rules, then spin a fair constraint for your next run or stream.
+- [Twister Spinner Online](https://onlinespinwheel.fun/twister-spinner-online): Missing the Twister arrow? Spin Left Hand Red and Right Foot Green combos on your phone while friends stay on the mat.
 
-## Utilities & Tools (4)
+## Party Games (1)
+- [Truth or Dare Spinner Online](https://onlinespinwheel.fun/truth-or-dare-spinner-online): No bottle handy? Spin Truth, Dare, or Double Dare online for sleepovers, teen parties, or video-call hangouts with your custom prompts.
+
+## Self Improvement (1)
+- [Random Hobby Generator Wheel](https://onlinespinwheel.fun/random-hobby-generator-wheel): Weekend disappearing into scrolling? Spin photography, baking, coding, or custom hobbies and commit to trying whatever lands this week.
+
+## Utilities & Tools (5)
+- [Random Color Wheel](https://onlinespinwheel.fun/random-color-wheel): Running a three-marker art challenge or need an accent hue? Spin named colors or paste hex codes for instant palette picks.
 - [Random Name Picker Wheel](https://onlinespinwheel.fun/random-name-picker-wheel): Paste names, spin a fair Wheel of Names, remove winners after each pick, add optional weights, and keep session history for class or stream giveaways.
 - [Random Number Wheel](https://onlinespinwheel.fun/random-number-wheel): Set minimum and maximum and the wheel reloads instantly for ranges of 30 or fewer. No-repeat mode shares one pool between the quick-pick button and the spin wheel.
 - [Team Generator Wheel](https://onlinespinwheel.fun/team-generator-wheel): Paste names and split them into random teams, by number of teams or people per team. Sizes never differ by more than one. Copy the teams or spin for one pick.

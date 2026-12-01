@@ -6,19 +6,14 @@
 export const NOINDEX_WHEEL_SLUGS = [
   "nfl-team-picker-wheel",
   "random-word-generator-wheel",
-  "random-country-wheel",
   "random-animal-picker-wheel",
   "random-day-picker-wheel",
   "what-to-draw-wheel",
-  "twister-spinner-online",
-  "random-color-wheel",
   "family-game-night-picker-wheel",
   "bedtime-story-picker-wheel",
   "fortnite-drop-location-wheel",
   "roblox-game-picker-wheel",
-  "truth-or-dare-spinner-online",
   "random-travel-destination-wheel",
-  "random-hobby-generator-wheel",
 ];
 
 /** All merges (Phase C + deferred hat after name-picker Tier 1). */
@@ -41,7 +36,7 @@ export function isWheelIndexableSlug(slug) {
   return true;
 }
 
-export const INDEXED_WHEEL_COUNT = 22;
+export const INDEXED_WHEEL_COUNT = 27;
 
 export function wheelRobotsDirective(slug) {
   if (NOINDEX_WHEEL_SET.has(slug)) return "noindex, follow";

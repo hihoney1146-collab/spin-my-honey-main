@@ -98,6 +98,26 @@ export const WHEEL_BULK_PLACEHOLDERS: Record<string, WheelBulkPlaceholder> = {
     sample: "Pushups\nSquats\nCardio\nPlanks\nLunges\nBurpees",
     hint: "Paste exercises or workout moves to spin for, one per line.",
   },
+  "random-color-wheel": {
+    sample: "Red\nBlue\nGreen\nYellow\nPurple",
+    hint: "Paste color names to spin for, one per line.",
+  },
+  "random-country-wheel": {
+    sample: "Japan\nBrazil\nFrance\nIndia\nCanada",
+    hint: "Paste country names to pick from, one per line.",
+  },
+  "random-hobby-generator-wheel": {
+    sample: "Photography\nGardening\nBaking\nPainting\nCoding",
+    hint: "Paste hobby ideas to spin for a new one, one per line.",
+  },
+  "truth-or-dare-spinner-online": {
+    sample: "Truth\nDare\nDouble Dare\nPass to Left\nPass to Right",
+    hint: "Paste your own truth or dare prompts, one per line.",
+  },
+  "twister-spinner-online": {
+    sample: "Left Hand Red\nRight Foot Blue\nLeft Foot Green\nRight Hand Yellow",
+    hint: "Paste custom limb and color calls, one per line.",
+  },
 };
 
 export function slugFromWheelPath(pathname: string): string | undefined {

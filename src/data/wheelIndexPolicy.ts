@@ -5,19 +5,14 @@
 export const NOINDEX_WHEEL_SLUGS = [
   "nfl-team-picker-wheel",
   "random-word-generator-wheel",
-  "random-country-wheel",
   "random-animal-picker-wheel",
   "random-day-picker-wheel",
   "what-to-draw-wheel",
-  "twister-spinner-online",
-  "random-color-wheel",
   "family-game-night-picker-wheel",
   "bedtime-story-picker-wheel",
   "fortnite-drop-location-wheel",
   "roblox-game-picker-wheel",
-  "truth-or-dare-spinner-online",
   "random-travel-destination-wheel",
-  "random-hobby-generator-wheel",
 ] as const;
 
 /** Phase C merges (incl. hat). */
@@ -55,7 +50,7 @@ export function isHubListedWheelSlug(slug: string | undefined): boolean {
 export function isWheelIndexableSlug(slug: string | undefined): boolean {
   return Boolean(slug && !isNoindexWheelSlug(slug) && !isMergedWheelSlug(slug));
 }
-export const INDEXED_WHEEL_COUNT_PHASE_C = 22;
+export const INDEXED_WHEEL_COUNT_PHASE_C = 27;
 
 /** Target after all enrichments (same as post-hat merge). */
-export const INDEXED_WHEEL_COUNT_TARGET = 22;
+export const INDEXED_WHEEL_COUNT_TARGET = 27;
