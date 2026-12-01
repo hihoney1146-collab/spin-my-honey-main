@@ -699,9 +699,9 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
   "zodiac-sign-wheel": {
     directAnswer:
       "The Zodiac Sign Wheel randomly highlights one of twelve Western star signs, Aries through Pisces, for party games, astrology study, or social posts, and it can also look up the tropical sign for any month and day you type in. Spin during sleepovers to assign faux readings, let classroom groups research whichever sign lands, or type a birthday to pin that sign first on the wheel before spinning for something else. Each sign occupies an equal slice, so every spin gives every constellation the same chance regardless of which one is highlighted.",
-    title: "Zodiac Sign Wheel, Random Star Sign Draw",
+    title: "Zodiac Wheel Spinner: Random Zodiac Sign or Find Yours",
     metaDescription:
-      "Hosting an astrology-themed hangout? Spin Aries through Pisces at random and build games, readings, or posts around whichever sign appears.",
+      "Spin the wheel for a random zodiac sign, Aries to Pisces, each on an equal slice. Or type a birthday to see its star sign, with a full zodiac dates table.",
     useCases: [
       {
         heading: "Sleepover personality games",

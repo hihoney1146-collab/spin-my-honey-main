@@ -2,7 +2,7 @@
 
 > Free browser spin wheels for fair random picks: names, numbers, teams, giveaways, classrooms, and decisions.
 
-Last updated: 2026-11-30
+Last updated: 2026-12-01
 
 ## Identity
 - Canonical site: https://onlinespinwheel.fun/
@@ -78,7 +78,7 @@ https://onlinespinwheel.fun/winner-picker-wheel, Winner Picker Wheel: Paste comm
 
 ## Zodiac & Fortune (2)
 https://onlinespinwheel.fun/chinese-zodiac-wheel, Chinese Zodiac Wheel: Enter a birth year to highlight the matching Chinese zodiac animal, then spin the twelve-animal wheel for class, parties, or trivia.
-https://onlinespinwheel.fun/zodiac-sign-wheel, Zodiac Sign Wheel: Hosting an astrology-themed hangout? Spin Aries through Pisces at random and build games, readings, or posts around whichever sign appears.
+https://onlinespinwheel.fun/zodiac-sign-wheel, Zodiac Sign Wheel: Spin the wheel for a random zodiac sign, Aries to Pisces, each on an equal slice. Or type a birthday to see its star sign, with a full zodiac dates table.
 
 ## Blog (indexed posts)
 https://onlinespinwheel.fun/blog
