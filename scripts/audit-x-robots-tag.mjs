@@ -54,6 +54,18 @@ function readJson(file) {
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
+/**
+ * Extract literal path segments from a simple vercel.json regex-alternation
+ * source like "/(slug-one|slug-two|slug-three)". Returns [] for any source
+ * that isn't exactly that shape (wildcards, capture-free groups, etc.) —
+ * those are left to manual review rather than mis-parsed.
+ */
+function extractAlternationSlugs(source) {
+  const m = /^\/\(([a-z0-9-]+(?:\|[a-z0-9-]+)*)\)$/.exec(source);
+  if (!m) return [];
+  return m[1].split("|");
+}
+
 function auditVercelConfig() {
   if (!fs.existsSync(vercelPath)) {
     issues.push("vercel.json missing");
@@ -76,6 +88,18 @@ function auditVercelConfig() {
       ) {
         issues.push(
           `vercel.json headers source "${block.source}" sets X-Robots-Tag noindex on crawler path ${protectedPath}`,
+        );
+      }
+    }
+
+    // Static regression check for the exact Batch 70/72 bug class: a
+    // hardcoded vercel.json noindex rule that still lists a slug the
+    // in-app policy (NOINDEX_WHEEL_SLUGS etc.) now says is indexable.
+    // This runs with no network access, at build time, every time.
+    for (const slug of extractAlternationSlugs(block.source)) {
+      if (MUST_NOT_NOINDEX.has(`/${slug}`)) {
+        issues.push(
+          `vercel.json headers source "${block.source}" still sets X-Robots-Tag noindex on "/${slug}", but that route is indexable per the current policy (NOINDEX_WHEEL_SLUGS/LEGACY_NOINDEX_PATHS no longer include it) — same bug class as Batch 70/72`,
         );
       }
     }
