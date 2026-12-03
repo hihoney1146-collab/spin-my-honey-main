@@ -2957,11 +2957,34 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "Corporate trainers use tame Truth slices only for PG-rated team bonding.",
       },
     ],
+    howToSteps: [
+      "Open the page. The wheel loads with 8 default slices: Truth and Dare twice each, plus one each of Double Dare, Pass to Left, Pass to Right and Skip.",
+      "Gather the group in a circle so everyone can see whose turn it is.",
+      "Press SPIN THE WHEEL. The slice under the pointer when it stops is the player's result.",
+      "Truth or Dare: the player answers honestly or completes the dare before the next turn.",
+      "Double Dare: raise the stakes with a harder version of a dare, agreed by the group beforehand.",
+      "Pass to Left or Pass to Right: the result moves to the named neighbor instead of the current player.",
+      "Before spinning for a younger or mixed group, edit the entries list under the wheel to replace Dare and Double Dare with milder prompts, or delete them outright for a Truth-only round.",
+    ],
+    supplementalSections: [
+      {
+        heading: "The default odds, which are not equal per label",
+        body: "8 slices total, but two labels repeat: Truth appears twice and Dare appears twice, so each has a 2 in 8 chance, 25%. Double Dare, Pass to Left, Pass to Right and Skip each appear once, so each has a 1 in 8 chance, 12.5%. Deleting or editing any slice changes these odds immediately for the next spin.",
+      },
+      {
+        heading: "How the spin is actually settled",
+        body: "The result is fixed before the animation finishes playing, not during it: pressing spin hands the decision to the browser's cryptographic random number generator, crypto.getRandomValues, which commits to a slice right away, with Math.random used only as a fallback on browsers without that API. Since Truth and Dare occupy two slices each, they are twice as likely to come up as Double Dare or either Pass option, by design, not by chance of the code. One spin's outcome never affects the next. The How Randomness Works page explains the mechanism in full.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It has no filter for what counts as an appropriate dare; the generic default text is deliberately mild, and anything riskier only appears if a player types it in. Edited or deleted slices last only for the current visit, so reloading the page restores the original 8 defaults with their original 2x Truth and 2x Dare weighting.",
+      },
+    ],
     faqs: [
       {
         question: "Can I write custom dares on slices?",
         answer:
-          "Edit every label with text specific to your group before spinning.",
+          "Edit every label with text specific to your group before spinning. Edits last only for the current visit; reloading the page restores the original 8 defaults.",
       },
       {
         question: "Is the default wheel spicy?",
@@ -2977,6 +3000,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Can younger kids play?",
         answer:
           "Use only Truth slices with silly questions for elementary parties.",
+      },
+      {
+        question: "Are Truth and Dare equally likely?",
+        answer:
+          "Yes to each other, but not to the rest of the wheel: Truth and Dare each occupy 2 of the 8 default slices, a 25% chance apiece, while Double Dare, Pass to Left, Pass to Right and Skip each hold 1 slice, 12.5% apiece.",
       },
     ],
     relatedWheels: [
