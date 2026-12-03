@@ -1234,7 +1234,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       { slug: "random-student-picker", anchor: "Pick students for teams" },
       { slug: "random-name-picker-wheel", anchor: "Name picker for captains" },
       { slug: "classroom-spinner", anchor: "Classroom spinner hub" },
-      { slug: "winner-picker-wheel", anchor: "Tournament winner draw" },
+      { slug: "twister-spinner-online", anchor: "Team party game spinner" },
       { slug: "exercise-picker-wheel", anchor: "Team warm-up exercise picker" },
       { slug: "secret-santa-wheel-generator", anchor: "Holiday gift assignments" },
     ],
@@ -2388,7 +2388,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
     ],
     relatedWheels: [
       { slug: "date-night-wheel", anchor: "Couples recharge date" },
-      { slug: "yes-or-no-wheel", anchor: "Take a break yes-no" },
+      { slug: "chinese-zodiac-wheel", anchor: "Check your Chinese zodiac animal" },
       { slug: "outfit-picker-wheel", anchor: "Outfit for a walk outside" },
       { slug: "should-i-text-him-wheel", anchor: "Pause before texting" },
       { slug: "exercise-picker-wheel", anchor: "Movement break workout picker" },
