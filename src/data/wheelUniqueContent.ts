@@ -1732,6 +1732,13 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "Troop leaders spin to assign which animal a scout must identify, sketch, or track for a nature badge.",
       },
     ],
+    howToSteps: [
+      "Open the page. The wheel loads with 10 default animals: Lion, Elephant, Shark, Eagle, Penguin, Tiger, Monkey, Dolphin, Kangaroo and Bear.",
+      "Press SPIN THE WHEEL. The slice under the pointer when it stops is the animal for this round.",
+      "Research, sketch, or classify that animal before moving to the next spin.",
+      "Running a longer unit? Delete each animal from the entries list under the wheel after it comes up, so the class works through the full set before any repeat.",
+      "Need a themed set, ocean-only, extinct species, or a full class roster for a pet-chore game? Replace the entries list with your own list before spinning.",
+    ],
     faqs: [
       {
         question: "Can I limit to ocean animals?",
@@ -1756,13 +1763,22 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "How many animals ship on the wheel?",
         answer:
-          "Defaults include dozens of common species; paste your full class list to replace them.",
+          "10 default animals: Lion, Elephant, Shark, Eagle, Penguin, Tiger, Monkey, Dolphin, Kangaroo and Bear. Paste your own list, such as a full class roster or an ocean-only set, to replace them.",
+      },
+      {
+        question: "What are the odds of landing on a specific animal?",
+        answer:
+          "With the default 10 animals, each has an equal 1 in 10 chance, 10%, since every slice is the same size. Deleting entries after they come up raises the odds on whatever remains.",
       },
     ],
     supplementalSections: [
       {
         heading: "Fair spins for young learners",
         body: "Each animal slice has equal width, so a lion is exactly as likely as a penguin. Spins use the same browser cryptography as every other wheel on this site, which keeps classroom draws transparent when parents or administrators ask how winners are chosen. Remove a species after it is assigned so your class cycles through the full list before any creature repeats.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It has no sound, image, or fact lookup built in; learners research or sketch the animal themselves after the spin. Any custom list, whether an ocean-only set or a class pet roster, only lasts for the current visit to the page; reloading it restores the original 10 default animals.",
       },
     ],
     relatedWheels: [
