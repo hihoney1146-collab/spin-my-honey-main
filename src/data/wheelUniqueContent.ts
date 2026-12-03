@@ -1636,6 +1636,13 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "High schoolers spin a nation, then present one UNESCO site located there with a photo and two facts.",
       },
     ],
+    howToSteps: [
+      "Open the page. The wheel loads with 10 default countries: USA, Japan, Brazil, France, India, Australia, Egypt, Canada, Italy and South Africa.",
+      "Press SPIN THE WHEEL. The slice under the pointer when it stops is the country for this round.",
+      "Name the capital, flag colors, continent, or another fact about that country before moving on.",
+      "Running a quiz where repeats would be unfair? Delete each country from the entries list under the wheel right after it comes up, so later spins only draw from the remaining set.",
+      "Need full coverage of all UN member states, a single continent, or capital cities instead of country names? Replace the entries list with your own list before spinning; the wheel rebuilds from whatever is there.",
+    ],
     faqs: [
       {
         question: "Does it include every UN member state?",
@@ -1662,11 +1669,24 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         answer:
           "Paste any label you want, territories, states, or regions, into the entry list.",
       },
+      {
+        question: "What are the odds of landing on a specific country?",
+        answer:
+          "With the default 10 countries, each has an equal 1 in 10 chance, 10%, since every slice is the same size. Deleting countries after they come up raises the odds on whatever remains.",
+      },
     ],
     supplementalSections: [
       {
         heading: "Building a full country list",
         body: "Start with the default nations, then paste all 195 UN members when your class needs exhaustive coverage. Remove countries after they appear in a quiz so students cycle through the whole wheel before repeats.",
+      },
+      {
+        heading: "The default odds and how a spin is settled",
+        body: "The 10 default countries are equal slices, each a 1 in 10 chance, 10%. The result is not chosen as the wheel visibly slows down: pressing spin hands the outcome to the browser's cryptographic random number generator, crypto.getRandomValues, which commits to a country immediately, with Math.random as a fallback on browsers that lack that API. Every slice carries the same weight, so no country is favoured, and removing one after a quiz round changes the odds for everyone still on the wheel, not for that past spin. The How Randomness Works page has the full mechanism.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It holds no map or flag imagery of its own, so flag or location questions rely on learners looking the country up after the spin. Any custom list, whether a trimmed continent, a capital-cities swap, or all 195 UN members, only lasts for the current visit to the page; reload it, and the original 10 default countries come back.",
       },
     ],
     relatedWheels: [
