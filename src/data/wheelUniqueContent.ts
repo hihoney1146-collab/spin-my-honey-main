@@ -3084,6 +3084,27 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "HR offers spin-to-try sessions for meditation, walking clubs, or journaling.",
       },
     ],
+    howToSteps: [
+      "Open the page. The wheel loads with 9 default hobbies: Photography, Gardening, Baking, Painting, Coding, Knitting, Writing, Yoga and Calligraphy.",
+      "Before spinning, delete any hobby you already do, so the wheel only offers something genuinely new.",
+      "Press SPIN THE WHEEL. The slice under the pointer when it stops is this week's hobby to try.",
+      "Set a time box, a week is the common choice, and actually attempt the activity before judging whether to continue it.",
+      "Want to steer toward a budget or an age group? Edit the entries list under the wheel first, for example removing gear-heavy options like photography, or adding a teen-specific one like skateboarding, then spin.",
+    ],
+    supplementalSections: [
+      {
+        heading: "The default list, in exact counts",
+        body: "9 hobbies ship by default, each the same size slice, so each has a 1 in 9 chance, about 11.1%. Delete any you already do or cannot try this week; with 6 left, for example, each remaining hobby rises to about 16.7%.",
+      },
+      {
+        heading: "How the wheel actually picks",
+        body: "Nothing is decided while the wheel is still spinning for effect. Pressing spin triggers the browser's cryptographic random number generator, crypto.getRandomValues, which settles the outcome at once, and the animation then plays out to land on that slice; a browser without that API uses Math.random as a fallback. Every slice carries equal weight, so no hobby is favoured over another, and one week's result has no bearing on the next spin. Full detail is on the How Randomness Works page.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It has no record of what you tried last month or whether a hobby stuck; tracking progress is left to you. Any edit, a deleted hobby or a custom one typed in, holds only for the current visit to the page. Leave or reload, and the original 9 defaults come back, since the list is not saved anywhere between sessions.",
+      },
+    ],
     faqs: [
       {
         question: "Are hobbies expensive to start?",
@@ -3093,7 +3114,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "Can I remove hobbies I already do?",
         answer:
-          "Delete mastered skills so spins surface novel activities.",
+          "Delete mastered skills so spins surface novel activities. The change only lasts for this visit; reloading the page brings back all 9 defaults.",
       },
       {
         question: "Should I spin daily or weekly?",
@@ -3104,6 +3125,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Can teens customize slices?",
         answer:
           "Yes, add skateboarding, coding, or baking tailored to their interests.",
+      },
+      {
+        question: "What are the odds of landing on a given hobby?",
+        answer:
+          "With the default 9 hobbies, each has an equal 1 in 9 chance, about 11.1%, since every slice is the same size. Deleting entries raises the odds on what remains.",
       },
     ],
     relatedWheels: [
