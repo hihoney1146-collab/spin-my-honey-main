@@ -2068,6 +2068,28 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "Tablets sit on grass while wind would blow a lightweight plastic spinner away.",
       },
     ],
+    howToSteps: [
+      "Open the page. The wheel loads with all 16 classic Twister combinations ready: 4 limbs (Left Hand, Right Hand, Left Foot, Right Foot) crossed with 4 colors (Red, Yellow, Blue, Green).",
+      "Pick one player to act as referee and hold the phone or tablet beside the mat.",
+      "Press SPIN THE WHEEL. The slice under the pointer when it stops is the move, for example Right Foot Green.",
+      "The referee calls out the result and players move the matching hand or foot to a dot of that color on the mat.",
+      "Spin again for the next player's turn. Keep going until someone loses their balance.",
+      "Optional: edit any slice in the entries list under the wheel to swap in a party dare instead of a body-part move, for rounds where you want to mix the two.",
+    ],
+    supplementalSections: [
+      {
+        heading: "The full move list, in exact counts",
+        body: "16 slices on the wheel, one for each combination of 4 limbs and 4 colors: Left Hand, Right Hand, Left Foot and Right Foot, each paired with Red, Yellow, Blue and Green. Every slice is the same size, so every move has a 1 in 16 chance, 6.25%, on each spin.",
+      },
+      {
+        heading: "How a result is actually chosen",
+        body: "The outcome is not decided by the spin animation. When you press spin, the browser's cryptographic random number generator, crypto.getRandomValues, picks the result immediately, and the wheel then animates to land there; Math.random only steps in on browsers that lack that API. Because all 16 slices are equal, no limb-and-color combination is more likely than another, and what a previous spin landed on has no effect on the next one. The How Randomness Works page covers the full mechanism.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It does not watch the mat or check anyone's balance; a human referee still calls the result and judges the fall. Edited slices, such as a swapped-in dare, only last for the current visit to the page: closing the tab or reloading brings back the original 16 moves, since nothing typed in is saved between sessions.",
+      },
+    ],
     faqs: [
       {
         question: "Are all classic moves included?",
@@ -2077,7 +2099,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "Can I add custom dares?",
         answer:
-          "Edit slice text to mix Twister commands with party challenges if mats get too crowded.",
+          "Edit slice text to mix Twister commands with party challenges if mats get too crowded. Edits last only for the current visit; reloading the page restores the original 16 moves.",
       },
       {
         question: "Does it work one-handed?",
@@ -2088,6 +2110,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Is audio available for calls?",
         answer:
           "Visual labels only, referees shout the result for players on the mat.",
+      },
+      {
+        question: "What are the odds of a specific move?",
+        answer:
+          "Each of the 16 default moves has an equal 1 in 16 chance, 6.25%, since every slice on the wheel is the same size.",
       },
     ],
     relatedWheels: [
