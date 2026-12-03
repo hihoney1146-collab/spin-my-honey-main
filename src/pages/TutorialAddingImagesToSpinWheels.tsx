@@ -145,14 +145,15 @@ const TutorialAddingImagesToSpinWheels = () => {
                     <li className="flex items-start gap-2">
                       <span className="text-primary mt-1">•</span>
                       <span>
-                        <strong>Formats:</strong> JPG, PNG, or WebP (most tools
-                        support these)
+                        <strong>Formats:</strong> Any standard image type your
+                        device can select, such as JPG, PNG, or WebP
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-primary mt-1">•</span>
                       <span>
-                        <strong>Size:</strong> Keep under 2MB for fast loading
+                        <strong>Size:</strong> There is no fixed upload limit,
+                        but smaller files load and spin faster
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
@@ -346,19 +347,17 @@ const TutorialAddingImagesToSpinWheels = () => {
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                If you need to remove an image or replace it with a different
-                one, most tools allow you to click the image icon again. This
-                typically opens options to remove the current image or upload a
-                new one.
+                Once an entry has an image, a second small button, a red X,
+                appears next to the image icon. That is the dedicated control
+                for removing the image.
               </p>
               <div className="bg-muted/50 rounded-lg p-4 mt-3">
                 <p className="font-semibold mb-2 text-foreground">
                   To Remove an Image:
                 </p>
                 <ol className="space-y-2 text-sm text-muted-foreground ml-4 list-decimal">
-                  <li>Click the image icon next to the entry</li>
-                  <li>Look for a "Remove" or "Clear" option</li>
-                  <li>Confirm removal</li>
+                  <li>Find the red X button next to the image icon on that entry</li>
+                  <li>Click it; there is no confirmation step, the image is removed immediately</li>
                   <li>The segment returns to text-only display</li>
                 </ol>
               </div>
@@ -380,10 +379,10 @@ const TutorialAddingImagesToSpinWheels = () => {
                   Issue: Image Won't Upload
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  <strong>Solutions:</strong> Check file format (JPG, PNG,
-                  WebP), ensure file size is under the limit (usually 2-5MB),
-                  verify browser permissions allow file access, try a different
-                  image file.
+                  <strong>Solutions:</strong> Confirm the file is a real
+                  image (not a PDF or a renamed file), try a smaller image if
+                  a very large file seems to hang, verify browser
+                  permissions allow file access, try a different image file.
                 </p>
               </Card>
 
