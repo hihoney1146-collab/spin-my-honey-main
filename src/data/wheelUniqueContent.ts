@@ -2180,6 +2180,27 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "Stylists spin accessory colors to pair with neutral outfits before photo shoots.",
       },
     ],
+    howToSteps: [
+      "Open the page. The wheel starts loaded with 12 named colors: Red, Blue, Green, Yellow, Orange, Purple, Pink, Black, White, Brown, Cyan and Magenta.",
+      "Press SPIN THE WHEEL. The slice under the pointer when it stops is today's color.",
+      "Need a design-accurate shade instead of a basic name? Edit any slice in the entries list under the wheel and replace the color name with a hex code, for example #FF5733, or an RGB note.",
+      "Want fewer options? Delete any slice you do not want, such as Black or White to keep only the bright hues, before spinning.",
+      "Edits stay only for the rest of this visit to the page. Reloading or leaving the page restores the original 12-color list.",
+    ],
+    supplementalSections: [
+      {
+        heading: "The default list, in exact counts",
+        body: "12 named colors on the wheel, each the same size slice, so each has a 1 in 12 chance, about 8.3%. Two of the twelve are neutrals, Black and White, the rest are hues. Deleting both neutrals leaves 10 slices, each then about 10%.",
+      },
+      {
+        heading: "Why the result is decided before the animation stops",
+        body: "The color it lands on is not chosen before or during the spin animation for effect: the browser's cryptographic random number generator, crypto.getRandomValues, settles the result the instant you press spin, and the wheel then animates to stop on that slice. A browser without that API falls back to Math.random instead. Since all 12 slices are equal size, none is weighted toward landing more often, and one spin's result has no bearing on the next. The mechanism is explained in depth on the How Randomness Works page.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It has no memory of its own: a deleted neutral slice or a typed-in hex code only holds for as long as you stay on the page. Close the tab, reload, or come back tomorrow, and the original 12 named colors are back, since nothing here is written to a saved list. It also cannot judge whether two colors are accessible together or safe for color blindness; it only spins whatever is currently in the entries list.",
+      },
+    ],
     faqs: [
       {
         question: "Can I enter hex values?",
@@ -2194,12 +2215,17 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "Can I exclude neutrals?",
         answer:
-          "Delete the black and white slices when you need vibrant results only.",
+          "Delete the black and white slices to keep only the bright hues.",
       },
       {
         question: "Will custom palettes save?",
         answer:
-          "Browser storage keeps edited lists on the same device between sessions.",
+          "No. Edited or hex-coded slices only last for the current visit. Reloading the page, or coming back later, restores the original 12 named colors, since this wheel does not save custom lists between sessions.",
+      },
+      {
+        question: "What are the odds of landing on a specific color?",
+        answer:
+          "Each of the 12 default colors has an equal 1 in 12 chance, about 8.3%, since every slice is the same size. Delete slices to raise the odds on what is left; for example, 10 colors after removing Black and White gives each remaining color about 10%.",
       },
     ],
     relatedWheels: [

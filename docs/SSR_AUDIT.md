@@ -1,6 +1,6 @@
 # SSR Content Audit
 
-Generated 2026-12-01 from built `dist/` HTML, the exact bytes served to a no-JS crawler (equivalent to `curl` against production).
+Generated 2026-12-03 from built `dist/` HTML, the exact bytes served to a no-JS crawler (equivalent to `curl` against production).
 
 - Routes audited: **53**
 - Threshold: **400** crawler-visible words
@@ -42,7 +42,7 @@ Generated 2026-12-01 from built `dist/` HTML, the exact bytes served to a no-JS 
 | `/press-kit` | 419 | PASS |
 | `/privacy-policy` | 1496 | PASS |
 | `/raffle-wheel` | 1745 | PASS |
-| `/random-color-wheel` | 657 | PASS |
+| `/random-color-wheel` | 1065 | PASS |
 | `/random-country-wheel` | 728 | PASS |
 | `/random-hobby-generator-wheel` | 642 | PASS |
 | `/random-name-picker-wheel` | 1638 | PASS |
