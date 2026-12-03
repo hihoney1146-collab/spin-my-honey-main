@@ -669,7 +669,12 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "Can I save separate leg-day and arm-day wheels?",
         answer:
-          "Bookmark two customized URLs after editing slices; each page keeps its own list in browser storage.",
+          "Edit the list for leg day, press Copy link, and bookmark that URL; repeat for arm day with a different list. Each link encodes its own entries directly in the URL, not in browser storage, so the two bookmarks stay independent and work even on a different device.",
+      },
+      {
+        question: "Will my edited list still be here if I come back tomorrow?",
+        answer:
+          "Only if you bookmarked the Copy link URL for it. This page does not save edits to browser storage between visits; reloading it, or opening it fresh another day, returns the original 8 default moves.",
       },
     ],
     howToSteps: [
