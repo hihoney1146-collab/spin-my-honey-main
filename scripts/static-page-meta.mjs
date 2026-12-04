@@ -142,6 +142,26 @@ export const fixedRouteMeta = [
               text: "Yes. Each spin uses the browser's secure random number generator, the same kind of randomness used for encryption, and the pointer lands based on segment size, so every equal-sized entry has exactly the same chance. Spins are independent, so past results never affect the next one.",
             },
           },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/#faq-q8`,
+            name: "Can I earn money by spinning a wheel?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/#faq-q8-answer`,
+              text: "No. This is a decision tool, not a game of chance with payouts. The wheel picks a random entry from a list you create, and nothing is wagered, won, or paid out here. Businesses and streamers do use it to award prizes they are giving away themselves, but the wheel never handles entry fees, deposits, or payments.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/#faq-q9`,
+            name: "Can I make some entries more likely to win?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/#faq-q9-answer`,
+              text: "Not on this wheel. Every entry here gets an equal slice, so the odds stay identical for everyone. For deliberately uneven odds, use the yes or no wheel, the random name picker, or the coin flip wheel. On the yes or no wheel and the name picker, a weight of 3 gives that option three equal slices, so three times the chance of a weight of 1.",
+            },
+          },
         ],
       },
     ],
