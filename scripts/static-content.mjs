@@ -239,6 +239,12 @@ function homeContent(wheels) {
   </ol>
 </section>
 
+<section id="what-is-a-spin-wheel">
+  <h2>What is an online spin wheel?</h2>
+  <p>An online spin wheel is a browser tool that picks one option at random from a list you type in. You add your entries, press spin, and a pointer lands on a single result in front of everyone watching.</p>
+  <p>The visual part is what makes it useful. Saying "I picked Sara at random" invites doubt, while letting a wheel spinner land on Sara in front of the class or the chat does not. The same tool works as a random picker for names, a decision wheel for everyday choices, and a prize wheel for giveaways. Nothing installs, and it behaves the same way on a phone, a tablet, a laptop, or a classroom smartboard.</p>
+</section>
+
 <section id="use-cases">
   <h2>What people use this wheel for</h2>
   <ul>
@@ -254,7 +260,16 @@ function homeContent(wheels) {
 
 <section id="why-fair">
   <h2>Why our results are fair</h2>
-  <p>Every spin starts with a fresh random value from the browser's secure generator, the same kind of randomness used for encryption keys, not a simple predictable formula. That value sets the wheel's speed and friction, and where the pointer stops depends purely on each segment's size, so equal-sized slices give every entry identical odds. Spins are also independent: the wheel has no memory, so a name that just won is exactly as likely to win again next time. It all runs on your device, your entries never touch our servers. Learn more about <a href="/how-randomness-works">how randomness works</a>.</p>
+  <p>Every spin starts with a fresh random value from the browser's secure generator, the same kind of randomness used for encryption keys, not a simple predictable formula. That value sets the wheel's speed and friction, and where the pointer stops depends purely on each segment's size, so equal-sized slices give every entry identical odds. Spins are also independent: the wheel has no memory, so a name that just won is exactly as likely to win again next time.</p>
+  <p>We publish the test instead of asking you to take our word for it. Our fairness study ran 100,000 simulated spins across ten wheel sizes, from 2 segments up to 36, and put every one of them through a chi-square uniformity test. The per-slice counts and the raw dataset are both published, so you can redo the arithmetic yourself.</p>
+  <p>It all runs on your device, your entries never touch our servers. Learn more about <a href="/how-randomness-works">how randomness works</a> or read the <a href="/spin-wheel-fairness-study">spin wheel fairness study</a>.</p>
+</section>
+
+<section id="is-the-wheel-rigged">
+  <h2>Is the wheel rigged, and why does it repeat names?</h2>
+  <p>The wheel is not rigged, and a repeat winner is what a fair wheel genuinely looks like. Every spin is an independent event, so a name that just won carries exactly the same chance on the next spin as everyone else on the wheel.</p>
+  <p>Streaks feel wrong because people expect randomness to even itself out as it goes. It does not. Flip a fair coin ten times and runs of three or four heads are ordinary, and the same holds here, so one name coming up twice across a short set of spins is unremarkable rather than a sign of a thumb on the scale.</p>
+  <p>Color, position, and the order you typed names in change nothing. Only slice size moves the odds, and on this wheel every entry gets an identical slice. If you want odds that are deliberately uneven, the <a href="/yes-or-no-wheel">yes or no wheel</a>, the <a href="/random-name-picker-wheel">random name picker</a>, and the <a href="/coin-flip-wheel">coin flip wheel</a> all support weighted odds. If you want each name drawn only once, use Remove Winner after each spin.</p>
 </section>
 
 <section id="popular-spin-wheels">
@@ -280,6 +295,10 @@ ${popular}
   <p>After a spin, the winner dialog has a Remove Winner button that deletes that entry from the wheel. You can also delete any entry manually in the list, which is ideal for multi-round draws.</p>
   <h3>Is the wheel really random?</h3>
   <p>Yes. Each spin uses the browser's secure random number generator, the same kind of randomness used for encryption, and the pointer lands based on segment size, so every equal-sized entry has exactly the same chance. Spins are independent, so past results never affect the next one.</p>
+  <h3>Can I earn money by spinning a wheel?</h3>
+  <p>No. This is a decision tool, not a game of chance with payouts. The wheel picks a random entry from a list you create, and nothing is wagered, won, or paid out here. Businesses and streamers do use it to award prizes they are giving away themselves, but the wheel never handles entry fees, deposits, or payments.</p>
+  <h3>Can I make some entries more likely to win?</h3>
+  <p>Not on this wheel. Every entry here gets an equal slice, so the odds stay identical for everyone. For deliberately uneven odds, use the <a href="/yes-or-no-wheel">yes or no wheel</a>, the <a href="/random-name-picker-wheel">random name picker</a>, or the <a href="/coin-flip-wheel">coin flip wheel</a>. On the yes or no wheel and the name picker, a weight of 3 gives that option three equal slices, so three times the chance of a weight of 1.</p>
 </section>
 ${exploreNav()}`);
 }

@@ -8,7 +8,7 @@ Generated 2026-12-04 from built `dist/` HTML, the exact bytes served to a no-JS 
 
 | route | ssr_words | status |
 | --- | ---: | --- |
-| `/` | 1390 | PASS |
+| `/` | 1901 | PASS |
 | `/abcd-spin-wheel` | 1593 | PASS |
 | `/about-us` | 808 | PASS |
 | `/all-spin-wheels` | 765 | PASS |

@@ -65,6 +65,16 @@ const HOME_FAQS: { question: string; answer: string }[] = [
     answer:
       "Yes. Each spin uses the browser's secure random number generator, the same kind of randomness used for encryption, and the pointer lands based on segment size, so every equal-sized entry has exactly the same chance. Spins are independent, so past results never affect the next one.",
   },
+  {
+    question: "Can I earn money by spinning a wheel?",
+    answer:
+      "No. This is a decision tool, not a game of chance with payouts. The wheel picks a random entry from a list you create, and nothing is wagered, won, or paid out here. Businesses and streamers do use it to award prizes they are giving away themselves, but the wheel never handles entry fees, deposits, or payments.",
+  },
+  {
+    question: "Can I make some entries more likely to win?",
+    answer:
+      "Not on this wheel. Every entry here gets an equal slice, so the odds stay identical for everyone. For deliberately uneven odds, use the yes or no wheel, the random name picker, or the coin flip wheel. On the yes or no wheel and the name picker, a weight of 3 gives that option three equal slices, so three times the chance of a weight of 1.",
+  },
 ];
 
 const HOW_TO_STEPS: {
@@ -374,6 +384,35 @@ const Index = () => {
           </div>
         </section>
 
+        {/* What is an online spin wheel */}
+        <section
+          id="what-is-a-spin-wheel"
+          className="w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-14"
+        >
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight mb-4 sm:mb-6 text-center">
+              What is an online spin wheel?
+            </h2>
+            <div className="space-y-4 text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
+              <p>
+                An online spin wheel is a browser tool that picks one option at
+                random from a list you type in. You add your entries, press spin,
+                and a pointer lands on a single result in front of everyone
+                watching.
+              </p>
+              <p>
+                The visual part is what makes it useful. Saying &ldquo;I picked Sara
+                at random&rdquo; invites doubt, while letting a wheel spinner land
+                on Sara in front of the class or the chat does not. The same tool
+                works as a random picker for names, a decision wheel for everyday
+                choices, and a prize wheel for giveaways. Nothing installs, and it
+                behaves the same way on a phone, a tablet, a laptop, or a classroom
+                smartboard.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Reserved ad region: below interactive wheel + how-to, away from Spin CTA (accidental-click policy). */}
         <section
           id="home-ad-mid"
@@ -426,21 +465,83 @@ const Index = () => {
                 Why our results are fair
               </h2>
             </div>
-            <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
-              Every spin starts with a fresh random value from the browser&apos;s
-              secure generator, the same kind of randomness used for encryption
-              keys, not a simple predictable formula. That value sets the
-              wheel&apos;s speed and friction, and where the pointer stops depends
-              purely on each segment&apos;s size, so equal-sized slices give every
-              entry identical odds. Spins are also independent: the wheel has no
-              memory, so a name that just won is exactly as likely to win again next
-              time. It all runs on your device, your entries never touch our
-              servers. Learn more about{" "}
-              <Link to="/how-randomness-works" className="text-primary underline underline-offset-2 font-medium">
-                how randomness works
-              </Link>
-              .
-            </p>
+            <div className="space-y-4 text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
+              <p>
+                Every spin starts with a fresh random value from the browser&apos;s
+                secure generator, the same kind of randomness used for encryption
+                keys, not a simple predictable formula. That value sets the
+                wheel&apos;s speed and friction, and where the pointer stops depends
+                purely on each segment&apos;s size, so equal-sized slices give every
+                entry identical odds. Spins are also independent: the wheel has no
+                memory, so a name that just won is exactly as likely to win again
+                next time.
+              </p>
+              <p>
+                We publish the test instead of asking you to take our word for it.
+                Our fairness study ran 100,000 simulated spins across ten wheel
+                sizes, from 2 segments up to 36, and put every one of them through a
+                chi-square uniformity test. The per-slice counts and the raw dataset
+                are both published, so you can redo the arithmetic yourself.
+              </p>
+              <p>
+                It all runs on your device, your entries never touch our servers.
+                Learn more about{" "}
+                <Link to="/how-randomness-works" className="text-primary underline underline-offset-2 font-medium">
+                  how randomness works
+                </Link>{" "}
+                or read the{" "}
+                <Link to="/spin-wheel-fairness-study" className="text-primary underline underline-offset-2 font-medium">
+                  spin wheel fairness study
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Is the wheel rigged */}
+        <section
+          id="is-the-wheel-rigged"
+          className="w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-14"
+        >
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight mb-4 sm:mb-6 text-center">
+              Is the wheel rigged, and why does it repeat names?
+            </h2>
+            <div className="space-y-4 text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
+              <p>
+                The wheel is not rigged, and a repeat winner is what a fair wheel
+                genuinely looks like. Every spin is an independent event, so a name
+                that just won carries exactly the same chance on the next spin as
+                everyone else on the wheel.
+              </p>
+              <p>
+                Streaks feel wrong because people expect randomness to even itself
+                out as it goes. It does not. Flip a fair coin ten times and runs of
+                three or four heads are ordinary, and the same holds here, so one
+                name coming up twice across a short set of spins is unremarkable
+                rather than a sign of a thumb on the scale.
+              </p>
+              <p>
+                Color, position, and the order you typed names in change nothing.
+                Only slice size moves the odds, and on this wheel every entry gets
+                an identical slice. If you want odds that are deliberately uneven,
+                the{" "}
+                <Link to="/yes-or-no-wheel" className="text-primary underline underline-offset-2 font-medium">
+                  yes or no wheel
+                </Link>
+                , the{" "}
+                <Link to="/random-name-picker-wheel" className="text-primary underline underline-offset-2 font-medium">
+                  random name picker
+                </Link>
+                , and the{" "}
+                <Link to="/coin-flip-wheel" className="text-primary underline underline-offset-2 font-medium">
+                  coin flip wheel
+                </Link>{" "}
+                all support weighted odds. If you want each name drawn only once,
+                use Remove Winner after each spin.
+              </p>
+            </div>
           </div>
         </section>
 
