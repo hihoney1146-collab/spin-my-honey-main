@@ -210,7 +210,7 @@ const Index = () => {
     <>
       <Helmet>
         <title>
-          Spin the Wheel - Free Online Spin Wheel &amp; Random Name Picker
+          Spin the Wheel, Free Online Spin Wheel &amp; Random Picker
         </title>
         <meta
           name="description"
@@ -218,7 +218,7 @@ const Index = () => {
         />
         <link rel="canonical" href="https://onlinespinwheel.fun/" />
 
-        <meta property="og:title" content="Spin the Wheel - Free Online Spin Wheel & Random Picker" />
+        <meta property="og:title" content="Spin the Wheel, Free Online Spin Wheel & Random Picker" />
         <meta
           property="og:description"
           content="Free online spin wheel and random picker. Add names or numbers, spin, and get a fair result powered by crypto-grade randomness. No signup, works on any device."
@@ -232,7 +232,7 @@ const Index = () => {
         <meta property="og:site_name" content="Online Spin Wheel" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Spin the Wheel - Free Online Spin Wheel & Random Picker" />
+        <meta name="twitter:title" content="Spin the Wheel, Free Online Spin Wheel & Random Picker" />
         <meta
           name="twitter:description"
           content="Free online spin wheel and random picker. Add names or numbers, spin, and get a fair result. No signup, works on any device."

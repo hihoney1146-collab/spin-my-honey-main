@@ -14,7 +14,7 @@ const DEFAULT_OG_IMAGE = `${SITE}/og-image.png`;
 export const fixedRouteMeta = [
   {
     path: "/",
-    title: "Online Spin Wheel, Free Random Picker Tool",
+    title: "Spin the Wheel, Free Online Spin Wheel & Random Picker",
     description:
       "Spin the wheel for a fair, random pick. Add names, numbers, or choices and let crypto-grade randomness decide, no signup, works on any phone, tablet, or computer.",
     ogType: "website",
