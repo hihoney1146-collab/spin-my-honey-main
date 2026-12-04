@@ -34,7 +34,7 @@ import {
 import { WHEEL_MODE_FEATURES } from "@/data/wheelModeFeatures";
 import { EmbedWidgetSnippet } from "@/components/EmbedWidgetSnippet";
 import { useStreamerMode } from "@/lib/useStreamerMode";
-import { wheelRobotsDirective } from "@/data/wheelIndexPolicy";
+import { isWheelIndexableSlug, wheelRobotsDirective } from "@/data/wheelIndexPolicy";
 
 function wheelOgUrl(slug: string) {
   return `${SITE_ORIGIN}/og/${slug}.png`;
@@ -236,7 +236,9 @@ const WheelProgrammaticPage = () => {
 
         <EmbedWidgetSnippet slug={page.slug} wheelTitle={page.h1} />
 
-        <AdSlot className="mb-10 max-w-3xl mx-auto" />
+        {isWheelIndexableSlug(page.slug) ? (
+          <AdSlot className="mb-10 max-w-3xl mx-auto" />
+        ) : null}
 
         <Card className="p-5 md:p-6 mb-8 border-primary/15">
           <h2 className="text-lg font-bold mb-3">More on Online Spin Wheel</h2>
