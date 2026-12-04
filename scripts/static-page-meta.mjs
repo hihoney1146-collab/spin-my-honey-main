@@ -255,9 +255,9 @@ export const fixedRouteMeta = [
   },
   {
     path: "/wheel-of-names-alternative",
-    title: "Wheel of Names Alternative, No Account | Online Spin Wheel",
+    title: "Wheel of Names Alternative, Free | Online Spin Wheel",
     description:
-      "Wheel of Names alternative: compare Online Spin Wheel with other free pickers. No account, browser-only entries, 27 specialty wheels and raffle proof links.",
+      "A free Wheel of Names alternative: no account needed, entries stay in your browser, 27 specialty wheels, and multi-winner proof links.",
     jsonLd: [
       {
         "@context": "https://schema.org",

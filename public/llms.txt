@@ -2,7 +2,7 @@
 
 > Free browser spin wheels for fair random picks: names, numbers, teams, giveaways, classrooms, and decisions.
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 ## Identity
 - Canonical site: [onlinespinwheel.fun](https://onlinespinwheel.fun/)
@@ -39,7 +39,7 @@ Interactive WebApplication tools using cryptographic randomness (crypto.getRando
 - [Press Kit and Resources](https://onlinespinwheel.fun/press-kit)
 - [Spin Wheel Fairness Study: 100,000 Spins](https://onlinespinwheel.fun/spin-wheel-fairness-study)
 - [How to Add Images to a Spin Wheel](https://onlinespinwheel.fun/tutorial-adding-images-to-spin-wheels)
-- [Wheel of Names Alternative, No Account](https://onlinespinwheel.fun/wheel-of-names-alternative)
+- [Wheel of Names Alternative, Free](https://onlinespinwheel.fun/wheel-of-names-alternative)
 
 ## All specialty wheels
 Directory hub: [All Spin Wheels](https://onlinespinwheel.fun/all-spin-wheels)

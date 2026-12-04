@@ -101,7 +101,7 @@ const TABLE_ROWS: Row[] = [
 
 const WheelOfNamesAlternative = () => {
   const canonical = `${SITE_ORIGIN}/wheel-of-names-alternative`;
-  const title = "Wheel of Names Alternative, No Account | Online Spin Wheel";
+  const title = "Wheel of Names Alternative, Free | Online Spin Wheel";
 
   return (
     <>
@@ -109,7 +109,7 @@ const WheelOfNamesAlternative = () => {
         <title>{title}</title>
         <meta
           name="description"
-          content="Wheel of Names alternative: compare Online Spin Wheel with other free pickers. No account, browser-only entries, 27 specialty wheels and raffle proof links."
+          content="A free Wheel of Names alternative: no account needed, entries stay in your browser, 27 specialty wheels, and multi-winner proof links."
         />
         <link rel="canonical" href={canonical} />
         <script type="application/ld+json">
