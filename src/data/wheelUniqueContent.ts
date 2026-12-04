@@ -3213,11 +3213,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "raffle-wheel": {
     directAnswer:
-      "The Raffle Wheel runs prize draws and ticket raffles from three independent data sources, auto-generated or pasted ticket numbers, pasted entrant names, or labeled prize slices such as Grand Prize and gift card, picked with the same free spin either way. Draw one winner or several without repeats, screen-record the spin, and copy a timestamped proof link entrants can check after the draw. Choose a mode, paste your list or set a count, and spin.",
-    title: "Raffle Wheel, Tickets, Names or Prize Slices",
+      "This wheel runs an online raffle draw from three independent data sources, auto-generated or pasted ticket numbers, pasted entrant names, or labeled prize slices such as Grand Prize and gift card, picked with the same free spin either way. Draw one winner or several without repeats, screen-record the spin, and copy a timestamped proof link entrants can check after the draw. Choose a mode, paste your list or set a count, and spin.",
+    title: "Online Raffle Draw Wheel, Tickets, Names or Prizes",
     metaDescription:
-      "Run prize-wheel style giveaways or ticket raffles: labeled prizes, ticket numbers, multi-winner draws, and a shareable proof link for streams and school events.",
-    h1: "Raffle Wheel: Draw Tickets, Names or Prizes",
+      "Run a free online raffle draw: auto-generate ticket numbers, paste entrant names, or spin labeled prizes. Multi-winner draws with a shareable proof link.",
+    h1: "Online Raffle Draw Wheel: Tickets, Names or Prizes",
     useCases: [
       {
         heading: "School carnival ticket stubs",

@@ -11,7 +11,7 @@ Generated 2026-12-04 from built `dist/` HTML, the exact bytes served to a no-JS 
 | `/` | 1901 | PASS |
 | `/abcd-spin-wheel` | 1593 | PASS |
 | `/about-us` | 808 | PASS |
-| `/all-spin-wheels` | 765 | PASS |
+| `/all-spin-wheels` | 766 | PASS |
 | `/alphabet-spinner-wheel` | 1666 | PASS |
 | `/author/armghana-zeeshan` | 427 | PASS |
 | `/author/faisal-zahir` | 514 | PASS |
@@ -41,7 +41,7 @@ Generated 2026-12-04 from built `dist/` HTML, the exact bytes served to a no-JS 
 | `/pokemon-randomizer-wheel` | 1484 | PASS |
 | `/press-kit` | 419 | PASS |
 | `/privacy-policy` | 1496 | PASS |
-| `/raffle-wheel` | 1745 | PASS |
+| `/raffle-wheel` | 1746 | PASS |
 | `/random-color-wheel` | 1065 | PASS |
 | `/random-country-wheel` | 1037 | PASS |
 | `/random-hobby-generator-wheel` | 985 | PASS |

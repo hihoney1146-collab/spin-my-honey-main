@@ -62,7 +62,7 @@ Directory hub: [All Spin Wheels](https://onlinespinwheel.fun/all-spin-wheels)
 - [Random Student Picker](https://onlinespinwheel.fun/random-student-picker): Paste your class roster, spin in fullscreen mode, auto-remove picked students, and review session history so every kid gets a turn.
 
 ## Events & Parties (2)
-- [Raffle Wheel](https://onlinespinwheel.fun/raffle-wheel): Run prize-wheel style giveaways or ticket raffles: labeled prizes, ticket numbers, multi-winner draws, and a shareable proof link for streams and school events.
+- [Raffle Wheel](https://onlinespinwheel.fun/raffle-wheel): Run a free online raffle draw: auto-generate ticket numbers, paste entrant names, or spin labeled prizes. Multi-winner draws with a shareable proof link.
 - [Secret Santa Wheel Generator](https://onlinespinwheel.fun/secret-santa-wheel-generator): Draw Secret Santa or Kris Kringle names with no signup and no email addresses. Set exclusions for couples, then copy every reveal link or download a CSV.
 
 ## Food & Lifestyle (1)
