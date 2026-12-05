@@ -193,13 +193,9 @@ const WheelProgrammaticPage = () => {
           </p>
         ) : null}
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 text-gray-900 dark:text-white">
           {page.h1}
         </h1>
-
-        <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-4 max-w-3xl">
-          {enriched.directAnswer}
-        </p>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <AuthorByline className="mb-2" variant="maintained" />
           <p className="text-sm text-muted-foreground mb-2">
@@ -221,6 +217,10 @@ const WheelProgrammaticPage = () => {
 
         {!streamerMode ? (
           <>
+        <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-4 max-w-3xl">
+          {enriched.directAnswer}
+        </p>
+
         {showStreamerCallout ? (
           <Card className="p-5 md:p-6 mb-6 border-primary/20 bg-primary/5">
             <h2 className="text-lg font-bold mb-2">Streamer mode (OBS / Streamlabs)</h2>

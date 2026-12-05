@@ -2,7 +2,7 @@
 
 > Free browser spin wheels for fair random picks: names, numbers, teams, giveaways, classrooms, and decisions.
 
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 
 ## Identity
 - Canonical site: [onlinespinwheel.fun](https://onlinespinwheel.fun/)

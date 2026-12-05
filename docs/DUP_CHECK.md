@@ -1,10 +1,10 @@
 # Duplicate Sentence Scan
 
-Generated 2026-12-04 from `dist/` prerendered HTML (53 indexable routes).
+Generated 2026-12-05 from `dist/` prerendered HTML (53 indexable routes).
 
 Rule: flag sentences with **≥ 9 words** shared verbatim between **≥ 2** pages, or repeated **within** the same page.
 
-- Cross-page duplicate sentences: **30**
+- Cross-page duplicate sentences: **31**
 - In-page duplicate sentences: **1**
 
 ## Cross-page duplicates
@@ -12,6 +12,7 @@ Rule: flag sentences with **≥ 9 words** shared verbatim between **≥ 2** page
 | routes | words | sentence (truncated) |
 | --- | ---: | --- |
 | `/abcd-spin-wheel, /alphabet-spinner-wheel, /chinese-zodiac-wheel, /classroom-spinner, /coin-flip-wheel, /date-night-wheel, /dinner-picker-wheel, /exercise-picker-wheel, /movie-picker-wheel, /outfit-picker-wheel, /pokemon-randomizer-wheel, /raffle-wheel, /random-color-wheel, /random-country-wheel, /random-hobby-generator-wheel, /random-name-picker-wheel, /random-number-wheel, /random-student-picker, /secret-santa-wheel-generator, /self-care-wheel, /should-i-text-him-wheel, /team-generator-wheel, /truth-or-dare-spinner-online, /twister-spinner-online, /winner-picker-wheel, /yes-or-no-wheel, /zodiac-sign-wheel` | 9 | Browse all wheels Read our blog Back to homepage |
+| `/abcd-spin-wheel, /alphabet-spinner-wheel, /chinese-zodiac-wheel, /classroom-spinner, /coin-flip-wheel, /date-night-wheel, /dinner-picker-wheel, /exercise-picker-wheel, /movie-picker-wheel, /outfit-picker-wheel, /pokemon-randomizer-wheel, /raffle-wheel, /random-color-wheel, /random-country-wheel, /random-hobby-generator-wheel, /random-name-picker-wheel, /random-number-wheel, /random-student-picker, /secret-santa-wheel-generator, /self-care-wheel, /should-i-text-him-wheel, /team-generator-wheel, /truth-or-dare-spinner-online, /twister-spinner-online, /winner-picker-wheel, /yes-or-no-wheel, /zodiac-sign-wheel` | 9 | Embed this wheel Paste this iframe on your site. |
 | `/abcd-spin-wheel, /alphabet-spinner-wheel, /chinese-zodiac-wheel, /classroom-spinner, /coin-flip-wheel, /date-night-wheel, /dinner-picker-wheel, /exercise-picker-wheel, /movie-picker-wheel, /outfit-picker-wheel, /pokemon-randomizer-wheel, /raffle-wheel, /random-color-wheel, /random-country-wheel, /random-hobby-generator-wheel, /random-name-picker-wheel, /random-number-wheel, /random-student-picker, /secret-santa-wheel-generator, /self-care-wheel, /should-i-text-him-wheel, /team-generator-wheel, /truth-or-dare-spinner-online, /twister-spinner-online, /winner-picker-wheel, /yes-or-no-wheel, /zodiac-sign-wheel` | 9 | The attribution link below credits Online Spin Wheel . |
 | `/abcd-spin-wheel, /alphabet-spinner-wheel, /chinese-zodiac-wheel, /date-night-wheel, /dinner-picker-wheel, /exercise-picker-wheel, /movie-picker-wheel, /outfit-picker-wheel, /random-name-picker-wheel, /should-i-text-him-wheel` | 18 | The spin timer is 7 seconds by default and can be set from 3 seconds to 1 minute. |
 | `/, /blog, /blog/best-icebreaker-games-office-meetings, /exercise-picker-wheel, /team-generator-wheel, /truth-or-dare-spinner-online, /twister-spinner-online` | 31 | Every activity here starts with a spin on Online Spin Wheel, prompt roulette, yes-or-no debates, truth-or-dare lite, … |
@@ -30,7 +31,6 @@ Rule: flag sentences with **≥ 9 words** shared verbatim between **≥ 2** page
 | `/classroom-spinner, /random-student-picker` | 24 | Classroom Spinner Beyond Name Picking Once students trust a fair name spin, the same classroom spinner can run center… |
 | `/blog/best-spin-wheel-games-for-students, /blog/fair-raffle-without-paper-tickets` | 19 | Classroom Spinner Teacher hub with three tabs: student spinner, team maker, and countdown timer, plus fullscreen mode… |
 | `/author/faisal-zahir, /author/raja-jahangir` | 14 | Connect on LinkedIn Meet the team Follow Online Spin Wheel Pinterest Instagram X YouTube |
-| `/random-name-picker-wheel, /winner-picker-wheel` | 9 | Embed this wheel Paste this iframe on your site. |
 | `/blog/best-spin-wheel-games-for-students, /blog/classroom-spinner-beyond-name-picking` | 11 | Exclude used letters and call a random letter on a smartboard. |
 | `/blog/best-spin-wheel-games-for-students, /blog/classroom-spinner-beyond-name-picking` | 13 | No-repeat mode shares one pool between the quick-pick button and the spin wheel. |
 | `/random-name-picker-wheel, /winner-picker-wheel` | 15 | Pair with Get proof link after your draw and paste the verification URL in chat. |
@@ -38,6 +38,7 @@ Rule: flag sentences with **≥ 9 words** shared verbatim between **≥ 2** page
 | `/raffle-wheel, /winner-picker-wheel` | 37 | Related Articles Dive deeper with these guides from our blog: Fair Raffle Without Paper Tickets This guide is for raf… |
 | `/blog/best-spin-wheel-games-for-students, /blog/classroom-spinner-beyond-name-picking` | 12 | Remove letters after each pick and use projector fullscreen for the class. |
 | `/blog/best-icebreaker-games-office-meetings, /blog/spin-wheel-team-building-activities` | 16 | Spin for Yes, No, or Maybe in seconds and move on without another group chat debate. |
+| `/random-name-picker-wheel, /winner-picker-wheel` | 30 | Streamer mode (OBS / Streamlabs) Toggle Streamer mode above the wheel for a solid chroma-key background and hidden si… |
 | `/dinner-picker-wheel, /exercise-picker-wheel` | 11 | The full mechanism is documented on our How Randomness Works page. |
 | `/blog/best-icebreaker-games-office-meetings, /blog/spin-wheel-team-building-activities` | 33 | Try These Wheels Put what you just read into practice with these free tools: Team Generator Wheel Paste names and spl… |
 | `/blog/best-icebreaker-games-office-meetings, /blog/spin-wheel-team-building-activities` | 9 | Yes or No Wheel Weighing a simple yes-or-no call? |
