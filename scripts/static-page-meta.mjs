@@ -3,10 +3,49 @@
  * Keep in sync with React Helmet where possible.
  */
 
-import { siteIdentityJsonLd, ORG_ID, WEBSITE_ID } from "./team-constants.mjs";
+import {
+  siteIdentityJsonLd,
+  ORG_ID,
+  ORG_NAME,
+  WEBSITE_ID,
+  TEAM_AUTHORS,
+} from "./team-constants.mjs";
 
 const SITE = "https://onlinespinwheel.fun";
 const DEFAULT_OG_IMAGE = `${SITE}/og-image.png`;
+
+/**
+ * Mirror of articleJsonLd() in src/lib/schema.ts. Both must emit the same
+ * shape: the React page renders one after hydration, this one goes into the
+ * pre-rendered HTML Google reads first. scripts/audit-schema-twins.mjs fails
+ * the build if a component declares Article and this file does not.
+ */
+function articleNode({ title, description, url, dateModified, datePublished }) {
+  const raja = TEAM_AUTHORS.raja;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: `${datePublished ?? dateModified}T12:00:00`,
+    dateModified: `${dateModified}T12:00:00`,
+    author: {
+      "@type": "Person",
+      "@id": raja.personId,
+      name: raja.name,
+      url: raja.url,
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": ORG_ID,
+      name: ORG_NAME,
+      url: SITE,
+      logo: `${SITE}/logo.png`,
+    },
+  };
+}
 
 /** @typedef {{ path: string; title: string; description: string; ogType?: string; robots?: string; jsonLd?: object | object[] }} RouteMeta */
 
@@ -217,6 +256,21 @@ export const fixedRouteMeta = [
     title: "Contact Us | Online Spin Wheel",
     description:
       "Contact Online Spin Wheel for support, feedback, privacy questions, and business inquiries.",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        name: "Contact Online Spin Wheel",
+        url: `${SITE}/contact-us`,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: {
+          "@type": "Person",
+          "@id": TEAM_AUTHORS.raja.personId,
+          name: TEAM_AUTHORS.raja.name,
+          url: TEAM_AUTHORS.raja.url,
+        },
+      },
+    ],
   },
   {
     path: "/privacy-policy",
@@ -279,6 +333,13 @@ export const fixedRouteMeta = [
     description:
       "A free Wheel of Names alternative: no account needed, entries stay in your browser, 27 specialty wheels, and multi-winner proof links.",
     jsonLd: [
+      articleNode({
+        title: "Wheel of Names Alternative, Free | Online Spin Wheel",
+        description:
+          "Feature comparison of Online Spin Wheel versus other free online pickers and spinner apps.",
+        url: `${SITE}/wheel-of-names-alternative`,
+        dateModified: "2026-07-14",
+      }),
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -348,6 +409,15 @@ export const fixedRouteMeta = [
     description:
       "Original data: 100,000 automated spin-wheel simulations across segment counts. Chi-square uniformity tests, distribution tables, methodology, and downloadable CSV.",
     ogType: "article",
+    jsonLd: [
+      articleNode({
+        title: "Spin Wheel Fairness Study: 100,000 Spins",
+        description:
+          "100,000 automated equal-slice spin simulations with chi-square uniformity tests and downloadable CSV.",
+        url: `${SITE}/spin-wheel-fairness-study`,
+        dateModified: "2026-09-21",
+      }),
+    ],
   },
   {
     path: "/press-kit",
