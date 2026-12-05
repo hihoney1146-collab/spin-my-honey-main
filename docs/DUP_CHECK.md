@@ -1,6 +1,6 @@
 # Duplicate Sentence Scan
 
-Generated 2026-12-05 from `dist/` prerendered HTML (53 indexable routes).
+Generated 2026-12-05 from `dist/` prerendered HTML (54 indexable routes).
 
 Rule: flag sentences with **≥ 9 words** shared verbatim between **≥ 2** pages, or repeated **within** the same page.
 

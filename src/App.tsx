@@ -26,6 +26,7 @@ import {
   WheelOfNamesAlternative,
   SpinWheelFairnessStudy,
   PressKit,
+  SpinWheelWidget,
   HowRandomnessWorks,
   Terms,
   Disclaimer,
@@ -199,6 +200,14 @@ export const AppTree = ({ Router, routerProps = {} }: AppRouterProps) => {
                 element={
                   <Suspense fallback={<PageLoadingFallback />}>
                     <PressKit />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/spin-wheel-widget"
+                element={
+                  <Suspense fallback={<PageLoadingFallback />}>
+                    <SpinWheelWidget />
                   </Suspense>
                 }
               />

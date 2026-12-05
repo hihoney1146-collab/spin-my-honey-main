@@ -358,6 +358,14 @@ export const fixedRouteMeta = [
     ogType: "website",
   },
   {
+    path: "/spin-wheel-widget",
+    title: "Embed a Free Spin Wheel on Your Site | Online Spin Wheel",
+    h1: "Embed a free spin wheel on your site",
+    description:
+      "Put a free spin wheel on your own page with one iframe. No account, no fee, no ads in the embed, and entries stay in your visitor's browser.",
+    ogType: "website",
+  },
+  {
     path: "/result",
     title: "Spin Result Verification | Online Spin Wheel",
     description:

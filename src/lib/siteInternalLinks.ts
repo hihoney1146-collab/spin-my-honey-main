@@ -42,6 +42,10 @@ export const originalContentLinks: SiteLinkItem[] = [
     to: "/how-randomness-works",
     label: "How randomness works",
   },
+  {
+    to: "/spin-wheel-widget",
+    label: "Embed a spin wheel",
+  },
 ];
 
 export const teamAuthorFooterLinks: SiteLinkItem[] = [

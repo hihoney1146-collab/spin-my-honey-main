@@ -38,6 +38,7 @@ Interactive WebApplication tools using cryptographic randomness (crypto.getRando
 - [How Randomness Works](https://onlinespinwheel.fun/how-randomness-works)
 - [Press Kit and Resources](https://onlinespinwheel.fun/press-kit)
 - [Spin Wheel Fairness Study: 100,000 Spins](https://onlinespinwheel.fun/spin-wheel-fairness-study)
+- [Embed a Free Spin Wheel on Your Site](https://onlinespinwheel.fun/spin-wheel-widget)
 - [How to Add Images to a Spin Wheel](https://onlinespinwheel.fun/tutorial-adding-images-to-spin-wheels)
 - [Wheel of Names Alternative, Free](https://onlinespinwheel.fun/wheel-of-names-alternative)
 
