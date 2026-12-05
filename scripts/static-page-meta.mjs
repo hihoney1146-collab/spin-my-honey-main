@@ -364,6 +364,88 @@ export const fixedRouteMeta = [
     description:
       "Put a free spin wheel on your own page with one iframe. No account, no fee, no ads in the embed, and entries stay in your visitor's browser.",
     ogType: "website",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${SITE}/spin-wheel-widget#faq`,
+        url: `${SITE}/spin-wheel-widget`,
+        inLanguage: "en",
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: [
+          {
+            "@type": "Question",
+            "@id": `${SITE}/spin-wheel-widget#faq-q1`,
+            name: "Is the embed free?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/spin-wheel-widget#faq-q1-answer`,
+              text: "Yes. There is no fee, no account, and no key to request. Copy the iframe and paste it into your page.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/spin-wheel-widget#faq-q2`,
+            name: "Which wheels can I embed?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/spin-wheel-widget#faq-q2-answer`,
+              text: "Any wheel on the site. Swap the slug at the end of the embed URL. For example /embed/yes-or-no-wheel, /embed/random-number-wheel, or /embed/classroom-spinner. The full list is on the All Spin Wheels page.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/spin-wheel-widget#faq-q3`,
+            name: "Do my visitors' entries get sent anywhere?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/spin-wheel-widget#faq-q3-answer`,
+              text: "No. Entries are processed in the visitor's own browser and stay on their device, the same as on the full site. Nothing typed into an embedded wheel reaches our servers.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/spin-wheel-widget#faq-q4`,
+            name: "Does the embed carry ads?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/spin-wheel-widget#faq-q4-answer`,
+              text: "No. Embed pages are deliberately kept free of ad units, so a wheel dropped into a lesson page or a stream overlay stays clean.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/spin-wheel-widget#faq-q5`,
+            name: "Can I change the size?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/spin-wheel-widget#faq-q5-answer`,
+              text: "Yes. Edit the width and height attributes, or use the responsive wrapper shown above, which keeps the wheel square on phones. Below roughly 320 pixels wide the slice labels become hard to read.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/spin-wheel-widget#faq-q6`,
+            name: "Why is the credit link marked nofollow?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/spin-wheel-widget#faq-q6-answer`,
+              text: "Google's own guidance asks that links inside distributed widgets use rel=\"nofollow\", because the person embedding the widget did not place that link editorially. We follow that guidance. The link is there to tell your readers where the wheel came from, not to pass ranking signals.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/spin-wheel-widget#faq-q7`,
+            name: "Do I have to keep the credit link?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/spin-wheel-widget#faq-q7-answer`,
+              text: "We ask that you keep it so readers can find the tool, but the wheel will work if you remove it. Nothing is disabled either way.",
+            },
+          },
+        ],
+      },
+    ],
   },
   {
     path: "/result",
