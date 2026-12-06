@@ -518,6 +518,110 @@ export const fixedRouteMeta = [
     ],
   },
   {
+    path: "/christmas-activity-generator",
+    title: "Christmas Activity Generator | Online Spin Wheel",
+    h1: "Generate a whole month of Christmas activities in one click",
+    description:
+      "Pick Family, Kids, Office, or Kindness mode and generate a full month of no-repeat Christmas activities instantly. Re-roll any day, copy a link, no signup.",
+    ogType: "website",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: "Christmas Activity Generator",
+        description:
+          "Generates a full, no-repeat set of Christmas activities for Family, Kids, Office, or Kindness mode in one click. Not date-locked, each entry re-rollable.",
+        url: `${SITE}/christmas-activity-generator`,
+        applicationCategory: "UtilityApplication",
+        operatingSystem: "Web Browser",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        publisher: { "@id": ORG_ID },
+        provider: { "@id": ORG_ID },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${SITE}/christmas-activity-generator#faq`,
+        url: `${SITE}/christmas-activity-generator`,
+        inLanguage: "en",
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: [
+          {
+            "@type": "Question",
+            "@id": `${SITE}/christmas-activity-generator#faq-q1`,
+            name: "Do I have to wait until December to use this?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/christmas-activity-generator#faq-q1-answer`,
+              text: "No. The generator is not tied to calendar dates, so a full plan comes out the same way whether it is December 1st or July. Nothing is locked behind today's date.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/christmas-activity-generator#faq-q2`,
+            name: "How many activities can I generate at once?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/christmas-activity-generator#faq-q2-answer`,
+              text: "Anywhere from 1 to 31. Presets for 12, 24, and 31 cover the common cases, or type any number in between into the custom field.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/christmas-activity-generator#faq-q3`,
+            name: "What is the difference between the four modes?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/christmas-activity-generator#faq-q3-answer`,
+              text: "Family is for evenings at home with all ages. Kids is short, hands-on activities for children. Office is for a work team or small group. Kindness swaps activities for one small act of kindness per day. Each mode draws from its own list, so switching modes gives different results, not a relabeled version of the same list.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/christmas-activity-generator#faq-q4`,
+            name: "Can I swap out one activity I do not like?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/christmas-activity-generator#faq-q4-answer`,
+              text: "Yes. Every entry has its own re-roll icon. Clicking it replaces just that one entry with a different, still-unused pick from the same mode, leaving the rest of the plan untouched.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/christmas-activity-generator#faq-q5`,
+            name: "Does this save or send anything to a server?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/christmas-activity-generator#faq-q5-answer`,
+              text: "No. The plan is generated in your own browser. Copy link encodes the generated activities directly into the URL itself, so sharing a link does not require an account or any server-side storage.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/christmas-activity-generator#faq-q6`,
+            name: "I actually need to draw names for a gift exchange, not activities",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/christmas-activity-generator#faq-q6-answer`,
+              text: "That is a different tool. Use the Secret Santa wheel generator to draw names, set a budget, and add exclusions for couples or housemates.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/christmas-activity-generator#faq-q7`,
+            name: "Can I print the generated plan?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/christmas-activity-generator#faq-q7-answer`,
+              text: "Yes. The Print button opens your browser's print dialog with the current plan, so you can keep a paper copy on the fridge or a noticeboard.",
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
     path: "/result",
     title: "Spin Result Verification | Online Spin Wheel",
     description:

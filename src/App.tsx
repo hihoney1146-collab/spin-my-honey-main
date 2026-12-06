@@ -27,6 +27,7 @@ import {
   SpinWheelFairnessStudy,
   PressKit,
   SpinWheelWidget,
+  ChristmasActivityGenerator,
   HowRandomnessWorks,
   Terms,
   Disclaimer,
@@ -208,6 +209,14 @@ export const AppTree = ({ Router, routerProps = {} }: AppRouterProps) => {
                 element={
                   <Suspense fallback={<PageLoadingFallback />}>
                     <SpinWheelWidget />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/christmas-activity-generator"
+                element={
+                  <Suspense fallback={<PageLoadingFallback />}>
+                    <ChristmasActivityGenerator />
                   </Suspense>
                 }
               />

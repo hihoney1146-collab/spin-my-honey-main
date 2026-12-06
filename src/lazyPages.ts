@@ -21,6 +21,9 @@ export const WheelOfNamesAlternative = lazyWithPreload(() => import("./pages/Whe
 export const SpinWheelFairnessStudy = lazyWithPreload(() => import("./pages/SpinWheelFairnessStudy"));
 export const PressKit = lazyWithPreload(() => import("./pages/PressKit"));
 export const SpinWheelWidget = lazyWithPreload(() => import("./pages/SpinWheelWidget"));
+export const ChristmasActivityGenerator = lazyWithPreload(
+  () => import("./pages/ChristmasActivityGenerator"),
+);
 export const HowRandomnessWorks = lazyWithPreload(() => import("./pages/HowRandomnessWorks"));
 export const Terms = lazyWithPreload(() => import("./pages/Terms"));
 export const Disclaimer = lazyWithPreload(() => import("./pages/Disclaimer"));
@@ -44,6 +47,7 @@ const LAZY_PAGE_BY_PATH: Record<string, PreloadableComponent> = {
   "/spin-wheel-fairness-study": SpinWheelFairnessStudy,
   "/press-kit": PressKit,
   "/spin-wheel-widget": SpinWheelWidget,
+  "/christmas-activity-generator": ChristmasActivityGenerator,
   "/how-randomness-works": HowRandomnessWorks,
   "/terms-and-conditions": Terms,
   "/disclaimer": Disclaimer,

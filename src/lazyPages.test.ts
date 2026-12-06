@@ -18,8 +18,8 @@ describe("lazy page preload map", () => {
     expect([...LAZY_PRELOAD_PATHS].sort()).toEqual(suspenseRoutePathsInApp().sort());
   });
 
-  it("has 17 static lazy routes", () => {
-    expect(LAZY_PRELOAD_PATHS).toHaveLength(17);
+  it("has 18 static lazy routes", () => {
+    expect(LAZY_PRELOAD_PATHS).toHaveLength(18);
   });
 
   it("resolves for unknown paths and wheel pages without loading anything", async () => {

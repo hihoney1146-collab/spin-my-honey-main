@@ -46,6 +46,10 @@ export const originalContentLinks: SiteLinkItem[] = [
     to: "/spin-wheel-widget",
     label: "Embed a spin wheel",
   },
+  {
+    to: "/christmas-activity-generator",
+    label: "Christmas activity generator",
+  },
 ];
 
 export const teamAuthorFooterLinks: SiteLinkItem[] = [
