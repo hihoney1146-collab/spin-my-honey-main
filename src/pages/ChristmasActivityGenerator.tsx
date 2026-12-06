@@ -395,7 +395,7 @@ const ChristmasActivityGenerator = () => {
 
           <Card className="p-6 md:p-8">
             <h2 className="text-xl md:text-2xl font-bold mb-4">
-              Why this is not just another advent calendar
+              How this differs from an advent calendar
             </h2>
             <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-3">
               A typical advent calendar locks each day's activity to its real
