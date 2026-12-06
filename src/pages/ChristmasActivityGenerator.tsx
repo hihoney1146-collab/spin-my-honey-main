@@ -264,7 +264,7 @@ const ChristmasActivityGenerator = () => {
                     key={m.id}
                     value={m.id}
                     aria-label={m.label}
-                    className="gap-2 border border-border data-[state=on]:border-primary data-[state=on]:bg-primary/10"
+                    className="gap-2 border border-border data-[state=on]:border-primary data-[state=on]:bg-primary/10 data-[state=on]:text-primary"
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                     {m.label}
@@ -291,7 +291,7 @@ const ChristmasActivityGenerator = () => {
                     key={n}
                     value={String(n)}
                     aria-label={`${n} days`}
-                    className="border border-border data-[state=on]:border-primary data-[state=on]:bg-primary/10"
+                    className="border border-border data-[state=on]:border-primary data-[state=on]:bg-primary/10 data-[state=on]:text-primary"
                   >
                     {n}
                   </ToggleGroupItem>
