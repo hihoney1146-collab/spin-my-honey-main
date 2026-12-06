@@ -522,7 +522,7 @@ export const fixedRouteMeta = [
     title: "Christmas Activity Generator | Online Spin Wheel",
     h1: "Generate a whole month of Christmas activities in one click",
     description:
-      "Pick Family, Kids, Office, or Kindness mode and generate a full month of no-repeat Christmas activities instantly. Re-roll any day, copy a link, no signup.",
+      "Free Christmas activity generator for Family, Kids, Office, or Kindness mode. Get a full month of no-repeat activities in one click, no signup.",
     ogType: "website",
     jsonLd: [
       {

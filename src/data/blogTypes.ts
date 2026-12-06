@@ -49,7 +49,9 @@ export type BlogPost = {
    * Indexed posts ran 1,000 to 2,100 words with no link to the tool at all,
    * so a reader who finished the piece had no way to go and use it. Write a
    * sentence that fits the post and an anchor that describes where it goes,
-   * not a repeated keyword.
+   * not a repeated keyword. `path` defaults to "/" (the homepage wheel); set
+   * it explicitly when the anchor names a specific tool, so the link matches
+   * what the anchor text promises.
    */
-  tryItLink?: { sentence: string; anchor: string };
+  tryItLink?: { sentence: string; anchor: string; path?: string };
 };

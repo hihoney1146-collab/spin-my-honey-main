@@ -2,7 +2,7 @@
 
 > Free browser spin wheels for fair random picks: names, numbers, teams, giveaways, classrooms, and decisions.
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 ## Identity
 - Canonical site: [onlinespinwheel.fun](https://onlinespinwheel.fun/)
@@ -34,6 +34,7 @@ Interactive WebApplication tools using cryptographic randomness (crypto.getRando
 ## Guides, research & comparisons
 - [Community Event Prize Draw Example](https://onlinespinwheel.fun/case-study-community-event-using-spin-wheels)
 - [Fair Student Selection Example Scenario](https://onlinespinwheel.fun/case-study-school-using-spin-wheels)
+- [Christmas Activity Generator](https://onlinespinwheel.fun/christmas-activity-generator)
 - [Wheel vs Hat Draw vs Number Generator](https://onlinespinwheel.fun/comparison-spin-wheel-vs-traditional-methods)
 - [How Randomness Works](https://onlinespinwheel.fun/how-randomness-works)
 - [Press Kit and Resources](https://onlinespinwheel.fun/press-kit)
@@ -94,8 +95,10 @@ Directory hub: [All Spin Wheels](https://onlinespinwheel.fun/all-spin-wheels)
 - [Blog index](https://onlinespinwheel.fun/blog)
 - [Spin Wheel Icebreakers for Meetings](https://onlinespinwheel.fun/blog/best-icebreaker-games-office-meetings)
 - [12 Classroom Spin Wheel Games (K-12)](https://onlinespinwheel.fun/blog/best-spin-wheel-games-for-students)
+- [Christmas Activity Ideas by Group](https://onlinespinwheel.fun/blog/christmas-activity-ideas)
 - [Classroom Spinner Beyond Name Picking](https://onlinespinwheel.fun/blog/classroom-spinner-beyond-name-picking)
 - [Fair Raffle Without Paper Tickets](https://onlinespinwheel.fun/blog/fair-raffle-without-paper-tickets)
+- [Kris Kringle vs Secret Santa Guide](https://onlinespinwheel.fun/blog/kris-kringle-vs-secret-santa-guide)
 - [Team Building Spin Wheel Activities](https://onlinespinwheel.fun/blog/spin-wheel-team-building-activities)
 
 ## Legal & trust

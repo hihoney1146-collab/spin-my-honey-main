@@ -4,6 +4,8 @@ import { bestIcebreakerGamesOfficeMeetings } from "./blogContent/best-icebreaker
 import { spinWheelTeamBuildingActivities } from "./blogContent/spin-wheel-team-building-activities";
 import { classroomSpinnerBeyondNamePicking } from "./blogContent/classroom-spinner-beyond-name-picking";
 import { fairRaffleWithoutPaperTickets } from "./blogContent/fair-raffle-without-paper-tickets";
+import { krisKringleVsSecretSantaGuide } from "./blogContent/kris-kringle-vs-secret-santa-guide";
+import { christmasActivityIdeas } from "./blogContent/christmas-activity-ideas";
 import {
   randomNamePickerDraft,
   couplesDinnerDraft,
@@ -19,6 +21,8 @@ export const blogPosts: BlogPost[] = [
   spinWheelTeamBuildingActivities,
   classroomSpinnerBeyondNamePicking,
   fairRaffleWithoutPaperTickets,
+  krisKringleVsSecretSantaGuide,
+  christmasActivityIdeas,
   couplesDinnerDraft,
   virtualSecretSantaDraft,
 ];

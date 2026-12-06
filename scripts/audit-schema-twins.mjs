@@ -19,6 +19,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { collectBlogPostsFull } from "./blog-data-sources.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -167,10 +168,45 @@ for (const [routePath, file] of Object.entries(map).sort()) {
   }
 }
 
+/**
+ * Blog posts share one component (BlogPost.tsx) for every slug, so the
+ * generic per-component comparison above cannot see them: the file always
+ * contains the literal faqPageJsonLd( call regardless of which post is being
+ * rendered. Each post's OWN data decides whether FAQPage should exist, so
+ * each post is checked against its own faqs array instead.
+ *
+ * This is the exact gap Batch 92's commit message named as unverified:
+ * "a gap introduced in that template would not be caught by this check."
+ * It found a real instance the same day it was written: all 6 indexed blog
+ * posts were missing FAQPage in their pre-rendered HTML.
+ */
+let blogChecked = 0;
+for (const post of collectBlogPostsFull(root)) {
+  if (post.indexed === false) continue;
+  const htmlPath = routeFile(`/blog/${post.slug}`);
+  if (!fs.existsSync(htmlPath)) continue;
+
+  blogChecked += 1;
+  const rendered = jsonLdTypesInHtml(fs.readFileSync(htmlPath, "utf8"));
+  const required = ["Article"];
+  if (Array.isArray(post.faqs) && post.faqs.length > 0) required.push("FAQPage");
+
+  const missing = required.filter((t) => !rendered.has(t));
+  if (missing.length > 0) {
+    const routePath = `/blog/${post.slug}`;
+    issues.push({ routePath, file: "src/data/blogContent (post data)", missing });
+    lines.push(
+      `- \`${routePath}\` needs **${missing.join(", ")}** (post.faqs has ${post.faqs?.length ?? 0} entries) but the pre-rendered HTML does not contain it`,
+    );
+  }
+}
+checked += blogChecked;
+console.log(`Schema twin audit (blog): ${blogChecked} indexed posts checked`);
+
 const report = [
   "# Schema twin audit",
   "",
-  `Routes checked: ${checked}`,
+  `Routes checked: ${checked} (${checked - blogChecked} static pages, ${blogChecked} blog posts)`,
   `Routes with schema missing from pre-rendered HTML: ${issues.length}`,
   "",
   "## Findings",

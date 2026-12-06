@@ -1,6 +1,39 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { WEBSITE_ID } from "./team-constants.mjs";
+
+/**
+ * Mirror of faqPageJsonLd() in src/lib/schema.ts. Both must produce the same
+ * shape: BlogPost.tsx renders this after hydration, this one goes into the
+ * pre-rendered HTML Google reads first. Without it, a blog post's FAQ answers
+ * exist in the DOM but have no matching schema in the crawler HTML, the same
+ * twin-mismatch bug class as Batches 53, 72, 86b and 91b.
+ */
+function blogFaqPageJsonLd(faqs, pageUrl) {
+  const faqPageId = `${pageUrl}#faq`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": faqPageId,
+    url: pageUrl,
+    inLanguage: "en",
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: faqs.map((faq, index) => {
+      const questionId = `${faqPageId}-q${index + 1}`;
+      return {
+        "@type": "Question",
+        "@id": questionId,
+        name: faq.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          "@id": `${questionId}-answer`,
+          text: faq.a,
+        },
+      };
+    }),
+  };
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const BLOG_DATA_FILES = ["blogPosts.ts", "blogPostsAdditional.ts"];
@@ -300,36 +333,51 @@ export function collectBlogPostsFull(root) {
 
 /** @returns {import('./static-page-meta.mjs').RouteMeta[]} */
 export function collectBlogRouteMeta(root, { canonicalUrl, SITE }) {
-  return collectBlogPostsFull(root).map((post) => ({
-    path: `/blog/${post.slug}`,
-    title: post.title,
-    description: post.metaDescription,
-    ogType: "article",
-    robots: post.indexed === false ? "noindex, follow" : undefined,
-    jsonLd:
-      post.indexed === false
-        ? undefined
-        : {
-            "@context": "https://schema.org",
-            "@type": "Article",
-            headline: post.title.split("|")[0].trim(),
-            description: post.metaDescription,
-            url: canonicalUrl(`/blog/${post.slug}`),
-            datePublished: `${post.published ?? post.updated}T12:00:00`,
-            dateModified: `${post.updated}T12:00:00`,
-            author: {
-              "@type": "Person",
-              "@id": `${SITE}/author/raja-jahangir#person`,
-              name: "Raja Jahangir",
-              url: `${SITE}/author/raja-jahangir`,
-            },
-            publisher: {
-              "@type": "Organization",
-              "@id": `${SITE}/#organization`,
-              name: "Online Spin Wheel",
-              url: SITE,
-              logo: `${SITE}/logo.png`,
-            },
-          },
-  }));
+  return collectBlogPostsFull(root).map((post) => {
+    if (post.indexed === false) {
+      return {
+        path: `/blog/${post.slug}`,
+        title: post.title,
+        description: post.metaDescription,
+        ogType: "article",
+        robots: "noindex, follow",
+        jsonLd: undefined,
+      };
+    }
+    const url = canonicalUrl(`/blog/${post.slug}`);
+    const articleNode = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: post.title.split("|")[0].trim(),
+      description: post.metaDescription,
+      url,
+      datePublished: `${post.published ?? post.updated}T12:00:00`,
+      dateModified: `${post.updated}T12:00:00`,
+      author: {
+        "@type": "Person",
+        "@id": `${SITE}/author/raja-jahangir#person`,
+        name: "Raja Jahangir",
+        url: `${SITE}/author/raja-jahangir`,
+      },
+      publisher: {
+        "@type": "Organization",
+        "@id": `${SITE}/#organization`,
+        name: "Online Spin Wheel",
+        url: SITE,
+        logo: `${SITE}/logo.png`,
+      },
+    };
+    const jsonLd =
+      Array.isArray(post.faqs) && post.faqs.length > 0
+        ? [articleNode, blogFaqPageJsonLd(post.faqs, url)]
+        : articleNode;
+    return {
+      path: `/blog/${post.slug}`,
+      title: post.title,
+      description: post.metaDescription,
+      ogType: "article",
+      robots: undefined,
+      jsonLd,
+    };
+  });
 }

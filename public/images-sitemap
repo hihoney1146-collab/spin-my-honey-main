@@ -68,4 +68,13 @@
       <image:caption>Featured image for blog article fair raffle without paper tickets</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://onlinespinwheel.fun/blog/kris-kringle-vs-secret-santa-guide</loc>
+    <lastmod>2026-12-06</lastmod>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/blog-featured/kris-kringle-vs-secret-santa-guide.jpg</image:loc>
+      <image:title>Blog: kris kringle vs secret santa guide</image:title>
+      <image:caption>Featured image for blog article kris kringle vs secret santa guide</image:caption>
+    </image:image>
+  </url>
 </urlset>

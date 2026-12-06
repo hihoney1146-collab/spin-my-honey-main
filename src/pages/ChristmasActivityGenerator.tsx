@@ -188,7 +188,7 @@ const ChristmasActivityGenerator = () => {
         <title>Christmas Activity Generator | Online Spin Wheel</title>
         <meta
           name="description"
-          content="Pick Family, Kids, Office, or Kindness mode and generate a full month of no-repeat Christmas activities instantly. Re-roll any day, copy a link, no signup."
+          content="Free Christmas activity generator for Family, Kids, Office, or Kindness mode. Get a full month of no-repeat activities in one click, no signup."
         />
         <link rel="canonical" href={CANONICAL} />
         <meta property="og:title" content="Christmas Activity Generator" />

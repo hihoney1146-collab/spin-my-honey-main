@@ -638,7 +638,10 @@ const FEATURED_PERSONAL_NOTES: Record<string, string> = {
 };
 
 const BLOG_WHEEL_MAP: Record<string, string[]> = {
-  "random-name-picker-wheel": ["random-name-picker-fair-fun-easy"],
+  "random-name-picker-wheel": [
+    "random-name-picker-fair-fun-easy",
+    "kris-kringle-vs-secret-santa-guide",
+  ],
   "random-student-picker": [
     "random-name-picker-fair-fun-easy",
     "best-spin-wheel-games-for-students",
@@ -651,9 +654,10 @@ const BLOG_WHEEL_MAP: Record<string, string[]> = {
   "team-generator-wheel": [
     "best-icebreaker-games-office-meetings",
     "spin-wheel-team-building-activities",
+    "kris-kringle-vs-secret-santa-guide",
   ],
   "winner-picker-wheel": ["random-name-picker-fair-fun-easy", "fair-raffle-without-paper-tickets"],
-  "dinner-picker-wheel": ["fun-ways-decide-where-to-eat-couples"],
+  "dinner-picker-wheel": ["fun-ways-decide-where-to-eat-couples", "christmas-activity-ideas"],
   "fast-food-wheel": ["fun-ways-decide-where-to-eat-couples"],
   "date-night-wheel": ["fun-ways-decide-where-to-eat-couples"],
   "secret-santa-wheel-generator": ["virtual-secret-santa-online"],
@@ -666,7 +670,7 @@ const BLOG_WHEEL_MAP: Record<string, string[]> = {
     "best-icebreaker-games-office-meetings",
     "best-spin-wheel-games-for-students",
   ],
-  "movie-picker-wheel": ["fun-ways-decide-where-to-eat-couples"],
+  "movie-picker-wheel": ["fun-ways-decide-where-to-eat-couples", "christmas-activity-ideas"],
   "horror-movie-picker-wheel": ["fun-ways-decide-where-to-eat-couples"],
   "exercise-picker-wheel": ["best-icebreaker-games-office-meetings"],
   "instagram-wheel-picker": ["random-name-picker-fair-fun-easy"],
