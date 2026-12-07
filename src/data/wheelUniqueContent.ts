@@ -1425,6 +1425,13 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "Bloggers spin a franchise and write a hot take about that roster for content calendars.",
       },
     ],
+    howToSteps: [
+      "Open the page. The wheel loads with 10 default teams: Chiefs, Eagles, 49ers, Bills, Bengals, Cowboys, Ravens, Dolphins, Lions and Packers.",
+      "Press SPIN THE WHEEL. The team under the pointer when it stops is this round's result.",
+      "Use that team for a Madden matchup, a fantasy draft slot, or a friendly side bet before kickoff.",
+      "Running a full-league draft order? Delete each team from the entries list under the wheel once it is assigned, so later spins only draw from teams still waiting for a slot.",
+      "Need every current franchise, a single division, or last season's playoff field instead? Replace the entries list with your own list before spinning; the wheel rebuilds from whatever is there.",
+    ],
     faqs: [
       {
         question: "Are all 32 teams included?",
@@ -1445,6 +1452,21 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Will it simulate a schedule?",
         answer:
           "It picks one team per spin, build a season manually by spinning multiple times.",
+      },
+      {
+        question: "What are the odds of landing on a specific team?",
+        answer:
+          "With the default 10 teams, each has an equal 1 in 10 chance, 10%, since every slice is the same size. Deleting a team once it is drafted or assigned raises the odds on whichever teams remain.",
+      },
+    ],
+    supplementalSections: [
+      {
+        heading: "The default odds and how a pick is settled",
+        body: "All 10 default teams are equal-sized slices, so each carries a 1 in 10 chance, 10%. Nothing is decided while the wheel visibly slows down for effect: pressing spin hands the outcome to the browser's cryptographic random number generator, crypto.getRandomValues, which commits to a team immediately, with Math.random used only as a fallback on browsers lacking that API. Every slice carries equal weight regardless of a team's real-world record, so a 2-win team and the reigning champion have the same shot. Full detail is on the How Randomness Works page.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It has no live roster feed, injury report, or current standings; it only outputs a team name, and keeping that name current for trades or relocations is on you to edit. It also has no schedule generator or bracket logic of its own, so building a full season or playoff ladder means spinning once per slot and recording results yourself. Any custom roster you paste in, a single division or last year's playoff field, lasts only for the current visit; reload the page, and the original 10 default teams come back.",
       },
     ],
     relatedWheels: [
@@ -1581,6 +1603,13 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "Coaches load weekly lists so contestants rehearse whatever word appears.",
       },
     ],
+    howToSteps: [
+      "Open the page. The wheel loads with 10 default words: Apple, Galaxy, Ocean, Whisper, Dragon, Mountain, Journey, Secret, Sunlight and Castle.",
+      "Press SPIN THE WHEEL. The word under the pointer when it stops is this round's prompt.",
+      "Draw it for Pictionary, act it out for Charades, or use it as a writing or vocabulary prompt.",
+      "Running a round where repeats would be unfair? Delete each word from the entries list under the wheel once it has been used, so later spins only draw from the words still left.",
+      "Need classroom spelling words or a foreign-language list instead? Bulk-paste your own words into the entries list before spinning; the wheel rebuilds from whatever is there.",
+    ],
     faqs: [
       {
         question: "Can I paste my own word list?",
@@ -1601,6 +1630,25 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Can I weight harder words?",
         answer:
           "Duplicate challenging terms on multiple slices to make them appear more often.",
+      },
+      {
+        question: "What are the odds of landing on a specific word?",
+        answer:
+          "With the default 10 words, each has an equal 1 in 10 chance, 10%, since every slice is the same size. Deleting a word after it comes up raises the odds on whichever words remain.",
+      },
+    ],
+    supplementalSections: [
+      {
+        heading: "Equal odds, no word bank behind the scenes",
+        body: "The 10 default words sit on equal-sized slices, each a 1 in 10 chance, 10%. There is no larger hidden word bank feeding fresh terms in; the wheel only ever draws from whatever list is currently loaded, default or pasted. Duplicating a tricky word across two or three slices is the only built-in way to raise its odds, since there is no separate weighting control.",
+      },
+      {
+        heading: "How a spin actually picks the word",
+        body: "The outcome is fixed the instant spin is pressed, not while the wheel is still turning for effect: the browser's cryptographic random number generator, crypto.getRandomValues, commits to a slice right away, falling back to Math.random only on browsers without that API. Every word on the wheel carries the same weight unless you duplicate one, and a word landing twice in a row is simply chance, not a pattern. The How Randomness Works page covers the mechanism in full.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It has no dictionary lookup, no difficulty rating, and no built-in profanity filter beyond the family-friendly defaults it ships with, so review any pasted list before showing it to a class. Any custom list you paste in, spelling words or a foreign vocabulary set, lasts only for the current visit; reload the page, and the original 10 default words come back.",
       },
     ],
     relatedWheels: [
@@ -1819,6 +1867,13 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "Indie hosts spin among Tue, Thu, and Sat to pick the next episode drop when their calendar is open.",
       },
     ],
+    howToSteps: [
+      "Open the page. The wheel loads with all 7 days: Monday through Sunday.",
+      "Press SPIN THE WHEEL. The day under the pointer when it stops is the result.",
+      "Assign the chore, study block, or meeting theme to that day.",
+      "Running a chore rotation where every day should get used once? Delete each day from the entries list under the wheel after it is assigned, so later spins only draw from days not yet used.",
+      "Want months instead of weekdays, or a weekend-only wheel? Replace the entries list with January through December, or delete the weekdays and keep only Saturday and Sunday, before spinning.",
+    ],
     faqs: [
       {
         question: "Can I switch to months?",
@@ -1845,11 +1900,20 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         answer:
           "Delete weekdays and keep Saturday and Sunday slices for weekend-only picks.",
       },
+      {
+        question: "What are the odds of landing on a specific day?",
+        answer:
+          "With all 7 default days on the wheel, each has an equal 1 in 7 chance, about 14.3%, since every slice is the same size. Deleting a day after it is used raises the odds on whichever days remain.",
+      },
     ],
     supplementalSections: [
       {
         heading: "Calendar fairness for families",
         body: "Weekday slices are equal size, so Monday is no more likely than Friday. That matters when siblings track chore charts or when teachers rotate line-leader duty. Remove a day after it wins if you need each weekday used once before repeats, or swap in month names when you want a January-through-December picker instead.",
+      },
+      {
+        heading: "How a spin is decided, and what carries over to months",
+        body: "The browser's cryptographic random number generator, crypto.getRandomValues, settles the result the instant spin is pressed, with Math.random as a fallback only on browsers that lack it. Swapping the 7 weekday slices for 12 month names does not change the mechanism, only the odds: each of 12 equal months becomes about an 8.3% chance instead of the weekdays' 14.3%. Any swapped-in list, months, holidays, or a weekend-only pair, lasts only for the current visit; reloading the page restores the original 7 weekdays.",
       },
     ],
     relatedWheels: [
@@ -1996,6 +2060,13 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "Parents spin with kids, then compare crayon interpretations on the fridge.",
       },
     ],
+    howToSteps: [
+      "Open the page. The wheel loads with 7 default prompts: A flying cat, A futuristic city, A magical forest, An alien spaceship, A portrait of a friend, A haunted house and A cute monster.",
+      "Press SPIN THE WHEEL. The prompt under the pointer when it stops is this round's subject.",
+      "Grab a sketchbook or open your drawing app and start on that prompt.",
+      "Running a month-long challenge like Inktober? Delete each prompt from the entries list under the wheel once you have drawn it, so later spins only draw from prompts not yet used.",
+      "Want anatomy drills, landscapes, or your own thirty-day list instead? Replace the entries list with your own prompts before spinning; the wheel rebuilds from whatever is there.",
+    ],
     faqs: [
       {
         question: "Are default prompts kid-safe?",
@@ -2016,6 +2087,25 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Can I spin twice for mashups?",
         answer:
           "Many artists spin twice and combine both prompts into one scene.",
+      },
+      {
+        question: "What are the odds of landing on a specific prompt?",
+        answer:
+          "With the default 7 prompts, each has an equal 1 in 7 chance, about 14.3%, since every slice is the same size. Deleting a prompt once it is drawn raises the odds on whichever prompts remain.",
+      },
+    ],
+    supplementalSections: [
+      {
+        heading: "Equal-odds prompts, not a curated daily calendar",
+        body: "All 7 default prompts sit on equal-sized slices, so a haunted house is exactly as likely as a flying cat. Unlike a fixed thirty-day prompt calendar, nothing here is scheduled to a date; it is just whatever the wheel draws when you press spin, in whatever order that happens.",
+      },
+      {
+        heading: "How the prompt is actually chosen",
+        body: "The browser's cryptographic random number generator, crypto.getRandomValues, decides the slice the moment spin is pressed, before the wheel finishes turning for effect, falling back to Math.random only on browsers without that API. Every prompt carries equal weight, so repeats across sessions are coincidence, not a pattern in the code. The How Randomness Works page explains the mechanism in full.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It names a subject only; it has no reference image search, no medium suggestion, and no difficulty rating built in. Any custom list you paste in, an Inktober calendar or an anatomy drill set, lasts only for the current visit; reload the page, and the original 7 default prompts come back.",
       },
     ],
     relatedWheels: [
@@ -2719,6 +2809,13 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "Board-game slices sit next to Switch titles so digital and analog nights rotate fairly.",
       },
     ],
+    howToSteps: [
+      "Open the page. The wheel loads with 8 default games: Monopoly, Uno, Scrabble, Charades, Hide and Seek, Pictionary, Jenga and Twister.",
+      "Let the youngest family member press SPIN THE WHEEL. The game under the pointer when it stops is tonight's pick.",
+      "Start setting up that game right away, since the result is final once the wheel stops.",
+      "Running a month of Friday nights? Delete each game from the entries list under the wheel after it is played, so later spins only draw from games not yet used that month.",
+      "Want to mix in video games or trim to quick card games on school nights? Edit the entries list under the wheel before spinning; the wheel rebuilds from whatever is there.",
+    ],
     faqs: [
       {
         question: "Can we add video games?",
@@ -2739,6 +2836,25 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Can grandparents use it on tablets?",
         answer:
           "Large tap targets and bright slices work well for older relatives.",
+      },
+      {
+        question: "What are the odds of landing on a specific game?",
+        answer:
+          "With the default 8 games, each has an equal 1 in 8 chance, 12.5%, since every slice is the same size. Deleting a game once it is played raises the odds on whichever games remain.",
+      },
+    ],
+    supplementalSections: [
+      {
+        heading: "Why the pick feels fair to kids",
+        body: "All 8 default games sit on equal-sized slices, so Monopoly is exactly as likely to come up as Twister. That equal weighting is the whole point for a family audience: nobody can argue a parent steered the result toward a particular game, since the wheel, not a person, made the call.",
+      },
+      {
+        heading: "How a spin is actually decided",
+        body: "The browser's cryptographic random number generator, crypto.getRandomValues, commits to a game the instant spin is pressed, not while the wheel is still visibly turning, falling back to Math.random only on browsers without that API. Every game keeps the same odds regardless of how recently it was played, unless you delete it from the list yourself. The How Randomness Works page covers the mechanism in full.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It names a game only; it has no rulebook, player-count filter, or age-rating check built in, so confirm a game suits your group's ages before setup begins. Any edited list, added video-game titles or a trimmed quick-games set, lasts only for the current visit; reload the page, and the original 8 default games come back.",
       },
     ],
     relatedWheels: [
@@ -2775,6 +2891,13 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "Grandma spins remotely while grandchildren listen through FaceTime.",
       },
     ],
+    howToSteps: [
+      "Open the page. The wheel loads with 6 default options: Cinderella, The Three Little Pigs, Little Red Riding Hood, Peter Pan, A Custom Story and Jack and the Beanstalk.",
+      "Let your child press SPIN THE WHEEL. The title under the pointer when it stops is tonight's story.",
+      "Read that tale, or if A Custom Story lands, make one up together on the spot.",
+      "Want results to match books already on the shelf? Replace the entries list under the wheel with your exact titles before spinning; the wheel rebuilds from whatever is there.",
+      "Running through a themed week? Delete each title from the entries list once it is read, so later spins only draw from titles not yet used.",
+    ],
     faqs: [
       {
         question: "Can I add our physical book titles?",
@@ -2795,6 +2918,25 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Can we spin twice for chapter books?",
         answer:
           "Use one slice per chapter series and spin to pick which installment tonight.",
+      },
+      {
+        question: "What are the odds of landing on a specific story?",
+        answer:
+          "With the default 6 options, each has an equal 1 in 6 chance, about 16.7%, since every slice is the same size. Deleting a title once it is read raises the odds on whichever titles remain.",
+      },
+    ],
+    supplementalSections: [
+      {
+        heading: "Why one default slice has no fixed story",
+        body: "A Custom Story is one of the 6 default slices on equal footing with the five named fairy tales, each at about 16.7%. It is not a placeholder to be edited out before use; when it lands, the parent or child simply makes up an original tale on the spot, which keeps the wheel honest about what it actually offers: five set titles and one open invitation to improvise.",
+      },
+      {
+        heading: "How the story is actually picked",
+        body: "Nothing is decided while the wheel is still turning for effect: pressing spin hands the outcome to the browser's cryptographic random number generator, crypto.getRandomValues, which commits to a slice immediately, with Math.random used only as a fallback on browsers lacking that API. Every title shares the same odds, so a story is never skipped in favor of another by anything other than chance. The How Randomness Works page explains the mechanism in full.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It names a story only; it holds no text, narration audio, or reading-level rating of its own, so you still need the actual book or your own storytelling for whatever lands. Any custom list you paste in, your real shelf titles or a themed week's set, lasts only for the current visit; reload the page, and the original 6 defaults come back.",
       },
     ],
     relatedWheels: [
@@ -2886,6 +3028,13 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "Esports trainees randomize drops to rehearse varied rotation paths.",
       },
     ],
+    howToSteps: [
+      "Open the page. The wheel loads with 8 default POIs: Tilted Towers, Pleasant Park, Retail Row, Greasy Grove, Salty Springs, Tomato Town, Fatal Fields and Loot Lake.",
+      "Press SPIN THE WHEEL before the battle bus takes off. The location under the pointer when it stops is where the squad drops.",
+      "Commit to that drop, hot zone or quiet edge, for the whole match.",
+      "Running a themed night? Delete hot-drop names like Tilted Towers from the entries list under the wheel if the group wants slower starts only.",
+      "These 8 names are last known defaults, not the current season's actual map. Replace the entries list with this season's real POIs before spinning, since Epic reshapes the island every season.",
+    ],
     faqs: [
       {
         question: "Does it update automatically each season?",
@@ -2906,6 +3055,25 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Does it work for Zero Build?",
         answer:
           "Same POI names apply, strategy changes but landing points do not.",
+      },
+      {
+        question: "What are the odds of landing on a specific POI?",
+        answer:
+          "With the default 8 locations, each has an equal 1 in 8 chance, 12.5%, since every slice is the same size. Removing a location after a match raises the odds on whichever locations remain.",
+      },
+    ],
+    supplementalSections: [
+      {
+        heading: "These defaults are classic POI names, not the live map",
+        body: "The 8 names this wheel ships with are POIs from earlier Fortnite seasons, kept as recognizable examples rather than a synced copy of the current island. Fortnite's map changes every season, and this wheel has no live connection to Epic's servers, so treat the defaults as a starting template and replace them with whatever locations are actually on the map you are playing.",
+      },
+      {
+        heading: "How a drop location is actually chosen",
+        body: "Whatever list is loaded, default or your own current-season POIs, each entry sits on an equal-sized slice, so the odds are 1 divided by how many locations are on the wheel. The browser's cryptographic random number generator, crypto.getRandomValues, commits to a slice the instant spin is pressed, before the wheel finishes turning for effect, with Math.random as a fallback on browsers without that API. The How Randomness Works page covers the mechanism in full.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It has no live feed of the storm circle, loot tiers, or which POIs are currently in rotation; it only names a location from whatever list you have loaded. Any current-season list you paste in lasts only for this visit; reload the page, and the original 8 classic-era defaults come back.",
       },
     ],
     relatedWheels: [
@@ -2942,6 +3110,13 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "Studios spin competitor experiences for research nights.",
       },
     ],
+    howToSteps: [
+      "Open the page. The wheel loads with 8 default experiences: Adopt Me, Brookhaven, Tower of Hell, Murder Mystery 2, Blox Fruits, MeepCity, Piggy and Arsenal.",
+      "Press SPIN THE WHEEL. The experience under the pointer when it stops is this round's pick.",
+      "Open Roblox and search for that exact title to start playing.",
+      "Running a themed stream or party? Delete each title from the entries list under the wheel once it has been played, so later spins only draw from experiences not yet used.",
+      "Want to limit results to approved games or a favorites list instead? Replace the entries list with your own titles before spinning; the wheel rebuilds from whatever is there.",
+    ],
     faqs: [
       {
         question: "Does it launch Roblox automatically?",
@@ -2962,6 +3137,25 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Is login required?",
         answer:
           "The picker runs in your browser without Roblox credentials.",
+      },
+      {
+        question: "What are the odds of landing on a specific experience?",
+        answer:
+          "With the default 8 experiences, each has an equal 1 in 8 chance, 12.5%, since every slice is the same size. Deleting a title after it is played raises the odds on whichever titles remain.",
+      },
+    ],
+    supplementalSections: [
+      {
+        heading: "Defaults are a snapshot, not a live trending list",
+        body: "The 8 titles this wheel ships with were popular Roblox experiences at the time they were added, not a feed pulled from Roblox's own trending page. Roblox's catalog changes constantly with new releases and shifting popularity, so swap in whatever experiences your group is actually into rather than treating the defaults as current recommendations.",
+      },
+      {
+        heading: "How the pick is actually made",
+        body: "Whatever list is loaded, the 8 defaults or your own titles, each sits on an equal-sized slice, so the chance of any one is 1 divided by how many are on the wheel. The browser's cryptographic random number generator, crypto.getRandomValues, commits to a slice the moment spin is pressed, falling back to Math.random only on browsers without that API. The How Randomness Works page explains the full mechanism.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It has no connection to a Roblox account, no live player counts, and no age-rating lookup for the experiences it names; verifying a game suits your household's rules is on you before playing. Any custom list you paste in lasts only for the current visit; reload the page, and the original 8 default titles come back.",
       },
     ],
     relatedWheels: [
@@ -3086,6 +3280,13 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "Digital nomads spin among visa-friendly cities and compare coworking costs for the winner.",
       },
     ],
+    howToSteps: [
+      "Open the page. The wheel loads with 10 default cities: Paris, Tokyo, New York, Maldives, Rome, Dubai, Bali, Sydney, Cape Town and London.",
+      "Press SPIN THE WHEEL. The destination under the pointer when it stops is this round's result.",
+      "Start researching flights, visas, and season weather for that destination before treating it as a booked plan.",
+      "Running a shortlist over several rounds? Delete each city from the entries list under the wheel once you have ruled it out, so later spins only draw from cities still in the running.",
+      "Want US states, national parks, or your own bucket list instead? Replace the entries list with your own destinations before spinning; the wheel rebuilds from whatever is there.",
+    ],
     faqs: [
       {
         question: "Can I limit to US states?",
@@ -3112,11 +3313,24 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         answer:
           "Each person can bookmark a share link with their own city list pasted into the wheel.",
       },
+      {
+        question: "What are the odds of landing on a specific city?",
+        answer:
+          "With the default 10 cities, each has an equal 1 in 10 chance, 10%, since every slice is the same size. Duplicating a city on extra slices, or deleting cities you have ruled out, changes the odds for whatever remains.",
+      },
     ],
     supplementalSections: [
       {
         heading: "Planning after the spin",
         body: "Treat the wheel as a shortlist generator, not a booking engine. After Paris or Tokyo lands, compare flight costs, visa rules, and season weather before you commit. Duplicate dream cities on extra slices if you want higher odds without editing the whole list.",
+      },
+      {
+        heading: "How a destination is actually chosen",
+        body: "The 10 default cities sit on equal-sized slices unless you duplicate one, so the baseline odds are 1 in 10, 10%, per city. Nothing is decided while the wheel is still turning for effect: pressing spin hands the outcome to the browser's cryptographic random number generator, crypto.getRandomValues, which commits to a slice immediately, falling back to Math.random only on browsers without that API. The How Randomness Works page explains the mechanism in full.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It has no flight-price lookup, visa database, or weather forecast of its own; it only names a place, and every logistical check happens after the spin, on your own. Any custom list you paste in, US states, a bucket list, or a duplicated-slice weighting, lasts only for the current visit; reload the page, and the original 10 default cities come back.",
       },
     ],
     relatedWheels: [
