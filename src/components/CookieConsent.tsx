@@ -97,7 +97,7 @@ export const CookieConsent = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="pointer-events-auto max-w-4xl w-full bg-background/95 backdrop-blur-md border-primary/20 shadow-lg shadow-primary/5 p-4 md:p-6 flex flex-col md:flex-row items-center gap-4 md:gap-8 outline-none relative"
+            className="pointer-events-auto max-w-4xl w-full bg-background backdrop-blur-md border-primary/20 shadow-lg shadow-primary/5 p-4 md:p-6 flex flex-col md:flex-row items-center gap-4 md:gap-8 outline-none relative"
           >
             <div className="flex items-start gap-4 flex-1 w-full">
               <div className="bg-primary/10 p-2 rounded-full hidden sm:block shrink-0">
