@@ -125,6 +125,188 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
     ],
   },
 
+  "breakfast-picker-wheel": {
+    directAnswer:
+      "The Breakfast Picker Wheel holds ten everyday breakfasts, from a two minute bowl of yogurt to a cooked omelette, and lands on one so the first decision of the day is made for you. Delete whatever you have no ingredients for before spinning, or replace the list entirely with what is actually in your kitchen. Shift workers use it at odd hours, parents use it to stop the same cereal appearing every morning, and anyone cooking for one uses it to break a three meal rotation.",
+    title: "Breakfast Picker Wheel, What to Eat for Breakfast",
+    metaDescription:
+      "Spin the Breakfast Picker Wheel for a random breakfast idea. Ten real options from quick to cooked, or paste your own list. Free, no signup.",
+    useCases: [
+      {
+        heading: "Weekday mornings on a clock",
+        body: "Spin while the kettle boils and start on whatever lands, instead of spending five minutes deciding and then eating toast anyway.",
+      },
+      {
+        heading: "Breaking a cereal rut",
+        body: "Delete the option you have eaten three days running, then spin. The wheel can only offer what is left, so the rotation widens by itself.",
+      },
+      {
+        heading: "Cooking for children",
+        body: "Let a child spin and accept the result. The wheel, rather than a parent, becomes the one who chose, which removes the negotiation.",
+      },
+      {
+        heading: "Shift work and odd hours",
+        body: "Nothing here is tied to a clock, so a breakfast at 4pm after a night shift works exactly the same as one at 7am.",
+      },
+      {
+        heading: "Shopping from the result",
+        body: "Spin a few times the night before, note what comes up, and buy for those instead of browsing the aisles without a plan.",
+      },
+    ],
+    howToSteps: [
+      "Open the page. The wheel loads with 10 default breakfasts: Pancakes, Scrambled eggs on toast, Overnight oats, Yogurt and fruit, Breakfast burrito, Avocado toast, Porridge, Bagel with cream cheese, Omelette and Smoothie bowl.",
+      "Delete anything you do not have the ingredients for, so the wheel can only land on something you can actually make.",
+      "Press SPIN THE WHEEL. The breakfast under the pointer when it stops is the one to make.",
+      "Want the whole week decided at once? Spin, write the result down, delete that option, and spin again, so no breakfast repeats until you reset.",
+      "Cooking from your own shelves instead? Replace the entries list with your own breakfasts before spinning; the wheel rebuilds from whatever is there.",
+    ],
+    faqs: [
+      {
+        question: "What are the odds of landing on a specific breakfast?",
+        answer:
+          "With the default 10 breakfasts, each has an equal 1 in 10 chance, 10%, because every slice is the same size. Deleting options you cannot make raises the odds on everything still on the wheel, so a list trimmed to 4 gives each remaining breakfast a 25% chance.",
+      },
+      {
+        question: "Can I add my own breakfasts?",
+        answer:
+          "Yes. Edit any slice or paste a new list into the entries panel under the wheel, and the wheel rebuilds from your options rather than the defaults.",
+      },
+      {
+        question: "Are the defaults quick or do they need cooking?",
+        answer:
+          "Both, deliberately. Yogurt and fruit, overnight oats and a bagel need no cooking at all, while pancakes, an omelette and scrambled eggs do. Mixing them means the wheel sometimes asks for five minutes and sometimes fifteen, which is closer to how real mornings vary.",
+      },
+      {
+        question: "Does it account for allergies or diets?",
+        answer:
+          "It has no dietary filter and no ingredient data, so it cannot know what you avoid. The practical approach is to delete anything unsuitable once, before the first spin, and the wheel will never offer it for the rest of that visit.",
+      },
+      {
+        question: "Does it remember my edited list?",
+        answer:
+          "No. Edits last only for the current visit. Reload the page and the original 10 defaults come back, so a list you want to keep is worth writing down elsewhere.",
+      },
+      {
+        question: "Can it plan more than one morning?",
+        answer:
+          "Only by spinning more than once. It gives one breakfast per spin and has no weekly planner of its own, so building a week means spinning repeatedly and deleting each result as you record it.",
+      },
+    ],
+    supplementalSections: [
+      {
+        heading: "The ten defaults, and why they are mixed",
+        body: "All 10 breakfasts sit on equal slices, each a 1 in 10 chance. The list is split roughly between breakfasts that need no cooking (yogurt and fruit, overnight oats, a bagel, avocado toast, a smoothie bowl) and ones that do (pancakes, scrambled eggs, an omelette, a breakfast burrito, porridge). That balance is the point: a wheel of only quick options would never suggest cooking, and a wheel of only cooked ones would be useless on a weekday.",
+      },
+      {
+        heading: "How the breakfast is chosen",
+        body: "The outcome is settled the moment you press spin, not while the wheel is still turning. Your browser's cryptographic random number generator, crypto.getRandomValues, picks the slice immediately, and the animation afterwards only reveals what was already chosen; a browser without that API falls back to Math.random. Every breakfast carries identical weight, so a favourite is never quietly more likely, and yesterday's result has no bearing on today's. The How Randomness Works page sets out the mechanism in full.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It holds no recipes, no nutrition information, no calorie counts and no ingredient list, so it names a breakfast and leaves the cooking to you. It also cannot see what is in your kitchen, which is why deleting unavailable options before the first spin matters more here than on most wheels. Any list you paste in lasts for this visit only.",
+      },
+    ],
+    relatedWheels: [
+      { slug: "lunch-picker-wheel", anchor: "Lunch ideas wheel" },
+      { slug: "dinner-picker-wheel", anchor: "Dinner picker wheel" },
+      { slug: "self-care-wheel", anchor: "Morning self-care picker" },
+      { slug: "exercise-picker-wheel", anchor: "Morning workout picker" },
+      { slug: "random-hobby-generator-wheel", anchor: "Weekend hobby wheel" },
+      { slug: "yes-or-no-wheel", anchor: "Quick yes or no call" },
+    ],
+  },
+
+  "lunch-picker-wheel": {
+    directAnswer:
+      "The Lunch Picker Wheel carries ten realistic lunches that span what you packed, what is left over and what you would buy out, then picks one so a short break is not spent deciding. Trim the list to what is genuinely available today and spin. Office workers use it to stop defaulting to the same meal deal, people working from home use it to find the leftovers they forgot, and anyone with a half hour break uses it to get the decision out of the way early.",
+    title: "Lunch Picker Wheel, What Should I Eat for Lunch",
+    metaDescription:
+      "Spin the Lunch Picker Wheel for a random lunch idea. Ten real options covering packed, leftovers and bought lunches, or paste your own. Free.",
+    useCases: [
+      {
+        heading: "Short breaks",
+        body: "Spin at the start of the break rather than the middle of it, so the time goes on eating instead of scrolling a delivery app.",
+      },
+      {
+        heading: "Using up leftovers",
+        body: "Last night leftovers sits on the wheel as a real option, which is usually the thing people forget they have until it has gone off.",
+      },
+      {
+        heading: "Office groups who cannot agree",
+        body: "Spin once on a shared screen and take the result as settled, which is faster than a group thread where nobody wants to choose first.",
+      },
+      {
+        heading: "Cutting back on bought lunches",
+        body: "Delete the meal deal and the bought options entirely, and the wheel can only land on something already in the house.",
+      },
+      {
+        heading: "Packing the night before",
+        body: "Spin in the evening and pack whatever comes up, so the morning involves no decision at all.",
+      },
+    ],
+    howToSteps: [
+      "Open the page. The wheel loads with 10 default lunches: Sandwich and crisps, Chicken salad, Last night leftovers, Soup and a roll, Rice bowl, Wrap, Pasta salad, Instant ramen, Jacket potato and Supermarket meal deal.",
+      "Delete anything that is not genuinely available today, for example the leftovers slice if there are none.",
+      "Press SPIN THE WHEEL. The lunch under the pointer when it stops is the one to go with.",
+      "Trying to spend less? Remove every bought option first, so the wheel can only choose from food you already have.",
+      "Prefer your own list? Replace the entries under the wheel with your usual lunches before spinning; the wheel rebuilds from whatever is there.",
+    ],
+    faqs: [
+      {
+        question: "What are the odds of landing on a specific lunch?",
+        answer:
+          "With the default 10 lunches, each has an equal 1 in 10 chance, 10%, since every slice is the same size. Removing options changes that immediately: cut the list to 5 and each remaining lunch carries a 20% chance.",
+      },
+      {
+        question: "Why are bought lunches mixed in with packed ones?",
+        answer:
+          "Because a real lunch decision usually spans all three categories at once. The defaults deliberately mix packed food, leftovers and things you would buy, so the wheel reflects the actual choice rather than an idealised one. Delete a whole category if you only want one of them.",
+      },
+      {
+        question: "Can I use it for a group lunch?",
+        answer:
+          "Yes, though it picks a dish rather than a venue. Replace the slices with the places your group is willing to go, then spin once and treat it as decided.",
+      },
+      {
+        question: "Does it know what is in my fridge?",
+        answer:
+          "No. It has no ingredient data and cannot check what you have, which is why the second step is deleting anything unavailable. Once removed, an option cannot come up for the rest of the visit.",
+      },
+      {
+        question: "Does it save my list between days?",
+        answer:
+          "No. Any edit lasts only for the current visit, and reloading restores the original 10 defaults. A list you want every day is worth keeping in a note and pasting back in.",
+      },
+      {
+        question: "Can it pick lunches for the whole week?",
+        answer:
+          "Only one per spin. For five different lunches, spin and delete each result as it comes up, which forces five distinct answers rather than the same one twice.",
+      },
+    ],
+    supplementalSections: [
+      {
+        heading: "Three kinds of lunch on one wheel",
+        body: "The 10 defaults are equal slices at 1 in 10 each, and they split across three situations on purpose: food you packed (sandwich, pasta salad, wrap, chicken salad), food already cooked (last night leftovers, soup, jacket potato, rice bowl), and food you would buy or make instantly (instant ramen, supermarket meal deal). Most lunch wheels pick one of those worlds and ignore the other two, which makes them useless on the days you are in a different one.",
+      },
+      {
+        heading: "How the pick is settled",
+        body: "Pressing spin hands the decision straight to crypto.getRandomValues, the browser's cryptographic random number generator, which commits to a slice before the wheel has finished moving; Math.random stands in only where that API is unavailable. Each lunch holds the same share of the wheel, so nothing is weighted toward the cheap options or the quick ones unless you change the list yourself. The full explanation lives on the How Randomness Works page.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It does not order food, check prices, read a menu or know what is near you, and it has no nutrition data of any kind. It names one lunch from the list in front of it. Edits and pasted lists hold for the current visit only, so the defaults return on reload.",
+      },
+    ],
+    relatedWheels: [
+      { slug: "breakfast-picker-wheel", anchor: "Breakfast ideas wheel" },
+      { slug: "dinner-picker-wheel", anchor: "Dinner picker wheel" },
+      { slug: "self-care-wheel", anchor: "Break time self-care" },
+      { slug: "exercise-picker-wheel", anchor: "Lunch break workout" },
+      { slug: "coin-flip-wheel", anchor: "Two way coin flip" },
+      { slug: "yes-or-no-wheel", anchor: "Quick yes or no call" },
+    ],
+  },
+
   "dinner-picker-wheel": {
     directAnswer:
       "The Dinner Picker Wheel ends the nightly what-should-we-eat spiral by randomly selecting cuisines and dishes you actually enjoy. Load pizza, tacos, stir-fry, or delivery favorites, spin once, and let the highlighted slice dictate dinner. Families skip veto rounds, roommates rotate cooking duty, and solo diners escape the same three takeout apps.",
@@ -211,11 +393,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
     ],
     relatedWheels: [
-      { slug: "raffle-wheel", anchor: "Raffle after dinner events" },
+      { slug: "breakfast-picker-wheel", anchor: "Breakfast ideas wheel" },
       { slug: "date-night-wheel", anchor: "Date night activity picker" },
       { slug: "yes-or-no-wheel", anchor: "Quick yes-or-no decisions" },
       { slug: "self-care-wheel", anchor: "Self-care activity wheel" },
-      { slug: "random-color-wheel", anchor: "Plate color challenge wheel" },
+      { slug: "lunch-picker-wheel", anchor: "Lunch ideas wheel" },
       { slug: "movie-picker-wheel", anchor: "Post-dinner movie picker" },
     ],
   },

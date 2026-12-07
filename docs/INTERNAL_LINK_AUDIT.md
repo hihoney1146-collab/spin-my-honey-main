@@ -1,6 +1,6 @@
 # Internal link mesh (D.3)
 
-Indexable routes: 58
+Indexable routes: 60
 Orphans (<3 inlinks): 0
 Leaks to noindex/redirect (hub extras allowed): 0
 

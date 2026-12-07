@@ -50,7 +50,7 @@ export function isHubListedWheelSlug(slug: string | undefined): boolean {
 export function isWheelIndexableSlug(slug: string | undefined): boolean {
   return Boolean(slug && !isNoindexWheelSlug(slug) && !isMergedWheelSlug(slug));
 }
-export const INDEXED_WHEEL_COUNT_PHASE_C = 27;
+export const INDEXED_WHEEL_COUNT_PHASE_C = 29;
 
 /** Target after all enrichments (same as post-hat merge). */
-export const INDEXED_WHEEL_COUNT_TARGET = 27;
+export const INDEXED_WHEEL_COUNT_TARGET = 29;

@@ -17,7 +17,7 @@ Last updated: 2026-12-07
 - Small independent team dedicated solely to Online Spin Wheel
 
 ## What this site is
-Interactive WebApplication tools using cryptographic randomness (crypto.getRandomValues). No login required for core spinning. The indexed set is 27 specialty wheels with real controls plus the homepage spinner; other tool URLs stay available but are kept out of search.
+Interactive WebApplication tools using cryptographic randomness (crypto.getRandomValues). No login required for core spinning. The indexed set is 29 specialty wheels with real controls plus the homepage spinner; other tool URLs stay available but are kept out of search.
 
 ## Primary entry points
 - [Homepage](https://onlinespinwheel.fun/)
@@ -66,6 +66,10 @@ Directory hub: [All Spin Wheels](https://onlinespinwheel.fun/all-spin-wheels)
 ## Events & Parties (2)
 - [Raffle Wheel](https://onlinespinwheel.fun/raffle-wheel): Run a free online raffle draw: auto-generate ticket numbers, paste entrant names, or spin labeled prizes. Multi-winner draws with a shareable proof link.
 - [Secret Santa Wheel Generator](https://onlinespinwheel.fun/secret-santa-wheel-generator): Draw Secret Santa or Kris Kringle names with no signup and no email addresses. Set exclusions for couples, then copy every reveal link or download a CSV.
+
+## Food (2)
+- [Breakfast Picker Wheel](https://onlinespinwheel.fun/breakfast-picker-wheel): Spin the Breakfast Picker Wheel for a random breakfast idea. Ten real options from quick to cooked, or paste your own list. Free, no signup.
+- [Lunch Picker Wheel](https://onlinespinwheel.fun/lunch-picker-wheel): Spin the Lunch Picker Wheel for a random lunch idea. Ten real options covering packed, leftovers and bought lunches, or paste your own. Free.
 
 ## Food & Lifestyle (1)
 - [Self Care Wheel](https://onlinespinwheel.fun/self-care-wheel): Spin the six areas of self-care, physical, psychological, emotional, spiritual, personal and professional, then an idea for that area, or a quick break.

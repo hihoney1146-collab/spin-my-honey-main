@@ -1,12 +1,12 @@
 {
   "routes": {
     "/": {
-      "hash": "77f122f93e25204b",
-      "lastmod": "2026-12-04"
+      "hash": "1004f0fee419f16a",
+      "lastmod": "2026-12-07"
     },
     "/all-spin-wheels": {
-      "hash": "8140d5cdda2037bb",
-      "lastmod": "2026-12-01"
+      "hash": "eee1da97cac0930a",
+      "lastmod": "2026-12-07"
     },
     "/blog": {
       "hash": "dc86fea7cf46e90b",
@@ -73,8 +73,8 @@
       "lastmod": "2026-10-09"
     },
     "/wheel-of-names-alternative": {
-      "hash": "db4c26f2164d3112",
-      "lastmod": "2026-12-01"
+      "hash": "e4b61954f9b1daa3",
+      "lastmod": "2026-12-07"
     },
     "/spin-wheel-fairness-study": {
       "hash": "3132dc1d421dc35a",
@@ -129,8 +129,8 @@
       "lastmod": "2026-10-11"
     },
     "/dinner-picker-wheel": {
-      "hash": "e9c790f3eaf9aa78",
-      "lastmod": "2026-12-01"
+      "hash": "9ebde3f3dc112cd7",
+      "lastmod": "2026-12-07"
     },
     "/movie-picker-wheel": {
       "hash": "1580e45717e05f73",
@@ -295,6 +295,14 @@
     "/classroom-spinner": {
       "hash": "ff86443eb96dac5a",
       "lastmod": "2026-10-10"
+    },
+    "/breakfast-picker-wheel": {
+      "hash": "02269eb593af9dee",
+      "lastmod": "2026-12-07"
+    },
+    "/lunch-picker-wheel": {
+      "hash": "333405894d10dadf",
+      "lastmod": "2026-12-07"
     }
   }
 }

@@ -209,7 +209,7 @@ export const fixedRouteMeta = [
     path: "/all-spin-wheels",
     title: "All 27 Free Specialty Spin Wheels | Online Spin Wheel",
     description:
-      "Browse 27 free specialty spin wheels: raffles, classrooms, weighted yes/no, dinner and movie filters, and more. Extra bookmark-only tools sit in a separate list.",
+      "Browse 29 free specialty spin wheels: raffles, classrooms, weighted yes/no, dinner and movie filters, and more. Extra bookmark-only tools sit in a separate list.",
   },
   {
     path: "/blog",
@@ -331,7 +331,7 @@ export const fixedRouteMeta = [
     path: "/wheel-of-names-alternative",
     title: "Wheel of Names Alternative, Free | Online Spin Wheel",
     description:
-      "A free Wheel of Names alternative: no account needed, entries stay in your browser, 27 specialty wheels, and multi-winner proof links.",
+      "A free Wheel of Names alternative: no account needed, entries stay in your browser, 29 specialty wheels, and multi-winner proof links.",
     jsonLd: [
       articleNode({
         title: "Wheel of Names Alternative, Free | Online Spin Wheel",
@@ -365,7 +365,7 @@ export const fixedRouteMeta = [
             acceptedAnswer: {
               "@type": "Answer",
               "@id": `${SITE}/wheel-of-names-alternative#faq-q2-answer`,
-              text: "Besides a free name picker, we publish 27 indexed specialty tools with real controls: raffles with prize-draw and ticket modes, classroom hubs, weighted yes/no, dinner and movie filters, plus multi-winner proof links.",
+              text: "Besides a free name picker, we publish 29 indexed specialty tools with real controls: raffles with prize-draw and ticket modes, classroom hubs, weighted yes/no, dinner and movie filters, plus multi-winner proof links.",
             },
           },
           {

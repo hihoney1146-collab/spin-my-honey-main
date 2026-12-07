@@ -2,16 +2,16 @@
 
 Generated 2026-12-07 from built `dist/` HTML, the exact bytes served to a no-JS crawler (equivalent to `curl` against production).
 
-- Routes audited: **58**
+- Routes audited: **60**
 - Threshold: **400** crawler-visible words
 - Below threshold: **0**, Missing HTML: **0**
 
 | route | ssr_words | status |
 | --- | ---: | --- |
-| `/` | 1910 | PASS |
+| `/` | 1917 | PASS |
 | `/abcd-spin-wheel` | 1602 | PASS |
 | `/about-us` | 817 | PASS |
-| `/all-spin-wheels` | 775 | PASS |
+| `/all-spin-wheels` | 795 | PASS |
 | `/alphabet-spinner-wheel` | 1675 | PASS |
 | `/author/armghana-zeeshan` | 436 | PASS |
 | `/author/faisal-zahir` | 523 | PASS |
@@ -25,6 +25,7 @@ Generated 2026-12-07 from built `dist/` HTML, the exact bytes served to a no-JS 
 | `/blog/fair-raffle-without-paper-tickets` | 1700 | PASS |
 | `/blog/kris-kringle-vs-secret-santa-guide` | 1615 | PASS |
 | `/blog/spin-wheel-team-building-activities` | 1281 | PASS |
+| `/breakfast-picker-wheel` | 1332 | PASS |
 | `/case-study-community-event-using-spin-wheels` | 627 | PASS |
 | `/case-study-school-using-spin-wheels` | 633 | PASS |
 | `/chinese-zodiac-wheel` | 1314 | PASS |
@@ -36,10 +37,11 @@ Generated 2026-12-07 from built `dist/` HTML, the exact bytes served to a no-JS 
 | `/cookie-policy` | 915 | PASS |
 | `/date-night-wheel` | 1411 | PASS |
 | `/dice-roller` | 811 | PASS |
-| `/dinner-picker-wheel` | 1518 | PASS |
+| `/dinner-picker-wheel` | 1516 | PASS |
 | `/disclaimer` | 762 | PASS |
 | `/exercise-picker-wheel` | 1077 | PASS |
 | `/how-randomness-works` | 597 | PASS |
+| `/lunch-picker-wheel` | 1296 | PASS |
 | `/movie-picker-wheel` | 1475 | PASS |
 | `/outfit-picker-wheel` | 1418 | PASS |
 | `/pokemon-randomizer-wheel` | 1493 | PASS |

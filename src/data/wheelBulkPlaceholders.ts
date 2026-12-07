@@ -82,6 +82,14 @@ export const WHEEL_BULK_PLACEHOLDERS: Record<string, WheelBulkPlaceholder> = {
     sample: "Tacos\nStir-fry\nPasta night\nSalmon bowl\nLeftover pizza",
     hint: "Paste meals or cuisines for tonight, one per line.",
   },
+  "breakfast-picker-wheel": {
+    sample: "Porridge\nEggs on toast\nFruit and yogurt\nPancakes\nSmoothie",
+    hint: "Paste the breakfasts you can actually make, one per line.",
+  },
+  "lunch-picker-wheel": {
+    sample: "Leftovers\nTuna sandwich\nSoup\nRice bowl\nMeal deal",
+    hint: "Paste today's realistic lunch options, one per line.",
+  },
   "movie-picker-wheel": {
     sample: "Coco\nKnives Out\nPaddington 2\nSpirited Away\nPrincess Bride",
     hint: "Paste titles from your watchlist, one per line.",

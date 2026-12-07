@@ -36,7 +36,7 @@ export function isWheelIndexableSlug(slug) {
   return true;
 }
 
-export const INDEXED_WHEEL_COUNT = 27;
+export const INDEXED_WHEEL_COUNT = 29;
 
 export function wheelRobotsDirective(slug) {
   if (NOINDEX_WHEEL_SET.has(slug)) return "noindex, follow";
