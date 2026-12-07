@@ -35,6 +35,16 @@ export const REDIRECT_PATHS = new Set([
   "/team/co-founder",
   "/team/content",
   "/team/social",
+  "/how-to-use-spin-wheels-in-classrooms",
+  "/how-to-create-fair-giveaways-with-spin-wheels",
+  "/how-to-use-spin-wheels-for-team-building",
+  "/how-to-organize-events-with-random-selection",
+  "/how-to-make-decisions-faster-with-spin-wheels",
+  "/tutorial-creating-your-first-spin-wheel",
+  "/tutorial-customizing-spin-wheel-colors",
+  "/tutorial-managing-spin-wheel-entries",
+  "/tutorial-advanced-spin-wheel-features",
+  "/case-study-corporate-event-using-spin-wheels",
   ...Object.keys(WHEEL_MERGE_REDIRECTS).map((s) => `/${s}`),
 ]);
 

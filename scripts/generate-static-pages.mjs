@@ -588,29 +588,6 @@ function loadWheelRouteMeta() {
     }));
 }
 
-const LEGACY_NOINDEX_PAGE_PATHS = [
-  "/how-to-use-spin-wheels-in-classrooms",
-  "/how-to-create-fair-giveaways-with-spin-wheels",
-  "/how-to-use-spin-wheels-for-team-building",
-  "/how-to-organize-events-with-random-selection",
-  "/how-to-make-decisions-faster-with-spin-wheels",
-  "/tutorial-creating-your-first-spin-wheel",
-  "/tutorial-customizing-spin-wheel-colors",
-  "/tutorial-managing-spin-wheel-entries",
-  "/tutorial-advanced-spin-wheel-features",
-  "/case-study-corporate-event-using-spin-wheels",
-];
-
-function loadLegacyNoindexRouteMeta() {
-  return LEGACY_NOINDEX_PAGE_PATHS.map((p) => ({
-    path: p,
-    title: "Online Spin Wheel",
-    description:
-      "This leftover guide URL stays available for old bookmarks and is not in search.",
-    robots: "noindex, follow",
-  }));
-}
-
 const distPath = path.join(root, "dist");
 const indexPath = path.join(distPath, "index.html");
 
@@ -632,10 +609,7 @@ if (!ssgDisabled && fs.existsSync(ssrEntryPath)) {
 if (ssrRender) console.log("SSG: rendering pages from the React app (dist-server/entry-server.js)");
 else console.warn("WARN: SSG disabled or dist-server missing; falling back to the legacy static shell.");
 /** Routes that stay client-redirect stubs or dynamic shells: keep the legacy HTML. */
-const SSG_SKIP = new Set([
-  ...LEGACY_NOINDEX_PAGE_PATHS,
-  "/result",
-]);
+const SSG_SKIP = new Set(["/result"]);
 function injectApp(html, appHtml) {
   return html.replace(/<div id="root"><\/div>/i, () => `<div id="root" data-ssr="true">${appHtml}</div>`);
 }
@@ -654,7 +628,6 @@ const routes = [
   ...fixedRouteMeta,
   ...blogRoutes,
   ...loadWheelRouteMeta(),
-  ...loadLegacyNoindexRouteMeta(),
 ].map((route) => enrichRoute(route, wheels, blogRoutes, blogPosts));
 
 console.log("🚀 Generating static HTML pages with route-specific metadata...\n");

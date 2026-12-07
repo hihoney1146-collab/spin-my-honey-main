@@ -47,7 +47,18 @@
 
     { "source": "/sitemap", "destination": "/sitemap.xml", "permanent": true },
     { "source": "/sitemap.txt", "destination": "/sitemap.xml", "permanent": true },
-    { "source": "/sitemap-index.xml", "destination": "/sitemap.xml", "permanent": true }
+    { "source": "/sitemap-index.xml", "destination": "/sitemap.xml", "permanent": true },
+
+    { "source": "/how-to-use-spin-wheels-in-classrooms", "destination": "/blog", "permanent": true },
+    { "source": "/how-to-create-fair-giveaways-with-spin-wheels", "destination": "/blog", "permanent": true },
+    { "source": "/how-to-use-spin-wheels-for-team-building", "destination": "/blog", "permanent": true },
+    { "source": "/how-to-organize-events-with-random-selection", "destination": "/blog", "permanent": true },
+    { "source": "/how-to-make-decisions-faster-with-spin-wheels", "destination": "/blog", "permanent": true },
+    { "source": "/tutorial-creating-your-first-spin-wheel", "destination": "/tutorial-adding-images-to-spin-wheels", "permanent": true },
+    { "source": "/tutorial-customizing-spin-wheel-colors", "destination": "/tutorial-adding-images-to-spin-wheels", "permanent": true },
+    { "source": "/tutorial-managing-spin-wheel-entries", "destination": "/tutorial-adding-images-to-spin-wheels", "permanent": true },
+    { "source": "/tutorial-advanced-spin-wheel-features", "destination": "/tutorial-adding-images-to-spin-wheels", "permanent": true },
+    { "source": "/case-study-corporate-event-using-spin-wheels", "destination": "/blog", "permanent": true }
   ],
   "rewrites": [
     { "source": "/embed/:slug*", "destination": "/spa.html" },
@@ -255,15 +266,6 @@
     },
     {
       "source": "/(nfl-team-picker-wheel|random-word-generator-wheel|random-animal-picker-wheel|random-day-picker-wheel|what-to-draw-wheel|family-game-night-picker-wheel|bedtime-story-picker-wheel|fortnite-drop-location-wheel|roblox-game-picker-wheel|random-travel-destination-wheel)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
-        }
-      ]
-    },
-    {
-      "source": "/(how-to-use-spin-wheels-in-classrooms|how-to-create-fair-giveaways-with-spin-wheels|how-to-use-spin-wheels-for-team-building|how-to-organize-events-with-random-selection|how-to-make-decisions-faster-with-spin-wheels|tutorial-creating-your-first-spin-wheel|tutorial-customizing-spin-wheel-colors|tutorial-managing-spin-wheel-entries|tutorial-advanced-spin-wheel-features|case-study-corporate-event-using-spin-wheels)",
       "headers": [
         {
           "key": "X-Robots-Tag",

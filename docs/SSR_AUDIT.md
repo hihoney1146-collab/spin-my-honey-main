@@ -1,6 +1,6 @@
 # SSR Content Audit
 
-Generated 2026-12-06 from built `dist/` HTML, the exact bytes served to a no-JS crawler (equivalent to `curl` against production).
+Generated 2026-12-07 from built `dist/` HTML, the exact bytes served to a no-JS crawler (equivalent to `curl` against production).
 
 - Routes audited: **57**
 - Threshold: **400** crawler-visible words

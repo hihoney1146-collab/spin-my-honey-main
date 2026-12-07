@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * D.3: from dist HTML, count inlinks among indexable routes and flag
- * indexable pages that href noindex wheels, merge sources, or leftover guides.
+ * indexable pages that href noindex wheels, merge sources, or redirect paths.
  * /all-spin-wheels may link noindex wheels (labeled extras).
  */
 import fs from "fs";
@@ -16,23 +16,7 @@ import {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 
-const LEGACY_NOINDEX = new Set([
-  "/how-to-use-spin-wheels-in-classrooms",
-  "/how-to-create-fair-giveaways-with-spin-wheels",
-  "/how-to-use-spin-wheels-for-team-building",
-  "/how-to-organize-events-with-random-selection",
-  "/how-to-make-decisions-faster-with-spin-wheels",
-  "/tutorial-creating-your-first-spin-wheel",
-  "/tutorial-customizing-spin-wheel-colors",
-  "/tutorial-managing-spin-wheel-entries",
-  "/tutorial-advanced-spin-wheel-features",
-  "/case-study-corporate-event-using-spin-wheels",
-]);
-
-const NOINDEX_PATHS = new Set([
-  ...NOINDEX_WHEEL_SLUGS.map((s) => `/${s}`),
-  ...LEGACY_NOINDEX,
-]);
+const NOINDEX_PATHS = new Set(NOINDEX_WHEEL_SLUGS.map((s) => `/${s}`));
 const MERGE_PATHS = new Set(
   Object.keys(WHEEL_MERGE_REDIRECTS).map((s) => `/${s}`),
 );

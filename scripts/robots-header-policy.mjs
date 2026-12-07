@@ -20,20 +20,6 @@ export const ROOT_CRAWLER_PATHS = [
   "/images-sitemap.xml",
 ];
 
-/** Leftover guide URLs — noindex via meta + optional header. */
-export const LEGACY_NOINDEX_PATHS = [
-  "/how-to-use-spin-wheels-in-classrooms",
-  "/how-to-create-fair-giveaways-with-spin-wheels",
-  "/how-to-use-spin-wheels-for-team-building",
-  "/how-to-organize-events-with-random-selection",
-  "/how-to-make-decisions-faster-with-spin-wheels",
-  "/tutorial-creating-your-first-spin-wheel",
-  "/tutorial-customizing-spin-wheel-colors",
-  "/tutorial-managing-spin-wheel-entries",
-  "/tutorial-advanced-spin-wheel-features",
-  "/case-study-corporate-event-using-spin-wheels",
-];
-
 /** Shell blog posts — noindex until expanded. */
 export const NOINDEX_BLOG_SLUGS = [
   "random-name-picker-fair-fun-easy",
@@ -45,7 +31,6 @@ export const NOINDEX_BLOG_SLUGS = [
 export function collectNoindexPaths() {
   return [
     ...NOINDEX_WHEEL_SLUGS.map((s) => `/${s}`),
-    ...LEGACY_NOINDEX_PATHS,
     ...NOINDEX_BLOG_SLUGS.map((s) => `/blog/${s}`),
     "/result/test",
     "/embed/random-name-picker-wheel",

@@ -10,7 +10,6 @@ import { collectIndexableRoutes } from "./route-registry.mjs";
 import {
   ROOT_CRAWLER_PATHS,
   NOINDEX_WHEEL_SLUGS,
-  LEGACY_NOINDEX_PATHS,
   NOINDEX_BLOG_SLUGS,
   auditSamplePaths,
 } from "./robots-header-policy.mjs";
@@ -34,7 +33,6 @@ const MUST_NOT_NOINDEX = new Set([
 
 const MUST_NOINDEX = new Set([
   ...NOINDEX_WHEEL_SLUGS.map((s) => `/${s}`),
-  ...LEGACY_NOINDEX_PATHS,
   ...NOINDEX_BLOG_SLUGS.map((s) => `/blog/${s}`),
 ]);
 

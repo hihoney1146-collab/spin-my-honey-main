@@ -77,4 +77,13 @@
       <image:caption>Featured image for blog article kris kringle vs secret santa guide</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://onlinespinwheel.fun/blog/christmas-activity-ideas</loc>
+    <lastmod>2026-12-06</lastmod>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/blog-featured/christmas-activity-ideas.jpg</image:loc>
+      <image:title>Blog: christmas activity ideas</image:title>
+      <image:caption>Featured image for blog article christmas activity ideas</image:caption>
+    </image:image>
+  </url>
 </urlset>
