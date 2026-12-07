@@ -944,6 +944,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
           "All twelve Western signs: Aries, Taurus, Gemini, Cancer, Leo, Virgo, Libra, Scorpio, Sagittarius, Capricorn, Aquarius, and Pisces. That list is on the wheel as soon as the page loads.",
       },
       {
+        question: "Is a star sign the same as a zodiac sign?",
+        answer:
+          "Yes, they are two names for the same twelve signs. Star sign is the everyday term in the UK, Ireland and Australia, while zodiac sign is more usual in the US, and both mean Aries through Pisces exactly as listed here. So asking for a random star sign and asking for a random zodiac sign are the same request, and this wheel answers either one. Sun sign is a third name for it, used when someone needs to separate it from the moon and rising signs that a full birth chart adds.",
+      },
+      {
         question: "Does the wheel know my birth date?",
         answer:
           "Only if you type it in. Enter month and day, then Show sign, and the matching tropical sign is named on the page and pinned first on the wheel. This is not a natal chart and nothing you type is saved or sent anywhere.",

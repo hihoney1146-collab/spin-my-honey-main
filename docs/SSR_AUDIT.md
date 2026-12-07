@@ -67,4 +67,4 @@ Generated 2026-12-07 from built `dist/` HTML, the exact bytes served to a no-JS 
 | `/wheel-of-names-alternative` | 681 | PASS |
 | `/winner-picker-wheel` | 1668 | PASS |
 | `/yes-or-no-wheel` | 1722 | PASS |
-| `/zodiac-sign-wheel` | 2081 | PASS |
+| `/zodiac-sign-wheel` | 2183 | PASS |
