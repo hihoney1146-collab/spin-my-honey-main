@@ -24,6 +24,7 @@ export const SpinWheelWidget = lazyWithPreload(() => import("./pages/SpinWheelWi
 export const ChristmasActivityGenerator = lazyWithPreload(
   () => import("./pages/ChristmasActivityGenerator"),
 );
+export const DiceRoller = lazyWithPreload(() => import("./pages/DiceRoller"));
 export const HowRandomnessWorks = lazyWithPreload(() => import("./pages/HowRandomnessWorks"));
 export const Terms = lazyWithPreload(() => import("./pages/Terms"));
 export const Disclaimer = lazyWithPreload(() => import("./pages/Disclaimer"));
@@ -48,6 +49,7 @@ const LAZY_PAGE_BY_PATH: Record<string, PreloadableComponent> = {
   "/press-kit": PressKit,
   "/spin-wheel-widget": SpinWheelWidget,
   "/christmas-activity-generator": ChristmasActivityGenerator,
+  "/dice-roller": DiceRoller,
   "/how-randomness-works": HowRandomnessWorks,
   "/terms-and-conditions": Terms,
   "/disclaimer": Disclaimer,

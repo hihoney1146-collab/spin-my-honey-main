@@ -50,6 +50,10 @@ export const originalContentLinks: SiteLinkItem[] = [
     to: "/christmas-activity-generator",
     label: "Christmas activity generator",
   },
+  {
+    to: "/dice-roller",
+    label: "Dice roller",
+  },
 ];
 
 export const teamAuthorFooterLinks: SiteLinkItem[] = [

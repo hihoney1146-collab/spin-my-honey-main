@@ -518,6 +518,100 @@ export const fixedRouteMeta = [
     ],
   },
   {
+    path: "/dice-roller",
+    title: "Dice Roller, Roll d4 to d100 Online Free",
+    h1: "Dice Roller: roll d4 to d100 with one tap",
+    description:
+      "Free online dice roller for d4, d6, d8, d10, d12, d20 and d100. Roll up to 10 dice with a modifier, see every face and the total. No signup.",
+    ogType: "website",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        name: "Dice Roller",
+        description:
+          "Rolls 1 to 10 dice from d4 to d100 with an optional modifier, showing each face and the total, using the browser's cryptographic random number generator.",
+        url: `${SITE}/dice-roller`,
+        applicationCategory: "UtilityApplication",
+        operatingSystem: "Web Browser",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        publisher: { "@id": ORG_ID },
+        provider: { "@id": ORG_ID },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${SITE}/dice-roller#faq`,
+        url: `${SITE}/dice-roller`,
+        inLanguage: "en",
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: [
+          {
+            "@type": "Question",
+            "@id": `${SITE}/dice-roller#faq-q1`,
+            name: "Is this dice roller actually random?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/dice-roller#faq-q1-answer`,
+              text: "Each roll calls your browser's cryptographic random number generator, crypto.getRandomValues, through the same unbiased helper every wheel on this site uses. It applies rejection sampling, so all faces are exactly equally likely. A simpler approach that divides a random number by the die size is very slightly uneven on most die sizes; this avoids that. Browsers without that API fall back to Math.random, and the sampling stays unbiased either way.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/dice-roller#faq-q2`,
+            name: "Which dice can I roll?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/dice-roller#faq-q2-answer`,
+              text: "d4, d6, d8, d10, d12, d20 and d100, which covers standard board games and a full tabletop RPG set. You can roll 1 to 10 dice of the same size at once and add a modifier from -99 to +99.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/dice-roller#faq-q3`,
+            name: "What does notation like 2d6+3 mean?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/dice-roller#faq-q3-answer`,
+              text: "The first number is how many dice you roll, the number after the d is how many faces each die has, and the last number is added to the total. So 2d6+3 means roll two six-sided dice, add them together, then add 3. The tool shows this notation above your result so you can read it back at a glance.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/dice-roller#faq-q4`,
+            name: "Can the total be lower than the number of dice?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/dice-roller#faq-q4-answer`,
+              text: "Only with a negative modifier. Each die lands on at least 1, so the lowest natural total equals the number of dice you rolled. Subtracting a modifier can push the final number below that, and the tool shows the real figure rather than clamping it to 1.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/dice-roller#faq-q5`,
+            name: "Does it keep my roll history?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/dice-roller#faq-q5-answer`,
+              text: "The last 10 rolls stay on screen for the current visit so you can check a previous result during a game. Nothing is saved between visits, nothing is sent anywhere, and reloading the page clears the list.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/dice-roller#faq-q6`,
+            name: "Can I roll different sized dice together?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/dice-roller#faq-q6-answer`,
+              text: "Not in one roll. Each roll uses one die size, so a mixed set like 1d8 and 2d6 means rolling twice and adding the totals yourself. Keeping one size per roll is what lets the tool show an accurate range for what you rolled.",
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
     path: "/christmas-activity-generator",
     title: "Christmas Activity Generator | Online Spin Wheel",
     h1: "Generate a whole month of Christmas activities in one click",

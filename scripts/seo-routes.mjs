@@ -140,6 +140,7 @@ export const PAGES_SITEMAP_ROUTES = [
   "/press-kit",
   "/spin-wheel-widget",
   "/christmas-activity-generator",
+  "/dice-roller",
   "/privacy-policy",
   "/terms-and-conditions",
   "/cookie-policy",
