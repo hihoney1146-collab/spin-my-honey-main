@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import faisalZahir from "@/assets/faisal-zahir.jpg";
 import {
   FAISAL_AUTHOR,
   ARMGHANA_AUTHOR,
@@ -19,7 +20,10 @@ const AuthorFaisalZahir = () => (
     name={FAISAL_AUTHOR.name}
     jobTitle={FAISAL_AUTHOR.jobTitle}
     personId={FAISAL_PERSON_ID}
-    initials="FZ"
+    image={{
+      src: faisalZahir,
+      alt: "Faisal Zahir, Digital Marketing at Online Spin Wheel",
+    }}
     ogImage={FAISAL_AUTHOR.image}
     linkedIn={TEAM_LINKEDIN.faisalZahir}
     showBrandSocial

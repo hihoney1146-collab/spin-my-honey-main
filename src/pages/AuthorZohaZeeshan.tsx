@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import zohaZeeshan from "@/assets/zoha-zeeshan.jpg";
 import { ZOHA_AUTHOR, ARMGHANA_AUTHOR, RAJA_AUTHOR, ZOHA_PERSON_ID } from "@/lib/teamAuthors";
 import { TEAM_LINKEDIN } from "@/lib/teamLinks";
 import { ORG_NAME, CONTACT_EMAIL } from "@/lib/schema";
@@ -13,7 +14,10 @@ const AuthorZohaZeeshan = () => (
     name={ZOHA_AUTHOR.name}
     jobTitle={ZOHA_AUTHOR.jobTitle}
     personId={ZOHA_PERSON_ID}
-    initials="ZZ"
+    image={{
+      src: zohaZeeshan,
+      alt: "Zoha Zeeshan, Co-Founder of Online Spin Wheel",
+    }}
     ogImage={ZOHA_AUTHOR.image}
     linkedIn={TEAM_LINKEDIN.zohaZeeshan}
     extraSections={

@@ -4,6 +4,14 @@ import { Mail, ArrowRight, Shield, Zap, FlaskConical, Bug, Database, Users } fro
 import { Link } from "react-router-dom";
 import { CONTACT_EMAIL } from "@/lib/schema";
 import { TEAM_AUTHOR_LINKS } from "@/lib/teamLinks";
+import { OptimizedImage } from "@/components/OptimizedImage";
+import armghanaZeeshan from "@/assets/armghana-zeeshan.jpg";
+import zohaZeeshan from "@/assets/zoha-zeeshan.jpg";
+import jahangirSeo from "@/assets/Jahangir-SEO.jpeg";
+import faisalZahir from "@/assets/faisal-zahir.jpg";
+
+/** Same order as TEAM_AUTHOR_LINKS: Armghana, Zoha, Raja, Faisal. */
+const TEAM_AVATARS = [armghanaZeeshan, zohaZeeshan, jahangirSeo, faisalZahir];
 
 const About = () => {
   return (
@@ -48,14 +56,26 @@ const About = () => {
             spin wheels for classrooms, giveaways, streamers, and everyday decisions.
           </p>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {TEAM_AUTHOR_LINKS.map((member) => (
+            {TEAM_AUTHOR_LINKS.map((member, i) => (
               <li key={member.to}>
                 <Link
                   to={member.to}
-                  className="block rounded-lg border border-border/60 bg-background/60 p-4 hover:border-primary/40 transition-colors"
+                  className="flex flex-col items-center text-center gap-3 rounded-lg border border-border/60 bg-background/60 p-4 hover:border-primary/40 transition-colors"
                 >
-                  <p className="font-semibold text-foreground">{member.label}</p>
-                  <p className="text-sm text-muted-foreground">{member.role}</p>
+                  <div className="h-20 w-20 rounded-full overflow-hidden border border-border/60 shrink-0">
+                    <OptimizedImage
+                      src={TEAM_AVATARS[i]}
+                      alt={member.label}
+                      className="h-full w-full object-cover"
+                      width={160}
+                      height={160}
+                      loading="lazy"
+                    />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-foreground">{member.label}</p>
+                    <p className="text-sm text-muted-foreground">{member.role}</p>
+                  </div>
                 </Link>
               </li>
             ))}
@@ -82,56 +102,112 @@ const About = () => {
         <Card className="p-6 md:p-8 lg:p-10 mb-6 md:mb-8">
           <h2 className="text-2xl md:text-3xl font-bold mb-4 md:mb-6">What each of us does</h2>
           <div className="space-y-6 text-muted-foreground leading-relaxed">
-            <div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">
-                <Link to="/author/armghana-zeeshan" className="text-primary underline underline-offset-2">
-                  Armghana Zeeshan
-                </Link>
-                , CEO
-              </h3>
-              <p className="text-base md:text-lg">
-                Sets product direction and business priorities: which wheels ship, how we keep the core
-                tool free, and how we communicate about fairness and privacy with users and partners.
-              </p>
+            <div className="flex items-start gap-4">
+              <Link to="/author/armghana-zeeshan" className="shrink-0">
+                <div className="h-14 w-14 rounded-full overflow-hidden border border-border/60">
+                  <OptimizedImage
+                    src={armghanaZeeshan}
+                    alt="Armghana Zeeshan"
+                    className="h-full w-full object-cover"
+                    width={112}
+                    height={112}
+                    loading="lazy"
+                  />
+                </div>
+              </Link>
+              <div>
+                <h3 className="text-lg font-semibold text-foreground mb-2">
+                  <Link to="/author/armghana-zeeshan" className="text-primary underline underline-offset-2">
+                    Armghana Zeeshan
+                  </Link>
+                  , CEO
+                </h3>
+                <p className="text-base md:text-lg">
+                  Sets product direction and business priorities: which wheels ship, how we keep the core
+                  tool free, and how we communicate about fairness and privacy with users and partners.
+                </p>
+              </div>
             </div>
-            <div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">
-                <Link to="/author/zoha-zeeshan" className="text-primary underline underline-offset-2">
-                  Zoha Zeeshan
-                </Link>
-                , Co-Founder
-              </h3>
-              <p className="text-base md:text-lg">
-                Co-Founder responsibilities include company direction with the CEO, user experience
-                across phones and projectors, specialty-wheel roadmap priorities, honest trust signals,
-                and releasing new pages with accurate content and testing.
-              </p>
+            <div className="flex items-start gap-4">
+              <Link to="/author/zoha-zeeshan" className="shrink-0">
+                <div className="h-14 w-14 rounded-full overflow-hidden border border-border/60">
+                  <OptimizedImage
+                    src={zohaZeeshan}
+                    alt="Zoha Zeeshan"
+                    className="h-full w-full object-cover"
+                    width={112}
+                    height={112}
+                    loading="lazy"
+                  />
+                </div>
+              </Link>
+              <div>
+                <h3 className="text-lg font-semibold text-foreground mb-2">
+                  <Link to="/author/zoha-zeeshan" className="text-primary underline underline-offset-2">
+                    Zoha Zeeshan
+                  </Link>
+                  , Co-Founder
+                </h3>
+                <p className="text-base md:text-lg">
+                  Co-Founder responsibilities include company direction with the CEO, user experience
+                  across phones and projectors, specialty-wheel roadmap priorities, honest trust signals,
+                  and releasing new pages with accurate content and testing.
+                </p>
+              </div>
             </div>
-            <div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">
-                <Link to="/author/raja-jahangir" className="text-primary underline underline-offset-2">
-                  Raja Jahangir
-                </Link>
-                , SEO Specialist
-              </h3>
-              <p className="text-base md:text-lg">
-                Owns search and discovery strategy across SEO, AEO, AIO, GEO, and SXO: wheel copy,
-                guides, blog posts, structured data, and the pre-launch testing checklist every page
-                must pass.
-              </p>
+            <div className="flex items-start gap-4">
+              <Link to="/author/raja-jahangir" className="shrink-0">
+                <div className="h-14 w-14 rounded-full overflow-hidden border border-border/60">
+                  <OptimizedImage
+                    src={jahangirSeo}
+                    alt="Raja Jahangir"
+                    className="h-full w-full object-cover"
+                    width={112}
+                    height={112}
+                    loading="lazy"
+                  />
+                </div>
+              </Link>
+              <div>
+                <h3 className="text-lg font-semibold text-foreground mb-2">
+                  <Link to="/author/raja-jahangir" className="text-primary underline underline-offset-2">
+                    Raja Jahangir
+                  </Link>
+                  , SEO Specialist
+                </h3>
+                <p className="text-base md:text-lg">
+                  Owns search and discovery strategy across SEO, AEO, AIO, GEO, and SXO: wheel copy,
+                  guides, blog posts, structured data, and the pre-launch testing checklist every page
+                  must pass.
+                </p>
+              </div>
             </div>
-            <div>
-              <h3 className="text-lg font-semibold text-foreground mb-2">
-                <Link to="/author/faisal-zahir" className="text-primary underline underline-offset-2">
-                  Faisal Zahir
-                </Link>
-                , Digital Marketing
-              </h3>
-              <p className="text-base md:text-lg">
-                Handles digital and performance marketing, including Meta Ads, so teachers, giveaway
-                hosts, and streamers discover free spin wheels that match what each page actually
-                offers.
-              </p>
+            <div className="flex items-start gap-4">
+              <Link to="/author/faisal-zahir" className="shrink-0">
+                <div className="h-14 w-14 rounded-full overflow-hidden border border-border/60">
+                  <OptimizedImage
+                    src={faisalZahir}
+                    alt="Faisal Zahir"
+                    className="h-full w-full object-cover"
+                    width={112}
+                    height={112}
+                    loading="lazy"
+                  />
+                </div>
+              </Link>
+              <div>
+                <h3 className="text-lg font-semibold text-foreground mb-2">
+                  <Link to="/author/faisal-zahir" className="text-primary underline underline-offset-2">
+                    Faisal Zahir
+                  </Link>
+                  , Digital Marketing
+                </h3>
+                <p className="text-base md:text-lg">
+                  Handles digital and performance marketing, including Meta Ads, so teachers, giveaway
+                  hosts, and streamers discover free spin wheels that match what each page actually
+                  offers.
+                </p>
+              </div>
             </div>
           </div>
         </Card>
