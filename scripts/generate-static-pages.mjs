@@ -469,12 +469,19 @@ function replaceFirst(html, pattern, replacement) {
   return html.replace(pattern, replacement);
 }
 
+/**
+ * data-react-helmet="true" marks these server-injected tags as owned by
+ * react-helmet. Without it, client-side Helmet doesn't recognize them on
+ * hydration and appends a second copy instead of replacing them, producing
+ * duplicate <meta>/<link> tags in the rendered DOM (invisible to raw-HTML
+ * checks, caught by JS-rendering crawlers like Bing's Live URL inspection).
+ */
 function setMetaByName(html, name, content) {
   const re = new RegExp(
     `<meta\\s+name="${escapeRegex(name)}"[^>]*>`,
     "i",
   );
-  const tag = `<meta name="${name}" content="${escapeHtml(content)}" />`;
+  const tag = `<meta name="${name}" content="${escapeHtml(content)}" data-react-helmet="true" />`;
   if (re.test(html)) return html.replace(re, tag);
   return html.replace(/<head>/i, `<head>\n  ${tag}`);
 }
@@ -484,21 +491,21 @@ function setMetaByProperty(html, property, content) {
     `<meta\\s+property="${escapeRegex(property)}"[^>]*>`,
     "i",
   );
-  const tag = `<meta property="${property}" content="${escapeHtml(content)}" />`;
+  const tag = `<meta property="${property}" content="${escapeHtml(content)}" data-react-helmet="true" />`;
   if (re.test(html)) return html.replace(re, tag);
   return html.replace(/<head>/i, `<head>\n  ${tag}`);
 }
 
 function setLinkCanonical(html, href) {
   const re = /<link\s+rel="canonical"[^>]*>/i;
-  const tag = `<link rel="canonical" href="${escapeHtml(href)}" />`;
+  const tag = `<link rel="canonical" href="${escapeHtml(href)}" data-react-helmet="true" />`;
   if (re.test(html)) return html.replace(re, tag);
   return html.replace(/<head>/i, `<head>\n  ${tag}`);
 }
 
 function setRobots(html, content) {
   const re = /<meta\s+name="robots"[^>]*>/i;
-  const tag = `<meta name="robots" content="${escapeHtml(content)}" />`;
+  const tag = `<meta name="robots" content="${escapeHtml(content)}" data-react-helmet="true" />`;
   if (re.test(html)) return html.replace(re, tag);
   return html;
 }
