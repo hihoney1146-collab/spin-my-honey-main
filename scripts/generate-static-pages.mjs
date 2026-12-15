@@ -552,6 +552,11 @@ export function applyRouteHead(html, meta) {
   out = setMetaByProperty(out, "og:type", ogType);
   out = setMetaByProperty(out, "og:url", canonical);
   out = setMetaByProperty(out, "og:image", ogImage);
+  // Every OG/featured image on this site (home, wheels, blog) is generated at 1200×630;
+  // mark these explicitly so client Helmet recognizes and replaces them on hydration
+  // instead of leaving the base template's unmarked copies in place (duplicate-tag risk).
+  out = setMetaByProperty(out, "og:image:width", "1200");
+  out = setMetaByProperty(out, "og:image:height", "630");
   if (meta.ogImageAlt) {
     out = setMetaByProperty(out, "og:image:alt", meta.ogImageAlt);
     out = setMetaByName(out, "twitter:image:alt", meta.ogImageAlt);

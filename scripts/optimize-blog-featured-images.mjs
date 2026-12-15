@@ -51,6 +51,14 @@ const jobs = [
     slug: "spin-wheel-team-building-activities",
     src: "team_building.jfif",
   },
+  {
+    slug: "christmas-activity-ideas",
+    src: "Christmas Activity Ideas by Group.png",
+  },
+  {
+    slug: "kris-kringle-vs-secret-santa-guide",
+    src: "Kris Kringle vs Secret Santa Guide.png",
+  },
 ];
 
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));

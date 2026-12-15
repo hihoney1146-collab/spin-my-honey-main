@@ -235,8 +235,11 @@ const BlogPost = () => {
         {featuredAbsolute ? (
           <>
             <meta property="og:image" content={featuredAbsolute} />
+            <meta property="og:image:width" content="1200" />
+            <meta property="og:image:height" content="630" />
             <meta property="og:image:alt" content={metaTitle} />
             <meta name="twitter:image" content={featuredAbsolute} />
+            <meta name="twitter:image:alt" content={metaTitle} />
           </>
         ) : null}
         <meta name="twitter:card" content="summary_large_image" />

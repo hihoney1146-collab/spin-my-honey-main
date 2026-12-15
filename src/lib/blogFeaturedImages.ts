@@ -14,6 +14,10 @@ import jpgCouples from "@/assets/blog-featured/fun-ways-decide-where-to-eat-coup
 import webpCouples from "@/assets/blog-featured/fun-ways-decide-where-to-eat-couples.webp";
 import jpgSecretSanta from "@/assets/blog-featured/virtual-secret-santa-online.jpg";
 import webpSecretSanta from "@/assets/blog-featured/virtual-secret-santa-online.webp";
+import jpgChristmasActivity from "@/assets/blog-featured/christmas-activity-ideas.jpg";
+import webpChristmasActivity from "@/assets/blog-featured/christmas-activity-ideas.webp";
+import jpgKrisKringle from "@/assets/blog-featured/kris-kringle-vs-secret-santa-guide.jpg";
+import webpKrisKringle from "@/assets/blog-featured/kris-kringle-vs-secret-santa-guide.webp";
 
 /** Vite-resolved paths: JPEG fallback + WebP for in-app `OptimizedImage`. */
 const bySlug: Record<
@@ -28,6 +32,8 @@ const bySlug: Record<
   "fair-raffle-without-paper-tickets": { jpg: jpgRaffle, webp: webpRaffle },
   "fun-ways-decide-where-to-eat-couples": { jpg: jpgCouples, webp: webpCouples },
   "virtual-secret-santa-online": { jpg: jpgSecretSanta, webp: webpSecretSanta },
+  "christmas-activity-ideas": { jpg: jpgChristmasActivity, webp: webpChristmasActivity },
+  "kris-kringle-vs-secret-santa-guide": { jpg: jpgKrisKringle, webp: webpKrisKringle },
 };
 
 /** JPEG URL for `<img>` fallback and social/meta (broad crawler support). */
