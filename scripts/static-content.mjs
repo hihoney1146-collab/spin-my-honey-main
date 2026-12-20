@@ -1188,6 +1188,8 @@ const WHEEL_MODE_FEATURES = {
     "Separate Where (anywhere / at home / go out) and Budget (any / budget / treat) filters rebuild a tagged plan dataset. Defaults own the full pool on load.",
   "zodiac-sign-wheel":
     "Month and day inputs highlight the matching Western sign and pin it first on the wheel (tropical dates; not a natal chart).",
+  "twister-spinner-online":
+    "Limb chips put all 16 moves, hands only (8) or feet only (8) on the wheel. Optional player names rotate turns, the current call shows in large text with a color swatch, an optional switch reads each call aloud with the browser's speech voices, and a call log keeps every result.",
 };
 
 function wheelGettingStartedSection(wheel) {

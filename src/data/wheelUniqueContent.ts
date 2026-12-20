@@ -2392,17 +2392,17 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
     ],
     howToSteps: [
-      "Open the page. The wheel loads with all 16 classic Twister combinations ready: 4 limbs (Left Hand, Right Hand, Left Foot, Right Foot) crossed with 4 colors (Red, Yellow, Blue, Green).",
-      "Pick one player to act as referee and hold the phone or tablet beside the mat.",
+      "Open the page. The wheel loads with all 16 classic Twister combinations ready: 4 limbs (Left Hand, Right Hand, Left Foot, Right Foot) crossed with 4 colors (Red, Yellow, Blue, Green). For younger players, press Hands only or Feet only to put just those 8 moves on the wheel.",
+      "Pick one player to act as referee and hold the phone or tablet beside the mat. Optional: type the players' names in turn order under Players, so each spin goes to the next person and the referee does not have to track turns.",
       "Press SPIN THE WHEEL. The slice under the pointer when it stops is the move, for example Right Foot Green.",
-      "The referee calls out the result and players move the matching hand or foot to a dot of that color on the mat.",
+      "The call appears in large text with a color swatch, for example Right foot on green, with the player's name above it when you entered players. Turn on Read each call aloud if people on the mat cannot see the screen. Players move the matching hand or foot to a dot of that color.",
       "Spin again for the next player's turn. Keep going until someone loses their balance.",
       "Optional: edit any slice in the entries list under the wheel to swap in a party dare instead of a body-part move, for rounds where you want to mix the two.",
     ],
     supplementalSections: [
       {
         heading: "The full move list, in exact counts",
-        body: "16 slices on the wheel, one for each combination of 4 limbs and 4 colors: Left Hand, Right Hand, Left Foot and Right Foot, each paired with Red, Yellow, Blue and Green. Every slice is the same size, so every move has a 1 in 16 chance, 6.25%, on each spin.",
+        body: "16 slices on the wheel, one for each combination of 4 limbs and 4 colors: Left Hand, Right Hand, Left Foot and Right Foot, each paired with Red, Yellow, Blue and Green. Every slice is the same size, so every move has a 1 in 16 chance, 6.25%, on each spin. Hands only and Feet only each leave 8 moves on the wheel, a 1 in 8 chance, 12.5%, for each.",
       },
       {
         heading: "How a result is actually chosen",
@@ -2410,7 +2410,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
       {
         heading: "What this wheel cannot do",
-        body: "It does not watch the mat or check anyone's balance; a human referee still calls the result and judges the fall. Edited slices, such as a swapped-in dare, only last for the current visit to the page: closing the tab or reloading brings back the original 16 moves, since nothing typed in is saved between sessions.",
+        body: "It does not watch the mat or check anyone's balance; a human referee still calls the result and judges the fall. Edited slices, such as a swapped-in dare, only last for the current visit to the page: closing the tab or reloading brings back the original 16 moves, since nothing typed in is saved between sessions. The player list and the call log are cleared on reload too. Read-aloud uses whatever speech voices your browser or device provides, so the voice varies by device and sound has to be on.",
       },
     ],
     faqs: [
@@ -2432,12 +2432,17 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "Is audio available for calls?",
         answer:
-          "Visual labels only, referees shout the result for players on the mat.",
+          "Yes, optionally. Turn on Read each call aloud and the page speaks every result, with the player's name first when you have entered players. It uses the speech voices built into your browser or device, so sound has to be on, and the switch only appears in browsers that support speech.",
+      },
+      {
+        question: "Can it keep track of whose turn it is?",
+        answer:
+          "Yes. Type the players' names under Players, one per line or separated by commas, up to 12. Each spin goes to the next name and the order wraps back to the first player. The log under the wheel records who got which move.",
       },
       {
         question: "What are the odds of a specific move?",
         answer:
-          "Each of the 16 default moves has an equal 1 in 16 chance, 6.25%, since every slice on the wheel is the same size.",
+          "Each of the 16 default moves has an equal 1 in 16 chance, 6.25%, since every slice on the wheel is the same size. With Hands only or Feet only there are 8 moves, so each is 1 in 8, 12.5%. Entering players does not change the odds; it only decides who the next call is for.",
       },
     ],
     relatedWheels: [
