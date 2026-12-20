@@ -21,6 +21,7 @@ import { MoviePickerWheel } from "./MoviePickerWheel";
 import { DateNightWheel } from "./DateNightWheel";
 import { ZodiacSignWheel } from "./ZodiacSignWheel";
 import { TwisterSpinnerWheel } from "./TwisterSpinnerWheel";
+import { TruthOrDareWheel } from "./TruthOrDareWheel";
 
 type WheelBySlugProps = {
   slug: string;
@@ -86,6 +87,8 @@ export function WheelBySlug({
       return <ZodiacSignWheel presetOptionLabels={presetOptionLabels} />;
     case "twister-spinner-online":
       return <TwisterSpinnerWheel />;
+    case "truth-or-dare-spinner-online":
+      return <TruthOrDareWheel />;
     default:
       return (
         <SpinWheel
