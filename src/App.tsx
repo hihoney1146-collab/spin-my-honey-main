@@ -326,6 +326,14 @@ export const AppTree = ({ Router, routerProps = {} }: AppRouterProps) => {
                 element={<Navigate to="/dinner-picker-wheel" replace />}
               />
               <Route
+                path="/breakfast-picker-wheel"
+                element={<Navigate to="/dinner-picker-wheel?meal=breakfast" replace />}
+              />
+              <Route
+                path="/lunch-picker-wheel"
+                element={<Navigate to="/dinner-picker-wheel?meal=lunch" replace />}
+              />
+              <Route
                 path="/horror-movie-picker-wheel"
                 element={<Navigate to="/movie-picker-wheel" replace />}
               />

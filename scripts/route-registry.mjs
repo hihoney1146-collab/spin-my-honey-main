@@ -10,6 +10,7 @@ import {
 } from "./seo-routes.mjs";
 import {
   WHEEL_MERGE_REDIRECTS,
+  WHEEL_MERGE_DESTINATION_QUERY,
   NOINDEX_WHEEL_SLUGS,
   isWheelIndexableSlug,
 } from "./wheel-index-policy.mjs";
@@ -73,7 +74,7 @@ export const REDIRECT_MAP = {
   ...Object.fromEntries(
     Object.entries(WHEEL_MERGE_REDIRECTS).map(([from, to]) => [
       `/${from}`,
-      `/${to}`,
+      `/${to}${WHEEL_MERGE_DESTINATION_QUERY[from] ?? ""}`,
     ]),
   ),
 };

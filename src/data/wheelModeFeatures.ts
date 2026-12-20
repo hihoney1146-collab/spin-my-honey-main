@@ -35,7 +35,7 @@ export const WHEEL_MODE_FEATURES: Record<string, string> = {
   "yes-or-no-wheel":
     "Editable Yes / No / Maybe weights rebuild slice sizes (and shown percentages), plus an optional Best of 3 run that reports the majority.",
   "dinner-picker-wheel":
-    "Cuisine, leftovers, delivery, cook-at-home, and fast-casual/chains chips each load their own meal list (chains absorb the old fast-food page). The default Cuisine pool is on the wheel immediately.",
+    "A Breakfast, Lunch or Dinner choice comes first; Breakfast and Lunch each load 10 ideas (absorbing the old breakfast and lunch pages). Dinner adds cuisine, leftovers, delivery, cook-at-home, and fast-casual/chains chips, each with its own meal list (chains absorb the old fast-food page). Dinner with the Cuisine pool is on the wheel when the page opens.",
   "movie-picker-wheel":
     "Mood (any, cozy, horror) and length (any, short) filters rebuild a tagged dataset; Paste my watchlist drives slices from your titles. Horror absorbs the old horror-movie page.",
   "date-night-wheel":

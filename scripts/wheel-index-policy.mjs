@@ -21,9 +21,20 @@ export const WHEEL_MERGE_REDIRECTS = {
   "prize-wheel": "raffle-wheel",
   "instagram-wheel-picker": "winner-picker-wheel",
   "fast-food-wheel": "dinner-picker-wheel",
+  "breakfast-picker-wheel": "dinner-picker-wheel",
+  "lunch-picker-wheel": "dinner-picker-wheel",
   "horror-movie-picker-wheel": "movie-picker-wheel",
   "daily-horoscope-wheel": "zodiac-sign-wheel",
   "pick-out-of-a-hat-generator": "random-name-picker-wheel",
+};
+
+/**
+ * Merges whose 301 lands on a specific mode of the target page. vercel.json
+ * and App.tsx must use exactly `/${target}${query}`; audit-redirects checks it.
+ */
+export const WHEEL_MERGE_DESTINATION_QUERY = {
+  "breakfast-picker-wheel": "?meal=breakfast",
+  "lunch-picker-wheel": "?meal=lunch",
 };
 
 export const NOINDEX_WHEEL_SET = new Set(NOINDEX_WHEEL_SLUGS);
@@ -36,7 +47,7 @@ export function isWheelIndexableSlug(slug) {
   return true;
 }
 
-export const INDEXED_WHEEL_COUNT = 29;
+export const INDEXED_WHEEL_COUNT = 27;
 
 export function wheelRobotsDirective(slug) {
   if (NOINDEX_WHEEL_SET.has(slug)) return "noindex, follow";

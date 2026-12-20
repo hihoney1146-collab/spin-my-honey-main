@@ -22,6 +22,8 @@ export const WHEEL_MERGE_REDIRECTS: Record<string, string> = {
   "prize-wheel": "raffle-wheel",
   "instagram-wheel-picker": "winner-picker-wheel",
   "fast-food-wheel": "dinner-picker-wheel",
+  "breakfast-picker-wheel": "dinner-picker-wheel",
+  "lunch-picker-wheel": "dinner-picker-wheel",
   "horror-movie-picker-wheel": "movie-picker-wheel",
   "daily-horoscope-wheel": "zodiac-sign-wheel",
   "pick-out-of-a-hat-generator": "random-name-picker-wheel",
@@ -63,7 +65,7 @@ export function hasDedicatedWheelMode(slug: string | undefined): boolean {
   return Boolean(slug && Object.prototype.hasOwnProperty.call(WHEEL_MODE_FEATURES, slug));
 }
 
-export const INDEXED_WHEEL_COUNT_PHASE_C = 29;
+export const INDEXED_WHEEL_COUNT_PHASE_C = 27;
 
 /** Target after all enrichments (same as post-hat merge). */
-export const INDEXED_WHEEL_COUNT_TARGET = 29;
+export const INDEXED_WHEEL_COUNT_TARGET = 27;

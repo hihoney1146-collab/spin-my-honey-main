@@ -336,7 +336,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
     ],
     howToSteps: [
-      "Choose a filter chip: Cuisine (the default), Leftovers, Delivery, Cook at home, or Fast-casual / chains. Each chip loads its own list of meal ideas onto the wheel.",
+      "Choose a meal: Breakfast, Lunch or Dinner (the default). For dinner, then choose a filter chip: Cuisine (the default), Leftovers, Delivery, Cook at home, or Fast-casual / chains. Each chip loads its own list of meal ideas onto the wheel.",
       "Read \"On the wheel now\" under the chips to see the exact list and how many options it holds.",
       "Optional: edit the names in the entries list under the wheel, for example to the six dinners your household actually eats. Your edits stay until you switch to another chip, which loads that chip's list again.",
       "Press SPIN THE WHEEL. The spin timer is 7 seconds by default and can be set from 3 seconds to 1 minute. The slice under the pointer when the wheel stops is tonight's dinner.",
@@ -345,7 +345,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
     supplementalSections: [
       {
         heading: "What is on each wheel",
-        body: "Cuisine has 8 options: Italian pasta, Mexican tacos, Thai curry, Japanese bowls, Indian dal and rice, Mediterranean mezze, Chinese stir-fry and American comfort food. Leftovers, Delivery, Cook at home and Fast-casual / chains each have 6. That means each Cuisine option has a 1 in 8 chance (12.5%) and every option on the other four wheels has a 1 in 6 chance (about 16.7%) on every spin.",
+        body: "Cuisine has 8 options: Italian pasta, Mexican tacos, Thai curry, Japanese bowls, Indian dal and rice, Mediterranean mezze, Chinese stir-fry and American comfort food. Leftovers, Delivery, Cook at home and Fast-casual / chains each have 6. That means each Cuisine option has a 1 in 8 chance (12.5%) and every option on the other four dinner wheels has a 1 in 6 chance (about 16.7%) on every spin. Breakfast and Lunch each hold 10, so each idea there is a 1 in 10 chance (10%). Breakfast runs from Pancakes and Overnight oats to an Omelette and a Smoothie bowl; Lunch from Sandwich and crisps and Soup and a roll to a Jacket potato and a Supermarket meal deal.",
       },
       {
         heading: "How to make the odds your own",
@@ -364,12 +364,17 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "What do the dinner filter chips change?",
         answer:
-          "Cuisine, Leftovers, Delivery, Cook at home, and Fast-casual / chains each load a different meal list onto the wheel: 8 options for Cuisine and 6 for each of the others. Cuisine is selected when the page opens.",
+          "First pick Breakfast, Lunch or Dinner. Breakfast and Lunch each load 10 ideas. Under Dinner, Cuisine, Leftovers, Delivery, Cook at home, and Fast-casual / chains each load a different list: 8 options for Cuisine and 6 for each of the others. Dinner with Cuisine is selected when the page opens.",
       },
       {
         question: "Where did the fast-food wheel go?",
         answer:
           "It redirects here. Use the Fast-casual / chains chip for burger, pizza, chicken sandwich, taco, sandwich shop and coffee-plus-bakery picks.",
+      },
+      {
+        question: "Where did the breakfast and lunch wheels go?",
+        answer:
+          "They redirect here and open with the matching meal already selected. The Breakfast and Lunch chips hold the same 10 ideas each of those pages had.",
       },
       {
         question: "What if someone hates the result?",
@@ -379,7 +384,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "Are all options equally likely?",
         answer:
-          "Yes. Every slice is the same size, so each option has the same chance. With the Cuisine chip that is 1 in 8, and with the other chips 1 in 6. To favour a meal, list it on more than one slice.",
+          "Yes. Every slice is the same size, so each option has the same chance. With the Cuisine chip that is 1 in 8, with the other dinner chips 1 in 6, and with Breakfast or Lunch 1 in 10. To favour a meal, list it on more than one slice.",
       },
       {
         question: "How many dinner options fit?",
@@ -389,15 +394,15 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "Does it work for lunch planning too?",
         answer:
-          "Yes. Edit the entries to sandwiches, leftovers or cafeteria choices and use the same wheel at noon.",
+          "Yes. Press Lunch for 10 ideas, from a rice bowl or wrap to a supermarket meal deal, or edit the entries to the lunches you can actually get and spin at noon.",
       },
     ],
     relatedWheels: [
-      { slug: "breakfast-picker-wheel", anchor: "Breakfast ideas wheel" },
+      { slug: "outfit-picker-wheel", anchor: "Morning outfit picker" },
       { slug: "date-night-wheel", anchor: "Date night activity picker" },
       { slug: "yes-or-no-wheel", anchor: "Quick yes-or-no decisions" },
       { slug: "self-care-wheel", anchor: "Self-care activity wheel" },
-      { slug: "lunch-picker-wheel", anchor: "Lunch ideas wheel" },
+      { slug: "coin-flip-wheel", anchor: "Coin flip for who cooks" },
       { slug: "movie-picker-wheel", anchor: "Post-dinner movie picker" },
     ],
   },
