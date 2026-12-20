@@ -815,7 +815,7 @@ function wheelOfNamesAlternativeContent() {
 <tr><td>Account required</td><td>No</td><td>Varies, some require signup for extra entries or saving</td></tr>
 <tr><td>Entries stay on your device</td><td>Yes, browser-only processing</td><td>Varies, some process/store entries on a server</td></tr>
 <tr><td>Image slices on wheel</td><td>Yes</td><td>Varies</td></tr>
-<tr><td>Focused specialty tools</td><td>Yes, ${INDEXED_WHEEL_COUNT} indexed tools with real controls (filters, weights, calculators), not clone label lists</td><td>Typically a single generic wheel</td></tr>
+<tr><td>Focused specialty tools</td><td>Yes, ${INDEXED_WHEEL_COUNT} indexed wheels, most with their own filters, weights or calculators</td><td>Typically a single generic wheel</td></tr>
 <tr><td>Weighted yes/no + best-of-3</td><td>Yes, yes-or-no wheel</td><td>Often equal two-slice only</td></tr>
 <tr><td>Dinner / movie / date filters</td><td>Yes, chips rebuild the pool from tagged datasets</td><td>Often a static food or movie list</td></tr>
 <tr><td>Birth-year / birth-date helpers</td><td>Yes, Chinese zodiac and Western sign wheels</td><td>Often a static animal or sign list</td></tr>
@@ -863,7 +863,7 @@ function wheelOfNamesAlternativeContent() {
 <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
 <h3 itemprop="name">How is Online Spin Wheel different from a generic name spinner?</h3>
 <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-<p itemprop="text">Besides a free name picker, we publish ${INDEXED_WHEEL_COUNT} indexed specialty tools with real controls: raffles with prize-draw and ticket modes, classroom hubs, weighted yes/no, dinner and movie filters, plus multi-winner proof links, not dozens of clone spinners.</p>
+<p itemprop="text">Besides a free name picker, we publish ${INDEXED_WHEEL_COUNT} indexed specialty wheels. Most of them add their own controls, such as raffle prize-draw and ticket modes, a classroom hub, weighted yes/no, dinner and movie filters, and multi-winner proof links.</p>
 </div>
 </div>
 <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
@@ -1388,12 +1388,12 @@ ${lis}
 
   const extraBlock = extras.length
     ? `<section><h2>More tools, live but not in search (${extras.length})</h2>
-<p>These URLs still work for bookmarks. They stay out of search because they are the same spinner with a different starter list, not a distinct utility. Categories that also appear above reuse the same one-line description once on this page.</p>
+<p>These URLs still work for bookmarks. They are kept out of search. Each one is the standard spinner with a starter list for its topic. Categories that also appear above reuse the same one-line description once on this page.</p>
 ${extrasSections}</section>`
     : "";
 
   return mainWrap(`<h1>All Spin Wheels, Free Specialty Wheel Directory</h1>
-<p>Browse ${INDEXED_WHEEL_COUNT} indexed specialty spin wheels on Online Spin Wheel. Each indexed tool has a real control, filters, modes, or calculators, not just a different default label list. Extra bookmark-only tools are listed separately and are not in search.</p>
+<p>Browse ${INDEXED_WHEEL_COUNT} indexed specialty spin wheels on Online Spin Wheel. Most indexed wheels add their own controls, such as filters, weights or calculators; the rest are topic wheels with a ready-made, editable list. Extra bookmark-only tools are listed separately and are not in search.</p>
 <section><h2>Popular tools</h2><ul>
   <li><a href="/raffle-wheel">Raffle wheel</a>, ticket-number mode, multi-winner draws, proof links</li>
   <li><a href="/classroom-spinner">Classroom spinner</a>, student picker, teams, and timer hub</li>

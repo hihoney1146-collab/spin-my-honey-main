@@ -21,7 +21,7 @@ import {
   CONTACT_EMAIL,
   SITE_SOCIAL_PROFILES,
 } from "./team-constants.mjs";
-import { isWheelIndexableSlug } from "./wheel-index-policy.mjs";
+import { isWheelIndexableSlug, INDEXED_WHEEL_COUNT } from "./wheel-index-policy.mjs";
 import { fixedRouteMeta } from "./static-page-meta.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -545,7 +545,7 @@ export function buildLlmsTxt(root = getProjectRoot()) {
     `- Small independent team dedicated solely to Online Spin Wheel`,
     "",
     "## What this site is",
-    "Interactive WebApplication tools using cryptographic randomness (crypto.getRandomValues). No login required for core spinning. The indexed set is 29 specialty wheels with real controls plus the homepage spinner; other tool URLs stay available but are kept out of search.",
+    `Interactive WebApplication tools using cryptographic randomness (crypto.getRandomValues). No login required for core spinning. The indexed set is ${INDEXED_WHEEL_COUNT} specialty wheels plus the homepage spinner. Most of those wheels add their own controls (filters, weights, helpers or proof links); the rest are topic wheels with a ready-made, editable list. Other tool URLs stay available but are kept out of search.`,
     "",
     "## Primary entry points",
     `- ${mdLink("Homepage", `${SITE}/`)}`,

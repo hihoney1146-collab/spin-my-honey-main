@@ -2,7 +2,7 @@
 
 > Free browser spin wheels for fair random picks: names, numbers, teams, giveaways, classrooms, and decisions.
 
-Last updated: 2026-12-07
+Last updated: 2026-12-20
 
 ## Identity
 - Canonical site: [onlinespinwheel.fun](https://onlinespinwheel.fun/)
@@ -17,7 +17,7 @@ Last updated: 2026-12-07
 - Small independent team dedicated solely to Online Spin Wheel
 
 ## What this site is
-Interactive WebApplication tools using cryptographic randomness (crypto.getRandomValues). No login required for core spinning. The indexed set is 29 specialty wheels with real controls plus the homepage spinner; other tool URLs stay available but are kept out of search.
+Interactive WebApplication tools using cryptographic randomness (crypto.getRandomValues). No login required for core spinning. The indexed set is 29 specialty wheels plus the homepage spinner. Most of those wheels add their own controls (filters, weights, helpers or proof links); the rest are topic wheels with a ready-made, editable list. Other tool URLs stay available but are kept out of search.
 
 ## Primary entry points
 - [Homepage](https://onlinespinwheel.fun/)

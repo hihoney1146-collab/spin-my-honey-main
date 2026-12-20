@@ -10,6 +10,7 @@ import {
   WEBSITE_ID,
   TEAM_AUTHORS,
 } from "./team-constants.mjs";
+import { INDEXED_WHEEL_COUNT } from "./wheel-index-policy.mjs";
 
 const SITE = "https://onlinespinwheel.fun";
 const DEFAULT_OG_IMAGE = `${SITE}/og-image.png`;
@@ -207,9 +208,9 @@ export const fixedRouteMeta = [
   },
   {
     path: "/all-spin-wheels",
-    title: "All 27 Free Specialty Spin Wheels | Online Spin Wheel",
+    title: `All ${INDEXED_WHEEL_COUNT} Free Specialty Spin Wheels | Online Spin Wheel`,
     description:
-      "Browse 29 free specialty spin wheels: raffles, classrooms, weighted yes/no, dinner and movie filters, and more. Extra bookmark-only tools sit in a separate list.",
+      `Browse ${INDEXED_WHEEL_COUNT} free specialty spin wheels: raffles, classrooms, weighted yes/no, dinner and movie filters, and more. Extra bookmark-only tools sit in a separate list.`,
   },
   {
     path: "/blog",
@@ -331,14 +332,14 @@ export const fixedRouteMeta = [
     path: "/wheel-of-names-alternative",
     title: "Wheel of Names Alternative, Free | Online Spin Wheel",
     description:
-      "A free Wheel of Names alternative: no account needed, entries stay in your browser, 29 specialty wheels, and multi-winner proof links.",
+      `A free Wheel of Names alternative: no account needed, entries stay in your browser, ${INDEXED_WHEEL_COUNT} specialty wheels, and multi-winner proof links.`,
     jsonLd: [
       articleNode({
         title: "Wheel of Names Alternative, Free | Online Spin Wheel",
         description:
           "Feature comparison of Online Spin Wheel versus other free online pickers and spinner apps.",
         url: `${SITE}/wheel-of-names-alternative`,
-        dateModified: "2026-07-14",
+        dateModified: "2026-12-20",
       }),
       {
         "@context": "https://schema.org",
@@ -365,7 +366,7 @@ export const fixedRouteMeta = [
             acceptedAnswer: {
               "@type": "Answer",
               "@id": `${SITE}/wheel-of-names-alternative#faq-q2-answer`,
-              text: "Besides a free name picker, we publish 29 indexed specialty tools with real controls: raffles with prize-draw and ticket modes, classroom hubs, weighted yes/no, dinner and movie filters, plus multi-winner proof links.",
+              text: `Besides a free name picker, we publish ${INDEXED_WHEEL_COUNT} indexed specialty wheels. Most of them add their own controls, such as raffle prize-draw and ticket modes, a classroom hub, weighted yes/no, dinner and movie filters, and multi-winner proof links.`,
             },
           },
           {

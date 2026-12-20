@@ -1,13 +1,16 @@
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { getWheelsGroupedByCategory } from "@/lib/wheelPages";
-import { INDEXED_WHEEL_COUNT_PHASE_C } from "@/data/wheelIndexPolicy";
+import { hasDedicatedWheelMode } from "@/data/wheelIndexPolicy";
 
 /**
  * Homepage wheel directory: indexed specialty wheels grouped by category.
  */
 export function WheelDirectory() {
   const groups = getWheelsGroupedByCategory({ indexableOnly: true });
+  const allItems = groups.flatMap((g) => g.items);
+  const total = allItems.length;
+  const withMode = allItems.filter((w) => hasDedicatedWheelMode(w.slug)).length;
 
   return (
     <section
@@ -24,8 +27,10 @@ export function WheelDirectory() {
             Indexed specialty wheels
           </h2>
           <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Explore {INDEXED_WHEEL_COUNT_PHASE_C} indexed specialty spin wheels, each with a real control
-            (filters, modes, or calculators), organized by category.
+            Explore {total} indexed specialty spin wheels, organized by category.{" "}
+            {withMode === total
+              ? "Each one adds its own controls, such as filters, weights or calculators."
+              : `${withMode} of them add their own controls, such as filters, weights or calculators. The rest start from a ready-made list you can edit.`}
           </p>
         </header>
 

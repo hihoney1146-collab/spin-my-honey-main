@@ -11,6 +11,7 @@ import {
   breadcrumbListJsonLd,
   faqPageJsonLd,
 } from "@/lib/schema";
+import { INDEXED_WHEEL_COUNT_PHASE_C } from "@/data/wheelIndexPolicy";
 
 const FAQS = [
   {
@@ -19,7 +20,7 @@ const FAQS = [
   },
   {
     q: "How is Online Spin Wheel different from a generic name spinner?",
-    a: "Besides a free name picker, we publish 29 indexed specialty tools with real controls (raffles with prize-draw and ticket modes, classroom hubs, weighted yes/no, dinner and movie filters, multi-winner proof links), not dozens of clone spinners.",
+    a: `Besides a free name picker, we publish ${INDEXED_WHEEL_COUNT_PHASE_C} indexed specialty wheels. Most of them add their own controls, such as raffle prize-draw and ticket modes, a classroom hub, weighted yes/no, dinner and movie filters, and multi-winner proof links.`,
   },
   {
     q: "Do my names get uploaded to a server?",
@@ -59,7 +60,7 @@ const TABLE_ROWS: Row[] = [
   },
   {
     feature: "Focused specialty tools",
-    ours: "Yes, 29 indexed tools with real controls (filters, weights, calculators)",
+    ours: `Yes, ${INDEXED_WHEEL_COUNT_PHASE_C} indexed wheels, most with their own filters, weights or calculators`,
     others: "Typically a single generic wheel",
   },
   {
@@ -109,7 +110,7 @@ const WheelOfNamesAlternative = () => {
         <title>{title}</title>
         <meta
           name="description"
-          content="A free Wheel of Names alternative: no account needed, entries stay in your browser, 29 specialty wheels, and multi-winner proof links."
+          content={`A free Wheel of Names alternative: no account needed, entries stay in your browser, ${INDEXED_WHEEL_COUNT_PHASE_C} specialty wheels, and multi-winner proof links.`}
         />
         <link rel="canonical" href={canonical} />
         <script type="application/ld+json">
@@ -125,7 +126,7 @@ const WheelOfNamesAlternative = () => {
               description:
                 "Feature comparison of Online Spin Wheel versus other free online pickers and spinner apps.",
               url: canonical,
-              dateModified: "2026-07-14",
+              dateModified: "2026-12-20",
               authorName: RAJA_AUTHOR.name,
             }),
           ])}
@@ -160,7 +161,7 @@ const WheelOfNamesAlternative = () => {
         <Card className="p-6 md:p-8 mb-8">
           <p className="text-muted-foreground leading-relaxed mb-4">
             Online Spin Wheel is a free browser spinner for classrooms, meetings,
-            and giveaways. Beyond a basic name list, we ship 29 indexed specialty
+            and giveaways. Beyond a basic name list, we ship {INDEXED_WHEEL_COUNT_PHASE_C} indexed specialty
             tools, including{" "}
             <Link to="/raffle-wheel" className="text-primary font-medium hover:underline">
               raffles

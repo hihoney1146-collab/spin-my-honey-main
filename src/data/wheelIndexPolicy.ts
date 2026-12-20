@@ -1,3 +1,5 @@
+import { WHEEL_MODE_FEATURES } from "./wheelModeFeatures";
+
 /**
  * Client mirror of scripts/wheel-index-policy.mjs (keep in sync).
  * NOINDEX wheels stay routable; MERGE sources are handled via App/vercel redirects.
@@ -50,6 +52,17 @@ export function isHubListedWheelSlug(slug: string | undefined): boolean {
 export function isWheelIndexableSlug(slug: string | undefined): boolean {
   return Boolean(slug && !isNoindexWheelSlug(slug) && !isMergedWheelSlug(slug));
 }
+
+/**
+ * True when the wheel renders its own mode component (filters, weights,
+ * helpers, proof links) instead of the plain shared spinner with a preset
+ * list. WHEEL_MODE_FEATURES keys match the dedicated cases in
+ * WheelBySlug.tsx one to one; the Batch 95 claim test checks that.
+ */
+export function hasDedicatedWheelMode(slug: string | undefined): boolean {
+  return Boolean(slug && Object.prototype.hasOwnProperty.call(WHEEL_MODE_FEATURES, slug));
+}
+
 export const INDEXED_WHEEL_COUNT_PHASE_C = 29;
 
 /** Target after all enrichments (same as post-hat merge). */

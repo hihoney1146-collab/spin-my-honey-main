@@ -3,7 +3,12 @@ import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { getAllWheelRecords } from "@/lib/wheelPages";
 import { BLOG_INDEX_PATH } from "@/lib/siteInternalLinks";
-import { isNoindexWheelSlug, INDEXED_WHEEL_COUNT_PHASE_C, isWheelIndexableSlug } from "@/data/wheelIndexPolicy";
+import {
+  hasDedicatedWheelMode,
+  isNoindexWheelSlug,
+  INDEXED_WHEEL_COUNT_PHASE_C,
+  isWheelIndexableSlug,
+} from "@/data/wheelIndexPolicy";
 import { ArrowLeft } from "lucide-react";
 
 const SITE_ORIGIN = "https://onlinespinwheel.fun";
@@ -26,13 +31,56 @@ function groupWheelsByCategory(
     }));
 }
 
+function WheelCategoryCards({
+  groups,
+  keyPrefix,
+  dashed = false,
+}: {
+  groups: ReturnType<typeof groupWheelsByCategory>;
+  keyPrefix: string;
+  dashed?: boolean;
+}) {
+  return (
+    <>
+      {groups.map(({ category, wheels: categoryWheels }) => (
+        <Card
+          key={`${keyPrefix}-${category}`}
+          className={dashed ? "p-4 md:p-6 border-dashed" : "p-4 md:p-6"}
+        >
+          <h3 className="text-base md:text-lg font-semibold mb-3 text-foreground border-b border-border/60 pb-2">
+            {category}
+            <span className="text-sm font-normal text-muted-foreground ml-2">
+              ({categoryWheels.length})
+            </span>
+          </h3>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+            {categoryWheels.map((w) => (
+              <li key={w.slug}>
+                <Link
+                  to={`/${w.slug}`}
+                  className="text-sm text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-2 group py-1"
+                >
+                  <span className="group-hover:underline">{w.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      ))}
+    </>
+  );
+}
+
 const AllSpinWheelsPage = () => {
   const wheels = getAllWheelRecords();
   const indexed = wheels.filter((w) => isWheelIndexableSlug(w.slug));
+  const withMode = indexed.filter((w) => hasDedicatedWheelMode(w.slug));
+  const topicWheels = indexed.filter((w) => !hasDedicatedWheelMode(w.slug));
   const extras = wheels.filter((w) => isNoindexWheelSlug(w.slug));
-  const groupedIndexed = groupWheelsByCategory(indexed);
+  const groupedWithMode = groupWheelsByCategory(withMode);
+  const groupedTopic = groupWheelsByCategory(topicWheels);
   const groupedExtras = groupWheelsByCategory(extras);
-  const categories = groupedIndexed.map((g) => g.category);
+  const categories = groupWheelsByCategory(indexed).map((g) => g.category);
 
   return (
     <>
@@ -67,8 +115,21 @@ const AllSpinWheelsPage = () => {
           All specialty spin wheels
         </h1>
         <p className="text-lg text-muted-foreground mb-6 max-w-3xl">
-          Browse {INDEXED_WHEEL_COUNT_PHASE_C} indexed specialty wheels, each with
-          a real control (filters, modes, or calculators), not a cloned label list.
+          Browse {indexed.length} indexed specialty wheels.{" "}
+          {topicWheels.length === 0 ? (
+            <>
+              Each one adds its own controls to the spinner, such as filters,
+              weights, a birth-date helper or winner proof links.
+            </>
+          ) : (
+            <>
+              {withMode.length} of them add their own controls to the spinner, such
+              as filters, weights, a birth-date helper or winner proof links. The
+              other {topicWheels.length} are topic wheels: the standard spinner
+              loaded with a ready-made list for that topic, which you can edit
+              before you spin.
+            </>
+          )}{" "}
           Extra bookmark-only tools sit in a separate list below and are not in
           search. Prefer a blank slate? Use the{" "}
           <Link to="/" className="text-primary underline underline-offset-2">
@@ -165,33 +226,26 @@ const AllSpinWheelsPage = () => {
           </ul>
         </div>
 
-        <div className="space-y-8">
+        <div className="space-y-8" id="wheels-with-own-controls">
           <h2 className="text-lg font-semibold text-foreground">
-            Indexed tools ({indexed.length})
+            Wheels with their own controls ({withMode.length})
           </h2>
-          {groupedIndexed.map(({ category, wheels: categoryWheels }) => (
-            <Card key={category} className="p-4 md:p-6">
-              <h3 className="text-base md:text-lg font-semibold mb-3 text-foreground border-b border-border/60 pb-2">
-                {category}
-                <span className="text-sm font-normal text-muted-foreground ml-2">
-                  ({categoryWheels.length})
-                </span>
-              </h3>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
-                {categoryWheels.map((w) => (
-                  <li key={w.slug}>
-                    <Link
-                      to={`/${w.slug}`}
-                      className="text-sm text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-2 group py-1"
-                    >
-                      <span className="group-hover:underline">{w.title}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          ))}
+          <WheelCategoryCards groups={groupedWithMode} keyPrefix="mode" />
         </div>
+
+        {topicWheels.length > 0 ? (
+          <div className="space-y-8 mt-12" id="topic-wheels">
+            <h2 className="text-lg font-semibold text-foreground">
+              Topic wheels with a ready-made list ({topicWheels.length})
+            </h2>
+            <p className="text-sm text-muted-foreground max-w-3xl">
+              These use the standard spinner with a starter list for one topic. You
+              can add, remove or edit entries before you spin, the same way as on
+              the homepage wheel.
+            </p>
+            <WheelCategoryCards groups={groupedTopic} keyPrefix="topic" />
+          </div>
+        ) : null}
 
         {extras.length > 0 ? (
           <div className="space-y-8 mt-12">
@@ -199,31 +253,10 @@ const AllSpinWheelsPage = () => {
               More tools, live but not in search ({extras.length})
             </h2>
             <p className="text-sm text-muted-foreground max-w-3xl">
-              These URLs still work for bookmarks. They are marked noindex because they
-              are the same spinner with a different starter list, not a distinct utility.
+              These URLs still work for bookmarks but are kept out of search. Each
+              one is the standard spinner with a starter list for its topic.
             </p>
-            {groupedExtras.map(({ category, wheels: categoryWheels }) => (
-              <Card key={`extra-${category}`} className="p-4 md:p-6 border-dashed">
-                <h3 className="text-base md:text-lg font-semibold mb-3 text-foreground border-b border-border/60 pb-2">
-                  {category}
-                  <span className="text-sm font-normal text-muted-foreground ml-2">
-                    ({categoryWheels.length})
-                  </span>
-                </h3>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
-                  {categoryWheels.map((w) => (
-                    <li key={w.slug}>
-                      <Link
-                        to={`/${w.slug}`}
-                        className="text-sm text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-2 group py-1"
-                      >
-                        <span className="group-hover:underline">{w.title}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-            ))}
+            <WheelCategoryCards groups={groupedExtras} keyPrefix="extra" dashed />
           </div>
         ) : null}
       </article>
