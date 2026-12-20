@@ -42,6 +42,8 @@ export const WHEEL_MODE_FEATURES: Record<string, string> = {
     "Separate Where (anywhere / at home / go out) and Budget (any / budget / treat) filters rebuild a tagged plan dataset. Defaults own the full pool on load.",
   "zodiac-sign-wheel":
     "Month and day inputs highlight the matching Western sign and pin it first on the wheel (tropical dates; not a natal chart).",
+  "random-country-wheel":
+    "Region buttons load the 193 UN member states, all at once or by UN M49 region (Africa 54, Americas 35, Asia 47, Europe 43, Oceania 14), as a random set of 10 or 20 or the whole region, with Draw a new set. The result card shows each country's UN region and sub-region, an optional switch removes each country after it is picked, and a list keeps every pick.",
   "exercise-picker-wheel":
     "Each spin adds the move it lands on to a circuit (up to 12, optionally skipping repeats). An interval timer then runs the circuit with your own work and rest seconds and number of rounds, showing the current move, a large countdown and what comes next, with Pause, Reset timer and an optional beep. The wheel itself keeps Copy link, Bulk Add, Shuffle and Sort.",
   "truth-or-dare-spinner-online":

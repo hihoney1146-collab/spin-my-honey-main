@@ -1894,20 +1894,20 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
     howToSteps: [
       "Open the page. The wheel loads with 10 default countries: USA, Japan, Brazil, France, India, Australia, Egypt, Canada, Italy and South Africa.",
       "Press SPIN THE WHEEL. The slice under the pointer when it stops is the country for this round.",
-      "Name the capital, flag colors, continent, or another fact about that country before moving on.",
-      "Running a quiz where repeats would be unfair? Delete each country from the entries list under the wheel right after it comes up, so later spins only draw from the remaining set.",
-      "Need full coverage of all UN member states, a single continent, or capital cities instead of country names? Replace the entries list with your own list before spinning; the wheel rebuilds from whatever is there.",
+      "Name the capital, flag colors, region, or another fact about that country before moving on. The result card under the region buttons shows the country's UN region and sub-region, so the region answer can be checked on the spot.",
+      "Running a quiz where repeats would be unfair? Switch on Remove each country from the wheel after it is picked, so later spins only draw from the countries still on the wheel.",
+      "Want a region or the full list? Press All UN members (193) or a region such as Europe (43), then choose 10, 20 or All. Draw a new set picks a fresh random set from the same region. For capital cities instead of country names, replace the entries list with your own before spinning.",
     ],
     faqs: [
       {
         question: "Does it include every UN member state?",
         answer:
-          "Defaults highlight popular nations; paste all 195 names if you need exhaustive coverage.",
+          "Yes. All UN members (193) puts every member state on the wheel. The Holy See and the State of Palestine are UN observer states, not members, so they are not in the list, but you can type them in.",
       },
       {
         question: "Can I filter by continent?",
         answer:
-          "Delete non-European slices when running a Europe-only unit.",
+          "Yes, by UN region: Africa (54), Americas (35), Asia (47), Europe (43) and Oceania (14), following the UN's M49 standard. That standard has one Americas region rather than North and South America, puts Russia in Europe, and puts Türkiye, Cyprus, Georgia, Armenia, Azerbaijan and Kazakhstan in Asia. Use the region on the result card when a quiz follows the UN grouping.",
       },
       {
         question: "Does it show maps or flags?",
@@ -1927,13 +1927,13 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "What are the odds of landing on a specific country?",
         answer:
-          "With the default 10 countries, each has an equal 1 in 10 chance, 10%, since every slice is the same size. Deleting countries after they come up raises the odds on whatever remains.",
+          "With the default 10 countries, each has an equal 1 in 10 chance, 10%, since every slice is the same size. Deleting countries after they come up raises the odds on whatever remains. With a set of 20 from a region each country is 1 in 20, 5%, and with all 193 members each is about 0.52%.",
       },
     ],
     supplementalSections: [
       {
         heading: "Building a full country list",
-        body: "Start with the default nations, then paste all 195 UN members when your class needs exhaustive coverage. Remove countries after they appear in a quiz so students cycle through the whole wheel before repeats.",
+        body: "All UN members loads the 193 member states and each region button loads that region's members, so nothing needs pasting. The member list comes from the UN's member states page and the regions from the UN Statistics Division's M49 standard, both read on 21 December 2026. A few long official names are shortened to the common form, such as United Kingdom, Iran and DR Congo. Switch on Remove each country after it is picked so a class works through the whole set before any repeats.",
       },
       {
         heading: "The default odds and how a spin is settled",
@@ -1941,7 +1941,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
       {
         heading: "What this wheel cannot do",
-        body: "It holds no map or flag imagery of its own, so flag or location questions rely on learners looking the country up after the spin. Any custom list, whether a trimmed continent, a capital-cities swap, or all 195 UN members, only lasts for the current visit to the page; reload it, and the original 10 default countries come back.",
+        body: "It holds no map or flag imagery of its own, so flag or location questions rely on learners looking the country up after the spin. Any custom list or region choice only lasts for the current visit to the page; reload it, and the original 10 default countries come back. It does not show capitals, which some countries split between cities or which are disputed, so capital questions need a separate reference.",
       },
     ],
     relatedWheels: [
