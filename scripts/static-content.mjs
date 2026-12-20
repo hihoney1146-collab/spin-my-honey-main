@@ -1188,6 +1188,8 @@ const WHEEL_MODE_FEATURES = {
     "Separate Where (anywhere / at home / go out) and Budget (any / budget / treat) filters rebuild a tagged plan dataset. Defaults own the full pool on load.",
   "zodiac-sign-wheel":
     "Month and day inputs highlight the matching Western sign and pin it first on the wheel (tropical dates; not a natal chart).",
+  "exercise-picker-wheel":
+    "Each spin adds the move it lands on to a circuit (up to 12, optionally skipping repeats). An interval timer then runs the circuit with your own work and rest seconds and number of rounds, showing the current move, a large countdown and what comes next, with Pause, Reset timer and an optional beep. The wheel itself keeps Copy link, Bulk Add, Shuffle and Sort.",
   "truth-or-dare-spinner-online":
     "Classic (8 slices) or Truth or Dare only (2) wheels. Optional players in clockwise order: the page says who each result is for and who spins next after Pass to Left, Pass to Right or Skip. An optional switch suggests a prompt from 15 truths and 15 dares written for mixed ages, with no repeats until each list is used up. A turn log keeps every result.",
   "twister-spinner-online":

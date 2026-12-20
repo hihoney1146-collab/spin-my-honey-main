@@ -822,7 +822,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
     useCases: [
       {
         heading: "Living-room HIIT circuits",
-        body: "Spin five times, write down five moves, and cycle through them for a fifteen-minute sweat without a trainer app.",
+        body: "Spin five times to fill the circuit under the wheel, set the work and rest seconds you want, and press Start timer to run through the moves without a separate timer app.",
       },
       {
         heading: "PE warm-up roulette",
@@ -849,6 +849,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
           "Include numbers in slice text, 10 squats, 30-second plank, so each spin specifies volume.",
       },
       {
+        question: "Can it time my circuit?",
+        answer:
+          "Yes. Spin to fill the circuit, set work and rest seconds (work 5 to 600, rest 0 or 5 to 600) and 1 to 10 rounds, and press Start timer. It runs each move in order with a rest between moves and none after the last one, shows the total time before you start, and can beep at each change.",
+      },
+      {
         question: "Does it track calories?",
         answer:
           "No metrics here, pair the wheel with your watch or fitness app for burn estimates.",
@@ -869,10 +874,15 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       "Edit the list to match your equipment, injury limits, or workout split: type over any entry, press Remove next to one, or use Bulk Add Entries to paste up to 400 lines at once.",
       "Use Shuffle to reorder the list, Sort to alphabetize it, or Clear all to start from an empty wheel.",
       "Press SPIN THE WHEEL. The spin timer is 7 seconds by default and can be set from 3 seconds to 1 minute.",
-      "The move under the pointer when the wheel stops is your next set. Spin again between sets to build a full circuit.",
+      "The move under the pointer when the wheel stops is added to the circuit under the wheel. Keep spinning to add more, up to 12. With Skip moves already in the circuit switched on, a repeat is not added and the page asks you to spin again.",
+      "Set Work and Rest in seconds and the number of Rounds, then press Start timer. The timer shows the current move, a large countdown and what comes next, and you can press Pause or Reset timer at any point.",
       "Press Copy link once you have edited the list to bookmark or share that exact set of moves; the entries are encoded directly in the link.",
     ],
     supplementalSections: [
+      {
+        heading: "What this page does not do",
+        body: "It does not know your fitness level, health or injuries, and it gives no advice on how long or how hard to work. The 30 seconds of work and 15 of rest it starts with are only placeholders to change. If you have an injury or a medical condition, check with a doctor or physiotherapist before starting a new routine. The circuit and the timer settings are not saved: reloading clears them, and Copy link saves only the list on the wheel.",
+      },
       {
         heading: "How each spin is decided",
         body: "Your browser's cryptographic random number generator, crypto.getRandomValues, settles the rotation the moment you press spin, with Math.random stepping in only on browsers that lack that API. The spin itself is the real pick playing out, not a preview of a decision made elsewhere. Every move on the wheel takes an equal-sized slice, so with the default 8 moves each has about a 12.5% chance, and trimming the list to 4 moves would give each a 25% chance instead. Earlier spins have no effect on the next one. The full mechanism is documented on our How Randomness Works page.",
