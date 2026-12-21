@@ -409,10 +409,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "movie-picker-wheel": {
     directAnswer:
-      "The Movie Picker Wheel stops streaming scroll fatigue by randomly choosing a genre or title from your shortlist. Load action, documentary, romance, or exact film names, spin, and start watching before the popcorn gets cold. Couples end veto wars, friend groups run watch parties, and solo viewers finally pick something without another couch scroll session.",
-    title: "Movie Picker Wheel, Stop Endless Scrolling",
+      "Stuck on what movie to watch? The Movie Picker Wheel answers in one spin. It picks from 20 genre and format ideas, filtered by mood (Any, Cozy, Horror / thriller) and length (Any, Short), or from your own watchlist once you paste the titles in. Couples end veto wars, friend groups settle watch-party picks, and solo viewers stop scrolling and press play.",
+    title: "What Movie Should I Watch? Movie Picker Wheel",
+    h1: "What Movie Should I Watch? Movie Picker Wheel",
     metaDescription:
-      "Three streaming apps open and still nothing to watch? Spin genres or titles from your queue and press play immediately.",
+      "What movie should I watch? Spin 20 genre ideas filtered by mood and length, or paste your own watchlist and let the wheel pick which title plays first.",
     useCases: [
       {
         heading: "Friday family movie night",
@@ -480,6 +481,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Does the wheel stream movies?",
         answer:
           "No. It only selects a title or genre, you still open your streaming app or library to watch.",
+      },
+      {
+        question: "Does it suggest specific movie titles?",
+        answer:
+          "Not on its own. The built-in slices are 20 kinds of film, such as Feel-good comedy or Creature feature, not named titles. For a random movie picker that lands on an actual film, press Paste my watchlist and enter the titles you are choosing between, one per line.",
       },
       {
         question: "What if we land on something we already saw?",
