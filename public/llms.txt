@@ -2,7 +2,7 @@
 
 > Free browser spin wheels for fair random picks: names, numbers, teams, giveaways, classrooms, and decisions.
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 ## Identity
 - Canonical site: [onlinespinwheel.fun](https://onlinespinwheel.fun/)
@@ -57,10 +57,10 @@ Directory hub: [All Spin Wheels](https://onlinespinwheel.fun/all-spin-wheels)
 - [Yes or No Wheel](https://onlinespinwheel.fun/yes-or-no-wheel): Weighing a simple yes-or-no call? Spin for Yes, No, or Maybe in seconds and move on without another group chat debate.
 
 ## Education & Learning (5)
-- [Alphabet Spinner Wheel](https://onlinespinwheel.fun/alphabet-spinner-wheel): Spin an A to Z alphabet wheel in capitals or lowercase, or only vowels or consonants. Exclude used letters and call a random letter on a smartboard.
 - [ABCD Spin Wheel](https://onlinespinwheel.fun/abcd-spin-wheel): Spin a random answer letter for 2, 3, 4 or 5 choice questions. Remove letters after each pick and use projector fullscreen for the class.
 - [Classroom Spinner](https://onlinespinwheel.fun/classroom-spinner): Teacher hub with three tabs: student spinner, team maker, and countdown timer, plus fullscreen mode for smartboards.
 - [Random Country Wheel](https://onlinespinwheel.fun/random-country-wheel): Brushing up on capitals or picking your next trip? Spin countries from around the globe and quiz yourself on flags, maps, and facts.
+- [Alphabet Spinner Wheel](https://onlinespinwheel.fun/alphabet-spinner-wheel): Random letter generator on an A to Z alphabet wheel. Spin capitals or lowercase, all letters, vowels or consonants, and exclude letters already used.
 - [Random Student Picker](https://onlinespinwheel.fun/random-student-picker): Paste your class roster, spin in fullscreen mode, auto-remove picked students, and review session history so every kid gets a turn.
 
 ## Events & Parties (2)

@@ -1683,11 +1683,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "alphabet-spinner-wheel": {
     directAnswer:
-      "The A to Z alphabet wheel (also called a random letter spinner or alphabet letter spin wheel) picks one letter for phonics drills, Scattergories rounds, and spelling bees. One tap switches the wheel between all 26 letters, the 5 vowels or the 21 consonants, and another switches capitals to lowercase. Exclude letters already used so the next spin only offers the ones left. Kindergarten teachers project it on smartboards, ESL tutors randomize vocabulary starts, and party hosts spin before naming categories.",
-    title: "A to Z Alphabet Wheel, Random Letter Spinner",
-    h1: "A to Z Alphabet Wheel, Random Letter Spinner",
+      "This random letter generator is an A to Z alphabet wheel that picks one letter per spin, for phonics drills, Scattergories rounds, and spelling bees. One tap switches the wheel between all 26 letters, the 5 vowels or the 21 consonants, and another switches capitals to lowercase. Exclude letters already used so the next spin only offers the ones left. Kindergarten teachers project it on smartboards, ESL tutors randomize vocabulary starts, and party hosts spin before naming categories.",
+    title: "Random Letter Generator, A to Z Alphabet Wheel Spinner",
+    h1: "Random Letter Generator, A to Z Alphabet Wheel Spinner",
     metaDescription:
-      "Spin an A to Z alphabet wheel in capitals or lowercase, or only vowels or consonants. Exclude used letters and call a random letter on a smartboard.",
+      "Random letter generator on an A to Z alphabet wheel. Spin capitals or lowercase, all letters, vowels or consonants, and exclude letters already used.",
     useCases: [
       {
         heading: "Kindergarten letter-of-the-day",
@@ -1769,6 +1769,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Is it smartboard friendly?",
         answer:
           "Use Projector fullscreen to expand the wheel with a large tap-to-spin button so back-row students can read slices clearly.",
+      },
+      {
+        question: "Can it generate several random letters at once?",
+        answer:
+          "No. Each spin gives one letter. For a string of letters, spin once per letter and write each one down. Letters are not removed after a spin, so the same letter can come up twice. To stop that, uncheck each letter as it lands.",
       },
     ],
     relatedWheels: [
