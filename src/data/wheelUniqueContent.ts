@@ -1221,10 +1221,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "random-number-wheel": {
     directAnswer:
-      "The Random Number Wheel picks a whole number from a minimum to a maximum you set, using a wheel graphic for ranges of 30 numbers or fewer and a plain numeric result for larger ranges. Optional no-repeat mode keeps one shared pool of unused numbers for both the Pick random number button and the spin wheel, so a number drawn either way will not come up again until you reset it or change the range. Use it for board-game substitutes, bingo-style calls, or classroom math warm-ups.",
-    title: "Random Number Wheel, Range and No-Repeat",
+      "This random number generator picks a whole number from a minimum to a maximum you set, such as 1 to 6, 1 to 10 or 1 to 100. Ranges of 30 numbers or fewer spin on a wheel graphic, and larger ranges give a plain numeric result. Optional no-repeat mode keeps one shared pool of unused numbers for both the Pick random number button and the spin wheel, so a number drawn either way will not come up again until you reset it or change the range. Use it for board-game substitutes, bingo-style calls, or classroom math warm-ups.",
+    title: "Random Number Generator Wheel, 1 to 100 or Any Range",
+    h1: "Random Number Generator Wheel, 1 to 100 or Any Range",
     metaDescription:
-      "Set minimum and maximum and the wheel reloads instantly for ranges of 30 or fewer. No-repeat mode shares one pool between the quick-pick button and the spin wheel.",
+      "Random number generator with a wheel. Pick a number from 1 to 6, 1 to 100 or any range you set, with an optional no-repeat mode for draws.",
     useCases: [
       {
         heading: "Bingo caller replacement",
@@ -1278,6 +1279,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "How do I set min and max values?",
         answer:
           "Use the Minimum and Maximum fields in the mode card. For ranges of 30 or fewer, those integers load onto the visual wheel and Manage Entries list as soon as you change either field, with no extra button needed.",
+      },
+      {
+        question: "How do I pick a random number between 1 and 100?",
+        answer:
+          "Type 1 in Minimum and 100 in Maximum. That is 100 numbers, more than the 30 the wheel graphic can show, so the wheel is hidden. Press Pick random number and the result appears as a plain number, with each of the 100 numbers at a 1% chance. For 1 to 6 or 1 to 10, the wheel stays on screen and you can spin it.",
       },
       {
         question: "What if I type a larger number in Minimum than in Maximum?",
