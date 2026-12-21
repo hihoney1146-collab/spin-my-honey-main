@@ -2540,10 +2540,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "random-color-wheel": {
     directAnswer:
-      "The Random Color Wheel selects hues, red, cyan, magenta, for art challenges, design brainstorming, and classroom games. Creators spin before three-marker YouTube videos, UI designers pick accent colors randomly, and teachers organize color-of-the-day activities. Paste hex codes on slices when brand guidelines need exact values instead of basic color names.",
-    title: "Random Color Wheel, Palette Spinner",
+      "This color wheel spinner picks a random color, and every slice is painted in the color it names, so a Blue result lands on a blue slice. Buttons switch between 12 basic colors, the 7 rainbow colors (red to violet) and 9 colors without black, white and brown. Artists spin for three-marker challenges, teachers run color-of-the-day games, and designers add hex codes such as #FF5733 to spin exact shades.",
+    title: "Color Wheel Spinner, Pick a Random Color",
+    h1: "Color Wheel Spinner, Pick a Random Color",
     metaDescription:
-      "Running a three-marker art challenge or need an accent hue? Spin named colors or paste hex codes for instant palette picks.",
+      "Color wheel spinner with every slice in its own color. Pick a random color from 12 basics, the rainbow or no neutrals, or add hex codes for exact shades.",
     useCases: [
       {
         heading: "Three-marker challenge",
@@ -2563,51 +2564,56 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
     ],
     howToSteps: [
-      "Open the page. The wheel starts loaded with 12 named colors: Red, Blue, Green, Yellow, Orange, Purple, Pink, Black, White, Brown, Cyan and Magenta.",
-      "Press SPIN THE WHEEL. The slice under the pointer when it stops is today's color.",
-      "Need a design-accurate shade instead of a basic name? Edit any slice in the entries list under the wheel and replace the color name with a hex code, for example #FF5733, or an RGB note.",
-      "Want fewer options? Delete any slice you do not want, such as Black or White to keep only the bright hues, before spinning.",
-      "Edits stay only for the rest of this visit to the page. Reloading or leaving the page restores the original 12-color list.",
+      "Open the page. The wheel starts with 12 basic colors: Red, Blue, Green, Yellow, Orange, Purple, Pink, Black, White, Brown, Cyan and Magenta, each slice painted in its own color.",
+      "Under Color set, press Rainbow (7) for red, orange, yellow, green, blue, indigo and violet, or No neutrals (9) to drop black, white and brown. 12 basic colors brings the full list back.",
+      "Press SPIN THE WHEEL. The slice under the pointer when it stops is your color.",
+      "For an exact shade, open Bulk Add and paste hex codes such as #FF5733, one per line. Each one becomes a slice painted in that shade. Changing a slice's text to a color name or hex code repaints that slice too.",
+      "To leave a color out, remove its slice in the entries list. Edits last until you press a color set button or reload the page.",
     ],
     supplementalSections: [
       {
-        heading: "The default list, in exact counts",
-        body: "12 named colors on the wheel, each the same size slice, so each has a 1 in 12 chance, about 8.3%. Two of the twelve are neutrals, Black and White, the rest are hues. Deleting both neutrals leaves 10 slices, each then about 10%.",
+        heading: "The color sets, in exact counts",
+        body: "12 basic colors, each on a same-size slice, so each has a 1 in 12 chance, about 8.3%. Rainbow has 7 slices at about 14.3% each. No neutrals has 9 slices at about 11.1% each, since it drops Black, White and Brown.",
       },
       {
         heading: "Why the result is decided before the animation stops",
-        body: "The color it lands on is not chosen before or during the spin animation for effect: the browser's cryptographic random number generator, crypto.getRandomValues, settles the result the instant you press spin, and the wheel then animates to stop on that slice. A browser without that API falls back to Math.random instead. Since all 12 slices are equal size, none is weighted toward landing more often, and one spin's result has no bearing on the next. The mechanism is explained in depth on the How Randomness Works page.",
+        body: "The color it lands on is not chosen before or during the spin animation for effect: the browser's cryptographic random number generator, crypto.getRandomValues, settles the result the instant you press spin, and the wheel then animates to stop on that slice. A browser without that API falls back to Math.random instead. Since every slice is the same size, none is weighted toward landing more often, and one spin's result has no bearing on the next. The mechanism is explained in depth on the How Randomness Works page.",
       },
       {
         heading: "What this wheel cannot do",
-        body: "It has no memory of its own: a deleted neutral slice or a typed-in hex code only holds for as long as you stay on the page. Close the tab, reload, or come back tomorrow, and the original 12 named colors are back, since nothing here is written to a saved list. It also cannot judge whether two colors are accessible together or safe for color blindness; it only spins whatever is currently in the entries list.",
+        body: "It has no memory of its own: a removed slice or a typed-in hex code only holds while you stay on the page. Reload or come back tomorrow and the 12 basic colors are back. Each named color uses one fixed shade, so Blue is always the same blue. It also cannot judge whether two colors are accessible together or safe for color blindness; it only spins whatever is on the wheel.",
       },
     ],
     faqs: [
       {
         question: "Can I enter hex values?",
         answer:
-          "Replace slice labels with #FF5733 or RGB notes for precise design work.",
+          "Yes. Paste codes such as #FF5733 or #F53 into Bulk Add, one per line, and each becomes a slice painted in that exact shade. RGB notes work as labels too, but only hex codes change the slice color.",
       },
       {
-        question: "Does it show swatches?",
+        question: "Does each slice show its own color?",
         answer:
-          "Wheel slice colors visualize each entry; text can still spell the color name.",
+          "Yes. Every color in the three sets is painted in the color it names, and hex codes show their own shade. A label that is not one of these colors or a hex code gets a color from the wheel's default palette instead.",
       },
       {
         question: "Can I exclude neutrals?",
         answer:
-          "Delete the black and white slices to keep only the bright hues.",
+          "Press No neutrals (9). It removes Black, White and Brown and leaves 9 colors, each with about an 11.1% chance.",
+      },
+      {
+        question: "Can it pick a random color from the rainbow?",
+        answer:
+          "Yes. Press Rainbow (7) for red, orange, yellow, green, blue, indigo and violet, each with a 1 in 7 chance, about 14.3%.",
       },
       {
         question: "Will custom palettes save?",
         answer:
-          "No. Edited or hex-coded slices only last for the current visit. Reloading the page, or coming back later, restores the original 12 named colors, since this wheel does not save custom lists between sessions.",
+          "No. Edited or hex-coded slices only last for the current visit. Reloading the page, or coming back later, restores the 12 basic colors, since this wheel does not save custom lists between sessions.",
       },
       {
         question: "What are the odds of landing on a specific color?",
         answer:
-          "Each of the 12 default colors has an equal 1 in 12 chance, about 8.3%, since every slice is the same size. Delete slices to raise the odds on what is left; for example, 10 colors after removing Black and White gives each remaining color about 10%.",
+          "Each of the 12 basic colors has an equal 1 in 12 chance, about 8.3%, since every slice is the same size. Rainbow gives each of its 7 colors about 14.3%, and No neutrals gives each of its 9 about 11.1%.",
       },
     ],
     relatedWheels: [

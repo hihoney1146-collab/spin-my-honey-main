@@ -81,7 +81,7 @@ Directory hub: [All Spin Wheels](https://onlinespinwheel.fun/all-spin-wheels)
 - [Random Hobby Generator Wheel](https://onlinespinwheel.fun/random-hobby-generator-wheel): Weekend disappearing into scrolling? Spin photography, baking, coding, or custom hobbies and commit to trying whatever lands this week.
 
 ## Utilities & Tools (5)
-- [Random Color Wheel](https://onlinespinwheel.fun/random-color-wheel): Running a three-marker art challenge or need an accent hue? Spin named colors or paste hex codes for instant palette picks.
+- [Random Color Wheel](https://onlinespinwheel.fun/random-color-wheel): Color wheel spinner with every slice in its own color. Pick a random color from 12 basics, the rainbow or no neutrals, or add hex codes for exact shades.
 - [Random Name Picker Wheel](https://onlinespinwheel.fun/random-name-picker-wheel): Paste names, spin a fair Wheel of Names, remove winners after each pick, add optional weights, and keep session history for class or stream giveaways.
 - [Random Number Wheel](https://onlinespinwheel.fun/random-number-wheel): Random number generator with a wheel. Pick a number from 1 to 6, 1 to 100 or any range you set, with an optional no-repeat mode for draws.
 - [Team Generator Wheel](https://onlinespinwheel.fun/team-generator-wheel): Paste names and split them into random teams, by number of teams or people per team. Sizes never differ by more than one. Copy the teams or spin for one pick.

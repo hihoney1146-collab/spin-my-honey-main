@@ -280,15 +280,31 @@ export type SpinWheelProps = {
   onEntryLabelsChange?: (labels: string[]) => void;
   /** Hide bulk-add when the mode card owns roster paste. */
   hideBulkPaste?: boolean;
+  /** Slice color for a label (e.g. "Blue" -> a blue hex). When set, new
+   *  entries use it instead of the default palette, and the 2 to 4 entry
+   *  palette override is skipped so the colors stay true. A colour picked by
+   *  hand in Manage Entries still wins for that entry. */
+  colorForLabel?: (label: string) => string | undefined;
 };
 
 function labelsFromEntries(entries: WheelEntry[]): string[] {
   return entries.filter((entry) => entry.active).map((entry) => entry.text);
 }
 
+/** Slice color for a new entry: the mode's own color for this label if it has
+ *  one (e.g. the color wheel paints "Blue" blue), else the default palette. */
+function newEntryColor(
+  text: string,
+  index: number,
+  colorForLabel?: (label: string) => string | undefined,
+): string {
+  return colorForLabel?.(text) ?? defaultColors[index % defaultColors.length];
+}
+
 function mergeEntriesFromLabels(
   prev: WheelEntry[],
   labels: string[],
+  colorForLabel?: (label: string) => string | undefined,
 ): WheelEntry[] {
   const prevByText = new Map<string, WheelEntry>();
   for (const entry of prev) {
@@ -303,17 +319,20 @@ function mergeEntriesFromLabels(
     return {
       id: `sync-${i}-${Math.random().toString(36).slice(2, 9)}`,
       text,
-      color: defaultColors[i % defaultColors.length],
+      color: newEntryColor(text, i, colorForLabel),
       active: true,
     };
   });
 }
 
-function entriesFromLabels(labels: string[]): WheelEntry[] {
+function entriesFromLabels(
+  labels: string[],
+  colorForLabel?: (label: string) => string | undefined,
+): WheelEntry[] {
   return labels.map((text, i) => ({
     id: `share-${i + 1}`,
     text,
-    color: defaultColors[i % defaultColors.length],
+    color: newEntryColor(text, i, colorForLabel),
     active: true,
   }));
 }
@@ -332,7 +351,10 @@ export const SpinWheel = ({
   entryLabels,
   onEntryLabelsChange,
   hideBulkPaste = false,
+  colorForLabel,
 }: SpinWheelProps = {}) => {
+  const colorForLabelRef = useRef(colorForLabel);
+  colorForLabelRef.current = colorForLabel;
   const isControlled =
     entryLabels !== undefined && onEntryLabelsChange !== undefined;
   const onEntryLabelsChangeRef = useRef(onEntryLabelsChange);
@@ -383,16 +405,16 @@ export const SpinWheel = ({
 
   const [entries, setEntries] = useState<WheelEntry[]>(() => {
     if (shareFromUrl?.entries?.length) {
-      return entriesFromLabels(shareFromUrl.entries);
+      return entriesFromLabels(shareFromUrl.entries, colorForLabel);
     }
     if (Array.isArray(entryLabels) && entryLabels.length > 0) {
-      return entriesFromLabels(entryLabels);
+      return entriesFromLabels(entryLabels, colorForLabel);
     }
     if (
       Array.isArray(presetOptionLabels) &&
       presetOptionLabels.length > 0
     ) {
-      return entriesFromLabels(presetOptionLabels);
+      return entriesFromLabels(presetOptionLabels, colorForLabel);
     }
     // Defaults for server render and the first client render; saved entries load after mount.
     return [
@@ -440,7 +462,7 @@ export const SpinWheel = ({
       ) {
         return prev;
       }
-      return mergeEntriesFromLabels(prev, entryLabels);
+      return mergeEntriesFromLabels(prev, entryLabels, colorForLabelRef.current);
     });
   }, [entryLabels, isControlled]);
 
@@ -868,7 +890,7 @@ export const SpinWheel = ({
     const colors: string[] = [];
     activeEntries.forEach((entry, i) => {
       colors.push(
-        entryCount <= 4 && fewEntryColors[entryCount]
+        entryCount <= 4 && fewEntryColors[entryCount] && !colorForLabel
           ? fewEntryColors[entryCount][i]
           : entry.color,
       );
@@ -1054,7 +1076,7 @@ export const SpinWheel = ({
     if (isControlled) {
       const current = labelsFromEntries(entries);
       commitEntries(
-        mergeEntriesFromLabels(entries, [...current, ...lines]),
+        mergeEntriesFromLabels(entries, [...current, ...lines], colorForLabel),
       );
       setBulkPasteText("");
       playSoundEffect("click");
@@ -1101,8 +1123,13 @@ export const SpinWheel = ({
 
   const updateEntry = (id: string, text: string) => {
     const capped = text.slice(0, MAX_ENTRY_TEXT_LEN);
+    const labelColor = colorForLabel?.(capped);
     commitEntries(
-      entries.map((entry) => (entry.id === id ? { ...entry, text: capped } : entry)),
+      entries.map((entry) =>
+        entry.id === id
+          ? { ...entry, text: capped, ...(labelColor ? { color: labelColor } : {}) }
+          : entry,
+      ),
     );
   };
 
@@ -1147,7 +1174,7 @@ export const SpinWheel = ({
 
   const resetEntries = () => {
     if (isControlled && entryLabels?.length) {
-      commitEntries(entriesFromLabels(entryLabels));
+      commitEntries(entriesFromLabels(entryLabels, colorForLabel));
     } else {
       const reset = [
         { id: "1", text: "Jahangir", color: defaultColors[0], active: true },

@@ -50,4 +50,6 @@ export const WHEEL_MODE_FEATURES: Record<string, string> = {
     "Classic (8 slices) or Truth or Dare only (2) wheels. Optional players in clockwise order: the page says who each result is for and who spins next after Pass to Left, Pass to Right or Skip. An optional switch suggests a prompt from 15 truths and 15 dares written for mixed ages, with no repeats until each list is used up. A turn log keeps every result.",
   "twister-spinner-online":
     "Limb chips put all 16 moves, hands only (8) or feet only (8) on the wheel. Optional player names rotate turns, the current call shows in large text with a color swatch, an optional switch reads each call aloud with the browser's speech voices, and a call log keeps every result.",
+  "random-color-wheel":
+    "Color set buttons put the 12 basic colors, the 7 rainbow colors (red to violet) or the 9 colors without black, white and brown on the wheel. Every slice in those sets is painted in the color it names, and a hex code added with Bulk Add, such as #FF5733, shows its exact shade.",
 };

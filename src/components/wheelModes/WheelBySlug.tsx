@@ -24,6 +24,7 @@ import { TwisterSpinnerWheel } from "./TwisterSpinnerWheel";
 import { TruthOrDareWheel } from "./TruthOrDareWheel";
 import { ExercisePickerWheel } from "./ExercisePickerWheel";
 import { RandomCountryWheel } from "./RandomCountryWheel";
+import { RandomColorWheel } from "./RandomColorWheel";
 
 type WheelBySlugProps = {
   slug: string;
@@ -93,6 +94,8 @@ export function WheelBySlug({
       return <TruthOrDareWheel />;
     case "random-country-wheel":
       return <RandomCountryWheel />;
+    case "random-color-wheel":
+      return <RandomColorWheel />;
     case "exercise-picker-wheel":
       return (
         <ExercisePickerWheel presetOptionLabels={presetOptionLabels} compactEmbed={compactEmbed} />
