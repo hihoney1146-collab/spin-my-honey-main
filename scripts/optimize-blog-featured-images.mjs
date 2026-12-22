@@ -25,11 +25,11 @@ const jobs = [
   },
   {
     slug: "best-icebreaker-games-office-meetings",
-    src: "10 Best Icebreaker Games for Office Meetings to Energize Your Team.png",
+    src: "Best Icebreaker Games for Office Meetings (no count).png",
   },
   {
     slug: "best-spin-wheel-games-for-students",
-    src: "7 Best Spin the Wheel Games for Students to Boost Engagement.png",
+    src: "Best Spin the Wheel Games for Students (no count).png",
   },
   {
     slug: "fun-ways-decide-where-to-eat-couples",

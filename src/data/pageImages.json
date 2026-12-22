@@ -98,7 +98,7 @@
       "width": 1200,
       "height": 810,
       "alt": "Team generator settings with eight names, two teams and random team names on, above the result: Clever Ninjas and Thunder Narwhals with four members each",
-      "caption": "Two parts of the same page after one click on Generate teams: the settings, and the two named teams it made. On the page, the team list appears below the wheel."
+      "caption": "Two parts of the same page after one click on Generate teams: the settings, and the two named teams it made. On the page, the team list appears right below these settings, above the wheel."
     },
     "secret-santa-wheel-generator": {
       "src": "/screenshots/secret-santa-wheel-generator.webp",

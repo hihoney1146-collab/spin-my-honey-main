@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -44,6 +44,20 @@ export function TeamGeneratorWheel() {
   const [teams, setTeams] = useState<string[][] | null>(null);
   const [nameTeams, setNameTeams] = useState(false);
   const [teamNames, setTeamNames] = useState<string[] | null>(null);
+  // Bumped on each Generate click so the results scroll into view even when the
+  // teams array is replaced by one of the same size.
+  const [generation, setGeneration] = useState(0);
+  const resultsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (generation === 0) return;
+    const el = resultsRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top >= 0 && rect.top < window.innerHeight - 120) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }, [generation]);
 
   const parsedNames = useMemo(() => parseEntryLines(namesText), [namesText]);
   const duplicateCount = useMemo(() => {
@@ -79,6 +93,7 @@ export function TeamGeneratorWheel() {
     const count = plannedTeams;
     setTeams(buildBalancedTeams(names, count));
     setTeamNames(nameTeams ? randomTeamNames(count) : null);
+    setGeneration((g) => g + 1);
     toast.success(`Created ${count} balanced teams.`);
   };
 
@@ -221,15 +236,8 @@ export function TeamGeneratorWheel() {
         </p>
       </Card>
 
-      <SpinWheel
-        entryLabels={entryLabels}
-        onEntryLabelsChange={handleLabelsChange}
-        hideBulkPaste
-        entriesListDefaultExpanded
-      />
-
       {teams ? (
-        <div className="space-y-3">
+        <div ref={resultsRef} className="space-y-3 scroll-mt-24" aria-live="polite">
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" onClick={copyTeams}>
               <Copy className="mr-2 h-4 w-4" />
@@ -258,6 +266,13 @@ export function TeamGeneratorWheel() {
           </div>
         </div>
       ) : null}
+
+      <SpinWheel
+        entryLabels={entryLabels}
+        onEntryLabelsChange={handleLabelsChange}
+        hideBulkPaste
+        entriesListDefaultExpanded
+      />
     </div>
   );
 }
