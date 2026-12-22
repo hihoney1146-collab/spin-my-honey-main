@@ -2,13 +2,13 @@ import type { BlogPost } from "../blogTypes";
 
 export const christmasActivityIdeas: BlogPost = {
   slug: "christmas-activity-ideas",
-  title: "Christmas Activities for Kids & Family | Online Spin Wheel",
+  title: "Christmas Activity Ideas by Group | Online Spin Wheel",
   metaDescription:
-    "Christmas activities for families, kids, the office and one small kindness a day, plus a free generator that plans a whole set of ideas in one click.",
+    "Real Christmas activity ideas for family, kids, the office, and one small kindness a day, plus a free instant generator so you don't have to pick one by one.",
   excerpt:
     "There isn't one \"best\" Christmas activity, there's the right one for who you're actually with tonight. This guide organizes real, commonly recommended ideas by group, family, kids, office, and kindness, and links to a free generator that picks a whole month's worth for you in one click.",
   author: "Raja Jahangir (SEO Specialist, Online Spin Wheel)",
-  updated: "2026-12-22",
+  updated: "2026-12-06",
   published: "2026-12-06",
   indexed: true,
   tryItLink: {
