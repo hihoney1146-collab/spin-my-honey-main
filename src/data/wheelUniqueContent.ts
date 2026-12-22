@@ -1888,10 +1888,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "random-country-wheel": {
     directAnswer:
-      "The Random Country Wheel lands on nations like Japan, Brazil, or Egypt for geography quizzes, travel brainstorming, and classroom research assignments. Spin once, then name the capital, flag colors, or continent of the highlighted country. Travel vloggers film spin-to-fly challenges, teachers replace flashcards, and trivia hosts keep rounds unpredictable by removing countries already used.",
-    title: "Random Country Wheel, Geography Quiz Spinner",
+      "The Random Country Wheel picks a country in one spin. It opens with 10 well-known countries, and one press loads all 193 UN member states or a single UN region, such as Africa (54) or Europe (43). The result card shows each country's region, and an optional switch removes every pick so a geography quiz never repeats a country.",
+    title: "Random Country Wheel, Pick From All 193 UN Members",
+    h1: "Random Country Wheel, Pick From All 193 UN Members",
     metaDescription:
-      "Brushing up on capitals or picking your next trip? Spin countries from around the globe and quiz yourself on flags, maps, and facts.",
+      "Spin a country wheel of all 193 UN members or one region, such as Europe (43). Remove each pick for quizzes and check its UN region on the result card.",
     useCases: [
       {
         heading: "Middle school geography bees",
@@ -1926,6 +1927,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Does it include every UN member state?",
         answer:
           "Yes. All UN members (193) puts every member state on the wheel. The Holy See and the State of Palestine are UN observer states, not members, so they are not in the list, but you can type them in.",
+      },
+      {
+        question: "How do I pick a random country?",
+        answer:
+          "Press All UN members (193), choose All, then press SPIN THE WHEEL. Every country gets an equal slice, so each has about a 0.52% chance. To narrow it down, press a region such as Asia (47) and choose 10, 20 or All.",
       },
       {
         question: "Can I filter by continent?",
