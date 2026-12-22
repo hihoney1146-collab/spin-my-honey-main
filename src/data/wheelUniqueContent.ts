@@ -2408,10 +2408,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "twister-spinner-online": {
     directAnswer:
-      "Twister Spinner Online replaces lost cardboard spinners with digital Left Hand Red and Right Foot Green combinations during living-room party games. Tap spin between poses so referees call moves fairly when the physical arrow breaks. All sixteen classic color-and-limb pairings ship ready, and phones sit beside the mat while one player operates the virtual dial.",
-    title: "Twister Spinner Online, Virtual Party Dial",
+      "Lost the Twister spinner? This online Twister wheel spins all 16 classic moves, from Left Hand Red to Right Foot Green, each a 1 in 16 chance. A referee holds the phone beside the mat, types the players' names so every call says who moves, and can switch on Read each call aloud. Hands only or Feet only cuts the wheel to 8 moves for younger players.",
+    title: "Twister Spinner Online, a Twister Wheel That Calls Moves",
+    h1: "Twister Spinner Online, a Twister Wheel That Calls Moves",
     metaDescription:
-      "Missing the Twister arrow? Spin Left Hand Red and Right Foot Green combos on your phone while friends stay on the mat.",
+      "Lost the Twister spinner? This Twister wheel spins all 16 moves, says whose turn it is and can read each call aloud. Hands only or feet only too.",
     useCases: [
       {
         heading: "Birthday party rescue",
