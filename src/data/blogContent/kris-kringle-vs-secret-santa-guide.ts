@@ -4,11 +4,11 @@ export const krisKringleVsSecretSantaGuide: BlogPost = {
   slug: "kris-kringle-vs-secret-santa-guide",
   title: "Kris Kringle vs Secret Santa Guide | Online Spin Wheel",
   metaDescription:
-    "Kris Kringle and Secret Santa are the same exchange under two names. How to set a budget, add exclusions, and draw names online.",
+    "How does Secret Santa work? Kris Kringle is the same exchange under another name. The steps, how to set a budget, add exclusions and draw names online.",
   excerpt:
     "If someone invited you to a \"Kris Kringle\" and you have only ever done \"Secret Santa,\" the short answer is: it is the same game. This guide covers where the two names come from, how to set a budget and exclusions that actually work, and how to draw names online without a hat or a spreadsheet.",
   author: "Raja Jahangir (SEO Specialist, Online Spin Wheel)",
-  updated: "2026-12-06",
+  updated: "2026-12-22",
   published: "2026-12-06",
   indexed: true,
   tryItLink: {
@@ -33,28 +33,40 @@ export const krisKringleVsSecretSantaGuide: BlogPost = {
       ],
     },
     {
-      heading: "2. Kris Kringle vs White Elephant: a real difference",
+      heading: "2. How does Secret Santa work?",
+      paragraphs: [
+        "Secret Santa works in four steps, and Kris Kringle follows exactly the same ones:",
+      ],
+      list: [
+        "Everyone taking part puts their name into the draw.",
+        "Each person secretly draws one name, never their own. That is the person they buy for.",
+        "Everyone buys or makes one gift for that person, within the budget the group agreed.",
+        "On the agreed day the gifts are handed over. Some groups reveal who gave what at the end; others keep every giver secret.",
+      ],
+    },
+    {
+      heading: "3. Kris Kringle vs White Elephant: a real difference",
       paragraphs: [
         "Kris Kringle, Secret Santa, Pollyanna, and Wichteln are all the same anonymous one-to-one pairing described above. White Elephant (also called a Yankee Swap) is a different game: everyone brings one wrapped gift, then players take turns either opening a new gift or stealing an already-opened one from someone else. There is no secret pairing step, and gifts are not bought for a specific person.",
         "If your group wants the stealing-and-swapping format rather than a private one-to-one match, you want White Elephant rules, not a Kris Kringle draw. A plain spin wheel can still pick a random turn order for a White Elephant round, since turn order is the only thing that needs deciding at random.",
       ],
     },
     {
-      heading: "3. Set the budget first, in writing",
+      heading: "4. Set the budget first, in writing",
       paragraphs: [
         "Every Kris Kringle disagreement traces back to a budget nobody actually agreed on. Put a number in the invitation message itself, not a vague \"nothing too expensive.\" A written figure, even a modest one, removes the awkward guessing that otherwise happens in the days before the exchange.",
         "There is no single correct number. Office groups commonly land somewhere in the range of a casual lunch to a mid-range accessory; family and close-friend groups often go higher since the gifts are more personal. What matters is that everyone agreed to the same figure before anyone bought anything, not the specific amount.",
       ],
     },
     {
-      heading: "4. Decide your exclusions before you draw",
+      heading: "5. Decide your exclusions before you draw",
       paragraphs: [
         "An exclusion is a rule that stops two specific people from drawing each other, most often because they are a couple, already buy each other gifts separately, or live in the same household and would otherwise just be rebuying their own shopping list. Decide these before the draw, not after someone is unhappy with their match.",
         "Write exclusions as simple pairs: a name, an arrow or a dash, then the other name. Both directions are blocked automatically, so you only need to write each couple once. If a group has several overlapping exclusions, for example three couples who should all avoid each other, a manual hat-and-paper redraw gets difficult fast, which is the main reason people move this step online.",
       ],
     },
     {
-      heading: "5. Draw names online, step by step",
+      heading: "6. Draw names online, step by step",
       paragraphs: [
         "Once the group has agreed a budget and written down any exclusions, the actual draw takes a few minutes:",
       ],
@@ -68,7 +80,7 @@ export const krisKringleVsSecretSantaGuide: BlogPost = {
       ],
     },
     {
-      heading: "6. What actually happens if an exclusion can't be satisfied",
+      heading: "7. What actually happens if an exclusion can't be satisfied",
       paragraphs: [
         "A group of two people who are excluded from each other cannot have a valid Secret Santa draw between just the two of them, since each would have to draw the other. With more participants, a small number of overlapping exclusions is usually still solvable, but asking for too many exclusions in too small a group can make a fair draw mathematically impossible. If the generator cannot find a valid arrangement, it says so rather than silently ignoring one of the rules you set.",
         "The practical fix is almost always the same: either drop one of the conflicting exclusions, or add one or two more participants to the draw so there is enough room for a valid pairing to exist.",
@@ -76,6 +88,10 @@ export const krisKringleVsSecretSantaGuide: BlogPost = {
     },
   ],
   faqs: [
+    {
+      q: "How does Secret Santa work?",
+      a: "Everyone's name goes into a draw, and each person secretly draws one other name, never their own. They buy that person a gift within a budget the group agreed, and the gifts are exchanged on an agreed day, with or without revealing who gave what. Kris Kringle follows the same steps.",
+    },
     {
       q: "Is Kris Kringle the same as Secret Santa?",
       a: "Yes. Kris Kringle and Secret Santa describe the same anonymous gift exchange, where each participant is secretly paired with one other person and buys a gift for them within an agreed budget. The difference is the name used in different regions, not the rules of the game.",

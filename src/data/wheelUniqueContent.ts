@@ -1303,6 +1303,20 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
           "Type 1 in Minimum and 100 in Maximum. That is 100 numbers, more than the 30 the wheel graphic can show, so the wheel is hidden. Press Pick random number and the result appears as a plain number, with each of the 100 numbers at a 1% chance. For 1 to 6 or 1 to 10, the wheel stays on screen and you can spin it.",
       },
       {
+        question: "How do I pick a number from 1 to 6?",
+        answer:
+          "Type 1 in Minimum and 6 in Maximum. Six numbers fit on the wheel, so it shows six equal slices and each number has a 1 in 6 chance, about 16.7%, the same as one roll of a six-sided die. 1 to 20 works the same way for a d20. To roll several dice at once and see the total, use the Dice Roller.",
+        link: {
+          href: "/dice-roller",
+          label: "Dice Roller",
+        },
+      },
+      {
+        question: "How do I call bingo numbers with it?",
+        answer:
+          "Set Minimum 1 and Maximum 75 for 75-ball bingo, or 1 to 90 for 90-ball bingo, and turn on No repeat. Press Pick random number for each call: a drawn number leaves the pool, so nothing is called twice, and the page counts how many have been drawn. It does not add the B, I, N, G, O letters or show a board of called numbers, so the caller says the letter and the players mark their cards.",
+      },
+      {
         question: "What if I type a larger number in Minimum than in Maximum?",
         answer:
           "The tool swaps them automatically and uses the smaller value as the low end of the range, so you do not need to retype the fields in a particular order.",
@@ -1899,7 +1913,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "random-country-wheel": {
     directAnswer:
-      "The Random Country Wheel picks a country in one spin. It opens with 10 well-known countries, and one press loads all 193 UN member states or a single UN region, such as Africa (54) or Europe (43). The result card shows each country's region, and an optional switch removes every pick so a geography quiz never repeats a country.",
+      "Spin the wheel for countries: the Random Country Wheel picks one in a single spin. It opens with 10 well-known countries, and one press loads all 193 UN member states or a single UN region, such as Africa (54) or Europe (43). The result card shows each country's region, and an optional switch removes every pick so a geography quiz never repeats a country.",
     title: "Random Country Wheel, Pick From All 193 UN Members",
     h1: "Random Country Wheel, Pick From All 193 UN Members",
     metaDescription:
@@ -2564,7 +2578,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "random-color-wheel": {
     directAnswer:
-      "This color wheel spinner picks a random color, and every slice is painted in the color it names, so a Blue result lands on a blue slice. Buttons switch between 12 basic colors, the 7 rainbow colors (red to violet) and 9 colors without black, white and brown. Artists spin for three-marker challenges, teachers run color-of-the-day games, and designers add hex codes such as #FF5733 to spin exact shades.",
+      "Spin the wheel for a color: this color wheel spinner picks one at random, and every slice is painted in the color it names, so a Blue result lands on a blue slice. Buttons switch between 12 basic colors, the 7 rainbow colors (red to violet) and 9 colors without black, white and brown. Artists spin for three-marker challenges, teachers run color-of-the-day games, and designers add hex codes such as #FF5733 to spin exact shades.",
     title: "Color Wheel Spinner, Pick a Random Color",
     h1: "Color Wheel Spinner, Pick a Random Color",
     metaDescription:
@@ -2618,6 +2632,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Does each slice show its own color?",
         answer:
           "Yes. Every color in the three sets is painted in the color it names, and hex codes show their own shade. A label that is not one of these colors or a hex code gets a color from the wheel's default palette instead.",
+      },
+      {
+        question: "How do I spin the color wheel without repeats?",
+        answer:
+          "Press SPIN THE WHEEL, then press Remove Winner in the result box. That color leaves the wheel, so the next spin can only land on a color that has not come up yet. Press one of the color set buttons to put the full set back.",
       },
       {
         question: "Can I exclude neutrals?",

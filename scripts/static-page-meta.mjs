@@ -608,6 +608,26 @@ export const fixedRouteMeta = [
               text: "Not in one roll. Each roll uses one die size, so a mixed set like 1d8 and 2d6 means rolling twice and adding the totals yourself. Keeping one size per roll is what lets the tool show an accurate range for what you rolled.",
             },
           },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/dice-roller#faq-q7`,
+            name: "How do I roll 2 dice?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/dice-roller#faq-q7-answer`,
+              text: "That is how the page opens: two six-sided dice, so the button reads Roll 2d6. Press it to see both faces and their total, from 2 to 12. With two d6, 7 is the most likely total, 6 of the 36 possible combinations or about 16.7%, while 2 and 12 each come up 1 time in 36, about 2.8%.",
+            },
+          },
+          {
+            "@type": "Question",
+            "@id": `${SITE}/dice-roller#faq-q8`,
+            name: "Can I use it as a D&D dice roller?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              "@id": `${SITE}/dice-roller#faq-q8-answer`,
+              text: "Yes, for standard rolls. It has d4, d6, d8, d10, d12, d20 and d100 and a modifier from -99 to +99, so an attack roll such as 1d20+5 works. There is no advantage button: for advantage or disadvantage, roll 2d20 and take the higher or the lower of the two faces shown.",
+            },
+          },
         ],
       },
     ],
