@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { WEBSITE_ID } from "./team-constants.mjs";
+import { ARTICLE_TIME_SUFFIX } from "./page-images.mjs";
 
 /**
  * Mirror of faqPageJsonLd() in src/lib/schema.ts. Both must produce the same
@@ -351,8 +352,9 @@ export function collectBlogRouteMeta(root, { canonicalUrl, SITE }) {
       headline: post.title.split("|")[0].trim(),
       description: post.metaDescription,
       url,
-      datePublished: `${post.published ?? post.updated}T12:00:00`,
-      dateModified: `${post.updated}T12:00:00`,
+      mainEntityOfPage: url,
+      datePublished: `${post.published ?? post.updated}${ARTICLE_TIME_SUFFIX}`,
+      dateModified: `${post.updated}${ARTICLE_TIME_SUFFIX}`,
       author: {
         "@type": "Person",
         "@id": `${SITE}/author/raja-jahangir#person`,
@@ -366,6 +368,9 @@ export function collectBlogRouteMeta(root, { canonicalUrl, SITE }) {
         url: SITE,
         logo: `${SITE}/logo.png`,
       },
+      ...(fs.existsSync(path.join(root, "public", "blog-featured", `${post.slug}.jpg`))
+        ? { image: `${SITE}/blog-featured/${post.slug}.jpg` }
+        : {}),
     };
     const jsonLd =
       Array.isArray(post.faqs) && post.faqs.length > 0

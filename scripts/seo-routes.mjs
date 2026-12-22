@@ -23,6 +23,7 @@ import {
 } from "./team-constants.mjs";
 import { isWheelIndexableSlug, INDEXED_WHEEL_COUNT } from "./wheel-index-policy.mjs";
 import { fixedRouteMeta } from "./static-page-meta.mjs";
+import { listToolScreenshots, getBlogFeaturedAlt } from "./page-images.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -262,6 +263,15 @@ export function buildImagesSitemapXml(root = getProjectRoot()) {
     },
   ];
 
+  // Real screenshots of each tool in use (src/data/pageImages.json), listed under their page.
+  for (const shot of listToolScreenshots()) {
+    const page = shot.key === "home" ? "/" : `/${shot.key}`;
+    const entry = { loc: `${SITE}${shot.src}`, title: shot.alt, caption: shot.caption };
+    const existing = siteImageList.find((s) => s.page === page);
+    if (existing) existing.images.push(entry);
+    else siteImageList.push({ page, images: [entry] });
+  }
+
   for (const { page, images } of siteImageList) {
     blocks.push(imageUrlBlock(page, images, getRouteLastmod(page)));
   }
@@ -277,7 +287,9 @@ export function buildImagesSitemapXml(root = getProjectRoot()) {
           {
             loc: `${SITE}/blog-featured/${slug}.jpg`,
             title: `Blog: ${slug.replace(/-/g, " ")}`,
-            caption: `Featured image for blog article ${slug.replace(/-/g, " ")}`,
+            caption:
+              getBlogFeaturedAlt(slug) ??
+              `Featured image for blog article ${slug.replace(/-/g, " ")}`,
           },
         ],
         getRouteLastmod(`/blog/${slug}`),

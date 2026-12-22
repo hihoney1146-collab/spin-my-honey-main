@@ -17,7 +17,16 @@ import {
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
-import { ORGANIZATION_ID, faqPageJsonLd, SITE_ORIGIN } from "@/lib/schema";
+import {
+  ORGANIZATION_ID,
+  faqPageJsonLd,
+  SITE_ORIGIN,
+  screenshotImageObject,
+} from "@/lib/schema";
+import { getToolScreenshot } from "@/lib/pageImages";
+import { ToolScreenshotFigure } from "@/components/ToolScreenshotFigure";
+
+const HOME_SCREENSHOT = getToolScreenshot("home");
 import { getAllBlogPosts } from "@/data/blogPosts";
 import { useStreamerMode } from "@/lib/useStreamerMode";
 import { BLOG_INDEX_PATH } from "@/lib/siteInternalLinks";
@@ -90,7 +99,7 @@ const HOW_TO_STEPS: {
   {
     icon: Play,
     title: "Spin it",
-    text: "Click \u201CSpin the Wheel\u201D or tap the wheel itself, then watch it slow down until the red pointer settles on one segment.",
+    text: "Click \u201CSpin the Wheel\u201D or tap the wheel itself, then watch it slow down until the pointer on the right settles on one segment.",
   },
   {
     icon: Trophy,
@@ -260,6 +269,9 @@ const Index = () => {
             publisher: {
               "@id": ORGANIZATION_ID,
             },
+            ...(HOME_SCREENSHOT
+              ? { screenshot: screenshotImageObject(HOME_SCREENSHOT) }
+              : {}),
           })}
         </script>
 
@@ -297,7 +309,7 @@ const Index = () => {
                 "@type": "HowToStep",
                 position: 2,
                 name: "Spin it",
-                text: "Click Spin the Wheel or tap the wheel, then watch it slow down until the red pointer settles on one segment.",
+                text: "Click Spin the Wheel or tap the wheel, then watch it slow down until the pointer on the right settles on one segment.",
                 url: "https://onlinespinwheel.fun/#how-to-spin",
               },
               {
@@ -381,6 +393,9 @@ const Index = () => {
                 </li>
               ))}
             </ol>
+            {HOME_SCREENSHOT ? (
+              <ToolScreenshotFigure shot={HOME_SCREENSHOT} className="mt-8 sm:mt-10" />
+            ) : null}
           </div>
         </section>
 

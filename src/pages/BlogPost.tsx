@@ -13,6 +13,7 @@ import {
   hasBlogFeaturedImage,
 } from "@/lib/blogFeaturedImages";
 import { BlogFeaturedImage } from "@/components/BlogFeaturedImage";
+import { getBlogFeaturedMeta } from "@/lib/pageImages";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import {
   SITE_ORIGIN,
@@ -20,6 +21,7 @@ import {
   articleJsonLd,
   faqPageJsonLd,
   siteIdentityJsonLd,
+  ARTICLE_TIME_SUFFIX,
 } from "@/lib/schema";
 
 const AUTHOR_PATH = RAJA_AUTHOR.url.replace(SITE_ORIGIN, "");
@@ -189,6 +191,7 @@ const BlogPost = () => {
   const canonical = `${SITE_ORIGIN}${BLOG_INDEX_PATH}/${post.slug}`;
   const metaTitle = post.title.split("|")[0].trim();
   const featuredAbsolute = getBlogFeaturedImageAbsoluteUrl(post.slug, SITE_ORIGIN);
+  const featuredMeta = getBlogFeaturedMeta(post.slug);
   const authorParsed = post.author.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
   const authorDisplayName = authorParsed?.[1]?.trim() ?? post.author;
   const authorRole = authorParsed?.[2]?.trim();
@@ -229,17 +232,20 @@ const BlogPost = () => {
         <meta property="og:url" content={canonical} />
         <meta
           property="article:published_time"
-          content={`${post.published ?? post.updated}T12:00:00`}
+          content={`${post.published ?? post.updated}${ARTICLE_TIME_SUFFIX}`}
         />
-        <meta property="article:modified_time" content={`${post.updated}T12:00:00`} />
+        <meta
+          property="article:modified_time"
+          content={`${post.updated}${ARTICLE_TIME_SUFFIX}`}
+        />
         {featuredAbsolute ? (
           <>
             <meta property="og:image" content={featuredAbsolute} />
-            <meta property="og:image:width" content="1200" />
-            <meta property="og:image:height" content="630" />
-            <meta property="og:image:alt" content={metaTitle} />
+            <meta property="og:image:width" content={String(featuredMeta?.width ?? 1200)} />
+            <meta property="og:image:height" content={String(featuredMeta?.height ?? 630)} />
+            <meta property="og:image:alt" content={featuredMeta?.alt ?? metaTitle} />
             <meta name="twitter:image" content={featuredAbsolute} />
-            <meta name="twitter:image:alt" content={metaTitle} />
+            <meta name="twitter:image:alt" content={featuredMeta?.alt ?? metaTitle} />
           </>
         ) : null}
         <meta name="twitter:card" content="summary_large_image" />

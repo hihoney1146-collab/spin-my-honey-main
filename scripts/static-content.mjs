@@ -234,7 +234,7 @@ function homeContent(wheels) {
   <h2>How to spin the wheel</h2>
   <ol>
     <li><strong>Add your entries.</strong> Type or paste names, numbers, or choices into the panel beside the wheel, one per line, up to 400 at a time.</li>
-    <li><strong>Spin it.</strong> Click "Spin the Wheel" or tap the wheel itself, then watch it decelerate naturally until the red pointer settles on one segment.</li>
+    <li><strong>Spin it.</strong> Click "Spin the Wheel" or tap the wheel itself, then watch it decelerate naturally until the pointer on the right settles on one segment.</li>
     <li><strong>Use the winner.</strong> Read the highlighted result, then remove that entry for a multi-round draw or spin again to pick another.</li>
   </ol>
 </section>

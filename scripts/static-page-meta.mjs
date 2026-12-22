@@ -11,6 +11,13 @@ import {
   TEAM_AUTHORS,
 } from "./team-constants.mjs";
 import { INDEXED_WHEEL_COUNT } from "./wheel-index-policy.mjs";
+import {
+  ARTICLE_TIME_SUFFIX,
+  getToolScreenshot,
+  screenshotImageObject,
+} from "./page-images.mjs";
+
+const HOME_SCREENSHOT = getToolScreenshot("home");
 
 const SITE = "https://onlinespinwheel.fun";
 const DEFAULT_OG_IMAGE = `${SITE}/og-image.png`;
@@ -21,7 +28,7 @@ const DEFAULT_OG_IMAGE = `${SITE}/og-image.png`;
  * pre-rendered HTML Google reads first. scripts/audit-schema-twins.mjs fails
  * the build if a component declares Article and this file does not.
  */
-function articleNode({ title, description, url, dateModified, datePublished }) {
+function articleNode({ title, description, url, dateModified, datePublished, image }) {
   const raja = TEAM_AUTHORS.raja;
   return {
     "@context": "https://schema.org",
@@ -30,8 +37,8 @@ function articleNode({ title, description, url, dateModified, datePublished }) {
     description,
     url,
     mainEntityOfPage: url,
-    datePublished: `${datePublished ?? dateModified}T12:00:00`,
-    dateModified: `${dateModified}T12:00:00`,
+    datePublished: `${datePublished ?? dateModified}${ARTICLE_TIME_SUFFIX}`,
+    dateModified: `${dateModified}${ARTICLE_TIME_SUFFIX}`,
     author: {
       "@type": "Person",
       "@id": raja.personId,
@@ -45,6 +52,7 @@ function articleNode({ title, description, url, dateModified, datePublished }) {
       url: SITE,
       logo: `${SITE}/logo.png`,
     },
+    ...(image ? { image } : {}),
   };
 }
 
@@ -73,6 +81,7 @@ export const fixedRouteMeta = [
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         publisher: { "@id": ORG_ID },
         provider: { "@id": ORG_ID },
+        ...(HOME_SCREENSHOT ? { screenshot: screenshotImageObject(HOME_SCREENSHOT) } : {}),
       },
       {
         "@context": "https://schema.org",
@@ -92,7 +101,7 @@ export const fixedRouteMeta = [
             "@type": "HowToStep",
             position: 2,
             name: "Spin it",
-            text: "Click Spin the Wheel or tap the wheel, then watch it slow down until the red pointer settles on one segment.",
+            text: "Click Spin the Wheel or tap the wheel, then watch it slow down until the pointer on the right settles on one segment.",
             url: `${SITE}/#how-to-spin`,
           },
           {
@@ -340,6 +349,7 @@ export const fixedRouteMeta = [
           "Feature comparison of Online Spin Wheel versus other free online pickers and spinner apps.",
         url: `${SITE}/wheel-of-names-alternative`,
         dateModified: "2026-12-20",
+        image: DEFAULT_OG_IMAGE,
       }),
       {
         "@context": "https://schema.org",
@@ -417,6 +427,7 @@ export const fixedRouteMeta = [
           "100,000 automated equal-slice spin simulations with chi-square uniformity tests and downloadable CSV.",
         url: `${SITE}/spin-wheel-fairness-study`,
         dateModified: "2026-09-21",
+        image: `${SITE}/og/spin-wheel-fairness-study.png`,
       }),
     ],
   },

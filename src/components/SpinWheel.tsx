@@ -1333,7 +1333,9 @@ export const SpinWheel = ({
         updatePointerColor(finalRotation);
         setRotation(finalRotation);
         setWinner(winningEntry.text);
-        setWinnerColor(winningEntry.color);
+        // Use the color the slice was actually painted with. Wheels with 2 to 4 slices
+        // paint from fewEntryColors, not entry.color, so entry.color could differ.
+        setWinnerColor(sliceColorsRef.current[winningIndex] ?? winningEntry.color);
         setWinnerId(winningEntry.id);
         isSpinningRef.current = false;
         setIsSpinning(false);

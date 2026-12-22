@@ -53,6 +53,7 @@ const SpinWheelFairnessStudy = () => {
                 "100,000 automated equal-slice spin simulations with chi-square uniformity tests and downloadable CSV.",
               url: canonical,
               dateModified: lastUpdated,
+              image: ogImage,
               authorName: RAJA_AUTHOR.name,
             }),
           ])}

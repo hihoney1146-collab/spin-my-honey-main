@@ -181,6 +181,25 @@ export function webPageJsonLd(opts: {
   };
 }
 
+/** Noon in Pakistan time, where the site is maintained. Google assumes its own timezone when none is given. */
+export const ARTICLE_TIME_SUFFIX = "T12:00:00+05:00";
+
+/** schema.org ImageObject for a real tool screenshot (used as WebApplication.screenshot). */
+export function screenshotImageObject(shot: {
+  src: string;
+  width: number;
+  height: number;
+  caption: string;
+}) {
+  return {
+    "@type": "ImageObject",
+    url: `${SITE_ORIGIN}${shot.src}`,
+    width: shot.width,
+    height: shot.height,
+    caption: shot.caption,
+  };
+}
+
 export function articleJsonLd(opts: {
   title: string;
   description: string;
@@ -197,8 +216,8 @@ export function articleJsonLd(opts: {
     description: opts.description,
     url: opts.url,
     mainEntityOfPage: opts.url,
-    datePublished: `${opts.datePublished ?? opts.dateModified}T12:00:00`,
-    dateModified: `${opts.dateModified}T12:00:00`,
+    datePublished: `${opts.datePublished ?? opts.dateModified}${ARTICLE_TIME_SUFFIX}`,
+    dateModified: `${opts.dateModified}${ARTICLE_TIME_SUFFIX}`,
     author: {
       "@type": "Person",
       "@id": RAJA_PERSON_ID,
@@ -220,6 +239,7 @@ export function webApplicationJsonLd(opts: {
   name: string;
   description: string;
   url: string;
+  screenshot?: ReturnType<typeof screenshotImageObject>;
 }) {
   return {
     "@context": "https://schema.org",
@@ -237,6 +257,7 @@ export function webApplicationJsonLd(opts: {
     },
     publisher: { "@id": ORGANIZATION_ID },
     provider: { "@id": ORGANIZATION_ID },
+    ...(opts.screenshot ? { screenshot: opts.screenshot } : {}),
   };
 }
 

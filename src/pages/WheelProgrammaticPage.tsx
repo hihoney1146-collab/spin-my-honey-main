@@ -23,7 +23,10 @@ import {
   breadcrumbListJsonLd,
   howToJsonLd,
   parseHowToSteps,
+  screenshotImageObject,
 } from "@/lib/schema";
+import { getToolScreenshot } from "@/lib/pageImages";
+import { ToolScreenshotFigure } from "@/components/ToolScreenshotFigure";
 import { AuthorByline } from "@/components/AuthorByline";
 import { AdSlot } from "@/components/AdSlot";
 import {
@@ -95,6 +98,7 @@ const WheelProgrammaticPage = () => {
     ? enriched.howToSteps
     : parseHowToSteps(page.howToUse);
   const modeFeatures = WHEEL_MODE_FEATURES[page.slug];
+  const screenshot = getToolScreenshot(page.slug);
   const showStreamerCallout =
     page.slug === "winner-picker-wheel" ||
     page.slug === "random-name-picker-wheel";
@@ -139,6 +143,7 @@ const WheelProgrammaticPage = () => {
               name: page.h1,
               description: page.metaDescription,
               url: canonical,
+              screenshot: screenshot ? screenshotImageObject(screenshot) : undefined,
             }),
             ...(displayFaqs?.length
               ? [
@@ -335,6 +340,7 @@ const WheelProgrammaticPage = () => {
                 {page.howToUse}
               </p>
             )}
+            {screenshot ? <ToolScreenshotFigure shot={screenshot} className="mt-6" /> : null}
           </Card>
 
           {absorbedSections.map((section, si) => (

@@ -22,6 +22,12 @@ import {
   wheelOgImageUrl,
 } from "./wheel-content-loader.mjs";
 import {
+  getToolScreenshot,
+  screenshotImageObject,
+  getBlogFeaturedAlt,
+  getBlogFeaturedSize,
+} from "./page-images.mjs";
+import {
   WHEEL_MERGE_REDIRECTS,
   wheelRobotsDirective,
   isWheelIndexableSlug,
@@ -352,6 +358,7 @@ function breadcrumbJsonLd(route, label) {
 }
 
 function webApplicationJsonLd(route, name) {
+  const shot = route.wheel ? getToolScreenshot(route.wheel.slug) : undefined;
   return {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -364,6 +371,7 @@ function webApplicationJsonLd(route, name) {
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: { "@id": ORG_ID },
     provider: { "@id": ORG_ID },
+    ...(shot ? { screenshot: screenshotImageObject(shot) } : {}),
   };
 }
 
@@ -402,6 +410,7 @@ function enrichRoute(route, wheels, blogRoutes, blogPosts) {
 
   let ogImage;
   let ogImageAlt = `${label}, preview`;
+  let ogImageSize = { width: 1200, height: 630 };
   if (route.path === "/spin-wheel-fairness-study") {
     ogImage = `${SITE}/og/spin-wheel-fairness-study.png`;
   } else if (route.path.startsWith("/blog/") && route.path !== "/blog") {
@@ -409,7 +418,8 @@ function enrichRoute(route, wheels, blogRoutes, blogPosts) {
     const post = blogPosts.find((p) => p.slug === slug);
     if (post && post.indexed !== false) {
       ogImage = `${SITE}/blog-featured/${slug}.jpg`;
-      ogImageAlt = title.split("|")[0].trim();
+      ogImageAlt = getBlogFeaturedAlt(slug) ?? title.split("|")[0].trim();
+      ogImageSize = getBlogFeaturedSize(slug) ?? ogImageSize;
     }
   }
 
@@ -458,7 +468,7 @@ function enrichRoute(route, wheels, blogRoutes, blogPosts) {
       buildGenericSeoContent({ ...route, title }, wheels, blogRoutes);
   }
 
-  return { ...route, title, jsonLd, seoContent, ogImage, ogImageAlt };
+  return { ...route, title, jsonLd, seoContent, ogImage, ogImageAlt, ogImageSize };
 }
 
 function escapeRegex(s) {
@@ -552,11 +562,12 @@ export function applyRouteHead(html, meta) {
   out = setMetaByProperty(out, "og:type", ogType);
   out = setMetaByProperty(out, "og:url", canonical);
   out = setMetaByProperty(out, "og:image", ogImage);
-  // Every OG/featured image on this site (home, wheels, blog) is generated at 1200×630;
-  // mark these explicitly so client Helmet recognizes and replaces them on hydration
-  // instead of leaving the base template's unmarked copies in place (duplicate-tag risk).
-  out = setMetaByProperty(out, "og:image:width", "1200");
-  out = setMetaByProperty(out, "og:image:height", "630");
+  // OG images are 1200x630 except a few blog featured images (real sizes in
+  // src/data/pageImages.json). Mark these explicitly so client Helmet recognizes and
+  // replaces them on hydration instead of leaving the base template's copies (duplicate-tag risk).
+  const ogSize = meta.ogImageSize ?? { width: 1200, height: 630 };
+  out = setMetaByProperty(out, "og:image:width", String(ogSize.width));
+  out = setMetaByProperty(out, "og:image:height", String(ogSize.height));
   if (meta.ogImageAlt) {
     out = setMetaByProperty(out, "og:image:alt", meta.ogImageAlt);
     out = setMetaByName(out, "twitter:image:alt", meta.ogImageAlt);

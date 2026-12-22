@@ -19,7 +19,12 @@ if (!fs.existsSync(logoSrc)) {
 }
 
 fs.mkdirSync(publicDir, { recursive: true });
-fs.copyFileSync(logoSrc, logoDest);
+// Palette PNG: about 37 KB instead of 171 KB, same 460x485 size and transparency
+// (mean color difference under 3 of 255 on visible pixels, checked 2026-12-22).
+// src/assets/logo.png stays the full-quality master for the favicons and og-image below.
+await sharp(logoSrc)
+  .png({ palette: true, quality: 90, effort: 10, compressionLevel: 9 })
+  .toFile(logoDest);
 
 // Properly sized icons so browsers do not download the full logo as a favicon
 const iconTargets = [

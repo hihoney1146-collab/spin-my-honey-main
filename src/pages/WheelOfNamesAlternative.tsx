@@ -127,6 +127,7 @@ const WheelOfNamesAlternative = () => {
                 "Feature comparison of Online Spin Wheel versus other free online pickers and spinner apps.",
               url: canonical,
               dateModified: "2026-12-20",
+              image: `${SITE_ORIGIN}/og-image.png`,
               authorName: RAJA_AUTHOR.name,
             }),
           ])}

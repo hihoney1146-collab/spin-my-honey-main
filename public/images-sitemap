@@ -13,6 +13,11 @@
       <image:title>Online Spin Wheel logo</image:title>
       <image:caption>Online Spin Wheel brand logo</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/screenshots/home.webp</image:loc>
+      <image:title>Online Spin Wheel homepage wheel with seven names after a spin, stopped on Huda, with Huda in the Winner selected card</image:title>
+      <image:caption>The homepage wheel after one spin with its default list of seven names. The pointer on the right stopped on Huda, and the Winner selected card shows the same name.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://onlinespinwheel.fun/all-spin-wheels</loc>
@@ -24,12 +29,138 @@
     </image:image>
   </url>
   <url>
+    <loc>https://onlinespinwheel.fun/raffle-wheel</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/screenshots/raffle-wheel.webp</image:loc>
+      <image:title>Raffle wheel in ticket numbers mode with tickets #001 to #020, stopped on ticket #014</image:title>
+      <image:caption>Ticket numbers mode with the default 20 tickets after one spin. The pointer stopped on #014, and the Winner selected card confirms it.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://onlinespinwheel.fun/random-name-picker-wheel</loc>
+    <lastmod>2026-10-11</lastmod>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/screenshots/random-name-picker-wheel.webp</image:loc>
+      <image:title>Random name picker wheel with eight sample names after a spin, stopped on Emma</image:title>
+      <image:caption>Eight sample names after one spin. Remove after pick was switched off for this screenshot, so Emma stays on the wheel under the pointer.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://onlinespinwheel.fun/winner-picker-wheel</loc>
+    <lastmod>2026-10-09</lastmod>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/screenshots/winner-picker-wheel.webp</image:loc>
+      <image:title>Winner picker wheel with six sample @handles after a spin, stopped on @alex</image:title>
+      <image:caption>Six sample @handles after one spin. The pointer stopped on @alex, and the Winner selected card shows the same handle.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://onlinespinwheel.fun/random-student-picker</loc>
+    <lastmod>2026-10-10</lastmod>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/screenshots/random-student-picker.webp</image:loc>
+      <image:title>Random student picker with eight placeholder students after a spin, stopped on Student 1</image:title>
+      <image:caption>The default list of eight placeholder students after one spin. Remove after pick was switched off for this screenshot, so Student 1 stays on the wheel under the pointer.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://onlinespinwheel.fun/classroom-spinner</loc>
+    <lastmod>2026-10-10</lastmod>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/screenshots/classroom-spinner.webp</image:loc>
+      <image:title>Classroom spinner on the Student picker tab with eight names after a spin, stopped on Morgan</image:title>
+      <image:caption>The Student picker tab after one spin, with the Teams and Timer tabs beside it. Remove after pick was switched off for this screenshot.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://onlinespinwheel.fun/alphabet-spinner-wheel</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/screenshots/alphabet-spinner-wheel.webp</image:loc>
+      <image:title>A to Z alphabet wheel with all 26 capital letters after a spin, stopped on T</image:title>
+      <image:caption>All 26 capital letters after one spin. The pointer stopped on T.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://onlinespinwheel.fun/abcd-spin-wheel</loc>
+    <lastmod>2026-10-23</lastmod>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/screenshots/abcd-spin-wheel.webp</image:loc>
+      <image:title>ABCD wheel with four answer letters after a spin, stopped on D</image:title>
+      <image:caption>The four answer letters A, B, C and D after one spin. The pointer stopped on D, and the Winner selected card shows D in the same color as its slice.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://onlinespinwheel.fun/random-number-wheel</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/screenshots/random-number-wheel.webp</image:loc>
+      <image:title>Random number wheel with the numbers 1 to 10 after a spin, stopped on 1</image:title>
+      <image:caption>The default range of 1 to 10 after one spin. The pointer stopped on 1.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://onlinespinwheel.fun/zodiac-sign-wheel</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/screenshots/zodiac-sign-wheel.webp</image:loc>
+      <image:title>Zodiac sign wheel with all 12 signs on equal slices after a spin, stopped on Cancer</image:title>
+      <image:caption>All 12 signs on equal slices after one spin. The pointer stopped on Cancer.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://onlinespinwheel.fun/random-color-wheel</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/screenshots/random-color-wheel.webp</image:loc>
+      <image:title>Color wheel spinner with 12 slices, each painted in its own color, stopped on Green</image:title>
+      <image:caption>The 12 basic colors, each slice painted in its own color, after one spin. The pointer stopped on Green.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://onlinespinwheel.fun/outfit-picker-wheel</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/screenshots/outfit-picker-wheel.webp</image:loc>
+      <image:title>Outfit picker wheel with 14 outfit ideas after a spin, stopped on Knit sweater + chinos</image:title>
+      <image:caption>The default list of 14 outfit ideas after one spin. Long names are shortened on the slices, and the full name shows in the Winner selected card.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://onlinespinwheel.fun/random-hobby-generator-wheel</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/screenshots/random-hobby-generator-wheel.webp</image:loc>
+      <image:title>Random hobby wheel with nine hobbies after a spin, stopped on Gardening</image:title>
+      <image:caption>The nine default hobbies after one spin. The pointer stopped on Gardening.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://onlinespinwheel.fun/team-generator-wheel</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/screenshots/team-generator-wheel.webp</image:loc>
+      <image:title>Team generator settings with eight names, two teams and random team names on, above the result: Clever Ninjas and Thunder Narwhals with four members each</image:title>
+      <image:caption>Two parts of the same page after one click on Generate teams: the settings, and the two named teams it made. On the page, the team list appears below the wheel.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://onlinespinwheel.fun/secret-santa-wheel-generator</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image>
+      <image:loc>https://onlinespinwheel.fun/screenshots/secret-santa-wheel-generator.webp</image:loc>
+      <image:title>Secret Santa assignment mode with six names and one exclusion, Alex → Jordan, above six private reveal links</image:title>
+      <image:caption>Two parts of the same page after one click on Generate assignments: the participants with one exclusion, and the per-person reveal links. The list shows givers only, not who drew whom.</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://onlinespinwheel.fun/blog/best-icebreaker-games-office-meetings</loc>
     <lastmod>2026-12-21</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/blog-featured/best-icebreaker-games-office-meetings.jpg</image:loc>
       <image:title>Blog: best icebreaker games office meetings</image:title>
-      <image:caption>Featured image for blog article best icebreaker games office meetings</image:caption>
+      <image:caption>Illustration of six coworkers laughing around a meeting table with puzzle pieces and tablets</image:caption>
     </image:image>
   </url>
   <url>
@@ -38,7 +169,7 @@
     <image:image>
       <image:loc>https://onlinespinwheel.fun/blog-featured/best-spin-wheel-games-for-students.jpg</image:loc>
       <image:title>Blog: best spin wheel games for students</image:title>
-      <image:caption>Featured image for blog article best spin wheel games for students</image:caption>
+      <image:caption>Illustration of four students cheering around a large prize wheel in a classroom</image:caption>
     </image:image>
   </url>
   <url>
@@ -47,7 +178,7 @@
     <image:image>
       <image:loc>https://onlinespinwheel.fun/blog-featured/spin-wheel-team-building-activities.jpg</image:loc>
       <image:title>Blog: spin wheel team building activities</image:title>
-      <image:caption>Featured image for blog article spin wheel team building activities</image:caption>
+      <image:caption>Illustration of coworkers celebrating around a wheel of team activities such as Icebreaker, Trivia Challenge and Quick Quiz</image:caption>
     </image:image>
   </url>
   <url>
@@ -56,7 +187,7 @@
     <image:image>
       <image:loc>https://onlinespinwheel.fun/blog-featured/classroom-spinner-beyond-name-picking.jpg</image:loc>
       <image:title>Blog: classroom spinner beyond name picking</image:title>
-      <image:caption>Featured image for blog article classroom spinner beyond name picking</image:caption>
+      <image:caption>Illustration of a teacher and students around a classroom spinner with names such as Ben, Zoe and Sam</image:caption>
     </image:image>
   </url>
   <url>
@@ -65,7 +196,7 @@
     <image:image>
       <image:loc>https://onlinespinwheel.fun/blog-featured/fair-raffle-without-paper-tickets.jpg</image:loc>
       <image:title>Blog: fair raffle without paper tickets</image:title>
-      <image:caption>Featured image for blog article fair raffle without paper tickets</image:caption>
+      <image:caption>Illustration of four people cheering at a stage prize wheel with slices such as Grand Prize, Gift Card and Mystery Box</image:caption>
     </image:image>
   </url>
   <url>
@@ -74,7 +205,7 @@
     <image:image>
       <image:loc>https://onlinespinwheel.fun/blog-featured/kris-kringle-vs-secret-santa-guide.jpg</image:loc>
       <image:title>Blog: kris kringle vs secret santa guide</image:title>
-      <image:caption>Featured image for blog article kris kringle vs secret santa guide</image:caption>
+      <image:caption>Illustration of two Santa characters holding Kris Kringle and Secret Santa scrolls, facing each other</image:caption>
     </image:image>
   </url>
   <url>
@@ -83,7 +214,7 @@
     <image:image>
       <image:loc>https://onlinespinwheel.fun/blog-featured/christmas-activity-ideas.jpg</image:loc>
       <image:title>Blog: christmas activity ideas</image:title>
-      <image:caption>Featured image for blog article christmas activity ideas</image:caption>
+      <image:caption>Illustration of five children in Christmas hats making paper snowflakes and playing a board game</image:caption>
     </image:image>
   </url>
   <url>
@@ -92,7 +223,7 @@
     <image:image>
       <image:loc>https://onlinespinwheel.fun/blog-featured/truth-or-dare-questions.jpg</image:loc>
       <image:title>Blog: truth or dare questions</image:title>
-      <image:caption>Featured image for blog article truth or dare questions</image:caption>
+      <image:caption>Illustrated truth or dare wheel with Truth, Dare, Double Dare and Pass slices</image:caption>
     </image:image>
   </url>
 </urlset>
