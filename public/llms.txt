@@ -50,7 +50,7 @@ Directory hub: [All Spin Wheels](https://onlinespinwheel.fun/all-spin-wheels)
 - [Coin Flip Wheel](https://onlinespinwheel.fun/coin-flip-wheel): Flip a 3D coin online: tap to flip, match toss mode, edge landings, local face images, session journal, optional sound, weighted odds, and proof links.
 - [Date Night Wheel](https://onlinespinwheel.fun/date-night-wheel): Both of you saying I don't know what to do? Spin romantic and playful date ideas and leave the house with a plan already picked.
 - [Exercise Picker Wheel](https://onlinespinwheel.fun/exercise-picker-wheel): Same gym routine every Tuesday? Spin pushups, cardio, yoga, or custom moves and build a fresh circuit in under a minute.
-- [Outfit Picker Wheel](https://onlinespinwheel.fun/outfit-picker-wheel): Set occasion and weather filters to rebuild outfit slices, then spin a matching look for work, casual days, or dates.
+- [Outfit Picker Wheel](https://onlinespinwheel.fun/outfit-picker-wheel): Random outfit generator and outfit picker wheel: choose work, casual or date and the weather, then spin to decide what to wear today or tomorrow.
 - [Should I Text Him Wheel](https://onlinespinwheel.fun/should-i-text-him-wheel): Pick a texting context to swap outcomes, spin once, then wait out the cooldown before another roll so overthinking slows down.
 - [Movie Picker Wheel](https://onlinespinwheel.fun/movie-picker-wheel): What movie should I watch? Spin 20 genre ideas filtered by mood and length, or paste your own watchlist and let the wheel pick which title plays first.
 - [Dinner Picker Wheel](https://onlinespinwheel.fun/dinner-picker-wheel): What should I eat for dinner? Spin a food wheel of cuisines, leftovers, delivery or home cooking ideas, or switch it to breakfast or lunch.
@@ -82,11 +82,11 @@ Directory hub: [All Spin Wheels](https://onlinespinwheel.fun/all-spin-wheels)
 
 ## Utilities & Tools (7)
 - [Random Color Wheel](https://onlinespinwheel.fun/random-color-wheel): Color wheel spinner with every slice in its own color. Pick a random color from 12 basics, the rainbow or no neutrals, or add hex codes for exact shades.
-- [NFL Team Wheel](https://onlinespinwheel.fun/nfl-team-picker-wheel): Spin the wheel of NFL teams: all 32, the AFC or NFC, or one division. Add players to hand out teams for Madden or a party pool, with no team drawn twice.
 - [Random Name Picker Wheel](https://onlinespinwheel.fun/random-name-picker-wheel): Paste names, spin a fair Wheel of Names, remove winners after each pick, add optional weights, and keep session history for class or stream giveaways.
 - [Random NBA Team Generator](https://onlinespinwheel.fun/nba-team-picker-wheel): Random NBA team generator: spin all 30 teams, one conference or one division. Add players to hand out teams for NBA 2K or a pool, with no repeats.
+- [Random NFL Team Generator](https://onlinespinwheel.fun/nfl-team-picker-wheel): Random NFL team generator and NFL team wheel: spin all 32 teams, the AFC or NFC, or one division, and hand out teams for Madden with no repeats.
 - [Random Number Wheel](https://onlinespinwheel.fun/random-number-wheel): Random number generator with a wheel. Pick a number from 1 to 6, 1 to 100 or any range you set, with an optional no-repeat mode for draws.
-- [Team Generator Wheel](https://onlinespinwheel.fun/team-generator-wheel): Paste names and split them into random teams, by number of teams or people per team. Sizes never differ by more than one. Copy the teams or spin for one pick.
+- [Team Generator Wheel](https://onlinespinwheel.fun/team-generator-wheel): Random team generator: paste names and split them into random teams, groups or pairs, by number of teams or people per team. Sizes differ by one at most.
 - [Winner Picker Wheel](https://onlinespinwheel.fun/winner-picker-wheel): Paste commenter @handles, remove duplicate entries, spin live, and screen-record proof for Instagram or TikTok giveaway winners.
 
 ## Zodiac & Fortune (2)

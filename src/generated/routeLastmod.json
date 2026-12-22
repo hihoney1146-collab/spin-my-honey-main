@@ -1,11 +1,11 @@
 {
   "routes": {
     "/": {
-      "hash": "9c0e62003411296f",
+      "hash": "6f46f1a04aae1523",
       "lastmod": "2026-12-22"
     },
     "/all-spin-wheels": {
-      "hash": "eea163405f5c2cb9",
+      "hash": "f2d5c66078ee9bde",
       "lastmod": "2026-12-22"
     },
     "/blog": {
@@ -145,8 +145,8 @@
       "lastmod": "2026-10-11"
     },
     "/outfit-picker-wheel": {
-      "hash": "2d59557532162b60",
-      "lastmod": "2026-10-11"
+      "hash": "05bdba990e66b912",
+      "lastmod": "2026-12-22"
     },
     "/date-night-wheel": {
       "hash": "1aac9522b6c6f802",
@@ -181,7 +181,7 @@
       "lastmod": "2026-12-22"
     },
     "/team-generator-wheel": {
-      "hash": "e34f8e93148bc5f3",
+      "hash": "d111a3303760a9a6",
       "lastmod": "2026-12-22"
     },
     "/winner-picker-wheel": {
@@ -193,7 +193,7 @@
       "lastmod": "2026-09-03"
     },
     "/nfl-team-picker-wheel": {
-      "hash": "8465a0b282f235a6",
+      "hash": "0db8349a9feb9784",
       "lastmod": "2026-12-22"
     },
     "/nba-team-picker-wheel": {

@@ -121,6 +121,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
           "Yes. Phrase the choice as a question such as \"Do we order Thai tonight?\" and spin once, or rename the entries in the list under the wheel. Your edits to that list stay until you change a weight, which rebuilds the wheel. Agree to honour the outcome before you spin.",
       },
       {
+        question: "Is this a yes or no oracle?",
+        answer:
+          "It works like one in that you ask a question and get Yes, No or Maybe, but the answer is random, drawn by your browser's random number generator. It is not a reading, a prediction or a sign of anything, so use it for small choices and for fun.",
+      },
+      {
         question: "Will this replace professional advice?",
         answer:
           "No. The wheel is entertainment for everyday choices. Medical, legal, or financial decisions still belong with qualified professionals, not a spinner.",
@@ -584,10 +589,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "outfit-picker-wheel": {
     directAnswer:
-      "The Outfit Picker Wheel filters a tagged outfit dataset with separate occasion and weather toggles. Choose work, casual, or date, then any weather, rain, or heat. The wheel rebuilds to matching looks so mornings stop in one spin.",
-    title: "Outfit Picker Wheel, Morning Style in One Spin",
+      "This random outfit generator filters a tagged list of outfit ideas with separate occasion and weather toggles. Choose work, casual, or date, then any weather, rain, or heat. The wheel rebuilds to matching looks so mornings stop in one spin.",
+    title: "Random Outfit Generator, What Should I Wear Today?",
+    h1: "Random Outfit Generator, What Should I Wear Today?",
     metaDescription:
-      "Set occasion and weather filters to rebuild outfit slices, then spin a matching look for work, casual days, or dates.",
+      "Random outfit generator and outfit picker wheel: choose work, casual or date and the weather, then spin to decide what to wear today or tomorrow.",
     useCases: [
       { heading: "Rainy commute mornings", body: "Pick Work and Rain. Eight looks stay on the wheel, including Waterproof shell + jeans and Trench + boots, along with the work outfits that are tagged for any weather. Spin once and the question of what to wear is settled before the umbrella hunt starts." },
       { heading: "Hot weekend plans", body: "Casual and Heat leaves 12 looks, from Tee + jeans and Linen shirt + shorts to Tank + wide pants. The pool drops anything tagged only for rain, so you are not offered a trench coat on a hot day." },
@@ -620,6 +626,8 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       { question: "How do occasion and weather work together?", answer: "Both choices filter one list of 22 outfit ideas. Only looks tagged for that occasion, and for that weather or for any weather, stay on the wheel. The page shows how many looks match." },
       { question: "Does Rain show only rain outfits?", answer: "No. Rain keeps rain-tagged looks and also looks tagged for any weather, so Work with Rain has 8 looks. Pick Any weather to see everything tagged for the occasion." },
       { question: "How many outfits are there?", answer: "The list has 22 outfit ideas in total. Each filter combination leaves between 6 and 14 of them on the wheel, depending on the occasion and weather you choose." },
+      { question: "What should I wear tomorrow?", answer: "Set tomorrow's occasion and the weather you expect, such as Work and Rain, and spin tonight. The wheel only offers looks tagged for that occasion and weather, so you can lay the outfit out before bed." },
+      { question: "Can it tell me what color to wear?", answer: "No, this wheel picks outfit types, not colors. To pick a color at random, spin the Color Wheel Spinner, which paints every slice in the color it names.", link: { href: "/random-color-wheel", label: "Color Wheel Spinner" } },
       { question: "Does the wheel know my wardrobe?", answer: "No inventory tracking. You interpret each label with whatever hangs in your closet, or replace the names with your own clothes." },
       { question: "What occasions are available?", answer: "Work, Casual, and Date. Pair any of them with Any weather, Rain, or Heat." },
       { question: "Can I edit the resulting list?", answer: "Yes. After a filter loads its looks, edit the names in the entries list under the wheel if you want personal outfits. Changing a filter rebuilds the list and replaces your edits." },
@@ -1376,10 +1384,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "team-generator-wheel": {
     directAnswer:
-      "The Team Generator Wheel splits a pasted list of names into random teams, either by how many teams you want or by how many people you want on each team, and also spins the same list for a single random pick. It shuffles with an unbiased draw and deals names round-robin, so team sizes never differ by more than one person, and a preview shows the sizes before you generate. Paste PE, workshop, or gaming names once, generate the teams, copy them as text, and skip captains arguing over who picks first.",
-    title: "Team Picker Wheel: Random Teams or Groups of Any Size",
+      "This random team generator splits a pasted list of names into random teams, either by how many teams you want or by how many people you want on each team, and also spins the same list for a single random pick. It shuffles with an unbiased draw and deals names round-robin, so team sizes never differ by more than one person, and a preview shows the sizes before you generate. Paste PE, workshop, or gaming names once, generate the teams, copy them as text, and skip captains arguing over who picks first.",
+    title: "Random Team Generator, Split Names into Teams or Groups",
+    h1: "Random Team Generator, Split Names into Teams or Groups",
     metaDescription:
-      "Paste names and split them into random teams, by number of teams or people per team. Sizes never differ by more than one. Copy the teams or spin for one pick.",
+      "Random team generator: paste names and split them into random teams, groups or pairs, by number of teams or people per team. Sizes differ by one at most.",
     useCases: [
       {
         heading: "PE class scrimmages",
@@ -1395,7 +1404,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
       {
         heading: "Science fair judging pairs",
-        body: "Teachers generate random judge pairs so no student knows who evaluates their board beforehand. Judges with uneven pairs (an odd roster split into pairs) see one team of three rather than a half pair, since round-robin dealing never leaves a team short by more than one person.",
+        body: "Teachers generate random judge pairs so no student knows who evaluates their board beforehand. With an odd number of judges, press Teams and type half the roster, rounded down, in Number of teams: 9 judges become 4 teams, one of three and three pairs, so nobody judges alone.",
       },
       {
         heading: "Project groups of three",
@@ -1461,6 +1470,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Can I copy the teams?",
         answer:
           "Yes. After generating, press Copy teams. Each team goes on its own line, such as Team 1 (3): Alex, Sam, Riley, so you can paste the list into a group chat, an email, or a slide.",
+      },
+      {
+        question: "Can it make random pairs?",
+        answer:
+          "Yes. For an even roster, press Per team and type 2 in People per team: 10 names become 5 pairs. For an odd roster, press Teams instead and type half the roster, rounded down, in Number of teams: 9 names become 4 teams, one of three and three pairs. Per team with 2 on 9 names would make 5 teams and leave one person on their own.",
       },
       {
         question: "Does it balance skill levels automatically?",
@@ -1661,11 +1675,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "nfl-team-picker-wheel": {
     directAnswer:
-      "Spin the wheel of NFL teams: all 32 load by default, and one press narrows the wheel to the AFC, the NFC or a single division such as the NFC North. Each spin shows the full team name with its conference and division. Type up to 12 player names and the page hands each spin to the next player, and the remove switch takes every team off once it is drawn, so a Madden tournament never deals the same team twice.",
-    title: "NFL Team Wheel, Spin the Wheel of All 32 NFL Teams",
-    h1: "NFL Team Wheel, Spin the Wheel of All 32 NFL Teams",
+      "This random NFL team generator is a wheel of all 32 NFL teams, and one press narrows it to the AFC, the NFC or a single division such as the NFC North. Each spin shows the full team name with its conference and division. Type up to 12 player names and the page hands each spin to the next player, and the remove switch takes every team off once it is drawn, so a Madden tournament never deals the same team twice.",
+    title: "Random NFL Team Generator, Spin All 32 NFL Teams",
+    h1: "Random NFL Team Generator, Spin All 32 NFL Teams",
     metaDescription:
-      "Spin the wheel of NFL teams: all 32, the AFC or NFC, or one division. Add players to hand out teams for Madden or a party pool, with no team drawn twice.",
+      "Random NFL team generator and NFL team wheel: spin all 32 teams, the AFC or NFC, or one division, and hand out teams for Madden with no repeats.",
     useCases: [
       {
         heading: "Madden tournaments",
