@@ -1,9 +1,20 @@
 export type WheelUseCase = { heading: string; body: string };
 
+export type WheelFaq = {
+  question: string;
+  answer: string;
+  /**
+   * Optional contextual link rendered as a closing sentence after the answer.
+   * Visible page only: FAQPage JSON-LD keeps using `answer` alone, so the
+   * structured data stays plain text.
+   */
+  link?: { href: string; label: string };
+};
+
 export type WheelUniqueContent = {
   directAnswer: string;
   useCases: WheelUseCase[];
-  faqs: { question: string; answer: string }[];
+  faqs: WheelFaq[];
   title: string;
   metaDescription: string;
   h1?: string;
@@ -2961,6 +2972,10 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Is this the same as Kris Kringle, Pollyanna, or White Elephant?",
         answer:
           "Kris Kringle and Pollyanna are regional names for the same anonymous one-to-one exchange this tool runs, so assignment mode works for all three. White Elephant (also called Yankee Swap) is a different game: everyone brings one gift, then players take turns opening a new one or stealing an opened one from someone else. There is no anonymous pairing step, so assignment mode does not apply, but the plain spin wheel above Generate can still pick a random turn order for a White Elephant round.",
+        link: {
+          href: "/blog/kris-kringle-vs-secret-santa-guide",
+          label: "Kris Kringle vs Secret Santa guide",
+        },
       },
     ],
     relatedWheels: [

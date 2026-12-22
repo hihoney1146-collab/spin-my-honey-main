@@ -42,3 +42,9 @@ CLAUDE_CODE_PROJECT_HANDOVER.md
 MIGRATION_VERIFICATION_REPORT.md
 PREVIOUS_CONVERSATION_INDEX.md
 .claude/launch.json
+
+# Local assistant workspace notes (private, this repo is public)
+.workbuddy-ai/
+
+# Build byproduct: intermediate generated images (8MB, regenerable)
+generated-images/

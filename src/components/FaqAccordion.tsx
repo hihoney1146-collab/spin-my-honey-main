@@ -9,6 +9,9 @@ import { cn } from "@/lib/utils";
 export type FaqItem = {
   question: string;
   answer: string;
+  /** Optional closing link. Rendered outside the answer paragraph so the
+   *  FAQPage text and the JSON-LD answer stay byte-identical. */
+  link?: { href: string; label: string };
 };
 
 export type FaqItemInput = {
@@ -16,12 +19,14 @@ export type FaqItemInput = {
   answer?: string;
   q?: string;
   a?: string;
+  link?: { href: string; label: string };
 };
 
 export function normalizeFaqItems(items: FaqItemInput[]): FaqItem[] {
   return items.map((item) => ({
     question: item.question ?? item.q ?? "",
     answer: item.answer ?? item.a ?? "",
+    ...(item.link ? { link: item.link } : {}),
   }));
 }
 
@@ -92,6 +97,17 @@ export function FaqAccordion({
               >
                 {faq.answer}
               </p>
+              {faq.link ? (
+                <p className="mt-2 text-sm leading-relaxed">
+                  <span className="text-muted-foreground">Related: </span>
+                  <a
+                    href={faq.link.href}
+                    className="font-medium text-primary underline underline-offset-2 hover:opacity-90"
+                  >
+                    {faq.link.label}
+                  </a>
+                </p>
+              ) : null}
             </div>
           </AccordionContent>
         </AccordionItem>
