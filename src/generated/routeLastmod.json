@@ -1,12 +1,12 @@
 {
   "routes": {
     "/": {
-      "hash": "77f122f93e25204b",
-      "lastmod": "2026-12-20"
+      "hash": "9c0e62003411296f",
+      "lastmod": "2026-12-22"
     },
     "/all-spin-wheels": {
-      "hash": "2dc08c4746b7a979",
-      "lastmod": "2026-12-20"
+      "hash": "eea163405f5c2cb9",
+      "lastmod": "2026-12-22"
     },
     "/blog": {
       "hash": "1087ca821a8fb5c6",
@@ -73,8 +73,8 @@
       "lastmod": "2026-10-09"
     },
     "/wheel-of-names-alternative": {
-      "hash": "beab29759ebfdd0e",
-      "lastmod": "2026-12-20"
+      "hash": "bd544d5032e5f05a",
+      "lastmod": "2026-12-22"
     },
     "/spin-wheel-fairness-study": {
       "hash": "3132dc1d421dc35a",
@@ -153,7 +153,7 @@
       "lastmod": "2026-12-01"
     },
     "/coin-flip-wheel": {
-      "hash": "265248a8b5a6fab6",
+      "hash": "147a8a2356be9c09",
       "lastmod": "2026-12-22"
     },
     "/exercise-picker-wheel": {
@@ -177,12 +177,12 @@
       "lastmod": "2026-10-11"
     },
     "/random-number-wheel": {
-      "hash": "2e9ac4b1f591dee1",
+      "hash": "1fd266168bcb88ef",
       "lastmod": "2026-12-22"
     },
     "/team-generator-wheel": {
-      "hash": "1a5fd8b228bccf81",
-      "lastmod": "2026-12-03"
+      "hash": "e34f8e93148bc5f3",
+      "lastmod": "2026-12-22"
     },
     "/winner-picker-wheel": {
       "hash": "31c06a1c588af8e1",
@@ -193,8 +193,12 @@
       "lastmod": "2026-09-03"
     },
     "/nfl-team-picker-wheel": {
-      "hash": "0a4bde0b51efad8e",
-      "lastmod": "2026-12-07"
+      "hash": "8465a0b282f235a6",
+      "lastmod": "2026-12-22"
+    },
+    "/nba-team-picker-wheel": {
+      "hash": "d675ae49c0274cac",
+      "lastmod": "2026-12-22"
     },
     "/alphabet-spinner-wheel": {
       "hash": "b2239cf497aba777",
@@ -269,8 +273,8 @@
       "lastmod": "2026-09-03"
     },
     "/fortnite-drop-location-wheel": {
-      "hash": "f874a83dbecace55",
-      "lastmod": "2026-12-07"
+      "hash": "e874fb42e88fbc6d",
+      "lastmod": "2026-12-22"
     },
     "/roblox-game-picker-wheel": {
       "hash": "c29ed3b8fb805dca",

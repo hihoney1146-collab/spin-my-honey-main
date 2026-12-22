@@ -267,7 +267,7 @@
       ]
     },
     {
-      "source": "/(nfl-team-picker-wheel|random-word-generator-wheel|random-animal-picker-wheel|random-day-picker-wheel|what-to-draw-wheel|family-game-night-picker-wheel|bedtime-story-picker-wheel|fortnite-drop-location-wheel|roblox-game-picker-wheel|random-travel-destination-wheel)",
+      "source": "/(random-word-generator-wheel|random-animal-picker-wheel|random-day-picker-wheel|what-to-draw-wheel|family-game-night-picker-wheel|bedtime-story-picker-wheel|fortnite-drop-location-wheel|roblox-game-picker-wheel|random-travel-destination-wheel)",
       "headers": [
         {
           "key": "X-Robots-Tag",

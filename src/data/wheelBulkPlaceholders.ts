@@ -110,6 +110,14 @@ export const WHEEL_BULK_PLACEHOLDERS: Record<string, WheelBulkPlaceholder> = {
     sample: "Red\nBlue\nGreen\nYellow\nPurple",
     hint: "Paste color names to spin for, one per line.",
   },
+  "nfl-team-picker-wheel": {
+    sample: "Chiefs\nEagles\nLions\nBills\nRavens",
+    hint: "Paste the teams still in your draft or bracket, one per line.",
+  },
+  "nba-team-picker-wheel": {
+    sample: "Celtics\nLakers\nNuggets\nKnicks\nThunder",
+    hint: "Paste the NBA teams you want in the draw, one per line.",
+  },
   "random-country-wheel": {
     sample: "Japan\nBrazil\nFrance\nIndia\nCanada",
     hint: "Paste country names to pick from, one per line.",

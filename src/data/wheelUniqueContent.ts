@@ -838,6 +838,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       { slug: "winner-picker-wheel", anchor: "Giveaway winner picker" },
       { slug: "abcd-spin-wheel", anchor: "ABCD quiz guess wheel" },
       { slug: "random-student-picker", anchor: "Classroom student picker" },
+      { slug: "nfl-team-picker-wheel", anchor: "NFL team wheel for game day" },
     ],
   },
 
@@ -1369,6 +1370,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       { slug: "abcd-spin-wheel", anchor: "Letter answer ABCD wheel" },
       { slug: "alphabet-spinner-wheel", anchor: "A-Z letter spinner" },
       { slug: "yes-or-no-wheel", anchor: "Weighted yes or no wheel" },
+      { slug: "nba-team-picker-wheel", anchor: "Random NBA team generator" },
     ],
   },
 
@@ -1490,8 +1492,8 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       { slug: "random-student-picker", anchor: "Pick students for teams" },
       { slug: "random-name-picker-wheel", anchor: "Name picker for captains" },
       { slug: "classroom-spinner", anchor: "Classroom spinner hub" },
-      { slug: "twister-spinner-online", anchor: "Team party game spinner" },
-      { slug: "exercise-picker-wheel", anchor: "Team warm-up exercise picker" },
+      { slug: "nba-team-picker-wheel", anchor: "NBA team draw for 2K nights" },
+      { slug: "nfl-team-picker-wheel", anchor: "NFL team draw for Madden nights" },
       { slug: "secret-santa-wheel-generator", anchor: "Holiday gift assignments" },
     ],
   },
@@ -1659,79 +1661,197 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "nfl-team-picker-wheel": {
     directAnswer:
-      "The NFL Team Picker Wheel assigns a franchise, from Chiefs to Cowboys to Ravens, for Madden tournaments, fantasy draft order, and friendly wagers. Spin before kickoff to decide which team you must win with, or randomize draft slots so nobody grabs the same powerhouse every season. Edit slices each year to match current rosters or trim to playoff contenders only.",
-    title: "NFL Team Picker Wheel, Madden Draft Randomizer",
+      "Spin the wheel of NFL teams: all 32 load by default, and one press narrows the wheel to the AFC, the NFC or a single division such as the NFC North. Each spin shows the full team name with its conference and division. Type up to 12 player names and the page hands each spin to the next player, and the remove switch takes every team off once it is drawn, so a Madden tournament never deals the same team twice.",
+    title: "NFL Team Wheel, Spin the Wheel of All 32 NFL Teams",
+    h1: "NFL Team Wheel, Spin the Wheel of All 32 NFL Teams",
     metaDescription:
-      "Setting up a Madden bracket or fantasy draft order? Spin 10 popular teams by default, add the rest of the league, or load your own list.",
+      "Spin the wheel of NFL teams: all 32, the AFC or NFC, or one division. Add players to hand out teams for Madden or a party pool, with no team drawn twice.",
     useCases: [
       {
-        heading: "Madden house rules",
-        body: "Friend groups spin once per quarter so players cannot reroll until they win with a bad team.",
+        heading: "Madden tournaments",
+        body: "Type every player's name, switch on Remove each NFL team, and spin once per player. Nobody gets to pick their favourite, and nobody ends up with the same team as someone else.",
       },
       {
-        heading: "Fantasy draft order",
-        body: "League commissioners spin to set pick positions before the live draft board opens.",
+        heading: "Playoff party pools",
+        body: "Give each guest a random team before the playoffs start. With Remove switched on, each of the 32 teams goes to one person only, and the log under the wheel is the record of who has whom.",
       },
       {
-        heading: "Super Bowl party bets",
-        body: "Guests spin neutral teams for prop-bet side pools during the big game.",
+        heading: "Division rivalry nights",
+        body: "Press a division button, such as NFC North or AFC West, to put just those 4 teams on the wheel and settle which rivalry game to watch or replay first.",
       },
       {
-        heading: "Sports journalism prompts",
-        body: "Bloggers spin a franchise and write a hot take about that roster for content calendars.",
+        heading: "Fantasy league side bets",
+        body: "League members each spin for an NFL team to follow for the week, a light extra game that sits alongside the real fantasy draft rather than replacing it.",
+      },
+      {
+        heading: "Geography and map lessons",
+        body: "Teachers spin a team and ask students to find its city on a map. The result card gives the full name, such as Jacksonville Jaguars, so the city is always part of the answer.",
       },
     ],
     howToSteps: [
-      "Open the page. The wheel loads with 10 default teams: Chiefs, Eagles, 49ers, Bills, Bengals, Cowboys, Ravens, Dolphins, Lions and Packers.",
-      "Press SPIN THE WHEEL. The team under the pointer when it stops is this round's result.",
-      "Use that team for a Madden matchup, a fantasy draft slot, or a friendly side bet before kickoff.",
-      "Running a full-league draft order? Delete each team from the entries list under the wheel once it is assigned, so later spins only draw from teams still waiting for a slot.",
-      "Need every current franchise, a single division, or last season's playoff field instead? Replace the entries list with your own list before spinning; the wheel rebuilds from whatever is there.",
+      "Open the page. All 32 NFL teams are on the wheel, shown by nickname so every name fits a slice.",
+      "To narrow it down, press AFC (16) or NFC (16), or one of the 8 division buttons, such as AFC East (4). Press All 32 teams to bring everyone back.",
+      "Optional: type player names under Players, one per line or separated by commas, up to 12. Each spin then goes to the next name in order.",
+      "Optional: switch on Remove each NFL team after it is picked, so the same team cannot come up twice.",
+      "Press SPIN THE WHEEL. The result card shows the full team name, its conference and division, and the player it went to. Every pick is added to the Teams picked list.",
+    ],
+    supplementalSections: [
+      {
+        heading: "What each button puts on the wheel",
+        body: "All 32 teams gives each team a 1 in 32 chance, about 3.1%, on every spin. AFC or NFC puts 16 teams on the wheel, 1 in 16 or 6.25% each, and a division puts 4, so each has a 1 in 4 chance, 25%. With Remove switched on, the odds rise for the teams still on the wheel after each pick.",
+      },
+      {
+        heading: "How the team list was checked",
+        body: "The 32 teams and their conferences come from the NFL's own teams page, and the 8 divisions from its division standings page, both read on 22 December 2026. The wheel shows nicknames such as Commanders or Buccaneers because a slice holds at most 20 characters and some full names are longer; the full name appears in the result card after the spin.",
+      },
+      {
+        heading: "How a spin is settled",
+        body: "When you press spin, your browser's cryptographic random number generator, crypto.getRandomValues, picks the stopping point straight away, with Math.random only as a fallback in browsers without it. The spinning animation shows that result rather than deciding it, and every team on the wheel has an equal slice.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It has no logos, rosters, ratings, schedules or live scores, and it does not know which teams are in the playoffs. Player names, picks and edits last only for the current visit. This page is not affiliated with or endorsed by the NFL or any team; team names are used only to identify the teams.",
+      },
     ],
     faqs: [
       {
-        question: "Are all 32 teams included?",
+        question: "Does the wheel include all 32 NFL teams?",
         answer:
-          "No. The default wheel loads 10 popular teams; add any franchise the list is missing, or paste your own 32-team roster, before spinning.",
+          "Yes. All 32 teams load when the page opens, checked against the NFL's own teams page on 22 December 2026. Press AFC, NFC or a division button to spin a smaller group.",
       },
       {
-        question: "Can I limit to AFC West only?",
+        question: "How do I spin for one conference or division?",
         answer:
-          "Yes, but add Chargers, Raiders, and Broncos first since only Chiefs ships by default, then delete every other division's slices.",
+          "Press AFC (16) or NFC (16) for a conference, or a division button such as NFC West (4). The wheel reloads with just those teams. Press All 32 teams to go back to the full league.",
       },
       {
-        question: "Does it update when teams relocate?",
+        question: "How do I give each player a different team?",
         answer:
-          "You manually edit slice labels when names or cities change.",
-      },
-      {
-        question: "Will it simulate a schedule?",
-        answer:
-          "It picks one team per spin, build a season manually by spinning multiple times.",
+          "Type the players' names under Players, one per line or separated by commas, and switch on Remove each NFL team after it is picked. Each spin goes to the next name in order, and a team that has been drawn leaves the wheel, so no two players get the same team. The wheel always keeps at least 2 slices, so a single division of 4 teams gives different teams to 3 players; use a conference or all 32 for bigger groups.",
       },
       {
         question: "What are the odds of landing on a specific team?",
         answer:
-          "With the default 10 teams, each has an equal 1 in 10 chance, 10%, since every slice is the same size. Deleting a team once it is drafted or assigned raises the odds on whichever teams remain.",
-      },
-    ],
-    supplementalSections: [
-      {
-        heading: "The default odds and how a pick is settled",
-        body: "All 10 default teams are equal-sized slices, so each carries a 1 in 10 chance, 10%. Nothing is decided while the wheel visibly slows down for effect: pressing spin hands the outcome to the browser's cryptographic random number generator, crypto.getRandomValues, which commits to a team immediately, with Math.random used only as a fallback on browsers lacking that API. Every slice carries equal weight regardless of a team's real-world record, so a 2-win team and the reigning champion have the same shot. Full detail is on the How Randomness Works page.",
+          "With all 32 teams, each has a 1 in 32 chance, about 3.1%. With one conference it is 1 in 16, 6.25%, and with one division 1 in 4, 25%. Every slice is the same size.",
       },
       {
-        heading: "What this wheel cannot do",
-        body: "It has no live roster feed, injury report, or current standings; it only outputs a team name, and keeping that name current for trades or relocations is on you to edit. It also has no schedule generator or bracket logic of its own, so building a full season or playoff ladder means spinning once per slot and recording results yourself. Any custom roster you paste in, a single division or last year's playoff field, lasts only for the current visit; reload the page, and the original 10 default teams come back.",
+        question: "Why does the wheel show nicknames instead of full names?",
+        answer:
+          "A slice holds at most 20 characters, and names such as Washington Commanders are longer. The result card shows the full name, conference and division after every spin.",
+      },
+      {
+        question: "Can I spin college football teams instead?",
+        answer:
+          "Yes, with your own list. Press Clear all in the entries list, paste one team per line into Bulk Add Entries and press Add all lines to wheel. The conference and division details only appear for the 32 NFL teams.",
+      },
+      {
+        question: "Is this an official NFL tool?",
+        answer:
+          "No. It is an independent spinner and is not affiliated with or endorsed by the NFL or any team. Team names are used only to identify the teams.",
       },
     ],
     relatedWheels: [
-      { slug: "team-generator-wheel", anchor: "Player team generator" },
+      { slug: "nba-team-picker-wheel", anchor: "NBA team generator wheel" },
+      { slug: "team-generator-wheel", anchor: "Split players into teams" },
       { slug: "coin-flip-wheel", anchor: "Coin toss for kickoff" },
-      { slug: "winner-picker-wheel", anchor: "Fantasy league winner draw" },
       { slug: "random-number-wheel", anchor: "Draft slot numbers" },
-      { slug: "fortnite-drop-location-wheel", anchor: "Battle royale drop picker" },
-      { slug: "roblox-game-picker-wheel", anchor: "Roblox game randomizer" },
+      { slug: "winner-picker-wheel", anchor: "Party pool winner draw" },
+      { slug: "random-name-picker-wheel", anchor: "Pick who chooses first" },
+    ],
+  },
+  "nba-team-picker-wheel": {
+    directAnswer:
+      "This random NBA team generator spins all 30 NBA teams, or just the Eastern or Western Conference, or one division such as the Pacific. After every spin the result card names the full team, such as Golden State Warriors, along with its conference and division. Add up to 12 player names and each spin goes to the next player, and the remove switch takes every team off once it is drawn, so an NBA 2K tournament or a party pool never hands out the same team twice.",
+    title: "Random NBA Team Generator, Spin All 30 NBA Teams",
+    h1: "Random NBA Team Generator, Spin All 30 NBA Teams",
+    metaDescription:
+      "Random NBA team generator: spin all 30 teams, one conference or one division. Add players to hand out teams for NBA 2K or a pool, with no repeats.",
+    useCases: [
+      {
+        heading: "NBA 2K tournaments",
+        body: "List the players, turn on Remove each NBA team, then spin one time for every person in the room. Everyone gets a different team, and nobody can claim the strongest roster by picking first.",
+      },
+      {
+        heading: "Playoff and bracket pools",
+        body: "Hand out teams to friends before the season or the playoffs. With all 30 teams and Remove on, each team goes to one person, and the Teams picked list keeps the record.",
+      },
+      {
+        heading: "Conference-only drafts",
+        body: "Press Eastern Conference or Western Conference to put 15 teams on the wheel, useful when a league or a video game mode only uses one side of the bracket.",
+      },
+      {
+        heading: "Team to follow for the season",
+        body: "New basketball fans who have no team yet can spin once and follow whichever team comes up, a low-pressure way to start watching games.",
+      },
+      {
+        heading: "Classroom and club quizzes",
+        body: "Spin a team and ask the group for its city or division. The result card gives the answer, so the person running the quiz does not need to look it up.",
+      },
+    ],
+    howToSteps: [
+      "Open the page. All 30 NBA teams are on the wheel, shown by nickname so every name fits a slice.",
+      "To narrow it down, press Eastern Conference (15) or Western Conference (15), or one of the 6 division buttons, such as Pacific (5). Press All 30 teams to bring everyone back.",
+      "Optional: list up to 12 players in the Players box, either on separate lines or with commas between them. Spins are handed out to them in the order you typed.",
+      "Optional: turn on Remove each NBA team after it is picked to make sure no team is handed out twice.",
+      "Press SPIN THE WHEEL. Under the wheel you see who the spin was for, the full name of the team they got, and where it sits in the league; the Teams picked list keeps a running record."
+    ],
+    supplementalSections: [
+      {
+        heading: "What each button puts on the wheel",
+        body: "All 30 teams gives each team a 1 in 30 chance, about 3.3%, on every spin. A conference puts 15 teams on the wheel, about 6.7% each, and a division puts 5, so each has a 1 in 5 chance, 20%. Once Remove is on, each pick leaves fewer teams, so every team still waiting gets a slightly better chance.",
+      },
+      {
+        heading: "How the team list was checked",
+        body: "The 30 teams and 6 divisions come from the NBA's own teams page, read on 22 December 2026; the Eastern Conference holds the Atlantic, Central and Southeast divisions and the Western Conference the Northwest, Pacific and Southwest. In March 2026 the NBA's owners voted to explore expansion to Las Vegas and Seattle, but no new team plays yet, so the wheel has 30. Nicknames such as Timberwolves are used because a slice holds at most 20 characters; the full name appears in the result card.",
+      },
+      {
+        heading: "How a spin is settled",
+        body: "The stopping point is drawn the moment you press spin, using your browser's cryptographic random number generator (crypto.getRandomValues), with Math.random only in browsers that lack it. The animation then plays out that result. Every team has an equal slice, so none is favoured.",
+      },
+      {
+        heading: "What this wheel cannot do",
+        body: "It has no logos, rosters, player ratings, schedules or live scores, and it does not track standings. Nothing you type here, including players and picks, is kept after you close or reload the page. This page is not affiliated with or endorsed by the NBA or any of its teams, and team names appear only so you can tell the teams apart.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does the wheel include all 30 NBA teams?",
+        answer:
+          "Yes. All 30 teams load when the page opens, checked against the NBA's own teams page on 22 December 2026. Press a conference or division button to spin a smaller group.",
+      },
+      {
+        question: "How do I spin only the Eastern or Western Conference?",
+        answer:
+          "Press Eastern Conference (15) or Western Conference (15). The wheel reloads with those 15 teams. Division buttons, such as Atlantic (5), narrow it further, and All 30 teams brings everyone back.",
+      },
+      {
+        question: "How do I hand a different NBA team to each player?",
+        answer:
+          "Put everyone's name in the Players box and turn on Remove each NBA team after it is picked. The page works through the names in order, and a team that has already come up drops off the wheel, so nobody shares a team. The wheel always keeps at least 2 slices, so a division of 5 teams gives different teams to 4 players; use a conference or all 30 for bigger groups.",
+      },
+      {
+        question: "What is the chance of getting one particular NBA team?",
+        answer:
+          "With all 30 teams, each has a 1 in 30 chance, about 3.3%. With one conference it is 1 in 15, about 6.7%, and with one division 1 in 5, 20%. Each team has a slice of identical width.",
+      },
+      {
+        question: "Will new expansion teams be added?",
+        answer:
+          "When they actually join the league. As of December 2026 the NBA has only voted to explore expansion to Las Vegas and Seattle, so the wheel has the 30 current teams. You can add any team yourself through Bulk Add Entries.",
+      },
+      {
+        question: "Is this an official NBA tool?",
+        answer:
+          "No. It is an independent spinner with no connection to the NBA or its teams, which have not endorsed it. Team names appear only so you can tell the teams apart.",
+      },
+    ],
+    relatedWheels: [
+      { slug: "nfl-team-picker-wheel", anchor: "NFL team wheel" },
+      { slug: "team-generator-wheel", anchor: "Split players into teams" },
+      { slug: "coin-flip-wheel", anchor: "Coin flip for first possession" },
+      { slug: "random-number-wheel", anchor: "Jersey number picker" },
+      { slug: "winner-picker-wheel", anchor: "Bracket pool winner draw" },
+      { slug: "random-name-picker-wheel", anchor: "Pick who chooses first" },
     ],
   },
 

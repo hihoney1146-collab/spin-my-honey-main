@@ -4,7 +4,6 @@
  * are excluded from sitemaps / llms.txt / IndexNow.
  */
 export const NOINDEX_WHEEL_SLUGS = [
-  "nfl-team-picker-wheel",
   "random-word-generator-wheel",
   "random-animal-picker-wheel",
   "random-day-picker-wheel",
@@ -47,7 +46,7 @@ export function isWheelIndexableSlug(slug) {
   return true;
 }
 
-export const INDEXED_WHEEL_COUNT = 27;
+export const INDEXED_WHEEL_COUNT = 29;
 
 export function wheelRobotsDirective(slug) {
   if (NOINDEX_WHEEL_SET.has(slug)) return "noindex, follow";

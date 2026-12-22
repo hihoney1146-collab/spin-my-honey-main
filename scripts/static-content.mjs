@@ -1198,6 +1198,10 @@ const WHEEL_MODE_FEATURES = {
     "Limb chips put all 16 moves, hands only (8) or feet only (8) on the wheel. Optional player names rotate turns, the current call shows in large text with a color swatch, an optional switch reads each call aloud with the browser's speech voices, and a call log keeps every result.",
   "random-color-wheel":
     "Color set buttons put the 12 basic colors, the 7 rainbow colors (red to violet) or the 9 colors without black, white and brown on the wheel. Every slice in those sets is painted in the color it names, and a hex code added with Bulk Add, such as #FF5733, shows its exact shade.",
+  "nfl-team-picker-wheel":
+    "Buttons put all 32 NFL teams, the AFC or the NFC (16 each) or one of the 8 divisions (4 teams each) on the wheel. Slices show team nicknames; after each spin the result card gives the full team name, conference and division. Optional player names (up to 12) give each spin to the next player in turn, a switch removes each team once it is picked, and a log lists every pick.",
+  "nba-team-picker-wheel":
+    "Choose all 30 NBA teams, the Eastern or Western Conference (15 apiece) or a single one of the 6 divisions (5 apiece). Nicknames fill the slices and the full name, conference and division follow every spin. Up to 12 named players take turns, drawn teams can drop off the wheel, and every pick is logged.",
 };
 
 function wheelGettingStartedSection(wheel) {

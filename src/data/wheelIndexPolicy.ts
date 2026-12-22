@@ -5,7 +5,6 @@ import { WHEEL_MODE_FEATURES } from "./wheelModeFeatures";
  * NOINDEX wheels stay routable; MERGE sources are handled via App/vercel redirects.
  */
 export const NOINDEX_WHEEL_SLUGS = [
-  "nfl-team-picker-wheel",
   "random-word-generator-wheel",
   "random-animal-picker-wheel",
   "random-day-picker-wheel",
@@ -65,7 +64,7 @@ export function hasDedicatedWheelMode(slug: string | undefined): boolean {
   return Boolean(slug && Object.prototype.hasOwnProperty.call(WHEEL_MODE_FEATURES, slug));
 }
 
-export const INDEXED_WHEEL_COUNT_PHASE_C = 27;
+export const INDEXED_WHEEL_COUNT_PHASE_C = 29;
 
 /** Target after all enrichments (same as post-hat merge). */
-export const INDEXED_WHEEL_COUNT_TARGET = 27;
+export const INDEXED_WHEEL_COUNT_TARGET = 29;
