@@ -309,10 +309,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "dinner-picker-wheel": {
     directAnswer:
-      "The Dinner Picker Wheel ends the nightly what-should-we-eat spiral by randomly selecting cuisines and dishes you actually enjoy. Load pizza, tacos, stir-fry, or delivery favorites, spin once, and let the highlighted slice dictate dinner. Families skip veto rounds, roommates rotate cooking duty, and solo diners escape the same three takeout apps.",
-    title: "Dinner Picker Wheel, End Menu Paralysis",
+      "What should I eat for dinner? Spin this food wheel and it picks for you in seconds. It opens with 8 cuisines, and chips swap in leftovers, delivery, cook at home or fast-casual chain ideas, with 10 more each for breakfast and lunch. Swap in the meals your household actually eats, spin once, and cook or order whatever lands.",
+    title: "What Should I Eat for Dinner? Food Wheel Spinner",
+    h1: "What Should I Eat for Dinner? Food Wheel Spinner",
     metaDescription:
-      "Staring at an empty fridge and zero ideas? Spin preloaded meals or your own list and let dinner pick itself tonight.",
+      "What should I eat for dinner? Spin a food wheel of cuisines, leftovers, delivery or home cooking ideas, or switch it to breakfast or lunch.",
     useCases: [
       {
         heading: "Weeknight family meals",
@@ -362,6 +363,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
     ],
     faqs: [
       {
+        question: "What should I eat for dinner tonight?",
+        answer:
+          "Spin the wheel and go with the slice it lands on. If no cuisine appeals, press Leftovers to use up what is already in the fridge, or Delivery if nobody wants to cook. The wheel only suggests ideas: it does not know allergies or what you have at home, so remove anything unsuitable before you spin.",
+      },
+      {
         question: "What do the dinner filter chips change?",
         answer:
           "First pick Breakfast, Lunch or Dinner. Breakfast and Lunch each load 10 ideas. Under Dinner, Cuisine, Leftovers, Delivery, Cook at home, and Fast-casual / chains each load a different list: 8 options for Cuisine and 6 for each of the others. Dinner with Cuisine is selected when the page opens.",
@@ -392,9 +398,9 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
           "The page has no fixed limit, but the entries list shows 10 names per page, and the wheel gets hard to read with more than about a dozen slices. A weekly list of 6 to 8 meals works well.",
       },
       {
-        question: "Does it work for lunch planning too?",
+        question: "What should I eat for lunch?",
         answer:
-          "Yes. Press Lunch for 10 ideas, from a rice bowl or wrap to a supermarket meal deal, or edit the entries to the lunches you can actually get and spin at noon.",
+          "Press Lunch and spin. It holds 10 ideas, from a rice bowl or wrap to a supermarket meal deal, so each has a 1 in 10 chance. Edit the entries to the lunches you can actually get nearby and spin at noon.",
       },
     ],
     relatedWheels: [

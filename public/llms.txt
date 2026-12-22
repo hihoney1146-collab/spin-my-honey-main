@@ -2,7 +2,7 @@
 
 > Free browser spin wheels for fair random picks: names, numbers, teams, giveaways, classrooms, and decisions.
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 ## Identity
 - Canonical site: [onlinespinwheel.fun](https://onlinespinwheel.fun/)
@@ -49,11 +49,11 @@ Directory hub: [All Spin Wheels](https://onlinespinwheel.fun/all-spin-wheels)
 ## Decision (8)
 - [Coin Flip Wheel](https://onlinespinwheel.fun/coin-flip-wheel): Flip a 3D coin online: tap to flip, match toss mode, edge landings, local face images, session journal, optional sound, weighted odds, and proof links.
 - [Date Night Wheel](https://onlinespinwheel.fun/date-night-wheel): Both of you saying I don't know what to do? Spin romantic and playful date ideas and leave the house with a plan already picked.
-- [Dinner Picker Wheel](https://onlinespinwheel.fun/dinner-picker-wheel): Staring at an empty fridge and zero ideas? Spin preloaded meals or your own list and let dinner pick itself tonight.
 - [Exercise Picker Wheel](https://onlinespinwheel.fun/exercise-picker-wheel): Same gym routine every Tuesday? Spin pushups, cardio, yoga, or custom moves and build a fresh circuit in under a minute.
 - [Outfit Picker Wheel](https://onlinespinwheel.fun/outfit-picker-wheel): Set occasion and weather filters to rebuild outfit slices, then spin a matching look for work, casual days, or dates.
 - [Should I Text Him Wheel](https://onlinespinwheel.fun/should-i-text-him-wheel): Pick a texting context to swap outcomes, spin once, then wait out the cooldown before another roll so overthinking slows down.
 - [Movie Picker Wheel](https://onlinespinwheel.fun/movie-picker-wheel): What movie should I watch? Spin 20 genre ideas filtered by mood and length, or paste your own watchlist and let the wheel pick which title plays first.
+- [Dinner Picker Wheel](https://onlinespinwheel.fun/dinner-picker-wheel): What should I eat for dinner? Spin a food wheel of cuisines, leftovers, delivery or home cooking ideas, or switch it to breakfast or lunch.
 - [Yes or No Wheel](https://onlinespinwheel.fun/yes-or-no-wheel): Weighing a simple yes-or-no call? Spin for Yes, No, or Maybe in seconds and move on without another group chat debate.
 
 ## Education & Learning (5)
