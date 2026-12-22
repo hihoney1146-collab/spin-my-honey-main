@@ -100,7 +100,14 @@ function featuredWheelSceneSvg({ title, subtitle, accent, slices }) {
 }
 
 /** Posts that use programmatic art instead of optimize-blog-featured-images PNGs. */
-const RICH_FEATURED = {};
+const RICH_FEATURED = {
+  "truth-or-dare-questions": {
+    title: "130 Truth or Dare Questions",
+    subtitle: "90 truths and 40 dares for friends, teens, couples and kids",
+    accent: "#fc8181",
+    slices: ["Truth", "Dare", "Truth", "Dare", "Double Dare", "Pass", "Truth", "Dare"],
+  },
+};
 
 const ACCENTS = ["#48bb78", "#63b3ed", "#f6ad55", "#fc8181", "#b794f4"];
 

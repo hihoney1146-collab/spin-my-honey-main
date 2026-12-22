@@ -6,6 +6,7 @@ import { classroomSpinnerBeyondNamePicking } from "./blogContent/classroom-spinn
 import { fairRaffleWithoutPaperTickets } from "./blogContent/fair-raffle-without-paper-tickets";
 import { krisKringleVsSecretSantaGuide } from "./blogContent/kris-kringle-vs-secret-santa-guide";
 import { christmasActivityIdeas } from "./blogContent/christmas-activity-ideas";
+import { truthOrDareQuestions } from "./blogContent/truth-or-dare-questions";
 import {
   randomNamePickerDraft,
   couplesDinnerDraft,
@@ -23,6 +24,7 @@ export const blogPosts: BlogPost[] = [
   fairRaffleWithoutPaperTickets,
   krisKringleVsSecretSantaGuide,
   christmasActivityIdeas,
+  truthOrDareQuestions,
   couplesDinnerDraft,
   virtualSecretSantaDraft,
 ];

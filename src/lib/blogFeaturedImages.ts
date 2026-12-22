@@ -18,6 +18,8 @@ import jpgChristmasActivity from "@/assets/blog-featured/christmas-activity-idea
 import webpChristmasActivity from "@/assets/blog-featured/christmas-activity-ideas.webp";
 import jpgKrisKringle from "@/assets/blog-featured/kris-kringle-vs-secret-santa-guide.jpg";
 import webpKrisKringle from "@/assets/blog-featured/kris-kringle-vs-secret-santa-guide.webp";
+import jpgTruthOrDare from "@/assets/blog-featured/truth-or-dare-questions.jpg";
+import webpTruthOrDare from "@/assets/blog-featured/truth-or-dare-questions.webp";
 
 /** Vite-resolved paths: JPEG fallback + WebP for in-app `OptimizedImage`. */
 const bySlug: Record<
@@ -34,6 +36,7 @@ const bySlug: Record<
   "virtual-secret-santa-online": { jpg: jpgSecretSanta, webp: webpSecretSanta },
   "christmas-activity-ideas": { jpg: jpgChristmasActivity, webp: webpChristmasActivity },
   "kris-kringle-vs-secret-santa-guide": { jpg: jpgKrisKringle, webp: webpKrisKringle },
+  "truth-or-dare-questions": { jpg: jpgTruthOrDare, webp: webpTruthOrDare },
 };
 
 /** JPEG URL for `<img>` fallback and social/meta (broad crawler support). */

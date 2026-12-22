@@ -664,8 +664,8 @@ const BLOG_WHEEL_MAP: Record<string, string[]> = {
   "alphabet-spinner-wheel": ["best-spin-wheel-games-for-students"],
   "random-word-generator-wheel": ["best-spin-wheel-games-for-students"],
   "abcd-spin-wheel": ["best-spin-wheel-games-for-students"],
-  "truth-or-dare-spinner-online": ["best-icebreaker-games-office-meetings"],
-  "twister-spinner-online": ["best-icebreaker-games-office-meetings"],
+  "truth-or-dare-spinner-online": ["truth-or-dare-questions", "best-icebreaker-games-office-meetings"],
+  "twister-spinner-online": ["best-icebreaker-games-office-meetings", "truth-or-dare-questions"],
   "family-game-night-picker-wheel": [
     "best-icebreaker-games-office-meetings",
     "best-spin-wheel-games-for-students",
