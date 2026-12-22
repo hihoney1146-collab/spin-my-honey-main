@@ -3413,10 +3413,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "truth-or-dare-spinner-online": {
     directAnswer:
-      "Truth or Dare Spinner Online assigns Truth, Dare, Double Dare, or Pass slices so party groups skip the empty bottle in the middle of the circle. Customize dares for your friend group, share the screen on Zoom, or let teens tap spins during sleepovers. Generic labels keep the tool family-safe until you add your own inside jokes.",
-    title: "Truth or Dare Spinner, Party Bottle Replacement",
+      "Spin this truth or dare wheel instead of a bottle. The 8 default slices are Truth and Dare twice each, plus Double Dare, Pass to Left, Pass to Right and Skip. Type the players' names and the page says who spins next. With Suggest a prompt on, it works as a truth or dare generator, drawing from 15 mild truths and 15 dares with no repeats until a list runs out.",
+    title: "Truth or Dare Wheel, Spin Online With Suggested Prompts",
+    h1: "Truth or Dare Wheel, Spin Online With Suggested Prompts",
     metaDescription:
-      "No bottle handy? Spin Truth, Dare, or Double Dare online for sleepovers, teen parties, or video-call hangouts with your custom prompts.",
+      "Spin a truth or dare wheel online. It says whose turn it is and can suggest one of 15 mild truths or 15 dares, with no drinking, or use your own.",
     useCases: [
       {
         heading: "Teen sleepovers",
