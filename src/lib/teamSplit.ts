@@ -29,7 +29,9 @@ export function describeSplit(sizes: number[]): string {
   return `${sizes.length} teams: ${sizes.join(", ")}`;
 }
 
-/** Plain-text version of generated teams for the clipboard. */
-export function formatTeamsForCopy(teams: string[][]): string {
-  return teams.map((t, i) => `Team ${i + 1} (${t.length}): ${t.join(", ")}`).join("\n");
+/** Plain-text version of generated teams for the clipboard. Uses team names when given. */
+export function formatTeamsForCopy(teams: string[][], names?: string[]): string {
+  return teams
+    .map((t, i) => `${names?.[i] ?? `Team ${i + 1}`} (${t.length}): ${t.join(", ")}`)
+    .join("\n");
 }

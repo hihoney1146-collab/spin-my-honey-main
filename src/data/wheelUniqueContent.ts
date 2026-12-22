@@ -1384,11 +1384,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "team-generator-wheel": {
     directAnswer:
-      "This random team generator splits a pasted list of names into random teams, either by how many teams you want or by how many people you want on each team, and also spins the same list for a single random pick. It shuffles with an unbiased draw and deals names round-robin, so team sizes never differ by more than one person, and a preview shows the sizes before you generate. Paste PE, workshop, or gaming names once, generate the teams, copy them as text, and skip captains arguing over who picks first.",
+      "This random team generator splits a pasted list of names into random teams, either by how many teams you want or by how many people you want on each team, and also spins the same list for a single random pick. It shuffles with an unbiased draw and deals names round-robin, so team sizes never differ by more than one person, and a preview shows the sizes before you generate. Paste PE, workshop, or gaming names once, generate the teams, give them random names if you like, copy them as text, and skip captains arguing over who picks first.",
     title: "Random Team Generator, Split Names into Teams or Groups",
     h1: "Random Team Generator, Split Names into Teams or Groups",
     metaDescription:
-      "Random team generator: paste names and split them into random teams, groups or pairs, by number of teams or people per team. Sizes differ by one at most.",
+      "Random team generator: split names into random teams, groups or pairs by team count or size, and give each team a random name, such as Cosmic Otters.",
     useCases: [
       {
         heading: "PE class scrimmages",
@@ -1437,6 +1437,10 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         body: "The Number of teams input's up and down arrows stop at 20, which fits ordinary classroom and office rosters, but typing a bigger number directly is not blocked by that field. The only real ceiling the tool enforces is one team per participant, so a 40-person roster can still be split into more than 20 teams if you type the number in rather than clicking the arrows.",
       },
       {
+        heading: "Random team names",
+        body: "With Give teams random names switched on, each team is named with one of 25 adjectives and one of 25 nouns, 625 names in all, such as Stellar Narwhals or Jolly Comets. Up to 25 teams, no two teams share either word. The names were written for this page, are family friendly, and are checked so none matches a real team nickname in the site's NFL, NBA, MLB, NHL, college football or European soccer lists. The names are drawn with the same random source as the teams, and pressing New names changes only the names, not who is on each team.",
+      },
+      {
         heading: "Duplicate names are kept separate, unlike some other tools on this site",
         body: "Team Generator does not merge repeated names the way the Secret Santa assignment mode does. If \"Sam\" appears twice in your roster, both lines are shuffled and dealt as two separate participants, which may or may not place them on the same team. Use distinct labels, such as a last initial, if it matters which team each Sam ends up on.",
       },
@@ -1470,6 +1474,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "Can I copy the teams?",
         answer:
           "Yes. After generating, press Copy teams. Each team goes on its own line, such as Team 1 (3): Alex, Sam, Riley, so you can paste the list into a group chat, an email, or a slide.",
+      },
+      {
+        question: "Can it give teams random names?",
+        answer:
+          "Yes. Switch on Give teams random names before or after you press Generate teams, and each team gets a two-word name such as Cosmic Otters or Brave Owls instead of Team 1 and Team 2. Names never repeat within one set of teams, New names swaps them without reshuffling anyone, and Copy teams includes them.",
       },
       {
         question: "Can it make random pairs?",

@@ -90,7 +90,7 @@ Directory hub: [All Spin Wheels](https://onlinespinwheel.fun/all-spin-wheels)
 - [Random NHL Team Generator](https://onlinespinwheel.fun/nhl-team-picker-wheel): Random NHL team generator: spin all 32 hockey teams, one conference or one division, and hand teams to players for a game night with no repeats.
 - [Random Number Wheel](https://onlinespinwheel.fun/random-number-wheel): Random number generator with a wheel. Pick a number from 1 to 6, 1 to 100 or any range you set, with an optional no-repeat mode for draws.
 - [Random Soccer Team Generator](https://onlinespinwheel.fun/soccer-team-picker-wheel): Random soccer team generator: spin 96 clubs from the Premier League, La Liga, Bundesliga, Serie A and Ligue 1 (2026-27), or one league at a time.
-- [Team Generator Wheel](https://onlinespinwheel.fun/team-generator-wheel): Random team generator: paste names and split them into random teams, groups or pairs, by number of teams or people per team. Sizes differ by one at most.
+- [Team Generator Wheel](https://onlinespinwheel.fun/team-generator-wheel): Random team generator: split names into random teams, groups or pairs by team count or size, and give each team a random name, such as Cosmic Otters.
 - [Winner Picker Wheel](https://onlinespinwheel.fun/winner-picker-wheel): Paste commenter @handles, remove duplicate entries, spin live, and screen-record proof for Instagram or TikTok giveaway winners.
 
 ## Zodiac & Fortune (2)

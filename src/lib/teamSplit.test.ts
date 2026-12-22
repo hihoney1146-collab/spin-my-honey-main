@@ -56,5 +56,8 @@ describe("text helpers", () => {
   });
   it("formats teams for the clipboard", () => {
     expect(formatTeamsForCopy([["Alex", "Sam"], ["Jordan"]])).toBe("Team 1 (2): Alex, Sam\nTeam 2 (1): Jordan");
+    expect(formatTeamsForCopy([["Alex", "Sam"], ["Jordan"]], ["Cosmic Otters", "Brave Owls"])).toBe(
+      "Cosmic Otters (2): Alex, Sam\nBrave Owls (1): Jordan",
+    );
   });
 });

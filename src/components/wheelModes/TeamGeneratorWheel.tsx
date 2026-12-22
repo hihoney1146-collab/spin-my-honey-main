@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Users, Shuffle, Copy } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import { Users, Shuffle, Copy, Tag } from "lucide-react";
 import { toast } from "sonner";
 import { SpinWheel } from "@/components/SpinWheel";
 import { balancedTeams } from "@/lib/secureShuffle";
@@ -21,6 +22,7 @@ import {
   parseEntryLines,
 } from "@/lib/wheelEntryLabels";
 import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
+import { randomTeamNames } from "@/lib/teamNames";
 
 const DEFAULT_NAMES =
   "Alex\nJordan\nSam\nTaylor\nCasey\nMorgan\nRiley\nQuinn";
@@ -40,6 +42,8 @@ export function TeamGeneratorWheel() {
   const teamCount = Number(teamCountText) || 2;
   const teamSize = Number(teamSizeText) || 1;
   const [teams, setTeams] = useState<string[][] | null>(null);
+  const [nameTeams, setNameTeams] = useState(false);
+  const [teamNames, setTeamNames] = useState<string[] | null>(null);
 
   const parsedNames = useMemo(() => parseEntryLines(namesText), [namesText]);
   const duplicateCount = useMemo(() => {
@@ -74,17 +78,27 @@ export function TeamGeneratorWheel() {
     }
     const count = plannedTeams;
     setTeams(buildBalancedTeams(names, count));
+    setTeamNames(nameTeams ? randomTeamNames(count) : null);
     toast.success(`Created ${count} balanced teams.`);
   };
 
   const copyTeams = async () => {
     if (!teams) return;
     try {
-      await navigator.clipboard.writeText(formatTeamsForCopy(teams));
+      await navigator.clipboard.writeText(formatTeamsForCopy(teams, teamNames ?? undefined));
       toast.success("Teams copied.");
     } catch {
       toast.error("Copy failed. Select the team cards and copy them by hand.");
     }
+  };
+
+  const toggleNames = (on: boolean) => {
+    setNameTeams(on);
+    setTeamNames(on && teams ? randomTeamNames(teams.length) : null);
+  };
+
+  const rerollNames = () => {
+    if (teams) setTeamNames(randomTeamNames(teams.length));
   };
 
   const chooseMode = (next: TeamSplitMode) => {
@@ -190,6 +204,12 @@ export function TeamGeneratorWheel() {
                 {parsedNames.length} names, {plannedSplit}
               </p>
             ) : null}
+            <div className="flex items-start gap-2 pt-1">
+              <Switch id="team-random-names" checked={nameTeams} onCheckedChange={toggleNames} />
+              <Label htmlFor="team-random-names" className="cursor-pointer text-sm leading-snug">
+                Give teams random names
+              </Label>
+            </div>
             <Button onClick={generate} className="w-full mt-2" size="lg">
               <Shuffle className="mr-2 h-4 w-4" />
               Generate teams
@@ -210,15 +230,23 @@ export function TeamGeneratorWheel() {
 
       {teams ? (
         <div className="space-y-3">
-          <Button type="button" variant="outline" onClick={copyTeams}>
-            <Copy className="mr-2 h-4 w-4" />
-            Copy teams
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button type="button" variant="outline" onClick={copyTeams}>
+              <Copy className="mr-2 h-4 w-4" />
+              Copy teams
+            </Button>
+            {teamNames ? (
+              <Button type="button" variant="outline" onClick={rerollNames}>
+                <Tag className="mr-2 h-4 w-4" />
+                New names
+              </Button>
+            ) : null}
+          </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {teams.map((team, i) => (
               <Card key={i} className="p-4 border-primary/20" style={opaqueStyle}>
-                <h3 className="font-bold text-lg mb-3 text-primary">
-                  Team {i + 1} ({team.length})
+                <h3 className="font-bold text-lg mb-3 text-primary" data-testid="team-card-title">
+                  {teamNames?.[i] ?? `Team ${i + 1}`} ({team.length})
                 </h3>
                 <ul className="space-y-1 text-sm text-muted-foreground">
                   {team.map((name, j) => (
