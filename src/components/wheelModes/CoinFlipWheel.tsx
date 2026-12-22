@@ -54,7 +54,9 @@ type CoinFlipWheelProps = {
 };
 
 const MULTI_FLIP_MS = 900;
-const MAX_MULTI = 50;
+const MAX_MULTI = 100;
+/** Batches larger than this play one spin, then record every result at once. */
+const FAST_BATCH_OVER = 20;
 const MAX_QUESTION = 120;
 const WOBBLE_MS = 320;
 
@@ -541,9 +543,15 @@ export function CoinFlipWheel({ presetOptionLabels }: CoinFlipWheelProps) {
 
     const batchDuration = prefersReducedMotion ? 0 : MULTI_FLIP_MS;
     const outcomes: CoinSideIndex[] = [];
+    const fast = n > FAST_BATCH_OVER;
+    let edges = 0;
 
     for (let i = 0; i < n; i++) {
       const outcome = pickFlipOutcome(side0Weight);
+      if (outcome.kind === "edge" && fast) {
+        edges += 1;
+        continue;
+      }
       if (outcome.kind === "edge") {
         maybePlaySound(() => {
           playCoinFlickSound();
@@ -559,15 +567,31 @@ export function CoinFlipWheel({ presetOptionLabels }: CoinFlipWheelProps) {
       outcomes.push(outcome.sideIndex);
     }
 
-    for (const sideIndex of outcomes) {
-      maybePlaySound(() => {
-        playCoinFlickSound();
-        playCoinSpinSound(batchDuration);
-      });
-      await animateToSide(sideIndex, batchDuration);
-      maybePlaySound(() => playCoinLandSound());
-      recordFlip(sideIndex);
-      setSequence((prev) => [...prev, sideIndex]);
+    if (fast) {
+      if (outcomes.length > 0) {
+        maybePlaySound(() => {
+          playCoinFlickSound();
+          playCoinSpinSound(batchDuration || 900);
+        });
+        await animateToSide(outcomes[outcomes.length - 1], batchDuration);
+        maybePlaySound(() => playCoinLandSound());
+        for (const sideIndex of outcomes) recordFlip(sideIndex);
+        setSequence(outcomes);
+      }
+      if (edges > 0) {
+        setAnnouncement(`${edges} edge landing${edges === 1 ? "" : "s"} not counted in batch.`);
+      }
+    } else {
+      for (const sideIndex of outcomes) {
+        maybePlaySound(() => {
+          playCoinFlickSound();
+          playCoinSpinSound(batchDuration);
+        });
+        await animateToSide(sideIndex, batchDuration);
+        maybePlaySound(() => playCoinLandSound());
+        recordFlip(sideIndex);
+        setSequence((prev) => [...prev, sideIndex]);
+      }
     }
 
     setFlipDurationMs(1800);

@@ -755,7 +755,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       "Optional: move the Weighted odds slider to change Side A's chance anywhere from 1% to 99%. The label next to it always shows the exact odds, for example 70% Heads / 30% Tails.",
       "Flip: tap the coin, press FLIP THE COIN, or press Space when no text box is selected. The result appears under the coin, and the tally and streak counters update.",
       "For a match toss, switch on Match toss mode, choose which side calls and which side they call, then flip. The caller wins the toss if the coin lands on the side they called; otherwise the other side wins.",
-      "For many flips at once, set Multi-flip count between 1 and 50 and press the Flip N times button, where N is your count. The page lists the sequence and the totals for each side. Reset stats clears the counters.",
+      "For many flips at once, set Multi-flip count between 1 and 100 and press the Flip N times button, where N is your count. Up to 20 flips play one by one; larger batches spin the coin once and then show every result. The page lists the sequence and the totals for each side. Reset stats clears the counters.",
     ],
     supplementalSections: [
       {
@@ -768,7 +768,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
       {
         heading: "Edge landings",
-        body: "About 1 flip in 6,000 (roughly 0.017%) lands on its edge, and the coin stands upright with a Flip again button. In 50 flips the chance of seeing at least one edge is about 0.8%. Edge results do not count toward either side's tally, are not affected by the weighted odds, and are skipped in a multi-flip batch.",
+        body: "About 1 flip in 6,000 (roughly 0.017%) lands on its edge, and the coin stands upright with a Flip again button. In 50 flips the chance of seeing at least one edge is about 0.8%, and in 100 flips about 1.7%. Edge results do not count toward either side's tally, are not affected by the weighted odds, and are skipped in a multi-flip batch.",
       },
       {
         heading: "How each flip is decided",
@@ -790,6 +790,11 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "What is match toss mode?",
         answer:
           "Enable Match toss mode to name both sides, pick who calls, and choose heads or tails before the flip. The page announces who wins the toss, useful for cricket, football, or playground kickoffs, and includes toss details in proof links.",
+      },
+      {
+        question: "How do I flip a coin 100 times?",
+        answer:
+          "Type 100 in Multi-flip count and press Flip 100 times. The coin spins once, then the page lists all 100 results in order with the total for each side. On a fair coin, exactly 50 of each comes up only about 8% of the time, while anything from 40 to 60 heads happens about 96.5% of the time, so a split such as 46 to 54 is normal.",
       },
       {
         question: "Can the coin land on its edge?",
