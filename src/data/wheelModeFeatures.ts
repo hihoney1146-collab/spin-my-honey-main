@@ -56,4 +56,12 @@ export const WHEEL_MODE_FEATURES: Record<string, string> = {
     "Buttons put all 32 NFL teams, the AFC or the NFC (16 each) or one of the 8 divisions (4 teams each) on the wheel. Slices show team nicknames; after each spin the result card gives the full team name, conference and division. Optional player names (up to 12) give each spin to the next player in turn, a switch removes each team once it is picked, and a log lists every pick.",
   "nba-team-picker-wheel":
     "Choose all 30 NBA teams, the Eastern or Western Conference (15 apiece) or a single one of the 6 divisions (5 apiece). Nicknames fill the slices and the full name, conference and division follow every spin. Up to 12 named players take turns, drawn teams can drop off the wheel, and every pick is logged.",
+  "mlb-team-picker-wheel":
+    "Buttons load all 30 MLB clubs, one league (American or National, 15 each) or one of the 6 divisions (5 each). After a spin the card names the full club with its league and division. Up to 12 players can take turns, picked clubs can leave the wheel, and a list keeps every pick.",
+  "nhl-team-picker-wheel":
+    "Put the whole 32-team NHL on the wheel, either conference (16 apiece) or a single division of 8. Each result card adds the full team name, conference and division. Name up to 12 players to rotate turns, drop drawn teams if you like, and keep a running log of picks.",
+  "college-football-team-picker-wheel":
+    "Spin all 138 FBS programs for 2026 or one conference, from the Big Ten (18) to the FBS Independents (2). Slices show school names; results add the nickname and conference. Up to 12 players take turns, chosen schools can be removed, and every pick is listed.",
+  "soccer-team-picker-wheel":
+    "Spin the 96 clubs of the Premier League, La Liga, Bundesliga, Serie A and Ligue 1 for 2026-27, or press one league. Results show the club and its league. Up to 12 players rotate, drawn clubs can drop off the wheel, and the picks are logged.",
 };

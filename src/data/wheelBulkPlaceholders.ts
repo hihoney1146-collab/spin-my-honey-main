@@ -118,6 +118,22 @@ export const WHEEL_BULK_PLACEHOLDERS: Record<string, WheelBulkPlaceholder> = {
     sample: "Celtics\nLakers\nNuggets\nKnicks\nThunder",
     hint: "Paste the NBA teams you want in the draw, one per line.",
   },
+  "mlb-team-picker-wheel": {
+    sample: "Yankees\nDodgers\nCubs\nRed Sox\nMariners",
+    hint: "Paste the MLB clubs you want in this draw, one per line.",
+  },
+  "nhl-team-picker-wheel": {
+    sample: "Oilers\nBruins\nRangers\nAvalanche\nCanucks",
+    hint: "Paste the hockey teams still left in your league, one per line.",
+  },
+  "college-football-team-picker-wheel": {
+    sample: "Alabama\nOhio State\nOregon\nBoise State\nNotre Dame",
+    hint: "Paste the schools you want on the wheel, one per line.",
+  },
+  "soccer-team-picker-wheel": {
+    sample: "Arsenal\nReal Madrid\nBayern Munich\nInter\nParis Saint-Germain",
+    hint: "Paste the clubs for your tournament, one per line.",
+  },
   "random-country-wheel": {
     sample: "Japan\nBrazil\nFrance\nIndia\nCanada",
     hint: "Paste country names to pick from, one per line.",

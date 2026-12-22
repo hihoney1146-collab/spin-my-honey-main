@@ -17,7 +17,7 @@ Last updated: 2026-12-22
 - Small independent team dedicated solely to Online Spin Wheel
 
 ## What this site is
-Interactive WebApplication tools using cryptographic randomness (crypto.getRandomValues). No login required for core spinning. The indexed set is 29 specialty wheels plus the homepage spinner. Most of those wheels add their own controls (filters, weights, helpers or proof links); the rest are topic wheels with a ready-made, editable list. Other tool URLs stay available but are kept out of search.
+Interactive WebApplication tools using cryptographic randomness (crypto.getRandomValues). No login required for core spinning. The indexed set is 33 specialty wheels plus the homepage spinner. Most of those wheels add their own controls (filters, weights, helpers or proof links); the rest are topic wheels with a ready-made, editable list. Other tool URLs stay available but are kept out of search.
 
 ## Primary entry points
 - [Homepage](https://onlinespinwheel.fun/)
@@ -80,12 +80,16 @@ Directory hub: [All Spin Wheels](https://onlinespinwheel.fun/all-spin-wheels)
 ## Self Improvement (1)
 - [Random Hobby Generator Wheel](https://onlinespinwheel.fun/random-hobby-generator-wheel): Weekend disappearing into scrolling? Spin photography, baking, coding, or custom hobbies and commit to trying whatever lands this week.
 
-## Utilities & Tools (7)
+## Utilities & Tools (11)
 - [Random Color Wheel](https://onlinespinwheel.fun/random-color-wheel): Color wheel spinner with every slice in its own color. Pick a random color from 12 basics, the rainbow or no neutrals, or add hex codes for exact shades.
+- [Random College Football Team Generator](https://onlinespinwheel.fun/college-football-team-picker-wheel): Random college football team generator: spin all 138 FBS programs for 2026 or one conference, like the SEC or Big Ten, and hand schools to players.
+- [Random MLB Team Generator](https://onlinespinwheel.fun/mlb-team-picker-wheel): Random MLB team generator: spin all 30 baseball teams, the AL or NL, or one division. Hand out teams to players for a franchise draft with no repeats.
 - [Random Name Picker Wheel](https://onlinespinwheel.fun/random-name-picker-wheel): Paste names, spin a fair Wheel of Names, remove winners after each pick, add optional weights, and keep session history for class or stream giveaways.
 - [Random NBA Team Generator](https://onlinespinwheel.fun/nba-team-picker-wheel): Random NBA team generator: spin all 30 teams, one conference or one division. Add players to hand out teams for NBA 2K or a pool, with no repeats.
 - [Random NFL Team Generator](https://onlinespinwheel.fun/nfl-team-picker-wheel): Random NFL team generator and NFL team wheel: spin all 32 teams, the AFC or NFC, or one division, and hand out teams for Madden with no repeats.
+- [Random NHL Team Generator](https://onlinespinwheel.fun/nhl-team-picker-wheel): Random NHL team generator: spin all 32 hockey teams, one conference or one division, and hand teams to players for a game night with no repeats.
 - [Random Number Wheel](https://onlinespinwheel.fun/random-number-wheel): Random number generator with a wheel. Pick a number from 1 to 6, 1 to 100 or any range you set, with an optional no-repeat mode for draws.
+- [Random Soccer Team Generator](https://onlinespinwheel.fun/soccer-team-picker-wheel): Random soccer team generator: spin 96 clubs from the Premier League, La Liga, Bundesliga, Serie A and Ligue 1 (2026-27), or one league at a time.
 - [Team Generator Wheel](https://onlinespinwheel.fun/team-generator-wheel): Random team generator: paste names and split them into random teams, groups or pairs, by number of teams or people per team. Sizes differ by one at most.
 - [Winner Picker Wheel](https://onlinespinwheel.fun/winner-picker-wheel): Paste commenter @handles, remove duplicate entries, spin live, and screen-record proof for Instagram or TikTok giveaway winners.
 

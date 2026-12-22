@@ -1,11 +1,11 @@
 {
   "routes": {
     "/": {
-      "hash": "6f46f1a04aae1523",
+      "hash": "afafbfce4f93a4d1",
       "lastmod": "2026-12-22"
     },
     "/all-spin-wheels": {
-      "hash": "f2d5c66078ee9bde",
+      "hash": "abdf50a78aac1759",
       "lastmod": "2026-12-22"
     },
     "/blog": {
@@ -73,7 +73,7 @@
       "lastmod": "2026-10-09"
     },
     "/wheel-of-names-alternative": {
-      "hash": "bd544d5032e5f05a",
+      "hash": "27c7c04532e1ac2d",
       "lastmod": "2026-12-22"
     },
     "/spin-wheel-fairness-study": {
@@ -193,11 +193,27 @@
       "lastmod": "2026-09-03"
     },
     "/nfl-team-picker-wheel": {
-      "hash": "0db8349a9feb9784",
+      "hash": "d8f8b35dd610d139",
       "lastmod": "2026-12-22"
     },
     "/nba-team-picker-wheel": {
-      "hash": "d675ae49c0274cac",
+      "hash": "647315de9a4c5110",
+      "lastmod": "2026-12-22"
+    },
+    "/mlb-team-picker-wheel": {
+      "hash": "89a4d05433ea173e",
+      "lastmod": "2026-12-22"
+    },
+    "/nhl-team-picker-wheel": {
+      "hash": "98c517bd430accbd",
+      "lastmod": "2026-12-22"
+    },
+    "/college-football-team-picker-wheel": {
+      "hash": "8f6a86b20260591a",
+      "lastmod": "2026-12-22"
+    },
+    "/soccer-team-picker-wheel": {
+      "hash": "dba29316dcc27e58",
       "lastmod": "2026-12-22"
     },
     "/alphabet-spinner-wheel": {

@@ -8,7 +8,19 @@ import { SpinWheel } from "@/components/SpinWheel";
 import { History, Trophy } from "lucide-react";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
 import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
-import { NBA, NFL, conferenceLabel, findTeam, teamsIn, type League, type TeamScope } from "@/data/sportsLeagues";
+import {
+  CFB,
+  MLB,
+  NBA,
+  NFL,
+  NHL,
+  SOCCER,
+  conferenceLabel,
+  findTeam,
+  teamsIn,
+  type League,
+  type TeamScope,
+} from "@/data/sportsLeagues";
 
 const MAX_PLAYERS = 12;
 
@@ -23,6 +35,12 @@ function parsePlayers(text: string): string[] {
 }
 
 function SportsTeamWheel({ league }: { league: League }) {
+  const unit = league.unit;
+  const Units = unit === "club" ? "Clubs" : "Teams";
+  const hasDivisions = league.conferences.some((c) => c.divisions.length > 0);
+  const groupWord = league.id === "soccer" ? "league" : "conference";
+  const details = hasDivisions ? "conference and division" : groupWord;
+
   const [scope, setScope] = useState<TeamScope>("all");
   const [labels, setLabels] = useState<string[]>(() => teamsIn(league, "all").map((x) => x.short));
   const wheelSync = useControlledWheelLabels(labels);
@@ -34,13 +52,13 @@ function SportsTeamWheel({ league }: { league: League }) {
 
   const scopes = useMemo(() => {
     const out: { key: TeamScope; label: string }[] = [
-      { key: "all", label: `All ${league.teams.length} teams` },
+      { key: "all", label: `All ${league.teams.length} ${unit}s` },
     ];
     for (const c of league.conferences) out.push({ key: c.id, label: `${c.label} (${teamsIn(league, c.id).length})` });
     for (const c of league.conferences)
       for (const d of c.divisions) out.push({ key: d, label: `${d} (${teamsIn(league, d).length})` });
     return out;
-  }, [league]);
+  }, [league, unit]);
 
   const chooseScope = (s: TeamScope) => {
     setScope(s);
@@ -51,7 +69,9 @@ function SportsTeamWheel({ league }: { league: League }) {
 
   const handleWinner = (label: string) => {
     const tm = findTeam(league, label);
-    const where = tm ? `${conferenceLabel(league, tm.conference)}, ${tm.division}` : undefined;
+    const where = tm
+      ? [conferenceLabel(league, tm.conference), tm.division].filter(Boolean).join(", ")
+      : undefined;
     setPicks((p) => [{ team: label, full: tm?.name, where, player: players.length ? players[p.length % players.length] : undefined }, ...p].slice(0, 50));
   };
 
@@ -62,12 +82,14 @@ function SportsTeamWheel({ league }: { league: League }) {
       <Card className="p-4 md:p-5 space-y-4" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Trophy className="h-5 w-5" />
-          <span>{league.label} team picker</span>
+          <span>
+            {league.label} {unit} picker
+          </span>
         </div>
 
         <div className="space-y-2">
-          <span className="text-sm font-medium">Teams on the wheel</span>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Teams on the wheel">
+          <span className="text-sm font-medium">{Units} on the wheel</span>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={`${Units} on the wheel`}>
             {scopes.map(({ key, label }) => (
               <Button
                 key={key}
@@ -82,9 +104,9 @@ function SportsTeamWheel({ league }: { league: League }) {
             ))}
           </div>
           <p className="text-xs text-muted-foreground">
-            Slices show {league.label} nicknames so every name fits a slice; the full name, conference
-            and division appear below after each spin. Edits you make stay until you press another{" "}
-            {league.label} button.
+            Slices show {league.label} {league.labelKind} so every name fits a slice; the full name
+            {hasDivisions ? ", conference and division appear" : ` and ${groupWord} appear`} below after
+            each spin. Edits you make stay until you press another {league.label} button.
           </p>
         </div>
 
@@ -102,14 +124,14 @@ function SportsTeamWheel({ league }: { league: League }) {
           <p className="text-xs text-muted-foreground">
             {players.length > 0
               ? `${players.length} player${players.length === 1 ? "" : "s"}. Next spin is for ${nextPlayer}.`
-              : `Leave empty to just spin. Add up to ${MAX_PLAYERS} names and each spin hands a ${league.label} team to the next player.`}
+              : `Leave empty to just spin. Add up to ${MAX_PLAYERS} names and each spin hands a ${league.label} ${unit} to the next player.`}
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           <Switch id={`${league.id}-remove`} checked={removeAfterPick} onCheckedChange={setRemoveAfterPick} />
           <Label htmlFor={`${league.id}-remove`} className="cursor-pointer text-sm">
-            Remove each {league.label} team after it is picked
+            Remove each {league.label} {unit} after it is picked
           </Label>
         </div>
 
@@ -118,11 +140,13 @@ function SportsTeamWheel({ league }: { league: League }) {
             <>
               {current.player ? <p className="text-sm text-muted-foreground">{current.player} gets</p> : null}
               <p className="text-2xl font-bold text-foreground">{current.full ?? current.team}</p>
-              <p className="text-sm text-muted-foreground">{current.where ?? "Not in the built-in list, so no division is shown."}</p>
+              <p className="text-sm text-muted-foreground">
+                {current.where ?? `Not in the built-in list, so no ${groupWord} is shown.`}
+              </p>
             </>
           ) : (
             <p className="text-sm text-muted-foreground">
-              Spin the wheel to see the full {league.label} team name, conference and division here.
+              Spin the wheel to see the full {league.label} {unit} name, {details} here.
             </p>
           )}
         </div>
@@ -140,7 +164,7 @@ function SportsTeamWheel({ league }: { league: League }) {
           <div className="flex items-center justify-between gap-2 mb-3">
             <h3 className="font-bold flex items-center gap-2">
               <History className="h-4 w-4 text-primary" />
-              Teams picked
+              {Units} picked
             </h3>
             <Button type="button" variant="outline" size="sm" onClick={() => setPicks([])}>
               Clear list
@@ -168,4 +192,20 @@ export function NflTeamWheel() {
 
 export function NbaTeamWheel() {
   return <SportsTeamWheel league={NBA} />;
+}
+
+export function MlbTeamWheel() {
+  return <SportsTeamWheel league={MLB} />;
+}
+
+export function NhlTeamWheel() {
+  return <SportsTeamWheel league={NHL} />;
+}
+
+export function CollegeFootballTeamWheel() {
+  return <SportsTeamWheel league={CFB} />;
+}
+
+export function SoccerTeamWheel() {
+  return <SportsTeamWheel league={SOCCER} />;
 }

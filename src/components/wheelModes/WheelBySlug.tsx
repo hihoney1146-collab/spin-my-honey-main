@@ -25,7 +25,14 @@ import { TruthOrDareWheel } from "./TruthOrDareWheel";
 import { ExercisePickerWheel } from "./ExercisePickerWheel";
 import { RandomCountryWheel } from "./RandomCountryWheel";
 import { RandomColorWheel } from "./RandomColorWheel";
-import { NbaTeamWheel, NflTeamWheel } from "./SportsTeamWheel";
+import {
+  CollegeFootballTeamWheel,
+  MlbTeamWheel,
+  NbaTeamWheel,
+  NflTeamWheel,
+  NhlTeamWheel,
+  SoccerTeamWheel,
+} from "./SportsTeamWheel";
 
 type WheelBySlugProps = {
   slug: string;
@@ -101,6 +108,14 @@ export function WheelBySlug({
       return <NflTeamWheel />;
     case "nba-team-picker-wheel":
       return <NbaTeamWheel />;
+    case "mlb-team-picker-wheel":
+      return <MlbTeamWheel />;
+    case "nhl-team-picker-wheel":
+      return <NhlTeamWheel />;
+    case "college-football-team-picker-wheel":
+      return <CollegeFootballTeamWheel />;
+    case "soccer-team-picker-wheel":
+      return <SoccerTeamWheel />;
     case "exercise-picker-wheel":
       return (
         <ExercisePickerWheel presetOptionLabels={presetOptionLabels} compactEmbed={compactEmbed} />
