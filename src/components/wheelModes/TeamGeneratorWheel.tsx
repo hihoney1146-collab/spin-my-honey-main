@@ -33,8 +33,12 @@ function buildBalancedTeams(names: string[], teamCount: number): string[][] {
 export function TeamGeneratorWheel() {
   const [namesText, setNamesText] = useState(DEFAULT_NAMES);
   const [mode, setMode] = useState<TeamSplitMode>("teams");
-  const [teamCount, setTeamCount] = useState(2);
-  const [teamSize, setTeamSize] = useState(3);
+  // Keep what the user typed, so an emptied field can be retyped ("3", not "13").
+  // The numbers used for splitting fall back to the same defaults as before.
+  const [teamCountText, setTeamCountText] = useState("2");
+  const [teamSizeText, setTeamSizeText] = useState("3");
+  const teamCount = Number(teamCountText) || 2;
+  const teamSize = Number(teamSizeText) || 1;
   const [teams, setTeams] = useState<string[][] | null>(null);
 
   const parsedNames = useMemo(() => parseEntryLines(namesText), [namesText]);
@@ -157,11 +161,12 @@ export function TeamGeneratorWheel() {
                   type="number"
                   min={2}
                   max={20}
-                  value={teamCount}
+                  value={teamCountText}
                   onChange={(e) => {
-                    setTeamCount(Number(e.target.value) || 2);
+                    setTeamCountText(e.target.value);
                     setTeams(null);
                   }}
+                  onBlur={() => setTeamCountText(String(teamCount))}
                 />
               </>
             ) : (
@@ -171,11 +176,12 @@ export function TeamGeneratorWheel() {
                   id="team-size"
                   type="number"
                   min={1}
-                  value={teamSize}
+                  value={teamSizeText}
                   onChange={(e) => {
-                    setTeamSize(Number(e.target.value) || 1);
+                    setTeamSizeText(e.target.value);
                     setTeams(null);
                   }}
+                  onBlur={() => setTeamSizeText(String(teamSize))}
                 />
               </>
             )}
