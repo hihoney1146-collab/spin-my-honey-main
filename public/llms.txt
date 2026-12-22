@@ -88,7 +88,7 @@ Directory hub: [All Spin Wheels](https://onlinespinwheel.fun/all-spin-wheels)
 - [Winner Picker Wheel](https://onlinespinwheel.fun/winner-picker-wheel): Paste commenter @handles, remove duplicate entries, spin live, and screen-record proof for Instagram or TikTok giveaway winners.
 
 ## Zodiac & Fortune (2)
-- [Chinese Zodiac Wheel](https://onlinespinwheel.fun/chinese-zodiac-wheel): Enter a birth year to highlight the matching Chinese zodiac animal, then spin the twelve-animal wheel for class, parties, or trivia.
+- [Chinese Zodiac Wheel](https://onlinespinwheel.fun/chinese-zodiac-wheel): Chinese zodiac calculator: enter a birth date for your animal and element, using Lunar New Year dates for 1901 to 2100. 2027 is the Fire Goat.
 - [Zodiac Sign Wheel](https://onlinespinwheel.fun/zodiac-sign-wheel): Spin the wheel for a random zodiac sign, Aries to Pisces, each on an equal slice. Or type a birthday to see its star sign, with a full zodiac dates table.
 
 ## Blog (indexed posts)

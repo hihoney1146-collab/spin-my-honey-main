@@ -25,7 +25,7 @@ export const WHEEL_MODE_FEATURES: Record<string, string> = {
   "should-i-text-him-wheel":
     "Context chips (casual / mixed signals / high emotion) swap the outcome pool, then a one-minute cooldown after each spin slows impulsive re-rolls.",
   "chinese-zodiac-wheel":
-    "Birth-year calculator highlights the matching Chinese zodiac animal and reorders the wheel so that animal is ready to spin (Gregorian approximation noted on-page).",
+    "Chinese zodiac calculator: birth year, with optional month and day, gives the animal and element using Hong Kong Observatory Lunar New Year dates for 1901 to 2100, then pins that animal first on the wheel.",
   "self-care-wheel":
     "Spin the six areas of self-care (physical, psychological, emotional, spiritual, personal, professional), then spin 4 ideas for the area you landed on, or switch to quick-break filters: 5-minute, no-spend, evening, or movement prompts.",
   "pokemon-randomizer-wheel":
