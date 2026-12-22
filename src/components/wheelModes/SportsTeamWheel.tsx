@@ -39,7 +39,7 @@ function SportsTeamWheel({ league }: { league: League }) {
   const Units = unit === "club" ? "Clubs" : "Teams";
   const hasDivisions = league.conferences.some((c) => c.divisions.length > 0);
   const groupWord = league.id === "soccer" ? "league" : "conference";
-  const details = hasDivisions ? "conference and division" : groupWord;
+  const details = hasDivisions ? ", conference and division" : ` and ${groupWord}`;
 
   const [scope, setScope] = useState<TeamScope>("all");
   const [labels, setLabels] = useState<string[]>(() => teamsIn(league, "all").map((x) => x.short));
@@ -146,7 +146,7 @@ function SportsTeamWheel({ league }: { league: League }) {
             </>
           ) : (
             <p className="text-sm text-muted-foreground">
-              Spin the wheel to see the full {league.label} {unit} name, {details} here.
+              Spin the wheel to see the full {league.label} {unit} name{details} here.
             </p>
           )}
         </div>
