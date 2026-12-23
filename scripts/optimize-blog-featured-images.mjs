@@ -128,7 +128,9 @@ for (const { slug, src } of activeJobs) {
 
   await resized
     .clone()
-    .jpeg({ quality: 86, mozjpeg: true, chromaSubsampling: "4:4:4" })
+    // Same settings as the committed heroes (q82, default 4:2:0 chroma); 4:4:4 at q86
+    // made the JPEGs ~50-70% bigger with no visible gain at this size.
+    .jpeg({ quality: 82, mozjpeg: true })
     .toFile(jpgPath);
 
   const wKb = (fs.statSync(webpPath).size / 1024).toFixed(1);
