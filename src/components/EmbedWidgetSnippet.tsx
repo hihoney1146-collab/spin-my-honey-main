@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Copy } from "lucide-react";
 import { toast } from "sonner";
@@ -66,6 +67,13 @@ export function EmbedWidgetSnippet({ slug, wheelTitle }: EmbedWidgetSnippetProps
         <Copy className="h-4 w-4" />
         {copied ? "Copied!" : "Copy embed code"}
       </Button>
+      <p className="text-sm text-muted-foreground">
+        To make it resize on phones, or to see what the embed does and does not do, read the{" "}
+        <Link to="/spin-wheel-widget" className="text-primary underline underline-offset-2 hover:opacity-90">
+          spin wheel embed guide
+        </Link>
+        .
+      </p>
     </div>
   );
 }

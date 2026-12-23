@@ -422,7 +422,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
     relatedWheels: [
       { slug: "outfit-picker-wheel", anchor: "Morning outfit picker" },
       { slug: "date-night-wheel", anchor: "Date night activity picker" },
-      { slug: "yes-or-no-wheel", anchor: "Quick yes-or-no decisions" },
+      { slug: "random-country-wheel", anchor: "Random country for a world-food night" },
       { slug: "self-care-wheel", anchor: "Self-care activity wheel" },
       { slug: "coin-flip-wheel", anchor: "Coin flip for who cooks" },
       { slug: "movie-picker-wheel", anchor: "Post-dinner movie picker" },
@@ -803,6 +803,10 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
         question: "How do I flip a coin 100 times?",
         answer:
           "Type 100 in Multi-flip count and press Flip 100 times. The coin spins once, then the page lists all 100 results in order with the total for each side. On a fair coin, exactly 50 of each comes up only about 8% of the time, while anything from 40 to 60 heads happens about 96.5% of the time, so a split such as 46 to 54 is normal.",
+        link: {
+          href: "/dice-roller",
+          label: "Dice Roller for several dice and a total",
+        },
       },
       {
         question: "Can the coin land on its edge?",
@@ -2330,8 +2334,8 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
     ],
     relatedWheels: [
       { slug: "random-travel-destination-wheel", anchor: "Vacation city picker" },
-      { slug: "random-animal-picker-wheel", anchor: "Country animal research" },
-      { slug: "random-day-picker-wheel", anchor: "Country-of-the-week schedule" },
+      { slug: "dinner-picker-wheel", anchor: "Cuisine wheel for dinner" },
+      { slug: "random-student-picker", anchor: "Pick who answers the geography quiz" },
       { slug: "alphabet-spinner-wheel", anchor: "Capital starts-with letter game" },
       { slug: "random-color-wheel", anchor: "Flag color challenge" },
       { slug: "random-word-generator-wheel", anchor: "Foreign vocabulary words" },
@@ -2618,7 +2622,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       { slug: "alphabet-spinner-wheel", anchor: "Letter-of-the-day spinner" },
       { slug: "abcd-spin-wheel", anchor: "Quiz answer ABCD wheel" },
       { slug: "random-number-wheel", anchor: "Math problem number picker" },
-      { slug: "winner-picker-wheel", anchor: "Classroom prize draw" },
+      { slug: "random-country-wheel", anchor: "Country wheel for geography quizzes" },
     ],
   },
 
@@ -2990,7 +2994,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
     ],
     relatedWheels: [
-      { slug: "what-to-draw-wheel", anchor: "Drawing subject prompts" },
+      { slug: "random-hobby-generator-wheel", anchor: "Paint and craft hobby ideas" },
       { slug: "outfit-picker-wheel", anchor: "Outfit color pairing" },
       { slug: "alphabet-spinner-wheel", anchor: "Color starts with letter game" },
       { slug: "twister-spinner-online", anchor: "Twister color limbs" },
@@ -3099,7 +3103,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       { slug: "date-night-wheel", anchor: "Couples recharge date" },
       { slug: "chinese-zodiac-wheel", anchor: "Check your Chinese zodiac animal" },
       { slug: "outfit-picker-wheel", anchor: "Outfit for a walk outside" },
-      { slug: "should-i-text-him-wheel", anchor: "Pause before texting" },
+      { slug: "random-hobby-generator-wheel", anchor: "Pick a relaxing new hobby" },
       { slug: "exercise-picker-wheel", anchor: "Movement break workout picker" },
       { slug: "zodiac-sign-wheel", anchor: "Check today's zodiac vibe" },
     ],
