@@ -1,0 +1,105 @@
+{
+  "directAnswer": "This random NBA team generator spins all 30 NBA teams, or just the Eastern or Western Conference, or one division such as the Pacific. After every spin the result card names the full team, such as Golden State Warriors, along with its conference and division. Add up to 12 player names and each spin goes to the next player, and the remove switch takes every team off once it is drawn, so an NBA 2K tournament or a party pool never hands out the same team twice.",
+  "title": "Random NBA Team Generator, Spin All 30 NBA Teams",
+  "h1": "Random NBA Team Generator, Spin All 30 NBA Teams",
+  "metaDescription": "Random NBA team generator: spin all 30 teams, one conference or one division. Add players to hand out teams for NBA 2K or a pool, with no repeats.",
+  "useCases": [
+    {
+      "heading": "NBA 2K tournaments",
+      "body": "List the players, turn on Remove each NBA team, then spin one time for every person in the room. Everyone gets a different team, and nobody can claim the strongest roster by picking first."
+    },
+    {
+      "heading": "Playoff and bracket pools",
+      "body": "Hand out teams to friends before the season or the playoffs. With all 30 teams and Remove on, each team goes to one person, and the Teams picked list keeps the record."
+    },
+    {
+      "heading": "Conference-only drafts",
+      "body": "Press Eastern Conference or Western Conference to put 15 teams on the wheel, useful when a league or a video game mode only uses one side of the bracket."
+    },
+    {
+      "heading": "Team to follow for the season",
+      "body": "New basketball fans who have no team yet can spin once and follow whichever team comes up, a low-pressure way to start watching games."
+    },
+    {
+      "heading": "Classroom and club quizzes",
+      "body": "Spin a team and ask the group for its city or division. The result card gives the answer, so the person running the quiz does not need to look it up."
+    }
+  ],
+  "howToSteps": [
+    "Open the page. All 30 NBA teams are on the wheel, shown by nickname so every name fits a slice.",
+    "To narrow it down, press Eastern Conference (15) or Western Conference (15), or one of the 6 division buttons, such as Pacific (5). Press All 30 teams to bring everyone back.",
+    "Optional: list up to 12 players in the Players box, either on separate lines or with commas between them. Spins are handed out to them in the order you typed.",
+    "Optional: turn on Remove each NBA team after it is picked to make sure no team is handed out twice.",
+    "Press SPIN THE WHEEL. Under the wheel you see who the spin was for, the full name of the team they got, and where it sits in the league; the Teams picked list keeps a running record."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "What each button puts on the wheel",
+      "body": "All 30 teams gives each team a 1 in 30 chance, about 3.3%, on every spin. A conference puts 15 teams on the wheel, about 6.7% each, and a division puts 5, so each has a 1 in 5 chance, 20%. Once Remove is on, each pick leaves fewer teams, so every team still waiting gets a slightly better chance."
+    },
+    {
+      "heading": "How the team list was checked",
+      "body": "The 30 teams and 6 divisions come from the NBA's own teams page, read on 22 December 2026; the Eastern Conference holds the Atlantic, Central and Southeast divisions and the Western Conference the Northwest, Pacific and Southwest. In March 2026 the NBA's owners voted to explore expansion to Las Vegas and Seattle, but no new team plays yet, so the wheel has 30. Nicknames such as Timberwolves are used because a slice holds at most 20 characters; the full name appears in the result card."
+    },
+    {
+      "heading": "How a spin is settled",
+      "body": "The stopping point is drawn the moment you press spin, using your browser's cryptographic random number generator (crypto.getRandomValues), with Math.random only in browsers that lack it. The animation then plays out that result. Every team has an equal slice, so none is favoured."
+    },
+    {
+      "heading": "What this wheel cannot do",
+      "body": "It has no logos, rosters, player ratings, schedules or live scores, and it does not track standings. Nothing you type here, including players and picks, is kept after you close or reload the page. This page is not affiliated with or endorsed by the NBA or any of its teams, and team names appear only so you can tell the teams apart."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the wheel include all 30 NBA teams?",
+      "answer": "Yes. All 30 teams load when the page opens, checked against the NBA's own teams page on 22 December 2026. Press a conference or division button to spin a smaller group."
+    },
+    {
+      "question": "How do I spin only the Eastern or Western Conference?",
+      "answer": "Press Eastern Conference (15) or Western Conference (15). The wheel reloads with those 15 teams. Division buttons, such as Atlantic (5), narrow it further, and All 30 teams brings everyone back."
+    },
+    {
+      "question": "How do I hand a different NBA team to each player?",
+      "answer": "Put everyone's name in the Players box and turn on Remove each NBA team after it is picked. The page works through the names in order, and a team that has already come up drops off the wheel, so nobody shares a team. The wheel always keeps at least 2 slices, so a division of 5 teams gives different teams to 4 players; use a conference or all 30 for bigger groups."
+    },
+    {
+      "question": "What is the chance of getting one particular NBA team?",
+      "answer": "With all 30 teams, each has a 1 in 30 chance, about 3.3%. With one conference it is 1 in 15, about 6.7%, and with one division 1 in 5, 20%. Each team has a slice of identical width."
+    },
+    {
+      "question": "Will new expansion teams be added?",
+      "answer": "When they actually join the league. As of December 2026 the NBA has only voted to explore expansion to Las Vegas and Seattle, so the wheel has the 30 current teams. You can add any team yourself through Bulk Add Entries."
+    },
+    {
+      "question": "Is this an official NBA tool?",
+      "answer": "No. It is an independent spinner with no connection to the NBA or its teams, which have not endorsed it. Team names appear only so you can tell the teams apart."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "nfl-team-picker-wheel",
+      "anchor": "NFL team wheel"
+    },
+    {
+      "slug": "team-generator-wheel",
+      "anchor": "Split players into teams"
+    },
+    {
+      "slug": "coin-flip-wheel",
+      "anchor": "Coin flip for first possession"
+    },
+    {
+      "slug": "random-number-wheel",
+      "anchor": "Jersey number picker"
+    },
+    {
+      "slug": "mlb-team-picker-wheel",
+      "anchor": "Random MLB team generator"
+    },
+    {
+      "slug": "nhl-team-picker-wheel",
+      "anchor": "Random NHL team generator"
+    }
+  ]
+}

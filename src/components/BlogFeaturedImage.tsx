@@ -1,5 +1,6 @@
 import {
   getBlogFeaturedImageSrc,
+  getBlogFeaturedImageWebp800Src,
   getBlogFeaturedImageWebpSrc,
 } from "@/lib/blogFeaturedImages";
 import { getBlogFeaturedMeta } from "@/lib/pageImages";
@@ -15,6 +16,8 @@ type BlogFeaturedImageProps = {
   imageClassName?: string;
   loading?: "lazy" | "eager";
   fetchPriority?: "high" | "low" | "auto";
+  /** Rendered width hint for srcset. Default: the post column (max 768 px wide). */
+  sizes?: string;
 };
 
 /**
@@ -28,9 +31,11 @@ export function BlogFeaturedImage({
   imageClassName = "",
   loading = "lazy",
   fetchPriority,
+  sizes = "(min-width: 832px) 768px, 100vw",
 }: BlogFeaturedImageProps) {
   const src = getBlogFeaturedImageSrc(slug);
   const webpSrc = getBlogFeaturedImageWebpSrc(slug);
+  const webp800 = getBlogFeaturedImageWebp800Src(slug);
   if (!src) return null;
   const meta = getBlogFeaturedMeta(slug);
 
@@ -39,7 +44,13 @@ export function BlogFeaturedImage({
       className={`relative ${BLOG_FEATURED_ASPECT_CLASS} w-full overflow-hidden bg-muted/30 ${className}`}
     >
       <picture>
-        {webpSrc ? <source srcSet={webpSrc} type="image/webp" /> : null}
+        {webpSrc ? (
+          <source
+            srcSet={webp800 ? `${webp800} 800w, ${webpSrc} 1200w` : webpSrc}
+            sizes={webp800 ? sizes : undefined}
+            type="image/webp"
+          />
+        ) : null}
         <img
           src={src}
           alt={meta?.alt ?? alt}

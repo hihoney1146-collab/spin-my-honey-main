@@ -60,6 +60,7 @@ const BlogIndex = () => {
                       className="border-b border-border/50"
                       imageClassName="transition-transform duration-300 group-hover:scale-[1.02]"
                       loading="lazy"
+                      sizes="(min-width: 1056px) 992px, 100vw"
                     />
                   ) : null}
                   <div className="p-6 md:p-8">

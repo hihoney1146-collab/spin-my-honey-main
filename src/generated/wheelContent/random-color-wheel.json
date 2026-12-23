@@ -1,0 +1,101 @@
+{
+  "directAnswer": "Spin the wheel for a color: this color wheel spinner picks one at random, and every slice is painted in the color it names, so a Blue result lands on a blue slice. Buttons switch between 12 basic colors, the 7 rainbow colors (red to violet) and 9 colors without black, white and brown. Artists spin for three-marker challenges, teachers run color-of-the-day games, and designers add hex codes such as #FF5733 to spin exact shades.",
+  "title": "Color Wheel Spinner, Pick a Random Color",
+  "h1": "Color Wheel Spinner, Pick a Random Color",
+  "metaDescription": "Color wheel spinner with every slice in its own color. Pick a random color from 12 basics, the rainbow or no neutrals, or add hex codes for exact shades.",
+  "useCases": [
+    {
+      "heading": "Three-marker challenge",
+      "body": "Artists spin three times, lock those markers, and illustrate one scene with limited pigments."
+    },
+    {
+      "heading": "Brand mood boards",
+      "body": "Freelancers spin hex slices when clients say surprise me for secondary palette exploration."
+    },
+    {
+      "heading": "Toddler color drills",
+      "body": "Preschoolers spin, then hunt the room for objects matching the chosen primary color."
+    },
+    {
+      "heading": "Fashion coordination",
+      "body": "Stylists spin accessory colors to pair with neutral outfits before photo shoots."
+    }
+  ],
+  "howToSteps": [
+    "Open the page. The wheel starts with 12 basic colors: Red, Blue, Green, Yellow, Orange, Purple, Pink, Black, White, Brown, Cyan and Magenta, each slice painted in its own color.",
+    "Under Color set, press Rainbow (7) for red, orange, yellow, green, blue, indigo and violet, or No neutrals (9) to drop black, white and brown. 12 basic colors brings the full list back.",
+    "Press SPIN THE WHEEL. The slice under the pointer when it stops is your color.",
+    "For an exact shade, open Bulk Add and paste hex codes such as #FF5733, one per line. Each one becomes a slice painted in that shade. Changing a slice's text to a color name or hex code repaints that slice too.",
+    "To leave a color out, remove its slice in the entries list. Edits last until you press a color set button or reload the page."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "The color sets, in exact counts",
+      "body": "12 basic colors, each on a same-size slice, so each has a 1 in 12 chance, about 8.3%. Rainbow has 7 slices at about 14.3% each. No neutrals has 9 slices at about 11.1% each, since it drops Black, White and Brown."
+    },
+    {
+      "heading": "Why the result is decided before the animation stops",
+      "body": "The color it lands on is not chosen before or during the spin animation for effect: the browser's cryptographic random number generator, crypto.getRandomValues, settles the result the instant you press spin, and the wheel then animates to stop on that slice. A browser without that API falls back to Math.random instead. Since every slice is the same size, none is weighted toward landing more often, and one spin's result has no bearing on the next. The mechanism is explained in depth on the How Randomness Works page."
+    },
+    {
+      "heading": "What this wheel cannot do",
+      "body": "It has no memory of its own: a removed slice or a typed-in hex code only holds while you stay on the page. Reload or come back tomorrow and the 12 basic colors are back. Each named color uses one fixed shade, so Blue is always the same blue. It also cannot judge whether two colors are accessible together or safe for color blindness; it only spins whatever is on the wheel."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I enter hex values?",
+      "answer": "Yes. Paste codes such as #FF5733 or #F53 into Bulk Add, one per line, and each becomes a slice painted in that exact shade. RGB notes work as labels too, but only hex codes change the slice color."
+    },
+    {
+      "question": "Does each slice show its own color?",
+      "answer": "Yes. Every color in the three sets is painted in the color it names, and hex codes show their own shade. A label that is not one of these colors or a hex code gets a color from the wheel's default palette instead."
+    },
+    {
+      "question": "How do I spin the color wheel without repeats?",
+      "answer": "Press SPIN THE WHEEL, then press Remove Winner in the result box. That color leaves the wheel, so the next spin can only land on a color that has not come up yet. Press one of the color set buttons to put the full set back."
+    },
+    {
+      "question": "Can I exclude neutrals?",
+      "answer": "Press No neutrals (9). It removes Black, White and Brown and leaves 9 colors, each with about an 11.1% chance."
+    },
+    {
+      "question": "Can it pick a random color from the rainbow?",
+      "answer": "Yes. Press Rainbow (7) for red, orange, yellow, green, blue, indigo and violet, each with a 1 in 7 chance, about 14.3%."
+    },
+    {
+      "question": "Will custom palettes save?",
+      "answer": "No. Edited or hex-coded slices only last for the current visit. Reloading the page, or coming back later, restores the 12 basic colors, since this wheel does not save custom lists between sessions."
+    },
+    {
+      "question": "What are the odds of landing on a specific color?",
+      "answer": "Each of the 12 basic colors has an equal 1 in 12 chance, about 8.3%, since every slice is the same size. Rainbow gives each of its 7 colors about 14.3%, and No neutrals gives each of its 9 about 11.1%."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "random-hobby-generator-wheel",
+      "anchor": "Paint and craft hobby ideas"
+    },
+    {
+      "slug": "outfit-picker-wheel",
+      "anchor": "Outfit color pairing"
+    },
+    {
+      "slug": "alphabet-spinner-wheel",
+      "anchor": "Color starts with letter game"
+    },
+    {
+      "slug": "twister-spinner-online",
+      "anchor": "Twister color limbs"
+    },
+    {
+      "slug": "random-word-generator-wheel",
+      "anchor": "Describe this color word"
+    },
+    {
+      "slug": "self-care-wheel",
+      "anchor": "Creative self-care color journal"
+    }
+  ]
+}

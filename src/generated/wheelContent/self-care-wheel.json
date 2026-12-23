@@ -1,0 +1,114 @@
+{
+  "directAnswer": "The Self Care Wheel opens on the six areas of self-care that counselling centres often print as a wheel: Physical, Psychological, Emotional, Spiritual, Personal and Professional. Spin to pick an area, or read the six and choose the one that needs attention, then press Spin ideas in that area to let the wheel pick one of its 4 everyday ideas. A second wheel, Quick breaks, keeps the 5 minutes, No spend, Evening and Movement filters, 6 prompts each, for when you only want a fast reset.",
+  "title": "Self Care Wheel: Six Areas of Self-Care, Spin for Ideas",
+  "metaDescription": "Spin the six areas of self-care, physical, psychological, emotional, spiritual, personal and professional, then an idea for that area, or a quick break.",
+  "useCases": [
+    {
+      "heading": "A weekly check-in across the six areas",
+      "body": "Read the six area cards and ask which one has had the least attention this week. Press Spin ideas in that area and do the idea it lands on. If you cannot decide which area needs it most, spin the six areas first and let the wheel choose."
+    },
+    {
+      "heading": "Counselling homework and group sessions",
+      "body": "A facilitator can project the six areas, spin once for the group, then spin that area's ideas. Everyone can see that the area and the idea were picked at random, which keeps the choice from feeling like it was aimed at anyone."
+    },
+    {
+      "heading": "Pomodoro breaks",
+      "body": "Switch to Quick breaks and keep the 5 minutes filter for a reset that fits between focus sprints, such as a minute of box breathing or stepping outside for fresh air."
+    },
+    {
+      "heading": "Budget burnout days",
+      "body": "Quick breaks, then No spend, swaps in 6 free-only prompts, a walk around the block, a library browse, cooking with what is already in the kitchen, so money stress is not added to decision stress."
+    },
+    {
+      "heading": "Evening wind-down",
+      "body": "Quick breaks, then Evening, favours low-light rituals before bed, such as dimming screens thirty minutes early or herbal tea with a chapter of a book."
+    },
+    {
+      "heading": "Making an area your own",
+      "body": "After Spin ideas in an area, edit any of its 4 slices in the entries list under the wheel to an activity that suits you better. The edit stays while you keep spinning that area and is reset when you go back to the six areas or pick another area."
+    }
+  ],
+  "howToSteps": [
+    "Open the page. The wheel shows the six areas: Physical, Psychological, Emotional, Spiritual, Personal and Professional, and Six areas is selected.",
+    "Spin to let the wheel pick an area. When it stops, the card for that area is highlighted below the wheel, with its 4 ideas.",
+    "Or skip the first spin: read the six area cards and choose the one that needs attention.",
+    "Press Spin ideas in that area. The wheel reloads with that area's 4 ideas. Spin again for one idea.",
+    "Press Back to six areas to return to the areas wheel.",
+    "For a fast reset instead, press Quick breaks and pick 5 minutes, No spend, Evening or Movement. Each loads 6 prompts.",
+    "Edit any slice in the entries list if an idea does not fit. Edits stay until you change area, change filter or press a button that reloads the wheel."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "What is on each wheel, in exact counts",
+      "body": "Six areas: 6 slices, one per area. Each area has 4 ideas of its own, 24 in total. Physical: a glass of water, a ten-minute walk outside, bed 30 minutes earlier, a meal away from screens. Psychological: writing what is on your mind for 5 minutes, muting notifications for an hour, reading something unrelated to work, learning one small new thing. Emotional: naming the feeling you have right now, messaging someone you miss, watching something that makes you laugh, saying no to one request. Spiritual: sitting quietly for 5 minutes, time somewhere green, writing down one thing you are grateful for, thinking about what matters most this week. Personal: 20 minutes on a hobby, planning something to look forward to, tidying one small space, doing one thing just because you enjoy it. Professional: a real lunch break, one clear priority for tomorrow, closing work apps at a set time, asking for help with one task. Quick breaks: 4 filters of 6 prompts, another 24."
+    },
+    {
+      "heading": "How this compares with a printable self-care wheel",
+      "body": "Many counselling centres and universities hand out a printed wheel with the same six areas and a list of ideas in each, meant for reflection: you look at each area and choose what you need. This page keeps that reflection step, since all six areas and their ideas are listed under the wheel, and adds a random pick for days when choosing is the hard part. The ideas here are this site's own short suggestions, not a copy of any published wheel, and the page has no printable version."
+    },
+    {
+      "heading": "How the odds work",
+      "body": "Every slice is the same size. On the six areas wheel each area has a 1 in 6 chance, about 16.7%. On an area's ideas each idea has a 1 in 4 chance, 25%. On a Quick breaks filter each prompt has a 1 in 6 chance. Spinning the areas and then an area's ideas gives any single idea a 1 in 24 chance, about 4.2%."
+    },
+    {
+      "heading": "What this wheel is not",
+      "body": "The ideas are everyday wellness nudges, not a treatment plan, and nothing here screens for or responds to a mental health crisis. If you are dealing with more than an ordinary rough day, a real person, whether a friend, a doctor, or a crisis line, is the right next step, not a spin."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What are the six areas of self-care?",
+      "answer": "This wheel uses the six areas many printed self-care wheels use: Physical, Psychological, Emotional, Spiritual, Personal and Professional. Each has 4 ideas listed under the wheel."
+    },
+    {
+      "question": "Do I have to spin, or can I choose?",
+      "answer": "Either. All six areas and their ideas are listed under the wheel, so you can read them and choose. The spin is there for when deciding feels harder than resting."
+    },
+    {
+      "question": "How do I get ideas for one area?",
+      "answer": "Press Spin ideas in that area on its card. The wheel reloads with that area's 4 ideas. Press Back to six areas to return."
+    },
+    {
+      "question": "Where did the 5 minutes and Evening filters go?",
+      "answer": "Press Quick breaks. The 5 minutes, No spend, Evening and Movement filters are there, 6 prompts each, the same as before."
+    },
+    {
+      "question": "Can I change the ideas?",
+      "answer": "Yes. Edit any slice in the entries list under the wheel. The edit stays while you keep spinning that list and is reset when you press a button that reloads the wheel."
+    },
+    {
+      "question": "Is there a printable self-care wheel?",
+      "answer": "Not on this page. It is an interactive wheel. The six areas and all 24 ideas are listed under it, so you can copy them into your own notes."
+    },
+    {
+      "question": "Are the ideas clinical treatment?",
+      "answer": "No. These are gentle, everyday suggestions, not medical advice or a crisis response. Follow your own care team or a crisis line for anything more serious than an ordinary rough day."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "date-night-wheel",
+      "anchor": "Couples recharge date"
+    },
+    {
+      "slug": "chinese-zodiac-wheel",
+      "anchor": "Check your Chinese zodiac animal"
+    },
+    {
+      "slug": "outfit-picker-wheel",
+      "anchor": "Outfit for a walk outside"
+    },
+    {
+      "slug": "random-hobby-generator-wheel",
+      "anchor": "Pick a relaxing new hobby"
+    },
+    {
+      "slug": "exercise-picker-wheel",
+      "anchor": "Movement break workout picker"
+    },
+    {
+      "slug": "zodiac-sign-wheel",
+      "anchor": "Check today's zodiac vibe"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "directAnswer": "Stuck on what movie to watch? The Movie Picker Wheel answers in one spin. It picks from 20 genre and format ideas, filtered by mood (Any, Cozy, Horror / thriller) and length (Any, Short), or from your own watchlist once you paste the titles in. Couples end veto wars, friend groups settle watch-party picks, and solo viewers stop scrolling and press play.",
+  "title": "What Movie Should I Watch? Movie Picker Wheel",
+  "h1": "What Movie Should I Watch? Movie Picker Wheel",
+  "metaDescription": "What movie should I watch? Spin 20 genre ideas filtered by mood and length, or paste your own watchlist and let the wheel pick which title plays first.",
+  "useCases": [
+    {
+      "heading": "Friday family movie night",
+      "body": "Choose Cozy, which leaves 9 gentle options such as Family adventure, Gentle animation and Feel-good comedy. Or press Paste my watchlist, let everyone add a title, and let the wheel decide which one opens first."
+    },
+    {
+      "heading": "Genre roulette dates",
+      "body": "Couples who never agree on horror versus comedy can start from Any mood, which puts all 20 genre and format ideas on the wheel, including horror ones. Agree before spinning that the result stands, then dress the couch accordingly."
+    },
+    {
+      "heading": "Film club rotations",
+      "body": "Paste the member-nominated titles, one per line, and spin so nobody hosts twice in a row unless the wheel says so. Remove each title once it has been watched."
+    },
+    {
+      "heading": "Short on time",
+      "body": "Pick Short to keep only options that fit a quick evening: Animated pick, Stand-up special, Under 100 minutes, Two short episodes instead and similar. Combined with Cozy, that leaves 4 options."
+    },
+    {
+      "heading": "Content creator challenges",
+      "body": "Reviewers spin a random genre each week, forcing fresh takes outside their comfort-watch list. Note the genre first, then pick a title that fits it."
+    }
+  ],
+  "howToSteps": [
+    "Choose a mood: Any mood, Cozy, or Horror / thriller. Any mood shows every option on the list, including the horror ones.",
+    "Choose a length: Any length or Short. The wheel rebuilds immediately, and \"On the wheel now\" shows the exact options and how many there are.",
+    "Or switch to your own list: press Paste my watchlist and type or paste at least two titles, one per line. Those titles become the slices. If you have fewer than two, the wheel shows two reminder slices instead.",
+    "Press SPIN THE WHEEL. The spin timer is 7 seconds by default and can be set from 3 seconds to 1 minute. The slice under the pointer when the wheel stops is tonight's pick.",
+    "The wheel only chooses; it does not stream anything. Open your streaming app or library and play the title or a film that fits the genre."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "How many options each filter leaves",
+      "body": "The wheel is built from a list of 20 genre and format ideas, each tagged with a mood and a length. Counts for mood and length: Any mood and Any length 20, Any mood and Short 7, Cozy and Any length 9, Cozy and Short 4, Horror / thriller and Any length 7, Horror / thriller and Short 2. Any mood means no mood filter, so horror ideas appear in that pool. Pick Cozy if you want to be sure no horror comes up."
+    },
+    {
+      "heading": "How to weight a favourite",
+      "body": "Every slice is the same size, so the way to favour a title or genre is to list it more than once in your watchlist. Typing the same title on two of eight slices gives it a 2 in 8 chance, 25%, instead of 1 in 8, 12.5%. Removing a title takes it out of the draw entirely."
+    },
+    {
+      "heading": "How each spin is decided",
+      "body": "The instant you hit spin, your browser's built-in cryptographic generator, crypto.getRandomValues, determines how far the wheel turns; Math.random is only a backup on browsers missing that API. The spin you watch is the real selection running, not a visual effect layered on top of an already-made choice. Every title on the wheel occupies an equal slice, so genre or runtime never tilts the odds, and one spin carries no memory into the next. See our How Randomness Works page for the full breakdown."
+    },
+    {
+      "heading": "What this wheel does not do",
+      "body": "It does not know your streaming catalogue, ratings or age guidance. The preset slices are broad genre and format ideas, not specific films, so check suitability for children yourself before you press play."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do mood and length filters work?",
+      "answer": "Mood (Any, Cozy, Horror / thriller) and length (Any, Short) rebuild the wheel from a list of 20 tagged genre and format ideas. Any mood and Any length shows all 20, and the page shows how many options are on the wheel."
+    },
+    {
+      "question": "Does Any mood include horror?",
+      "answer": "Yes. Any mood is the same as no mood filter, so horror ideas can appear. Choose Cozy to keep them off the wheel."
+    },
+    {
+      "question": "Can I paste Netflix titles directly?",
+      "answer": "Yes. Choose Paste my watchlist and enter at least two titles, one per line. Those titles become the slices."
+    },
+    {
+      "question": "Does the wheel stream movies?",
+      "answer": "No. It only selects a title or genre, you still open your streaming app or library to watch."
+    },
+    {
+      "question": "Does it suggest specific movie titles?",
+      "answer": "Not on its own. The built-in slices are 20 kinds of film, such as Feel-good comedy or Creature feature, not named titles. For a random movie picker that lands on an actual film, press Paste my watchlist and enter the titles you are choosing between, one per line."
+    },
+    {
+      "question": "What if we land on something we already saw?",
+      "answer": "Remove watched titles from your watchlist after each spin, or keep a list of unwatched options only."
+    },
+    {
+      "question": "Is re-spinning fair for picky groups?",
+      "answer": "Set a house rule: one spin counts unless everyone agrees to respin. That keeps the tool decisive instead of endless."
+    },
+    {
+      "question": "Can I weight favorites?",
+      "answer": "Yes. Write a title or genre on more than one slice to increase its odds without excluding the other choices."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "date-night-wheel",
+      "anchor": "Date night plan spinner"
+    },
+    {
+      "slug": "family-game-night-picker-wheel",
+      "anchor": "Family game night picker"
+    },
+    {
+      "slug": "dinner-picker-wheel",
+      "anchor": "Dinner before the movie"
+    },
+    {
+      "slug": "yes-or-no-wheel",
+      "anchor": "Yes-or-no watch decision"
+    },
+    {
+      "slug": "bedtime-story-picker-wheel",
+      "anchor": "Bedtime story picker"
+    }
+  ]
+}

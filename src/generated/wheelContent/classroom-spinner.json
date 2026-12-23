@@ -1,0 +1,114 @@
+{
+  "directAnswer": "The Classroom Spinner is a teacher hub with three tabs built from the site's own standalone tools: Student picker (the same Random Student Picker, remove-after-pick on by default), Teams (the same Team Generator, unbiased shuffle dealt round-robin), and a Timer tab with a 0 to 59 minute and second countdown that genuinely pauses and resumes, it no longer restarts from the top when you press Start again after Pause. One Fullscreen classroom toggle covers all three tabs for a projector, and the countdown keeps running in the background even while you are on a different tab.",
+  "title": "Classroom Spinner, Teacher Wheel Hub",
+  "metaDescription": "Teacher hub with three tabs: student spinner, team maker, and countdown timer, plus fullscreen mode for smartboards.",
+  "h1": "Classroom Spinner, Teacher Wheel Hub",
+  "useCases": [
+    {
+      "heading": "Cold-calling in middle school ELA",
+      "body": "Teachers paste period-two rosters on the Student picker tab, keep Remove after pick on (the default), and spin so every reader shares analysis before anyone repeats, down to the last two names on the roster."
+    },
+    {
+      "heading": "PE squads on field day",
+      "body": "Coaches switch to the Teams tab, paste 28 names, choose four teams, and get four balanced groups (7 each, since 28 divides evenly) sent to stations in under a minute."
+    },
+    {
+      "heading": "Think-pair-share timing",
+      "body": "Open the Timer tab, set three minutes, press Fullscreen classroom, and students watch the countdown fill the screen. Pausing to give a verbal reminder and pressing Start timer again resumes from where it paused instead of restarting the full three minutes."
+    },
+    {
+      "heading": "Substitute teacher plans",
+      "body": "Session history on the Student picker tab shows who was already called, numbered from the first pick of the period, so a guest teacher can see at a glance who is left without asking the class."
+    },
+    {
+      "heading": "ESL small-group rotations",
+      "body": "Lead teachers spin for table leaders on the Student picker tab, generate teams of four on the Teams tab, then start a five-minute Timer for each speaking drill, all three tabs sharing one Fullscreen classroom toggle."
+    },
+    {
+      "heading": "Running a timer while you take attendance on another tab",
+      "body": "Start the countdown on the Timer tab, then switch to Student picker or Teams to get the next activity ready. The countdown keeps running in the background and shows the correct remaining time the moment you switch back."
+    }
+  ],
+  "howToSteps": [
+    "Choose a tab: Student picker for calling on individuals, Teams for splitting the class into groups, or Timer for a countdown, all three share one roster-free interface, so set each one up independently.",
+    "On Student picker, paste the roster and leave Remove after pick on (the default) so a called student drops off the wheel until only two remain; turn it off if repeat picks are fine.",
+    "On Teams, paste the roster and set the number of teams, then press Generate teams for an unbiased, round-robin split where team sizes differ by at most one person.",
+    "On Timer, set minutes and seconds with the sliders (0 to 59 each, disabled while the timer is running), then press Start timer.",
+    "Press Pause at any point and the remaining time holds exactly where it stopped. Pressing Start timer again resumes the countdown from that paused time, it does not restart from the full duration.",
+    "Press Fullscreen classroom to cover the site header, navigation and footer with just the active tab's controls, for any of the three tabs, and Exit fullscreen to return."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "The Student picker and Teams tabs are the exact standalone tools",
+      "body": "This hub embeds the same Random Student Picker and Team Generator Wheel used on their own pages, not a simplified copy. Every verified behavior from those tools carries over directly: remove-after-pick stops once exactly two names remain, bulk-pasted rosters add to the existing list rather than replacing it (paste up to 400 lines, names trimmed to 20 characters), and team splits divide a roster of n people into k teams so n mod k teams get one extra person and the rest split evenly, for example 7 people into 3 teams gives 3, 2 and 2."
+    },
+    {
+      "heading": "Pause now genuinely resumes instead of restarting",
+      "body": "Pressing Pause freezes the display at the exact remaining time. Pressing Start timer afterward continues the countdown from that paused value rather than resetting to the configured minutes and seconds, confirmed by running a 3 minute countdown down to 2:57, pausing, waiting, and resuming: the display read 2:57 immediately after pressing Start timer again, then kept counting down normally. The timer only resets to the full configured duration when you press Reset, or the first time you press Start timer on a fresh countdown."
+    },
+    {
+      "heading": "The countdown keeps running if you switch tabs",
+      "body": "Starting the Timer and then switching to Student picker or Teams does not pause or stop it. Tested directly: starting a countdown, switching to Student picker for about 2.5 seconds, then switching back to Timer showed the display had kept counting down the whole time, within normal rounding. Use this to set a timer running and get the next activity ready on another tab without losing time."
+    },
+    {
+      "heading": "One Fullscreen toggle covers whichever tab is active",
+      "body": "Fullscreen classroom is a single control in the top card, shared across all three tabs rather than a separate toggle per tab. Pressing it while on the Timer tab shows a large countdown with the site header, navigation and footer covered; switching to Student picker or Teams while still fullscreen keeps that same covered layout for the newly active tab."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does this replace the random student picker?",
+      "answer": "It includes the exact same Student picker behavior, plus a Teams tab and a Timer tab, as one bookmark for daily classroom routines instead of three separate tabs."
+    },
+    {
+      "question": "How does fullscreen classroom mode work?",
+      "answer": "Press Fullscreen classroom to cover the site header, navigation and footer and fill the screen with the active tab's controls, Student picker and Teams both show a spin wheel, Timer shows just the countdown. Press Exit fullscreen to return."
+    },
+    {
+      "question": "If I pause the timer, does Start timer resume it or restart it?",
+      "answer": "It resumes. Pressing Start timer after Pause continues from the exact remaining time shown when you paused, not from the full configured duration. Only Reset, or starting a fresh countdown, goes back to the full time."
+    },
+    {
+      "question": "Does the timer keep running if I switch to another tab?",
+      "answer": "Yes. The countdown runs independently of which tab is visible, so starting it on the Timer tab and switching to Student picker or Teams does not pause it."
+    },
+    {
+      "question": "Can I see who was already picked?",
+      "answer": "Yes. Session history on the Student picker tab logs each selected student during the period, numbered from the first pick, so you can balance participation before the bell."
+    },
+    {
+      "question": "Is student data stored online?",
+      "answer": "No. Rosters and session history stay in your browser on that device; nothing is uploaded to our servers."
+    },
+    {
+      "question": "Does the team maker balance sizes?",
+      "answer": "Yes. Teams are dealt round-robin after an unbiased shuffle, so sizes differ by at most one person even with a roster that does not divide evenly by the team count."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "random-student-picker",
+      "anchor": "Standalone student picker"
+    },
+    {
+      "slug": "team-generator-wheel",
+      "anchor": "Dedicated team generator"
+    },
+    {
+      "slug": "random-name-picker-wheel",
+      "anchor": "Name picker wheel for any list"
+    },
+    {
+      "slug": "abcd-spin-wheel",
+      "anchor": "Multiple-choice quiz wheel"
+    },
+    {
+      "slug": "alphabet-spinner-wheel",
+      "anchor": "Letter-of-the-day spinner"
+    },
+    {
+      "slug": "winner-picker-wheel",
+      "anchor": "Classroom reward draw"
+    }
+  ]
+}

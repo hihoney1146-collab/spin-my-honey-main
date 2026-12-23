@@ -1,0 +1,105 @@
+{
+  "directAnswer": "Spin the wheel for countries: the Random Country Wheel picks one in a single spin. It opens with 10 well-known countries, and one press loads all 193 UN member states or a single UN region, such as Africa (54) or Europe (43). The result card shows each country's region, and an optional switch removes every pick so a geography quiz never repeats a country.",
+  "title": "Random Country Wheel, Pick From All 193 UN Members",
+  "h1": "Random Country Wheel, Pick From All 193 UN Members",
+  "metaDescription": "Spin a country wheel of all 193 UN members or one region, such as Europe (43). Remove each pick for quizzes and check its UN region on the result card.",
+  "useCases": [
+    {
+      "heading": "Middle school geography bees",
+      "body": "Students spin, then recite capital cities before a five-second timer expires."
+    },
+    {
+      "heading": "Travel bucket lists",
+      "body": "Couples spin among dream destinations and research flights for whichever nation appears."
+    },
+    {
+      "heading": "Model UN prep",
+      "body": "Delegates spin to receive a random nation brief for mock debate practice."
+    },
+    {
+      "heading": "Flag identification drills",
+      "body": "Spin a country, then name its flag colors and one neighboring nation before the timer runs out."
+    },
+    {
+      "heading": "UNESCO heritage research",
+      "body": "High schoolers spin a nation, then present one UNESCO site located there with a photo and two facts."
+    }
+  ],
+  "howToSteps": [
+    "Open the page. The wheel loads with 10 default countries: USA, Japan, Brazil, France, India, Australia, Egypt, Canada, Italy and South Africa.",
+    "Press SPIN THE WHEEL. The slice under the pointer when it stops is the country for this round.",
+    "Name the capital, flag colors, region, or another fact about that country before moving on. The result card under the region buttons shows the country's UN region and sub-region, so the region answer can be checked on the spot.",
+    "Running a quiz where repeats would be unfair? Switch on Remove each country from the wheel after it is picked, so later spins only draw from the countries still on the wheel.",
+    "Want a region or the full list? Press All UN members (193) or a region such as Europe (43), then choose 10, 20 or All. Draw a new set picks a fresh random set from the same region. For capital cities instead of country names, replace the entries list with your own before spinning."
+  ],
+  "faqs": [
+    {
+      "question": "Does it include every UN member state?",
+      "answer": "Yes. All UN members (193) puts every member state on the wheel. The Holy See and the State of Palestine are UN observer states, not members, so they are not in the list, but you can type them in."
+    },
+    {
+      "question": "How do I pick a random country?",
+      "answer": "Press All UN members (193), choose All, then press SPIN THE WHEEL. Every country gets an equal slice, so each has about a 0.52% chance. To narrow it down, press a region such as Asia (47) and choose 10, 20 or All."
+    },
+    {
+      "question": "Can I filter by continent?",
+      "answer": "Yes, by UN region: Africa (54), Americas (35), Asia (47), Europe (43) and Oceania (14), following the UN's M49 standard. That standard has one Americas region rather than North and South America, puts Russia in Europe, and puts Türkiye, Cyprus, Georgia, Armenia, Azerbaijan and Kazakhstan in Asia. Use the region on the result card when a quiz follows the UN grouping."
+    },
+    {
+      "question": "Does it show maps or flags?",
+      "answer": "Text labels only, learners look up visuals after the spin."
+    },
+    {
+      "question": "Can I spin for capitals instead?",
+      "answer": "Replace country names with capital cities on the slices."
+    },
+    {
+      "question": "Can I add territories and regions?",
+      "answer": "Paste any label you want, territories, states, or regions, into the entry list."
+    },
+    {
+      "question": "What are the odds of landing on a specific country?",
+      "answer": "With the default 10 countries, each has an equal 1 in 10 chance, 10%, since every slice is the same size. Deleting countries after they come up raises the odds on whatever remains. With a set of 20 from a region each country is 1 in 20, 5%, and with all 193 members each is about 0.52%."
+    }
+  ],
+  "supplementalSections": [
+    {
+      "heading": "Building a full country list",
+      "body": "All UN members loads the 193 member states and each region button loads that region's members, so nothing needs pasting. The member list comes from the UN's member states page and the regions from the UN Statistics Division's M49 standard, both read on 21 December 2026. A few long official names are shortened to the common form, such as United Kingdom, Iran and DR Congo. Switch on Remove each country after it is picked so a class works through the whole set before any repeats."
+    },
+    {
+      "heading": "The default odds and how a spin is settled",
+      "body": "The 10 default countries are equal slices, each a 1 in 10 chance, 10%. The result is not chosen as the wheel visibly slows down: pressing spin hands the outcome to the browser's cryptographic random number generator, crypto.getRandomValues, which commits to a country immediately, with Math.random as a fallback on browsers that lack that API. Every slice carries the same weight, so no country is favoured, and removing one after a quiz round changes the odds for everyone still on the wheel, not for that past spin. The How Randomness Works page has the full mechanism."
+    },
+    {
+      "heading": "What this wheel cannot do",
+      "body": "It holds no map or flag imagery of its own, so flag or location questions rely on learners looking the country up after the spin. Any custom list or region choice only lasts for the current visit to the page; reload it, and the original 10 default countries come back. It does not show capitals, which some countries split between cities or which are disputed, so capital questions need a separate reference."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "random-travel-destination-wheel",
+      "anchor": "Vacation city picker"
+    },
+    {
+      "slug": "dinner-picker-wheel",
+      "anchor": "Cuisine wheel for dinner"
+    },
+    {
+      "slug": "random-student-picker",
+      "anchor": "Pick who answers the geography quiz"
+    },
+    {
+      "slug": "alphabet-spinner-wheel",
+      "anchor": "Capital starts-with letter game"
+    },
+    {
+      "slug": "random-color-wheel",
+      "anchor": "Flag color challenge"
+    },
+    {
+      "slug": "random-word-generator-wheel",
+      "anchor": "Foreign vocabulary words"
+    }
+  ]
+}

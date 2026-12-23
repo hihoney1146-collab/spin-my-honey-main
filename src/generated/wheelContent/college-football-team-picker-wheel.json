@@ -1,0 +1,105 @@
+{
+  "directAnswer": "This random college football team generator holds all 138 FBS programs for the 2026 season, from Alabama to Wyoming, with a button for each conference such as the SEC, Big Ten or the rebuilt Pac-12. The wheel shows school names and each result adds the nickname and conference. Add players to deal schools in turn for a college football video game dynasty, and turn on removal so nobody gets the same program.",
+  "title": "Random College Football Team Generator, All 138 FBS Teams",
+  "h1": "Random College Football Team Generator, All 138 FBS Teams",
+  "metaDescription": "Random college football team generator: spin all 138 FBS programs for 2026 or one conference, like the SEC or Big Ten, and hand schools to players.",
+  "useCases": [
+    {
+      "heading": "Dynasty mode starts",
+      "body": "Players of a college football video game spin for the program they must build, often a smaller school they would never choose. Removal on means each person in a shared league gets a different school."
+    },
+    {
+      "heading": "Conference-only challenges",
+      "body": "Press Mountain West or Sun Belt to limit the draw to one conference, a popular way to force a rebuild with a smaller program."
+    },
+    {
+      "heading": "Saturday watch parties",
+      "body": "Each guest spins a school to cheer for during the weekend's games, which keeps a crowded viewing room interested in more than one matchup."
+    },
+    {
+      "heading": "Bowl season pools",
+      "body": "Friends assign schools at random before the bowl games and track who drew the most winners on the Teams picked list."
+    },
+    {
+      "heading": "Campus road trip ideas",
+      "body": "Families spin a conference near home and plan a stadium visit to whichever school lands."
+    }
+  ],
+  "howToSteps": [
+    "The wheel opens with all 138 FBS programs for 2026, shown by school name. With that many slices the labels are small, so a conference button gives an easier wheel to read.",
+    "Press a conference, for example SEC (16), Big Ten (18) or Pac-12 (8), or FBS Independents (2) for Notre Dame and UConn. All 138 teams brings every school back.",
+    "Optionally type up to 12 player names in the Players box; the wheel deals schools to them one after another.",
+    "Optionally switch on Remove each college football team after it is picked so no school is dealt twice.",
+    "Press SPIN THE WHEEL; the result card shows the school with its nickname, such as Boise State Broncos, and its 2026 conference."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "Programs in each conference for 2026",
+      "body": "Big Ten 18, ACC 17, SEC 16, Big 12 16, American 14, Sun Belt 14, MAC 13, Conference USA 10, Mountain West 10, Pac-12 8 and FBS Independents 2, for 138 in total. With all of them on the wheel each school has a 1 in 138 chance, about 0.72%; inside the SEC it is 1 in 16, 6.25%."
+    },
+    {
+      "heading": "Where the list comes from",
+      "body": "Schools, nicknames and 2026 conferences were taken from a published list of FBS programs marked current for the 2026 season, read on 22 December 2026. It reflects 2026 moves such as Boise State, Colorado State, Fresno State, San Diego State, Utah State and Texas State joining the Pac-12. North Dakota State and Sacramento State are included as football-only members starting the move up to FBS in 2026, with full membership expected in 2028."
+    },
+    {
+      "heading": "How a school is chosen",
+      "body": "Your browser's cryptographic random number generator decides the landing spot as soon as you press spin, and Math.random is a fallback only in browsers that lack it. All schools have equal slices, so big programs are no more likely than small ones."
+    },
+    {
+      "heading": "What this wheel does not cover",
+      "body": "It lists FBS programs only, not FCS or lower divisions, and has no rankings, rosters, logos or schedules. Conference membership changes most years, so the list is dated. The wheel always keeps 2 slices, so an 8-team conference gives different schools to 7 players. Nothing typed is saved after a reload. The page is not affiliated with the NCAA, any conference or any school."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How many college football teams are on the wheel?",
+      "answer": "All 138 FBS programs for the 2026 season. FCS and lower-division schools are not included."
+    },
+    {
+      "question": "Can I spin only SEC or Big Ten teams?",
+      "answer": "Yes. Every conference has its own button, such as SEC (16) and Big Ten (18), and FBS Independents (2) covers Notre Dame and UConn."
+    },
+    {
+      "question": "Which conference is each school in?",
+      "answer": "The result card shows each school's 2026 conference. For example, Boise State and Texas State are both in the rebuilt Pac-12 for 2026."
+    },
+    {
+      "question": "How do I hand a different school to each player?",
+      "answer": "List the players in the Players box and switch on Remove each college football team after it is picked. Schools are dealt in name order and drop off once chosen, so no one repeats a program."
+    },
+    {
+      "question": "Why are North Dakota State and Sacramento State included?",
+      "answer": "They join FBS conferences for football in 2026, the Mountain West and the MAC, while their move up from FCS completes in 2028. The source list counts them among the 138."
+    },
+    {
+      "question": "Is this an official NCAA tool?",
+      "answer": "No. It is an independent spinner, not affiliated with or endorsed by the NCAA, a conference or a school."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "nfl-team-picker-wheel",
+      "anchor": "Random NFL team generator"
+    },
+    {
+      "slug": "nba-team-picker-wheel",
+      "anchor": "Random NBA team generator"
+    },
+    {
+      "slug": "soccer-team-picker-wheel",
+      "anchor": "Random soccer club wheel"
+    },
+    {
+      "slug": "team-generator-wheel",
+      "anchor": "Split players into squads"
+    },
+    {
+      "slug": "coin-flip-wheel",
+      "anchor": "Overtime coin toss"
+    },
+    {
+      "slug": "random-number-wheel",
+      "anchor": "Pick a playbook number"
+    }
+  ]
+}

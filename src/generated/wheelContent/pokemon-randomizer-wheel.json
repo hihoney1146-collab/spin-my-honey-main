@@ -1,0 +1,113 @@
+{
+  "directAnswer": "The Pokemon Randomizer Wheel rebuilds its pool from four challenge chips, Starters, Types, Nuzlocke-style, and Generation vibe, each loading 6 rule labels the moment you tap it. Pick a pool, spin for a random run constraint or read the 6 options and choose by hand, and the labels stay generic, run rules rather than licensed character or creature names, so there is nothing to keep updated as new games release. Edits to the slice text stick as long as you stay on the same pool, and are replaced the moment you switch to a different one.",
+  "title": "Pokemon Randomizer, Challenge Rules Wheel",
+  "metaDescription": "Filter starter, type, nuzlocke-style, or generation-vibe challenge rules, then spin a fair constraint for your next run or stream.",
+  "useCases": [
+    {
+      "heading": "Nuzlocke rule nights",
+      "body": "Tap Nuzlocke-style and spin for one of 6 constraints, first encounter only, nickname everything, permadeath on faint, dupes clause on, set mode battles, or no items in battle, to lock in before the run starts."
+    },
+    {
+      "heading": "Starter locks",
+      "body": "Starters loads 6 rules such as a grass, fire, or water starter run, a random starter only, or a rule that the starter never evolves, deciding the run's opening constraint before anyone picks a game."
+    },
+    {
+      "heading": "Type challenges",
+      "body": "Types loads 6 rules, mono-type, dual-type only, no shared types, a random type ban, weekly type roulette, or resisting the gym's own type, for teams built around a creative restriction instead of raw power."
+    },
+    {
+      "heading": "Generation vibe sessions",
+      "body": "Generation vibe sets a ruleset feel, such as a Gen 1 pace or a Gen 3 Emerald vibe, without putting any licensed creature or game names on the wheel itself."
+    },
+    {
+      "heading": "Keeping one house rule for an entire run",
+      "body": "Edit a slice under whichever pool matches tonight's run, then keep spinning that same pool across the whole session. Re-pressing the same already-active chip does not undo the edit, only switching to a different pool does."
+    },
+    {
+      "heading": "Checking the rule set without spinning",
+      "body": "Tapping a pool chip alone already lists all 6 of its rules under the wheel, so reading them and agreeing on one by hand works as well as spinning for groups that just want to see the options."
+    }
+  ],
+  "howToSteps": [
+    "Tap a challenge pool chip: Starters, Types, Nuzlocke-style, or Generation vibe. Its 6 rule labels load onto the wheel immediately, before you spin.",
+    "Spin for a random constraint, or skip spinning and read the 6 rules listed under the wheel to agree on one as a group.",
+    "Edit any slice's text if your house rules need different wording or an extra constraint the built-in label does not cover.",
+    "Keep spinning the same pool as much as you like; your edits stay in place as long as you do not switch chips.",
+    "Switch to a different pool chip only when you want a different category of rule. Doing so replaces the whole list, including any edits, with that pool's own 6 rules.",
+    "No Pokemon names or game-specific data appear anywhere on the page, by design, so there is nothing tied to a particular game's roster to keep current."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "The exact rules in each pool",
+      "body": "Each of the 4 pools loads exactly 6 rule labels, 24 in the full dataset. Starters: grass, fire, or water starter run, random starter only, no starter evolves, starter stays in party always. Types: mono-type challenge, dual-type only, no shared types, random type ban, weekly type roulette, resist the gym type. Nuzlocke-style: first encounter only, nickname everything, permadeath on faint, dupes clause on, set mode battles, no items in battle. Generation vibe: Gen 1 ruleset feel, Gen 2 pairing night, Gen 3 Emerald vibe, Gen 4 Sinnoh pace, Gen 5 story focus, modern catch rules."
+    },
+    {
+      "heading": "Edits stick only until you change pools",
+      "body": "Tested directly: editing a slice's text, then pressing the same already-selected pool chip again, left the edit in place. Pressing a different chip immediately replaced it with that pool's own rule. The current pool keeps whatever you typed; the moment you leave it, the edit is gone."
+    },
+    {
+      "heading": "Pools replace the wheel, they do not combine",
+      "body": "Only one pool's 6 rules are on the wheel at a time. There is no way to mix a Types rule with a Nuzlocke-style rule in the same spin; selecting a pool always loads that pool's full list and nothing from another one. Build a combined house ruleset by editing the 6 slices under one pool to whatever mix your group wants instead."
+    },
+    {
+      "heading": "Why there are no character or creature names",
+      "body": "Every label describes a run rule rather than naming a specific Pokemon, move, or game, which keeps the tool usable across generations without tracking licensed names or needing updates when a new game releases. The trade-off is explicit: this is a challenge-rule generator, not a roster randomizer, and it has no connection to any Nintendo game or account."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What do the challenge filters change?",
+      "answer": "Each chip replaces the entire wheel pool with that pool's own 6 rule labels: Starters, Types, Nuzlocke-style, or Generation vibe."
+    },
+    {
+      "question": "How many rules are in each pool?",
+      "answer": "Exactly 6 per pool, 24 across all 4 pools combined, though only one pool's 6 are on the wheel at any time."
+    },
+    {
+      "question": "Why are there no character names?",
+      "answer": "The tool generates generic, licensing-safe run rules instead of naming specific Pokemon, moves, or games, so it stays usable across generations without tracking a roster."
+    },
+    {
+      "question": "Does re-clicking the same pool undo my edits?",
+      "answer": "No. Edits only reset when you switch to a different pool chip. Pressing the pool you are already on leaves your edits exactly as you left them."
+    },
+    {
+      "question": "Can I combine two pools at once, like Types and Nuzlocke-style?",
+      "answer": "Not automatically. Only one pool's rules load at a time. Edit the slices under one pool by hand if your group wants a custom mix."
+    },
+    {
+      "question": "Does it connect to Nintendo games?",
+      "answer": "No game integration of any kind. It is a planning and challenge-rule tool only, with no account or save-data connection."
+    },
+    {
+      "question": "Can I customize after filtering?",
+      "answer": "Yes. Edit any slice after a pool loads if your house rules need extra or different constraints."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "team-generator-wheel",
+      "anchor": "Multiplayer team split"
+    },
+    {
+      "slug": "winner-picker-wheel",
+      "anchor": "Stream giveaway picker"
+    },
+    {
+      "slug": "yes-or-no-wheel",
+      "anchor": "Keep or reroll challenge"
+    },
+    {
+      "slug": "random-name-picker-wheel",
+      "anchor": "Pick who chooses the rule"
+    },
+    {
+      "slug": "coin-flip-wheel",
+      "anchor": "Fifty-fifty tiebreaker"
+    },
+    {
+      "slug": "random-number-wheel",
+      "anchor": "Dice-roll challenge generator"
+    }
+  ]
+}

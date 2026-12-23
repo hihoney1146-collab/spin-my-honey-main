@@ -1,0 +1,100 @@
+{
+  "directAnswer": "The Lunch Picker Wheel carries ten realistic lunches that span what you packed, what is left over and what you would buy out, then picks one so a short break is not spent deciding. Trim the list to what is genuinely available today and spin. Office workers use it to stop defaulting to the same meal deal, people working from home use it to find the leftovers they forgot, and anyone with a half hour break uses it to get the decision out of the way early.",
+  "title": "Lunch Picker Wheel, What Should I Eat for Lunch",
+  "metaDescription": "Spin the Lunch Picker Wheel for a random lunch idea. Ten real options covering packed, leftovers and bought lunches, or paste your own. Free.",
+  "useCases": [
+    {
+      "heading": "Short breaks",
+      "body": "Spin at the start of the break rather than the middle of it, so the time goes on eating instead of scrolling a delivery app."
+    },
+    {
+      "heading": "Using up leftovers",
+      "body": "Last night leftovers sits on the wheel as a real option, which is usually the thing people forget they have until it has gone off."
+    },
+    {
+      "heading": "Office groups who cannot agree",
+      "body": "Spin once on a shared screen and take the result as settled, which is faster than a group thread where nobody wants to choose first."
+    },
+    {
+      "heading": "Cutting back on bought lunches",
+      "body": "Delete the meal deal and the bought options entirely, and the wheel can only land on something already in the house."
+    },
+    {
+      "heading": "Packing the night before",
+      "body": "Spin in the evening and pack whatever comes up, so the morning involves no decision at all."
+    }
+  ],
+  "howToSteps": [
+    "Open the page. The wheel loads with 10 default lunches: Sandwich and crisps, Chicken salad, Last night leftovers, Soup and a roll, Rice bowl, Wrap, Pasta salad, Instant ramen, Jacket potato and Supermarket meal deal.",
+    "Delete anything that is not genuinely available today, for example the leftovers slice if there are none.",
+    "Press SPIN THE WHEEL. The lunch under the pointer when it stops is the one to go with.",
+    "Trying to spend less? Remove every bought option first, so the wheel can only choose from food you already have.",
+    "Prefer your own list? Replace the entries under the wheel with your usual lunches before spinning; the wheel rebuilds from whatever is there."
+  ],
+  "faqs": [
+    {
+      "question": "What are the odds of landing on a specific lunch?",
+      "answer": "With the default 10 lunches, each has an equal 1 in 10 chance, 10%, since every slice is the same size. Removing options changes that immediately: cut the list to 5 and each remaining lunch carries a 20% chance."
+    },
+    {
+      "question": "Why are bought lunches mixed in with packed ones?",
+      "answer": "Because a real lunch decision usually spans all three categories at once. The defaults deliberately mix packed food, leftovers and things you would buy, so the wheel reflects the actual choice rather than an idealised one. Delete a whole category if you only want one of them."
+    },
+    {
+      "question": "Can I use it for a group lunch?",
+      "answer": "Yes, though it picks a dish rather than a venue. Replace the slices with the places your group is willing to go, then spin once and treat it as decided."
+    },
+    {
+      "question": "Does it know what is in my fridge?",
+      "answer": "No. It has no ingredient data and cannot check what you have, which is why the second step is deleting anything unavailable. Once removed, an option cannot come up for the rest of the visit."
+    },
+    {
+      "question": "Does it save my list between days?",
+      "answer": "No. Any edit lasts only for the current visit, and reloading restores the original 10 defaults. A list you want every day is worth keeping in a note and pasting back in."
+    },
+    {
+      "question": "Can it pick lunches for the whole week?",
+      "answer": "Only one per spin. For five different lunches, spin and delete each result as it comes up, which forces five distinct answers rather than the same one twice."
+    }
+  ],
+  "supplementalSections": [
+    {
+      "heading": "Three kinds of lunch on one wheel",
+      "body": "The 10 defaults are equal slices at 1 in 10 each, and they split across three situations on purpose: food you packed (sandwich, pasta salad, wrap, chicken salad), food already cooked (last night leftovers, soup, jacket potato, rice bowl), and food you would buy or make instantly (instant ramen, supermarket meal deal). Most lunch wheels pick one of those worlds and ignore the other two, which makes them useless on the days you are in a different one."
+    },
+    {
+      "heading": "How the pick is settled",
+      "body": "Pressing spin hands the decision straight to crypto.getRandomValues, the browser's cryptographic random number generator, which commits to a slice before the wheel has finished moving; Math.random stands in only where that API is unavailable. Each lunch holds the same share of the wheel, so nothing is weighted toward the cheap options or the quick ones unless you change the list yourself. The full explanation lives on the How Randomness Works page."
+    },
+    {
+      "heading": "What this wheel cannot do",
+      "body": "It does not order food, check prices, read a menu or know what is near you, and it has no nutrition data of any kind. It names one lunch from the list in front of it. Edits and pasted lists hold for the current visit only, so the defaults return on reload."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "breakfast-picker-wheel",
+      "anchor": "Breakfast ideas wheel"
+    },
+    {
+      "slug": "dinner-picker-wheel",
+      "anchor": "Dinner picker wheel"
+    },
+    {
+      "slug": "self-care-wheel",
+      "anchor": "Break time self-care"
+    },
+    {
+      "slug": "exercise-picker-wheel",
+      "anchor": "Lunch break workout"
+    },
+    {
+      "slug": "coin-flip-wheel",
+      "anchor": "Two way coin flip"
+    },
+    {
+      "slug": "yes-or-no-wheel",
+      "anchor": "Quick yes or no call"
+    }
+  ]
+}

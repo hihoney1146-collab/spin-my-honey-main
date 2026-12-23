@@ -1,0 +1,130 @@
+{
+  "directAnswer": "This random number generator picks a whole number from a minimum to a maximum you set, such as 1 to 6, 1 to 10 or 1 to 100. Ranges of 30 numbers or fewer spin on a wheel graphic, and larger ranges give a plain numeric result. Optional no-repeat mode keeps one shared pool of unused numbers for both the Pick random number button and the spin wheel, so a number drawn either way will not come up again until you reset it or change the range. Use it for board-game substitutes, bingo-style calls, or classroom math warm-ups.",
+  "title": "Random Number Generator Wheel, 1 to 100 or Any Range",
+  "h1": "Random Number Generator Wheel, 1 to 100 or Any Range",
+  "metaDescription": "Random number generator with a wheel. Pick a number from 1 to 6, 1 to 100 or any range you set, with an optional no-repeat mode for draws.",
+  "useCases": [
+    {
+      "heading": "Bingo caller replacement",
+      "body": "Set the range to 1 to 75 and turn on no-repeat mode so every call stays unique until the card fills. Seventy five numbers is above the 30-number wheel limit, so calls appear as a plain numeric result rather than a spin."
+    },
+    {
+      "heading": "Tabletop RPG dice substitute",
+      "body": "Set 1 to 20 for a d20 roll when physical dice roll under the couch mid-session. That range fits on the visual wheel, so the group still gets the suspense of watching it spin."
+    },
+    {
+      "heading": "Statistics sampling demos",
+      "body": "Set a small range such as 1 to 10, turn on no-repeat, and draw the full pool in front of a class. Once the pool empties, Pick random number shows a message instead of a result, which is itself a clean way to demonstrate sampling without replacement."
+    },
+    {
+      "heading": "Prize ticket draws on stage",
+      "body": "Map the range to the lowest and highest ticket numbers sold, then spin on stage so the audience sees the same pointer and wheel every raffle ticket holder can watch."
+    },
+    {
+      "heading": "Quick number ranges without typing them out",
+      "body": "Unlike a plain name wheel, nobody has to paste a list of numbers. Typing two fields, minimum and maximum, builds the whole entry list automatically, including negative ranges such as negative 10 to 10 for a thermometer-reading game."
+    }
+  ],
+  "howToSteps": [
+    "Enter a Minimum and a Maximum in the mode card. Both accept negative numbers, and if Maximum is smaller than Minimum, the tool swaps them automatically rather than showing an error.",
+    "For a range of 30 numbers or fewer, every integer loads onto the visual wheel and the Manage Entries list immediately, with no extra button to press.",
+    "For a range larger than 30 numbers, the wheel graphic is hidden and the page shows how many numbers are in range; press Pick random number for a plain numeric result instead of a spin.",
+    "Turn on No repeat if you want each number to come up once. Drawn numbers leave a shared pool used by both the button and the wheel, and the page shows a running count of how many have already been drawn.",
+    "Press Pick random number for an instant pick, or spin the wheel (when it is shown) for the same draw with a visual spin first.",
+    "Press Reset used to clear the no-repeat pool and draw the full range again, or change Minimum or Maximum, which clears the pool automatically."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "Minimum and Maximum can be entered in either order",
+      "body": "Typing a larger number in Minimum than in Maximum does not produce an error. The tool always uses the smaller of the two values as the low end of the range and the larger as the high end, so entering Minimum 10 and Maximum 1 still produces the same 1 to 10 range as entering them the usual way around."
+    },
+    {
+      "heading": "When the wheel graphic appears and disappears",
+      "body": "The wheel only shows when the range is 30 numbers or fewer and at least 2 numbers are still available to draw. That second condition matters with no-repeat mode on: narrowing a small range down to its last undrawn number removes the wheel graphic, since a wheel needs at least two slices to mean anything, but Pick random number keeps working and still returns that last number correctly."
+    },
+    {
+      "heading": "What happens if Minimum and Maximum are the same number",
+      "body": "Setting both fields to the same value, such as Minimum 5 and Maximum 5, defines a range of exactly one number. The status line reads \"Set a valid min to max range with at least two integers\" because the wheel needs at least two slices to display, but Pick random number still works in this case and simply returns that one number every time you press it."
+    },
+    {
+      "heading": "How the no-repeat pool interacts with range changes",
+      "body": "The no-repeat pool and the currently shown result both reset automatically the moment you change Minimum or Maximum, even by one. There is no need to press Reset used after changing the range; it only matters if you want to redraw the same range from a fresh pool without changing the numbers."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do I set min and max values?",
+      "answer": "Use the Minimum and Maximum fields in the mode card. For ranges of 30 or fewer, those integers load onto the visual wheel and Manage Entries list as soon as you change either field, with no extra button needed."
+    },
+    {
+      "question": "How do I pick a random number between 1 and 100?",
+      "answer": "Type 1 in Minimum and 100 in Maximum. That is 100 numbers, more than the 30 the wheel graphic can show, so the wheel is hidden. Press Pick random number and the result appears as a plain number, with each of the 100 numbers at a 1% chance. For 1 to 6 or 1 to 10, the wheel stays on screen and you can spin it."
+    },
+    {
+      "question": "How do I pick a number from 1 to 6?",
+      "answer": "Type 1 in Minimum and 6 in Maximum. Six numbers fit on the wheel, so it shows six equal slices and each number has a 1 in 6 chance, about 16.7%, the same as one roll of a six-sided die. 1 to 20 works the same way for a d20. To roll several dice at once and see the total, use the Dice Roller.",
+      "link": {
+        "href": "/dice-roller",
+        "label": "Dice Roller"
+      }
+    },
+    {
+      "question": "How do I call bingo numbers with it?",
+      "answer": "Set Minimum 1 and Maximum 75 for 75-ball bingo, or 1 to 90 for 90-ball bingo, and turn on No repeat. Press Pick random number for each call: a drawn number leaves the pool, so nothing is called twice, and the page counts how many have been drawn. It does not add the B, I, N, G, O letters or show a board of called numbers, so the caller says the letter and the players mark their cards."
+    },
+    {
+      "question": "What if I type a larger number in Minimum than in Maximum?",
+      "answer": "The tool swaps them automatically and uses the smaller value as the low end of the range, so you do not need to retype the fields in a particular order."
+    },
+    {
+      "question": "What does no-repeat mode do?",
+      "answer": "Drawn numbers leave one shared pool used by both Pick random number and the spin wheel until you tap Reset used or change the range. That prevents duplicate picks in one session."
+    },
+    {
+      "question": "When do I see a spinning wheel instead of a big number?",
+      "answer": "Ranges of 30 numbers or fewer, with at least 2 numbers still available to draw, show every integer on the visual wheel. Larger ranges, and a no-repeat pool narrowed down to its last number, show the result as a plain number instead."
+    },
+    {
+      "question": "Can Minimum and Maximum be negative?",
+      "answer": "Yes. A range such as negative 10 to 10 works the same as any positive range; the pool simply includes the negative integers too."
+    },
+    {
+      "question": "What happens when no-repeat mode runs out of numbers?",
+      "answer": "Pick random number shows a message telling you every number in range has been used and to reset to draw again, rather than repeating a number or showing an error."
+    },
+    {
+      "question": "Do I need to press Reset used after changing the range?",
+      "answer": "No. Changing Minimum or Maximum clears the no-repeat pool and the shown result automatically. Reset used is only for redrawing the same range again without changing it."
+    },
+    {
+      "question": "Is this cryptographically secure for high-stakes lotteries?",
+      "answer": "It suits classrooms and parties. Regulated lotteries need certified hardware; this is a visual browser tool."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "coin-flip-wheel",
+      "anchor": "Binary coin flip"
+    },
+    {
+      "slug": "winner-picker-wheel",
+      "anchor": "Raffle winner name wheel"
+    },
+    {
+      "slug": "abcd-spin-wheel",
+      "anchor": "Letter answer ABCD wheel"
+    },
+    {
+      "slug": "alphabet-spinner-wheel",
+      "anchor": "A-Z letter spinner"
+    },
+    {
+      "slug": "yes-or-no-wheel",
+      "anchor": "Weighted yes or no wheel"
+    },
+    {
+      "slug": "nba-team-picker-wheel",
+      "anchor": "Random NBA team generator"
+    }
+  ]
+}

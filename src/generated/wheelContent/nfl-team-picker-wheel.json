@@ -1,0 +1,109 @@
+{
+  "directAnswer": "This random NFL team generator is a wheel of all 32 NFL teams, and one press narrows it to the AFC, the NFC or a single division such as the NFC North. Each spin shows the full team name with its conference and division. Type up to 12 player names and the page hands each spin to the next player, and the remove switch takes every team off once it is drawn, so a Madden tournament never deals the same team twice.",
+  "title": "Random NFL Team Generator, Spin All 32 NFL Teams",
+  "h1": "Random NFL Team Generator, Spin All 32 NFL Teams",
+  "metaDescription": "Random NFL team generator and NFL team wheel: spin all 32 teams, the AFC or NFC, or one division, and hand out teams for Madden with no repeats.",
+  "useCases": [
+    {
+      "heading": "Madden tournaments",
+      "body": "Type every player's name, switch on Remove each NFL team, and spin once per player. Nobody gets to pick their favourite, and nobody ends up with the same team as someone else."
+    },
+    {
+      "heading": "Playoff party pools",
+      "body": "Give each guest a random team before the playoffs start. With Remove switched on, each of the 32 teams goes to one person only, and the log under the wheel is the record of who has whom."
+    },
+    {
+      "heading": "Division rivalry nights",
+      "body": "Press a division button, such as NFC North or AFC West, to put just those 4 teams on the wheel and settle which rivalry game to watch or replay first."
+    },
+    {
+      "heading": "Fantasy league side bets",
+      "body": "League members each spin for an NFL team to follow for the week, a light extra game that sits alongside the real fantasy draft rather than replacing it."
+    },
+    {
+      "heading": "Geography and map lessons",
+      "body": "Teachers spin a team and ask students to find its city on a map. The result card gives the full name, such as Jacksonville Jaguars, so the city is always part of the answer."
+    }
+  ],
+  "howToSteps": [
+    "Open the page. All 32 NFL teams are on the wheel, shown by nickname so every name fits a slice.",
+    "To narrow it down, press AFC (16) or NFC (16), or one of the 8 division buttons, such as AFC East (4). Press All 32 teams to bring everyone back.",
+    "Optional: type player names under Players, one per line or separated by commas, up to 12. Each spin then goes to the next name in order.",
+    "Optional: switch on Remove each NFL team after it is picked, so the same team cannot come up twice.",
+    "Press SPIN THE WHEEL. The result card shows the full team name, its conference and division, and the player it went to. Every pick is added to the Teams picked list."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "What each button puts on the wheel",
+      "body": "All 32 teams gives each team a 1 in 32 chance, about 3.1%, on every spin. AFC or NFC puts 16 teams on the wheel, 1 in 16 or 6.25% each, and a division puts 4, so each has a 1 in 4 chance, 25%. With Remove switched on, the odds rise for the teams still on the wheel after each pick."
+    },
+    {
+      "heading": "How the team list was checked",
+      "body": "The 32 teams and their conferences come from the NFL's own teams page, and the 8 divisions from its division standings page, both read on 22 December 2026. The wheel shows nicknames such as Commanders or Buccaneers because a slice holds at most 20 characters and some full names are longer; the full name appears in the result card after the spin."
+    },
+    {
+      "heading": "How a spin is settled",
+      "body": "When you press spin, your browser's cryptographic random number generator, crypto.getRandomValues, picks the stopping point straight away, with Math.random only as a fallback in browsers without it. The spinning animation shows that result rather than deciding it, and every team on the wheel has an equal slice."
+    },
+    {
+      "heading": "What this wheel cannot do",
+      "body": "It has no logos, rosters, ratings, schedules or live scores, and it does not know which teams are in the playoffs. Player names, picks and edits last only for the current visit. This page is not affiliated with or endorsed by the NFL or any team; team names are used only to identify the teams."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the wheel include all 32 NFL teams?",
+      "answer": "Yes. All 32 teams load when the page opens, checked against the NFL's own teams page on 22 December 2026. Press AFC, NFC or a division button to spin a smaller group."
+    },
+    {
+      "question": "How do I spin for one conference or division?",
+      "answer": "Press AFC (16) or NFC (16) for a conference, or a division button such as NFC West (4). The wheel reloads with just those teams. Press All 32 teams to go back to the full league."
+    },
+    {
+      "question": "How do I give each player a different team?",
+      "answer": "Type the players' names under Players, one per line or separated by commas, and switch on Remove each NFL team after it is picked. Each spin goes to the next name in order, and a team that has been drawn leaves the wheel, so no two players get the same team. The wheel always keeps at least 2 slices, so a single division of 4 teams gives different teams to 3 players; use a conference or all 32 for bigger groups."
+    },
+    {
+      "question": "What are the odds of landing on a specific team?",
+      "answer": "With all 32 teams, each has a 1 in 32 chance, about 3.1%. With one conference it is 1 in 16, 6.25%, and with one division 1 in 4, 25%. Every slice is the same size."
+    },
+    {
+      "question": "Why does the wheel show nicknames instead of full names?",
+      "answer": "A slice holds at most 20 characters, and names such as Washington Commanders are longer. The result card shows the full name, conference and division after every spin."
+    },
+    {
+      "question": "Can I spin college football teams instead?",
+      "answer": "Yes, with your own list. Press Clear all in the entries list, paste one team per line into Bulk Add Entries and press Add all lines to wheel. The conference and division details only appear for the 32 NFL teams."
+    },
+    {
+      "question": "Is this an official NFL tool?",
+      "answer": "No. It is an independent spinner and is not affiliated with or endorsed by the NFL or any team. Team names are used only to identify the teams."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "nba-team-picker-wheel",
+      "anchor": "NBA team generator wheel"
+    },
+    {
+      "slug": "team-generator-wheel",
+      "anchor": "Split players into teams"
+    },
+    {
+      "slug": "coin-flip-wheel",
+      "anchor": "Coin toss for kickoff"
+    },
+    {
+      "slug": "random-number-wheel",
+      "anchor": "Draft slot numbers"
+    },
+    {
+      "slug": "college-football-team-picker-wheel",
+      "anchor": "Random college football team"
+    },
+    {
+      "slug": "mlb-team-picker-wheel",
+      "anchor": "Random MLB team generator"
+    }
+  ]
+}

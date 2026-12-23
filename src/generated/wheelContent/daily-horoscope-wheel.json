@@ -1,0 +1,67 @@
+{
+  "directAnswer": "The Daily Horoscope Wheel delivers a playful daily theme, Lucky Day, Romantic Energy, Stay Cautious, in one spin instead of reading long horoscope columns. Treat it like a morning prompt card: spin once, note the vibe, and carry that intention through meetings or errands. It does not replace professional charts; it offers a quick ritual for lighthearted fortune flavor.",
+  "title": "Daily Horoscope Wheel, One-Spin Day Themes",
+  "metaDescription": "Skip the lengthy horoscope sites. Spin once for a fun daily theme like Lucky Day or Focus on Health and start your morning with a prompt.",
+  "useCases": [
+    {
+      "heading": "Morning journal prompts",
+      "body": "Writers spin, then freewrite for five minutes about how Romantic Energy might show up at work."
+    },
+    {
+      "heading": "Office Slack rituals",
+      "body": "Teams post a shared spin result each Monday to kick off the week with an inside joke."
+    },
+    {
+      "heading": "Wellness check-ins",
+      "body": "Therapists' clients spin between sessions as a low-stakes mood conversation starter, not a diagnosis."
+    },
+    {
+      "heading": "Storytime with kids",
+      "body": "Parents spin Unexpected Surprise and invent a bedtime tale around that theme."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do I need my birth date?",
+      "answer": "No birth data required, themes apply generally, not by natal chart."
+    },
+    {
+      "question": "What themes ship by default?",
+      "answer": "Lucky Day, Unexpected Surprise, Stay Cautious, Romantic Energy, Financial Gain, Focus on Health, Great News Coming, and Relax and Chill."
+    },
+    {
+      "question": "Can I spin more than once a day?",
+      "answer": "You can, though many users treat the first spin as their daily card for consistency."
+    },
+    {
+      "question": "Is this predictive astrology?",
+      "answer": "It is entertainment. Real forecasts need full chart work from qualified astrologers."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "zodiac-sign-wheel",
+      "anchor": "Western zodiac sign spinner"
+    },
+    {
+      "slug": "chinese-zodiac-wheel",
+      "anchor": "Chinese horoscope animals"
+    },
+    {
+      "slug": "self-care-wheel",
+      "anchor": "Wellness self-care wheel"
+    },
+    {
+      "slug": "random-color-wheel",
+      "anchor": "Color-of-the-day wheel"
+    },
+    {
+      "slug": "yes-or-no-wheel",
+      "anchor": "Yes-no daily decisions"
+    },
+    {
+      "slug": "random-day-picker-wheel",
+      "anchor": "Pick a focus day"
+    }
+  ]
+}

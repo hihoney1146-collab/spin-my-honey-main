@@ -39,6 +39,17 @@ const bySlug: Record<
   "truth-or-dare-questions": { jpg: jpgTruthOrDare, webp: webpTruthOrDare },
 };
 
+/** 800 px WebP copies for phones (scripts/generate-blog-hero-800.mjs). */
+const webp800ByPath = import.meta.glob("../assets/blog-featured/*-800.webp", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+
+export function getBlogFeaturedImageWebp800Src(slug: string): string | undefined {
+  return webp800ByPath[`../assets/blog-featured/${slug}-800.webp`];
+}
+
 /** JPEG URL for `<img>` fallback and social/meta (broad crawler support). */
 export function getBlogFeaturedImageSrc(slug: string): string | undefined {
   return bySlug[slug]?.jpg;

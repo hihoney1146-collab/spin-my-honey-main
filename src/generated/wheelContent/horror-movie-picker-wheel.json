@@ -1,0 +1,67 @@
+{
+  "directAnswer": "The Horror Movie Picker Wheel chooses subgenres, slasher, found footage, paranormal, for spooky nights when everyone wants scares but nobody picks the title. Load classic categories or specific films, spin in the dark, and commit before someone suggests a comedy instead. Halloween hosts, horror YouTubers, and sleepover teens use it to escape endless Shudder browsing.",
+  "title": "Horror Movie Picker, Scary Night Roulette",
+  "metaDescription": "Lights off and nobody picked a scary movie yet? Spin slasher, paranormal, or your watchlist titles and start screaming together.",
+  "useCases": [
+    {
+      "heading": "Halloween marathon",
+      "body": "Hosts spin each hour to rotate subgenres from creature features to psychological thrillers."
+    },
+    {
+      "heading": "YouTube review roulette",
+      "body": "Critics spin a genre bucket, then review the highest-rated unseen film inside it."
+    },
+    {
+      "heading": "Sleepover dares",
+      "body": "Teens spin; whoever suggests turning on the lights buys snacks."
+    },
+    {
+      "heading": "Couples cozy horror",
+      "body": "Partners load mild thriller slices when one person scares easily but still wants October vibes."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I remove gore-heavy genres?",
+      "answer": "Delete slices like Found Footage and keep Paranormal or Monster instead."
+    },
+    {
+      "question": "Does it know streaming availability?",
+      "answer": "It only names genres or titles, you check apps afterward."
+    },
+    {
+      "question": "Can I list specific franchises?",
+      "answer": "Replace genres with Halloween, Scream, or Conjuring entries for marathon order."
+    },
+    {
+      "question": "Is it too scary for kids?",
+      "answer": "Customize slices to Goosebumps-level titles for younger audiences."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "movie-picker-wheel",
+      "anchor": "General movie night wheel"
+    },
+    {
+      "slug": "truth-or-dare-spinner-online",
+      "anchor": "Scary party dare spinner"
+    },
+    {
+      "slug": "family-game-night-picker-wheel",
+      "anchor": "Family-friendly game night"
+    },
+    {
+      "slug": "bedtime-story-picker-wheel",
+      "anchor": "Mild bedtime story wheel"
+    },
+    {
+      "slug": "date-night-wheel",
+      "anchor": "Spooky date night ideas"
+    },
+    {
+      "slug": "yes-or-no-wheel",
+      "anchor": "Watch or skip yes-no"
+    }
+  ]
+}

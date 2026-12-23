@@ -1,0 +1,63 @@
+{
+  "directAnswer": "The Instagram Wheel Picker selects giveaway winners from pasted comment @handles with the visual spin followers expect on Stories. Copy eligible entries, dedupe tags, spin on camera, and post the recording so your audience trusts the drawing. Micro-influencers, bakeries, and boutiques use it instead of screenshotting comment threads manually.",
+  "title": "Instagram Wheel Picker, Story Giveaway Draw",
+  "metaDescription": "Running an IG giveaway? Paste comment @handles, spin on camera, and post the recording so followers see a transparent winner pick.",
+  "useCases": [
+    {
+      "heading": "Product launch promos",
+      "body": "Shops spin live when a new SKU drops and tag the winning commenter immediately."
+    },
+    {
+      "heading": "Follower milestone gifts",
+      "body": "Creators celebrate ten-K followers by spinning among engaged commenters from the announcement post."
+    },
+    {
+      "heading": "Collaboration giveaways",
+      "body": "Two brands paste combined entry lists and co-host the spin on dual Stories."
+    },
+    {
+      "heading": "Local service raffles",
+      "body": "Salons spin among clients who tagged friends during a booking promo."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does it pull Instagram comments automatically?",
+      "answer": "You paste eligible @handles manually after moderating entries."
+    },
+    {
+      "question": "Why record the spin?",
+      "answer": "Video proof reduces accusations that giveaways were fixed offline."
+    },
+    {
+      "question": "Can I match brand colors?",
+      "answer": "Customize slice colors before recording so the wheel fits your feed aesthetic."
+    },
+    {
+      "question": "Does TikTok work the same way?",
+      "answer": "Yes, paste TikTok usernames and record the spin for parallel platforms."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "winner-picker-wheel",
+      "anchor": "Multi-platform winner picker"
+    },
+    {
+      "slug": "random-name-picker-wheel",
+      "anchor": "Wheel of Names draw"
+    },
+    {
+      "slug": "coin-flip-wheel",
+      "anchor": "Coin-flip backup tiebreak"
+    },
+    {
+      "slug": "secret-santa-wheel-generator",
+      "anchor": "Holiday name assignments"
+    },
+    {
+      "slug": "random-number-wheel",
+      "anchor": "Numbered entry draw"
+    }
+  ]
+}

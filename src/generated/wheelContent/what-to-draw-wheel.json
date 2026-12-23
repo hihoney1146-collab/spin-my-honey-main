@@ -1,0 +1,92 @@
+{
+  "directAnswer": "The What to Draw Wheel generates art prompts, a flying cat, haunted house, alien spaceship, when blank pages intimidate sketchers. Illustrators spin once before opening Procreate, art teachers assign warm-up subjects, and kids' camps run timed drawing races. Customize slices with anatomy drills or landscape themes, and delete prompts after use so weekly challenges never repeat until you reset the list.",
+  "title": "What to Draw Wheel, Art Prompt Generator",
+  "metaDescription": "Blank sketchbook staring back? Spin surreal, cute, or spooky drawing prompts and start sketching before perfectionism kicks in.",
+  "useCases": [
+    {
+      "heading": "Inktober daily lists",
+      "body": "Artists paste thirty October prompts and spin each morning instead of following a fixed calendar order."
+    },
+    {
+      "heading": "Middle school art class",
+      "body": "Teachers spin for five-minute gesture sketches before longer portrait units begin."
+    },
+    {
+      "heading": "Twitch draw-alongs",
+      "body": "Streamers spin live so chat watches the prompt reveal in real time."
+    },
+    {
+      "heading": "Family rainy-day crafts",
+      "body": "Parents spin with kids, then compare crayon interpretations on the fridge."
+    }
+  ],
+  "howToSteps": [
+    "Open the page. The wheel loads with 7 default prompts: A flying cat, A futuristic city, A magical forest, An alien spaceship, A portrait of a friend, A haunted house and A cute monster.",
+    "Press SPIN THE WHEEL. The prompt under the pointer when it stops is this round's subject.",
+    "Grab a sketchbook or open your drawing app and start on that prompt.",
+    "Running a month-long challenge like Inktober? Delete each prompt from the entries list under the wheel once you have drawn it, so later spins only draw from prompts not yet used.",
+    "Want anatomy drills, landscapes, or your own thirty-day list instead? Replace the entries list with your own prompts before spinning; the wheel rebuilds from whatever is there."
+  ],
+  "faqs": [
+    {
+      "question": "Are default prompts kid-safe?",
+      "answer": "Yes, flying cats and cute monsters dominate; edit slices if teens want edgier themes."
+    },
+    {
+      "question": "Can I add reference links?",
+      "answer": "Slice text is plain words only, keep Pinterest tabs open separately."
+    },
+    {
+      "question": "Does it specify medium?",
+      "answer": "Add tags like watercolor or pencil in the label text yourself."
+    },
+    {
+      "question": "Can I spin twice for mashups?",
+      "answer": "Many artists spin twice and combine both prompts into one scene."
+    },
+    {
+      "question": "What are the odds of landing on a specific prompt?",
+      "answer": "With the default 7 prompts, each has an equal 1 in 7 chance, about 14.3%, since every slice is the same size. Deleting a prompt once it is drawn raises the odds on whichever prompts remain."
+    }
+  ],
+  "supplementalSections": [
+    {
+      "heading": "Equal-odds prompts, not a curated daily calendar",
+      "body": "All 7 default prompts sit on equal-sized slices, so a haunted house is exactly as likely as a flying cat. Unlike a fixed thirty-day prompt calendar, nothing here is scheduled to a date; it is just whatever the wheel draws when you press spin, in whatever order that happens."
+    },
+    {
+      "heading": "How the prompt is actually chosen",
+      "body": "The browser's cryptographic random number generator, crypto.getRandomValues, decides the slice the moment spin is pressed, before the wheel finishes turning for effect, falling back to Math.random only on browsers without that API. Every prompt carries equal weight, so repeats across sessions are coincidence, not a pattern in the code. The How Randomness Works page explains the mechanism in full."
+    },
+    {
+      "heading": "What this wheel cannot do",
+      "body": "It names a subject only; it has no reference image search, no medium suggestion, and no difficulty rating built in. Any custom list you paste in, an Inktober calendar or an anatomy drill set, lasts only for the current visit; reload the page, and the original 7 default prompts come back."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "random-color-wheel",
+      "anchor": "Three-marker color challenge"
+    },
+    {
+      "slug": "random-word-generator-wheel",
+      "anchor": "Vocabulary sketch prompts"
+    },
+    {
+      "slug": "random-animal-picker-wheel",
+      "anchor": "Draw this animal wheel"
+    },
+    {
+      "slug": "alphabet-spinner-wheel",
+      "anchor": "Draw something starting with…"
+    },
+    {
+      "slug": "pokemon-randomizer-wheel",
+      "anchor": "Draw this Pokemon wheel"
+    },
+    {
+      "slug": "random-hobby-generator-wheel",
+      "anchor": "Pick up drawing as a hobby"
+    }
+  ]
+}

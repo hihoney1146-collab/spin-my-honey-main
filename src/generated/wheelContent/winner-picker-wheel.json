@@ -1,0 +1,109 @@
+{
+  "directAnswer": "The Winner Picker Wheel draws one or more giveaway winners from a pasted list of Instagram or TikTok handles, cleaning up duplicates and formatting automatically, then spins once per winner and auto-removes each pick so prize tiers never repeat a name. Paste @handles, set how many winners you need, spin on camera, and use the proof and share controls to back up your announcement. This covers the random draw only; US sweepstakes still need written official rules and are not something this page provides legal advice on.",
+  "title": "Winner Picker Wheel, IG and TikTok Draws",
+  "metaDescription": "Paste commenter @handles, remove duplicate entries, spin live, and screen-record proof for Instagram or TikTok giveaway winners.",
+  "useCases": [
+    {
+      "heading": "Instagram comment giveaways",
+      "body": "Export eligible usernames, paste them in with or without the @ sign, spin on camera, and post the recording to your Story. Typing a name without an @ still works, the tool adds one automatically."
+    },
+    {
+      "heading": "TikTok live prize drops",
+      "body": "Hosts spin between songs so chat sees the exact moment a handle wins merch. Set Winners to draw to 1 for a single quick pick between songs, no need to wait for a removal animation."
+    },
+    {
+      "heading": "Multi-tier prize rounds",
+      "body": "Set Winners to draw to the number of prizes, such as 3 for grand prize plus two runner-ups, and spin repeatedly. Each picked name is removed automatically after about a second, so later spins only draw from people who have not already won, down to the last two remaining entrants."
+    },
+    {
+      "heading": "Local business raffles",
+      "body": "Coffee shops paste receipt numbers or emails, spin at closing time, and email the clip to participants. Commas also separate entries, so a comma-separated export works without reformatting into one name per line first."
+    },
+    {
+      "heading": "A single clean pick with no setup",
+      "body": "Leave the paste box empty and the wheel still works, loaded with six example handles so you can test the spin, timing, and proof link before pasting your real entrant list."
+    }
+  ],
+  "howToSteps": [
+    "Paste your entrant list into the box, one handle per line or separated by commas. Leave it blank to try the tool first; six example handles load automatically until you paste your own.",
+    "Each entry is formatted to start with exactly one @ sign, even if you typed it without one or with several. Duplicate handles are detected without case sensitivity and removed, and the page shows how many were removed.",
+    "Set Winners to draw. For more than one winner, each spin removes the picked name automatically; for exactly one winner, no removal happens since the draw finishes after a single spin.",
+    "Spin the wheel. If Winners to draw is more than 1, keep spinning. Each new unique name is added to the Winners list until it reaches the number you asked for.",
+    "The proof and share controls appear once the Winners list is complete. Use Reset draw at any point to clear the current winners and spin again from the full list.",
+    "Screen record the spins as your own evidence for followers; the proof link is a timestamped record of the draw, not a replacement for that recording or for written contest rules."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "How @handle cleanup works",
+      "body": "Typing a name with no @ sign, one @ sign, or several in a row all normalize to exactly one leading @. Duplicate detection then compares handles without case sensitivity, so \"@Alex\" and \"@alex\" count as the same entrant; whichever spelling appears first in your pasted list is the one that stays on the wheel, and the later copy is dropped silently from the count shown under the box."
+    },
+    {
+      "heading": "Why remove-after-pick stops at two remaining entries",
+      "body": "When Winners to draw is more than 1, a picked name is removed from the wheel about 1.2 seconds after the spin stops, but removal pauses once only two entrants remain. That is the same rule the Random Name Picker Wheel uses: the wheel never empties itself down to one or zero names, so the final two entrants stay available even if the draw technically still needs more unique winners."
+    },
+    {
+      "heading": "Asking for more winners than you have entrants",
+      "body": "Because removal stops at two remaining names, a draw that asks for more unique winners than there are entrants on the list can never finish. For example, setting Winners to draw to 5 with only 3 unique handles pasted means the Winners list can reach at most 3 names; the proof and share controls, which only appear once the list reaches the number requested, will never show up. Keep Winners to draw at or below your entrant count."
+    },
+    {
+      "heading": "The Winners to draw field has the same soft limit as other tools here",
+      "body": "Its spinner arrows stop at 20, matching the Team Generator Wheel and Random Number Wheel fields, but typing a bigger number directly is not blocked by the field itself. The number that actually matters is your entrant count, for the reason above, not the 20 shown next to the arrows."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do I handle duplicate entries?",
+      "answer": "You do not need to. Duplicate @handles are detected without case sensitivity and removed automatically as soon as you paste the list, and the page shows how many were removed."
+    },
+    {
+      "question": "What proof should I save for followers?",
+      "answer": "Screen record the full spin, note the date, and share the clip or a hosted link in your winner announcement post. The built-in proof link is a timestamped record of the draw, not a substitute for that recording."
+    },
+    {
+      "question": "Does this satisfy US contest disclosure rules?",
+      "answer": "No. You still need written official rules covering eligibility, odds and \"no purchase necessary\" wording, and should consult counsel for a regulated promotion; this page only randomizes the pick."
+    },
+    {
+      "question": "Can I pick multiple winners in one session?",
+      "answer": "Yes. Set Winners to draw to the number you need and keep spinning. Each unique name is removed from the wheel after its pick, down to the last two entrants, and added to the Winners list until it is full."
+    },
+    {
+      "question": "What happens if I ask for more winners than I have entrants?",
+      "answer": "The draw cannot complete. Removal stops once two entrants remain, so the Winners list can never reach a target higher than your entrant count, and the proof controls only appear once that target is met."
+    },
+    {
+      "question": "Can Winners to draw go above the 20 shown on the field?",
+      "answer": "Yes, typing a larger number directly still works. The field's arrows stop at 20, but the real limit on how many winners you can draw is your entrant count, not that number."
+    },
+    {
+      "question": "What happens if I clear the paste box?",
+      "answer": "The wheel falls back to six example handles rather than showing an empty wheel, so you always have something to test a spin with."
+    },
+    {
+      "question": "Does it pull comments automatically from Instagram?",
+      "answer": "No API import. You paste the eligible list you exported or copied from the platform yourself."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "random-name-picker-wheel",
+      "anchor": "General random name picker"
+    },
+    {
+      "slug": "secret-santa-wheel-generator",
+      "anchor": "Holiday name assignment"
+    },
+    {
+      "slug": "raffle-wheel",
+      "anchor": "Multi-winner prize draw"
+    },
+    {
+      "slug": "coin-flip-wheel",
+      "anchor": "Coin-flip tiebreaker"
+    },
+    {
+      "slug": "random-number-wheel",
+      "anchor": "Numbered ticket draw"
+    }
+  ]
+}

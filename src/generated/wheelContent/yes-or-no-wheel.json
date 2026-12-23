@@ -1,0 +1,120 @@
+{
+  "directAnswer": "A Yes or No Wheel settles binary dilemmas by landing on Yes, No, or Maybe instead of replaying the same mental loop. Hold your question in mind, tap Spin, and let the slice under the pointer become your answer. Each result is independent, so the wheel suits lunch votes, roommate chores, and low-stakes choices where momentum beats perfection.",
+  "title": "Yes or No Wheel, Maybe Slice Included",
+  "metaDescription": "Weighing a simple yes-or-no call? Spin for Yes, No, or Maybe in seconds and move on without another group chat debate.",
+  "useCases": [
+    {
+      "heading": "Morning micro-decisions",
+      "body": "Turn the dilemma into a question with a yes or no answer, such as \"Do I take the earlier train?\", and set Maybe to 0 so there is no fence-sitting slice. One spin ends the loop so you can get on with your morning. The wheel does not know better than you; it simply stops the second-guessing."
+    },
+    {
+      "heading": "Roommate chore standoffs",
+      "body": "Ask \"Is it my turn to take out the trash tonight?\" and agree on the rule before anyone spins: Yes means the person who asked does it, No means the other person does. Settling the rule first matters, because a result nobody agreed to honour is just another argument."
+    },
+    {
+      "heading": "Group lunch votes",
+      "body": "Offer one restaurant at a time as a yes or no question. A Yes ends the debate; a No moves the group on to the next option. To let the first suggestion win a little more often, set Yes 3, No 2 and Maybe 0, which gives Yes a 60% chance."
+    },
+    {
+      "heading": "Creative permission slips",
+      "body": "Writers and artists spin before deleting a paragraph or posting a draft, turning perfectionism into a quick ritual instead of a stall. If the answer makes you wince, that reaction is useful information too."
+    },
+    {
+      "heading": "Teaching basic probability",
+      "body": "Ask a class to predict how often Yes will come up in ten spins, then compare the result with the percentages shown under \"On the wheel now\". Short runs rarely match those percentages exactly, which makes a good starting point for talking about why small samples look uneven."
+    }
+  ],
+  "howToSteps": [
+    "Decide on a question you can answer with yes or no, and agree what each answer will mean before you spin. The wheel does not store questions, so nothing you think or write about the dilemma is saved.",
+    "Set the odds. The defaults are Yes 2, No 2 and Maybe 1, which puts five slices on the wheel: 40% Yes, 40% No and 20% Maybe. Each weight can be any whole number from 0 to 10, and a weight of 0 removes that answer, so Maybe 0 gives a strict Yes or No wheel.",
+    "Check the \"On the wheel now\" list under the weights. It shows how many slices each answer has and its percentage chance before you spin.",
+    "Press SPIN THE WHEEL. The spin timer is 7 seconds by default and can be set anywhere from 3 seconds to 1 minute. The slice under the pointer when the wheel stops is your answer.",
+    "For a tie-breaker, switch on Best of 3. The page keeps your last three results and reports the majority, or \"tie\" if all three answers are different. Use Reset run when you start a new question."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "How the weights change your odds",
+      "body": "Every answer gets as many equal slices as its weight, and your chance of landing on an answer is its slices divided by the total number of slices. Yes 2, No 2 and Maybe 1 makes five slices, so 40%, 40% and 20%. Yes 3, No 1 and Maybe 0 makes four slices, so Yes has a 75% chance and No 25%. Yes 1, No 1 and Maybe 0 makes two equal slices, a plain 50/50 choice. The percentages shown on the page are rounded to whole numbers, and the wheel never has fewer than two slices."
+    },
+    {
+      "heading": "Worked example: Best of 3 with the default weights",
+      "body": "With the default weights each spin gives Yes 40%, No 40% and Maybe 20%. Over three spins, Yes wins the majority 35.2% of the time, No wins it 35.2% of the time, and Maybe wins it 10.4% of the time. In the remaining 19.2% of runs you get one Yes, one No and one Maybe, which the page reports as a tie. If you want Best of 3 to give a clear winner every time, set Maybe to 0: with only two possible answers, three spins always produce a majority."
+    },
+    {
+      "heading": "How each spin is decided",
+      "body": "As soon as you press spin, your browser's cryptographic random number generator, crypto.getRandomValues, determines the stopping rotation, with Math.random used only as a fallback on browsers that lack it. The animation is that rotation playing out, so what you watch is the actual selection, not a decoration layered over one already made. The spin timer only changes how long the spin takes, and earlier results never influence the next one. Our How Randomness Works page and the spin wheel fairness study cover the method in more depth."
+    },
+    {
+      "heading": "When a Yes or No wheel is the wrong tool",
+      "body": "Use it for low-stakes choices where either answer would be fine. Medical, legal, financial and safety decisions deserve real advice. A simple test: if you would be upset by one of the answers, do not spin, because you already know which result you are hoping for."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the Yes or No Wheel include Maybe?",
+      "answer": "Yes. Default weights are Yes 2, No 2, and Maybe 1, so Maybe is on the wheel with a smaller slice. Set Maybe weight to 0 to run a strict Yes/No spin."
+    },
+    {
+      "question": "How do the Yes / No / Maybe weights work?",
+      "answer": "Each weight, from 0 to 10, is how many equal slices that answer gets. Yes 3 and No 1 means Yes has three times the chance of No. The On the wheel now list shows slice counts and percentages before you spin."
+    },
+    {
+      "question": "Is the wheel biased towards Yes?",
+      "answer": "No. With the default weights Yes and No each take 40% of the wheel and Maybe takes 20%. Any bias is one you set yourself with the weights."
+    },
+    {
+      "question": "What is Best of 3?",
+      "answer": "Turn on Best of 3 to keep your last three results and show the majority. Switching it on or off clears the run, and the Reset run button clears it too."
+    },
+    {
+      "question": "Why did Best of 3 say tie?",
+      "answer": "A tie appears only when the three results are all different: one Yes, one No and one Maybe. With the default weights that happens in about 19% of runs. Set Maybe to 0 and a tie becomes impossible."
+    },
+    {
+      "question": "Should I type my question on the wheel?",
+      "answer": "You do not have to, the wheel does not store questions. Many people silently hold the dilemma in mind, spin, and treat the landing slice as the nudge they needed."
+    },
+    {
+      "question": "Is every spin independent?",
+      "answer": "Yes. Each spin uses fresh randomness from your browser's random number generator. Prior results do not change the odds of the next landing, so a streak of No answers does not mean Yes is due."
+    },
+    {
+      "question": "Can couples use this for date-night choices?",
+      "answer": "Yes. Phrase the choice as a question such as \"Do we order Thai tonight?\" and spin once, or rename the entries in the list under the wheel. Your edits to that list stay until you change a weight, which rebuilds the wheel. Agree to honour the outcome before you spin."
+    },
+    {
+      "question": "Is this a yes or no oracle?",
+      "answer": "It works like one in that you ask a question and get Yes, No or Maybe, but the answer is random, drawn by your browser's random number generator. It is not a reading, a prediction or a sign of anything, so use it for small choices and for fun."
+    },
+    {
+      "question": "Will this replace professional advice?",
+      "answer": "No. The wheel is entertainment for everyday choices. Medical, legal, or financial decisions still belong with qualified professionals, not a spinner."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "coin-flip-wheel",
+      "anchor": "Heads-or-tails coin flip"
+    },
+    {
+      "slug": "should-i-text-him-wheel",
+      "anchor": "Should I text him spinner"
+    },
+    {
+      "slug": "dinner-picker-wheel",
+      "anchor": "Tonight's dinner picker"
+    },
+    {
+      "slug": "date-night-wheel",
+      "anchor": "Couples date night wheel"
+    },
+    {
+      "slug": "abcd-spin-wheel",
+      "anchor": "Multiple-choice ABCD wheel"
+    },
+    {
+      "slug": "random-day-picker-wheel",
+      "anchor": "Random day picker"
+    }
+  ]
+}

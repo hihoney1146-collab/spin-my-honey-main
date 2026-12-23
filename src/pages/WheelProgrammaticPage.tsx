@@ -7,6 +7,7 @@ import { getPageSources } from "@/lib/pageSources";
 import { WheelBySlug } from "@/components/wheelModes/WheelBySlug";
 import { getRouteLastmod } from "@/lib/routeLastmod";
 import { getWheelPageBySlug, getRelatedWheelLinks } from "@/lib/wheelPages";
+import { readWheelUniqueContent } from "@/lib/wheelContent";
 import {
   WHEEL_HUB_PATH,
   BLOG_INDEX_PATH,
@@ -81,7 +82,7 @@ const WheelProgrammaticPage = () => {
     { name: "All Spin Wheels", url: hubUrl },
     { name: page.h1 },
   ];
-  const enriched = getEnrichedContent(page);
+  const enriched = getEnrichedContent(page, readWheelUniqueContent(page.slug));
   const displayFaqs = enriched.hasUniqueContent ? enriched.faqs : page.faqs;
   const lastUpdatedIso = getRouteLastmod(`/${page.slug}`);
   const lastUpdatedLabel = new Date(

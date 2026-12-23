@@ -1,9 +1,7 @@
 import type { WheelPageRecord } from "./wheelPages";
 import { getAllBlogPosts } from "@/data/blogPosts";
-import {
-  getWheelUniqueContent,
-  type WheelUseCase,
-} from "@/data/wheelUniqueContent";
+// Type-only: the copy itself arrives per wheel through src/lib/wheelContent.ts.
+import type { WheelUniqueContent, WheelUseCase } from "@/data/wheelUniqueContent";
 
 export type ContentSection = {
   heading: string;
@@ -796,8 +794,10 @@ export function getAbsorbedSections(slug: string): AbsorbedSection[] {
   return ABSORBED_SECTIONS[slug] ?? [];
 }
 
-export function getEnrichedContent(page: WheelPageRecord): EnrichedContent {
-  const unique = getWheelUniqueContent(page.slug);
+export function getEnrichedContent(
+  page: WheelPageRecord,
+  unique: WheelUniqueContent | null,
+): EnrichedContent {
   const relatedBlogSlugs = BLOG_WHEEL_MAP[page.slug] ?? [];
 
   if (unique) {

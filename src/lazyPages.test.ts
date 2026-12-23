@@ -22,8 +22,13 @@ describe("lazy page preload map", () => {
     expect(LAZY_PRELOAD_PATHS).toHaveLength(19);
   });
 
-  it("resolves for unknown paths and wheel pages without loading anything", async () => {
-    await expect(preloadRouteForPath("/abcd-spin-wheel")).resolves.toBeUndefined();
+  it("resolves for the home page and unknown paths without loading anything", async () => {
     await expect(preloadRouteForPath("/")).resolves.toBeUndefined();
+    await expect(preloadRouteForPath("/no-such-page")).resolves.toBeUndefined();
+  });
+
+  it("preloads the wheel page and blog post chunks for their dynamic routes", async () => {
+    await expect(preloadRouteForPath("/abcd-spin-wheel")).resolves.toBeUndefined();
+    await expect(preloadRouteForPath("/blog/truth-or-dare-questions")).resolves.toBeUndefined();
   });
 });

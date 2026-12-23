@@ -1,0 +1,105 @@
+{
+  "directAnswer": "This random MLB team generator puts all 30 Major League Baseball teams on one wheel, with buttons for the American League, the National League and each of the six divisions, such as the NL West. Every result names the full club, for example Seattle Mariners, plus its league and division. List up to 12 players to hand out teams in turn, and switch on removal so a franchise mode draft never gives two people the same club.",
+  "title": "Random MLB Team Generator, Spin All 30 MLB Teams",
+  "h1": "Random MLB Team Generator, Spin All 30 MLB Teams",
+  "metaDescription": "Random MLB team generator: spin all 30 baseball teams, the AL or NL, or one division. Hand out teams to players for a franchise draft with no repeats.",
+  "useCases": [
+    {
+      "heading": "Franchise mode drafts",
+      "body": "Friends who share a baseball video game type their names, turn on removal and spin once each, so every person starts a franchise with a club nobody else has."
+    },
+    {
+      "heading": "A ballpark to visit",
+      "body": "Fans planning a road trip spin the 30 teams and go and see the club that comes up. Pressing NL West or AL East first keeps the trip inside one region."
+    },
+    {
+      "heading": "Opening Day office pools",
+      "body": "Each colleague draws one team before the season starts. The Teams picked list under the wheel is the record of who has which club."
+    },
+    {
+      "heading": "Fantasy league tiebreak themes",
+      "body": "Commissioners spin a division and give a bonus to whoever owns the most players from the clubs in it that week, a small extra rule on top of a normal league."
+    },
+    {
+      "heading": "Classroom geography warm-ups",
+      "body": "Teachers spin a club and ask which state or province its city is in. Toronto Blue Jays and the Athletics make for good discussion questions."
+    }
+  ],
+  "howToSteps": [
+    "Open the page and all 30 MLB teams are already on the wheel, labelled by nickname.",
+    "For a smaller draw press American League (15) or National League (15), or a division button such as AL Central (5). All 30 teams puts the whole league back.",
+    "If several people are taking part, write their names in the Players box, separated by commas or new lines; spins go to them in that order.",
+    "Turn on Remove each MLB team after it is picked when every person should get a different club.",
+    "Press SPIN THE WHEEL and read the result card for the full club name, its league and its division."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "Odds for each button",
+      "body": "With all 30 teams every club has a 1 in 30 chance, about 3.3%. One league holds 15 clubs, so each is about 6.7%, and one division holds 5, so each is 20%. Removal raises the chance for the clubs left after every pick."
+    },
+    {
+      "heading": "Where the team list comes from",
+      "body": "The 30 clubs, their leagues and divisions were checked against MLB's own team page on 22 December 2026. MLB's team page lists one club simply as the Athletics, with no city, and the wheel does the same. Nicknames go on the slices because a slice fits 20 characters at most."
+    },
+    {
+      "heading": "How the draw works",
+      "body": "Pressing spin asks your browser's cryptographic random number generator for the result first, falling back to Math.random only where that is missing, and the animation then plays it out. Each club takes the same share of the wheel."
+    },
+    {
+      "heading": "Limits and what is not included",
+      "body": "There are no logos, rosters, player ratings, schedules or scores. The wheel keeps at least 2 slices, so a single division of 5 gives different clubs to 4 players. Typed names and picks disappear when the page reloads. This tool is not affiliated with or endorsed by Major League Baseball or any club."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does it include all 30 MLB teams?",
+      "answer": "Yes. Every one of the 30 clubs is on the wheel when the page opens, checked against MLB's team page on 22 December 2026."
+    },
+    {
+      "question": "Can I spin only American League or National League teams?",
+      "answer": "Yes. American League (15) and National League (15) each reload the wheel with one league, and the six division buttons narrow it to 5 clubs."
+    },
+    {
+      "question": "How do I give each player a different MLB team?",
+      "answer": "Write the names in the Players box and turn on Remove each MLB team after it is picked. Spins follow the order of the names, and a club that has come up leaves the wheel. A division of 5 covers 4 players, so use a league or all 30 for a bigger group."
+    },
+    {
+      "question": "What are the chances of landing on my team?",
+      "answer": "1 in 30, about 3.3%, with every club on the wheel; about 6.7% within one league; and 1 in 5, 20%, within one division."
+    },
+    {
+      "question": "Why is the Athletics team listed without a city?",
+      "answer": "Because MLB's own team page lists the club simply as the Athletics. The wheel follows the league's naming."
+    },
+    {
+      "question": "Is this an official MLB product?",
+      "answer": "No. It is an independent spinner with no link to Major League Baseball or its clubs, and club names are shown only to identify them."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "nfl-team-picker-wheel",
+      "anchor": "Random NFL team generator"
+    },
+    {
+      "slug": "nba-team-picker-wheel",
+      "anchor": "Random NBA team generator"
+    },
+    {
+      "slug": "nhl-team-picker-wheel",
+      "anchor": "Random NHL team generator"
+    },
+    {
+      "slug": "team-generator-wheel",
+      "anchor": "Split a roster into teams"
+    },
+    {
+      "slug": "coin-flip-wheel",
+      "anchor": "Coin toss for home team"
+    },
+    {
+      "slug": "random-number-wheel",
+      "anchor": "Jersey number draw"
+    }
+  ]
+}

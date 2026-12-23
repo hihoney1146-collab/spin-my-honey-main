@@ -1,0 +1,117 @@
+{
+  "directAnswer": "The Random Student Picker helps teachers call on learners fairly, with remove-after-pick mode on by default, a running session history, and a fullscreen classroom mode that hides the rest of the site for projectors. Paste your roster, spin, and the chosen name drops off the wheel automatically so every student is called once before anyone repeats. History logs who already went, which substitute teachers can trust on day one without asking.",
+  "title": "Random Student Picker, Classroom Fair Call",
+  "metaDescription": "Paste your class roster, spin in fullscreen mode, auto-remove picked students, and review session history so every kid gets a turn.",
+  "useCases": [
+    {
+      "heading": "Cold-call reading rounds",
+      "body": "ELA teachers spin before each paragraph so shy readers know the wheel, not favoritism, decides who reads next. With Remove after pick on, nobody is called twice until the whole class has had a turn."
+    },
+    {
+      "heading": "Lab partner assignment",
+      "body": "Science teachers spin once per table group needed. The wheel only names one student at a time, so pairing is a judgment call the teacher makes from the order spun, not something the wheel calculates."
+    },
+    {
+      "heading": "Substitute teacher handoff",
+      "body": "Session history shows who already answered, numbered from the first call of the period, so a guest teacher picking up mid-lesson can see at a glance who is left without asking the class."
+    },
+    {
+      "heading": "Reward seat picker",
+      "body": "Positive behavior classes spin for flexible seating passes once homework checks finish, using the same roster already loaded for the day."
+    },
+    {
+      "heading": "Building a fresh roster each term",
+      "body": "Paste up to 400 names at once, one per line, replacing the 8 placeholder names. Pasted names are added on top of whatever is already on the wheel rather than swapped in, so press Clear all first if a new term's list should fully replace the last one."
+    },
+    {
+      "heading": "Running the wheel on a classroom projector",
+      "body": "Press Fullscreen classroom before you spin. It hides the site header, navigation and footer entirely and leaves only the wheel and entry list filling the screen for back-row visibility."
+    }
+  ],
+  "howToSteps": [
+    "The wheel starts loaded with 8 placeholder names, Student 1 through Student 8. Paste your real roster to add to them, or press Clear all first to remove the placeholders.",
+    "Use Bulk add entries to paste up to 400 names at once, one per line. Names longer than 20 characters are trimmed. Pasted names are added on top of the current list, not swapped in for it.",
+    "Leave Remove after pick on, the default, so a called student drops off the wheel automatically after each spin. Turn it off if repeat picks are fine for your activity.",
+    "Press Spin the wheel, or press Fullscreen classroom first for a projector view, where the spin button reads Tap to spin.",
+    "Each pick is added to Session history at the top of the list, numbered so the most recent call has the highest number and the first call of the period is numbered 1.",
+    "Press Exit fullscreen to return to the normal page, or Reset in the entries panel to restore the full roster if you turned Remove after pick on and want to start the rotation over."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "Bulk-pasted names add to the wheel, they do not replace it",
+      "body": "Pasting a new list through Bulk add entries appends those names to whatever is already loaded. Tested directly: starting from the 8 default placeholder names and pasting 2 more produced 10 total entries, not 2. To fully swap in a new class roster, press Clear all before pasting the new list."
+    },
+    {
+      "heading": "How session history numbering works",
+      "body": "The most recent pick appears at the top of Session history, but the number next to each name counts up from the first pick of the session, so the newest entry carries the highest number and the oldest sits at the bottom labelled 1. A class with 5 names called so far shows the fifth pick at the top as \"5.\" and the very first call at the bottom as \"1.\""
+    },
+    {
+      "heading": "Fullscreen mode hides the whole site around the wheel",
+      "body": "Pressing Fullscreen classroom covers the site header, the top navigation links and the footer with an opaque panel holding just the Classroom mode controls, the wheel and the entries list, confirmed by comparing a screenshot before and after. The rest of the page stays loaded behind that panel rather than being removed, so this is a visual overlay rather than a separate stripped-down layout, but the effect for anyone looking at the projector is the same: only the wheel and its controls are visible."
+    },
+    {
+      "heading": "Remove after pick stops at the same two-entry floor as other tools",
+      "body": "With Remove after pick on, called students drop off the wheel until exactly two remain, then removal stops, the same rule the Random Name Picker Wheel and Winner Picker Wheel use. For a class that needs every single student called with none left over, plan on the last two names being drawn from a shrinking pair rather than the wheel ever reaching zero or one name on its own."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is remove-after-pick mode?",
+      "answer": "When enabled, the default setting, the selected student leaves the active wheel automatically after each spin, down to the last two remaining, until you reset the roster."
+    },
+    {
+      "question": "Does pasting a new roster replace the old one?",
+      "answer": "No. Bulk add entries adds the pasted names on top of whatever is already loaded. Press Clear all first if you want a completely new roster rather than a combined one."
+    },
+    {
+      "question": "Where does session history appear, and how is it numbered?",
+      "answer": "A running list below the wheel shows names picked during the current class period, most recent at the top. The number next to each name counts up from the first pick, so the newest entry has the highest number and the first call of the period is numbered 1."
+    },
+    {
+      "question": "How do I use fullscreen classroom mode?",
+      "answer": "Press Fullscreen classroom to hide the site header, navigation and footer and fill the screen with just the wheel and entry list, so back-row students on a projector can read the slices clearly. Press Exit fullscreen to return."
+    },
+    {
+      "question": "How many names can I paste at once?",
+      "answer": "Up to 400 lines in one paste, with any name longer than 20 characters trimmed to fit a slice label."
+    },
+    {
+      "question": "What happens once only two students are left with Remove after pick on?",
+      "answer": "Removal stops there. The wheel keeps the last two names available rather than shrinking to one or zero, so either of them can still be drawn."
+    },
+    {
+      "question": "Can I import from Google Classroom?",
+      "answer": "Not directly. Copy names from your gradebook or class list and bulk paste them in; there is no LMS sync yet."
+    },
+    {
+      "question": "Does it work offline after loading?",
+      "answer": "Spins run locally in your browser once the page has loaded, which helps when school Wi-Fi drops briefly mid-lesson."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "random-name-picker-wheel",
+      "anchor": "General name picker wheel"
+    },
+    {
+      "slug": "team-generator-wheel",
+      "anchor": "Split students into teams"
+    },
+    {
+      "slug": "alphabet-spinner-wheel",
+      "anchor": "Letter-of-the-day spinner"
+    },
+    {
+      "slug": "abcd-spin-wheel",
+      "anchor": "Quiz answer ABCD wheel"
+    },
+    {
+      "slug": "random-number-wheel",
+      "anchor": "Math problem number picker"
+    },
+    {
+      "slug": "random-country-wheel",
+      "anchor": "Country wheel for geography quizzes"
+    }
+  ]
+}

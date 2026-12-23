@@ -1,0 +1,100 @@
+{
+  "directAnswer": "The Date Night Wheel assigns couple activities, bowling, stargazing, cooking together, arcade nights, from a shared list so neither partner carries the planning burden alone. Customize slices with local spots, spin on Saturday afternoon, and treat the result as the plan unless you both agree to respin. Long-distance pairs spin over video chat and sync activities in parallel cities.",
+  "title": "Date Night Wheel, Shared Plans, Zero Debate",
+  "metaDescription": "Both of you saying I don't know what to do? Spin romantic and playful date ideas and leave the house with a plan already picked.",
+  "useCases": [
+    {
+      "heading": "New relationship icebreakers",
+      "body": "Early daters can pick Budget to keep expensive dinners off the wheel. That leaves 14 low-cost ideas such as Coffee date, Walk and dessert, Library date and Free park picnic, so the first few dates stay low-pressure."
+    },
+    {
+      "heading": "Anniversary surprises",
+      "body": "One partner can switch to Treat night, which leaves 5 bigger ideas: Nice dinner reservation, Spa-style night in, Concert or show, Dessert tasting flight and Cooking class kit. Spin together, then book the one that lands."
+    },
+    {
+      "heading": "Budget-conscious months",
+      "body": "Choose Budget and keep Where on Anywhere to spin only the 14 low-cost plans. Combine it with At home for 8 ideas or Go out for 7."
+    },
+    {
+      "heading": "Rainy weekend backups",
+      "body": "Switch Where to At home and Budget to Any budget for 10 indoor ideas such as Board game night, Puzzle night, Living-room picnic and Cooking class kit, without checking a weather app."
+    },
+    {
+      "heading": "Planning in turns",
+      "body": "Take turns being the person who picks the filters, and let the other person press SPIN THE WHEEL. Neither partner carries all of the planning, and the result belongs to both of you."
+    }
+  ],
+  "howToSteps": [
+    "Choose where: Anywhere (the default), At home, or Go out.",
+    "Choose a budget: Any budget (the default), Budget, or Treat night. The wheel rebuilds immediately, and the page shows how many plans match, for example 14 for Anywhere with Budget.",
+    "Read the list under the filters and delete or edit any plan that does not suit you in the entries list under the wheel. Your edits stay until you change a filter.",
+    "Press SPIN THE WHEEL. The spin timer is 7 seconds by default and can be set from 3 seconds to 1 minute. The slice under the pointer when the wheel stops is your plan.",
+    "Agree before you spin whether the result is final, then do it. The wheel only picks an idea; you still book any tickets or tables yourself."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "How many plans each filter leaves",
+      "body": "The wheel is built from 23 date ideas, each tagged with where it happens and its budget. Plans per combination, Any budget / Budget / Treat night: Anywhere 23 / 14 / 5, At home 10 / 8 / 2, Go out 14 / 7 / 3. Some plans fit more than one place, such as Free park picnic, which is tagged for both at home and going out."
+    },
+    {
+      "heading": "How each spin is decided",
+      "body": "Your browser's cryptographic random number generator, crypto.getRandomValues, settles the rotation as soon as you press spin, falling back to Math.random only where that API is unavailable. The animation is that result playing out, not a preview of a decision made elsewhere. Every plan has an equal chance, so with the full list of 23 each plan has about a 4.3% chance, and with At home and Treat night each of the 2 plans has 50%. Earlier spins never influence the next one. The full mechanism is covered on our How Randomness Works page."
+    },
+    {
+      "heading": "What this wheel does not do",
+      "body": "It does not know your location, opening hours, budget amounts or accessibility needs. The budget tags are rough categories, not prices, so check costs before you commit. Skip any idea that does not suit one of you."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do the Where and Budget filters work?",
+      "answer": "They independently filter a list of 23 tagged date ideas. At home plus Budget shows 8 low-cost indoor plans; Go out plus Treat night shows 3 bigger outings. Both default to Anywhere / Any budget so all 23 plans are on the wheel when the page opens."
+    },
+    {
+      "question": "Can we mix at-home and going-out ideas?",
+      "answer": "Yes. Leave Where on Anywhere to keep both. Budget is a separate filter, so a cheap night out is only mixed with a treat-night reservation if you choose Any budget."
+    },
+    {
+      "question": "What if one partner hates the result?",
+      "answer": "Set a one-time veto before spinning or remove disliked options from the list. Edits to the list stay until you change a filter."
+    },
+    {
+      "question": "Does it book reservations?",
+      "answer": "It only picks the activity, you still call the restaurant or buy tickets after the spin."
+    },
+    {
+      "question": "Is every plan equally likely?",
+      "answer": "Yes. Every slice is the same size, so each plan on the wheel has the same chance, and earlier spins never change the odds."
+    },
+    {
+      "question": "Can long-distance couples use it?",
+      "answer": "Spin the same wheel on a video call and do parallel activities like simultaneous cooking or synced movie streams. Pick the Anywhere and Budget filters, then edit the list so every plan can be done from two different cities."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "dinner-picker-wheel",
+      "anchor": "Dinner before date night"
+    },
+    {
+      "slug": "movie-picker-wheel",
+      "anchor": "Movie after your date"
+    },
+    {
+      "slug": "self-care-wheel",
+      "anchor": "Couples self-care wheel"
+    },
+    {
+      "slug": "zodiac-sign-wheel",
+      "anchor": "Check your date's zodiac sign"
+    },
+    {
+      "slug": "yes-or-no-wheel",
+      "anchor": "Go-out-or-stay-in wheel"
+    },
+    {
+      "slug": "outfit-picker-wheel",
+      "anchor": "What to wear on date night"
+    }
+  ]
+}

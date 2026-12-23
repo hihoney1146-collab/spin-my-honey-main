@@ -1,4 +1,7 @@
 import { lazyWithPreload, type PreloadableComponent } from "@/lib/lazyWithPreload";
+import { getWheelPageBySlug } from "@/lib/wheelPages";
+import { preloadWheelContent } from "@/lib/wheelContent";
+import { preloadWheelMode } from "@/components/wheelModes/wheelModeRegistry";
 
 // Lazy load non-critical pages for better initial load performance.
 export const About = lazyWithPreload(() => import("./pages/About"));
@@ -33,6 +36,11 @@ export const BlogIndex = lazyWithPreload(() => import("./pages/BlogIndex"));
 export const NotFound = lazyWithPreload(() => import("./pages/NotFound"));
 export const Embed = lazyWithPreload(() => import("./pages/Embed"));
 export const ResultPage = lazyWithPreload(() => import("./pages/ResultPage"));
+// The two dynamic routes. WheelProgrammaticPage carries every wheel mode and all of
+// wheelUniqueContent (about 500 KB unminified), and BlogPost every post body, so keeping
+// them eager put that code on every page, the homepage included.
+export const WheelProgrammaticPage = lazyWithPreload(() => import("./pages/WheelProgrammaticPage"));
+export const BlogPost = lazyWithPreload(() => import("./pages/BlogPost"));
 
 /** Server-rendered paths whose page is lazy. Must match the routes in App.tsx. */
 const LAZY_PAGE_BY_PATH: Record<string, PreloadableComponent> = {
@@ -60,8 +68,22 @@ const LAZY_PAGE_BY_PATH: Record<string, PreloadableComponent> = {
 /** Preload the lazy page for a path, if it has one. Never rejects, so hydration always proceeds. */
 export function preloadRouteForPath(pathname: string): Promise<void> {
   const path = pathname.replace(/\/+$/, "") || "/";
-  const page = LAZY_PAGE_BY_PATH[path];
-  return page ? page.preload().catch(() => undefined) : Promise.resolve();
+  const page = LAZY_PAGE_BY_PATH[path] ?? dynamicPageForPath(path);
+  if (!page) return Promise.resolve();
+  const loads = [page.preload().catch(() => undefined)];
+  // A wheel page also needs its own copy and its mode's code before it can hydrate.
+  if (page === WheelProgrammaticPage) {
+    const slug = path.slice(1);
+    loads.push(preloadWheelContent(slug), preloadWheelMode(slug));
+  }
+  return Promise.all(loads).then(() => undefined);
+}
+
+/** /blog/<slug> is a blog post; /<slug> is a wheel page when the slug is a known wheel. */
+function dynamicPageForPath(path: string): PreloadableComponent | undefined {
+  if (/^\/blog\/[^/]+$/.test(path)) return BlogPost;
+  const slug = /^\/([^/]+)$/.exec(path)?.[1];
+  return slug && getWheelPageBySlug(slug) ? WheelProgrammaticPage : undefined;
 }
 
 /** Exposed for the route-map unit test. */

@@ -1,0 +1,104 @@
+{
+  "directAnswer": "The Should I Text Him Wheel swaps curated outcome sets with context chips (casual, mixed signals, high emotion), then starts a one-minute cooldown after each spin so you cannot rapid-fire re-rolls when emotions run hot.",
+  "title": "Should I Text Him Wheel, End the Draft Loop",
+  "metaDescription": "Should I text him? Spin for a next step instead of a plain yes or no, like Send a short hello or Wait until tomorrow. A one-minute cooldown stops re-spins.",
+  "useCases": [
+    {
+      "heading": "Post-first-date anxiety",
+      "body": "Pick Casual. Its six outcomes mix light contact (send a short hello, react to their story first, ask one low-stakes question) with holding back (wait until tomorrow, draft it but do not send, leave it for now). Half the wheel says go and half says wait, so the spin works as a nudge to stop circling rather than as a verdict."
+    },
+    {
+      "heading": "Mixed signals nights",
+      "body": "Mixed signals loads: send a clarifying question, wait for them to reply first, call instead of texting, delete the draft, text a friend for a sanity check, and sleep on it. Only two of the six involve contacting them (a clarifying question or a call); the rest slow things down or bring in a second opinion."
+    },
+    {
+      "heading": "High emotion spirals",
+      "body": "None of the six High emotion outcomes tells you to send a message: do not text tonight, delete the draft, journal first then decide, wait 24 hours, mute the thread temporarily, or talk in person later. That is deliberate. Strong feelings are the worst moment to hit send, and the one-minute cooldown makes rapid re-spinning harder."
+    },
+    {
+      "heading": "Friend interventions",
+      "body": "Pass the phone, pick the context together, and agree to honour one spin plus the cooldown. Agreeing the rule before the spin matters more than the result itself."
+    },
+    {
+      "heading": "Drafting before you spin",
+      "body": "Write the message in your notes app first, then spin. If the wheel says wait or delete the draft, you still have the wording ready for tomorrow and you have not sent anything you might regret."
+    }
+  ],
+  "howToSteps": [
+    "Choose the context that matches how you feel: Casual, Mixed signals or High emotion. Each one loads its own six outcomes onto the wheel, listed under \"On the wheel now\".",
+    "Read the six outcomes before you spin and decide that you will take the result seriously for a few minutes. If you already know you will ignore any answer you do not like, it is better not to spin.",
+    "Press SPIN THE WHEEL. The spin timer is 7 seconds by default and can be set from 3 seconds to 1 minute. The slice under the pointer when the wheel stops is your outcome.",
+    "Wait out the cooldown. After a spin the wheel dims and a counter reads \"Cooldown: Ns before the next spin\", counting down from 60 seconds. It is a speed bump against re-rolling until you get the answer you wanted, not a hard lock: reloading the page resets it.",
+    "Do the one thing the result says, or nothing at all. If you want different wording, edit the entries list under the wheel; your edits stay until you pick a different context."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "What is on each wheel",
+      "body": "Casual: send a short hello, wait until tomorrow, react to their story first, draft it but do not send yet, ask one low-stakes question, leave it for now. Mixed signals: send a clarifying question, wait for them to reply first, call instead of texting, delete the draft, text a friend for a sanity check, sleep on it. High emotion: do not text tonight, delete the draft, journal first then decide, wait 24 hours, mute the thread temporarily, talk in person later. Each wheel has six equal slices, so every outcome has a 1 in 6 chance, about 16.7%. Delete the draft appears in both Mixed signals and High emotion."
+    },
+    {
+      "heading": "How each spin is decided",
+      "body": "Pressing spin hands the decision to your browser's cryptographic random number generator, crypto.getRandomValues, with Math.random used only if that API is not available. The wheel's animation is the outcome unfolding in real time, not a show staged after the real pick already happened. Every option on a given wheel sits in an equal slice, so the odds hold steady no matter how many times you spin, and whatever landed last time has zero pull on what lands next. Read the full mechanism on our How Randomness Works page."
+    },
+    {
+      "heading": "What this wheel is for, and what it is not",
+      "body": "It interrupts rumination: it gives you a small, low-stakes reason to stop re-reading a thread and do something else. It is not relationship advice and it cannot tell you how the other person feels. If the situation involves pressure, threats, stalking or you feel unsafe, do not use a wheel; talk to someone you trust or a local support service."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What do the context chips change?",
+      "answer": "Each chip loads a different curated set of six outcomes (Casual, Mixed signals, or High emotion) onto the wheel before you spin. The outcomes for each chip are listed under \"On the wheel now\"."
+    },
+    {
+      "question": "What is the cooldown?",
+      "answer": "After a spin, the wheel dims and a 60-second countdown runs before you can spin again, so impulsive re-rolls are harder when feelings are loud. It is a speed bump rather than a hard lock, and reloading the page resets it."
+    },
+    {
+      "question": "Does the wheel ever tell me to send a message?",
+      "answer": "Sometimes, depending on the context. Casual includes three outcomes that involve messaging them, Mixed signals includes two (a clarifying question or a call), and High emotion includes none that involve sending a message; its only contact outcome is talking in person later."
+    },
+    {
+      "question": "Is every outcome equally likely?",
+      "answer": "Yes. Each context has six equal slices, so every outcome has a 1 in 6 chance on each spin, and earlier spins never change the odds."
+    },
+    {
+      "question": "Is this relationship advice?",
+      "answer": "No. It is a playful randomizer that interrupts rumination. Trust your boundaries and context."
+    },
+    {
+      "question": "Can I use it for someone other than him?",
+      "answer": "Yes. The outcomes are not gendered, so the wheel works for any person you are deciding whether to text."
+    },
+    {
+      "question": "Can I rename slices?",
+      "answer": "Yes. Edit labels in the entries list after a context loads if you want different wording. Your edits stay until you choose another context."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "yes-or-no-wheel",
+      "anchor": "Binary yes-or-no wheel"
+    },
+    {
+      "slug": "date-night-wheel",
+      "anchor": "Date night idea wheel"
+    },
+    {
+      "slug": "outfit-picker-wheel",
+      "anchor": "Outfit picker for date night"
+    },
+    {
+      "slug": "coin-flip-wheel",
+      "anchor": "Fifty-fifty coin flip"
+    },
+    {
+      "slug": "self-care-wheel",
+      "anchor": "Self-care instead of texting"
+    },
+    {
+      "slug": "movie-picker-wheel",
+      "anchor": "Stay-in movie night"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "directAnswer": "This random outfit generator filters a tagged list of outfit ideas with separate occasion and weather toggles. Choose work, casual, or date, then any weather, rain, or heat. The wheel rebuilds to matching looks so mornings stop in one spin.",
+  "title": "Random Outfit Generator, What Should I Wear Today?",
+  "h1": "Random Outfit Generator, What Should I Wear Today?",
+  "metaDescription": "Random outfit generator and outfit picker wheel: choose work, casual or date and the weather, then spin to decide what to wear today or tomorrow.",
+  "useCases": [
+    {
+      "heading": "Rainy commute mornings",
+      "body": "Pick Work and Rain. Eight looks stay on the wheel, including Waterproof shell + jeans and Trench + boots, along with the work outfits that are tagged for any weather. Spin once and the question of what to wear is settled before the umbrella hunt starts."
+    },
+    {
+      "heading": "Hot weekend plans",
+      "body": "Casual and Heat leaves 12 looks, from Tee + jeans and Linen shirt + shorts to Tank + wide pants. The pool drops anything tagged only for rain, so you are not offered a trench coat on a hot day."
+    },
+    {
+      "heading": "Date night packing",
+      "body": "Date with Any weather shows 13 looks, from Nice jeans + statement top to Simple dress + jacket. If you already know the forecast, narrow it: Date and Rain keeps 9 looks, Date and Heat keeps 11."
+    },
+    {
+      "heading": "Capsule closet days",
+      "body": "Replace the preset names with your own clothes in the entries list under the wheel. Your edits stay until you change a filter, so a small wardrobe can still produce a different combination each morning."
+    },
+    {
+      "heading": "Mornings you are short on time",
+      "body": "Set a rule before you spin: you wear what the wheel picks unless it is clearly unsuitable for the day, and you may re-spin once. The point is to remove ten minutes of deliberating, not to find the perfect outfit."
+    }
+  ],
+  "howToSteps": [
+    "Choose an occasion: Work, Casual or Date. Casual is selected when the page opens.",
+    "Choose the weather: Any weather (the default), Rain or Heat. The wheel rebuilds immediately, and the page shows how many looks match, for example 14 for Casual with Any weather.",
+    "Read the list under the filters. The labels are generic ideas such as Blazer + trousers or Hoodie + joggers, so match each one to something you own.",
+    "Optional: edit the names in the entries list to your real clothes. Your edits stay until you change a filter, which rebuilds the wheel from the dataset again.",
+    "Press SPIN THE WHEEL. The spin timer is 7 seconds by default and can be set from 3 seconds to 1 minute. The slice under the pointer when the wheel stops is today's look."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "How the filters work",
+      "body": "The wheel is built from a list of 22 outfit ideas, each tagged with the occasions and weather it suits. Rain and Heat keep the looks tagged for that weather and also the looks tagged for any weather, so Rain means \"works when it rains\", not \"only rain gear\". Any weather applies no weather filter at all, so every look tagged for the occasion appears, including rain-only and heat-only ones. Looks per combination, Any weather / Rain / Heat: Work 8 / 8 / 6, Casual 14 / 8 / 12, Date 13 / 9 / 11. One look can belong to several occasions, which is why the three Any weather counts (8, 14 and 13) add up to more than 22."
+    },
+    {
+      "heading": "How each spin is decided",
+      "body": "Press spin, and your browser's cryptographic random number generator, crypto.getRandomValues, immediately settles the stopping rotation, with Math.random stepping in only on browsers that lack it. That rotation is what the animation shows you, not a separate choice made afterward. Every look on the wheel has the same size slice, so the same chance, and earlier spins never influence the next one. Our How Randomness Works page covers the mechanism in full."
+    },
+    {
+      "heading": "What this wheel cannot do",
+      "body": "It does not know your wardrobe, the temperature in degrees, your office dress code or what suits you. Treat the result as a prompt to stop deliberating and swap anything that does not fit the day. The list is a fixed set of everyday ideas, not a personal style recommendation."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do occasion and weather work together?",
+      "answer": "Both choices filter one list of 22 outfit ideas. Only looks tagged for that occasion, and for that weather or for any weather, stay on the wheel. The page shows how many looks match."
+    },
+    {
+      "question": "Does Rain show only rain outfits?",
+      "answer": "No. Rain keeps rain-tagged looks and also looks tagged for any weather, so Work with Rain has 8 looks. Pick Any weather to see everything tagged for the occasion."
+    },
+    {
+      "question": "How many outfits are there?",
+      "answer": "The list has 22 outfit ideas in total. Each filter combination leaves between 6 and 14 of them on the wheel, depending on the occasion and weather you choose."
+    },
+    {
+      "question": "What should I wear tomorrow?",
+      "answer": "Set tomorrow's occasion and the weather you expect, such as Work and Rain, and spin tonight. The wheel only offers looks tagged for that occasion and weather, so you can lay the outfit out before bed."
+    },
+    {
+      "question": "Can it tell me what color to wear?",
+      "answer": "No, this wheel picks outfit types, not colors. To pick a color at random, spin the Color Wheel Spinner, which paints every slice in the color it names.",
+      "link": {
+        "href": "/random-color-wheel",
+        "label": "Color Wheel Spinner"
+      }
+    },
+    {
+      "question": "Does the wheel know my wardrobe?",
+      "answer": "No inventory tracking. You interpret each label with whatever hangs in your closet, or replace the names with your own clothes."
+    },
+    {
+      "question": "What occasions are available?",
+      "answer": "Work, Casual, and Date. Pair any of them with Any weather, Rain, or Heat."
+    },
+    {
+      "question": "Can I edit the resulting list?",
+      "answer": "Yes. After a filter loads its looks, edit the names in the entries list under the wheel if you want personal outfits. Changing a filter rebuilds the list and replaces your edits."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "date-night-wheel",
+      "anchor": "Date night outfit pairing"
+    },
+    {
+      "slug": "should-i-text-him-wheel",
+      "anchor": "Text-or-wait relationship wheel"
+    },
+    {
+      "slug": "self-care-wheel",
+      "anchor": "Self-care morning ritual"
+    },
+    {
+      "slug": "yes-or-no-wheel",
+      "anchor": "Wear-it-or-change yes-no wheel"
+    },
+    {
+      "slug": "dinner-picker-wheel",
+      "anchor": "Dinner after you get dressed"
+    },
+    {
+      "slug": "movie-picker-wheel",
+      "anchor": "Movie night stay-in look"
+    }
+  ]
+}

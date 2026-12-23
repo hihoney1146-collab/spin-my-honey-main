@@ -1,0 +1,112 @@
+{
+  "directAnswer": "This random letter generator is an A to Z alphabet wheel that picks one letter per spin, for phonics drills, Scattergories rounds, and spelling bees. One tap switches the wheel between all 26 letters, the 5 vowels or the 21 consonants, and another switches capitals to lowercase. Exclude letters already used so the next spin only offers the ones left. Kindergarten teachers project it on smartboards, ESL tutors randomize vocabulary starts, and party hosts spin before naming categories.",
+  "title": "Random Letter Generator, A to Z Alphabet Wheel Spinner",
+  "h1": "Random Letter Generator, A to Z Alphabet Wheel Spinner",
+  "metaDescription": "Random letter generator on an A to Z alphabet wheel. Spin capitals or lowercase, all letters, vowels or consonants, and exclude letters already used.",
+  "useCases": [
+    {
+      "heading": "Kindergarten letter-of-the-day",
+      "body": "Spin, then uncheck the letter once the class has covered it, so the next spin only offers letters you have not done yet. Build the craft or phonics activity around whichever letter comes up. The page does not remember unchecked letters after a reload, so keep a list of the letters you have already done."
+    },
+    {
+      "heading": "Scattergories starter",
+      "body": "Hosts spin one letter, and every answer that round must begin with it. Classic Scattergories letter dice leave out hard letters such as Q, U, V, X, Y and Z, so uncheck those six first. That leaves 20 letters, each with a 5% chance."
+    },
+    {
+      "heading": "Spelling bee warm-ups",
+      "body": "To drill vowels, press Vowels so only A, E, I, O and U remain, each with a 20% chance, then spin once per word. Press Consonants for the other 21 letters when the class moves on to consonant blends."
+    },
+    {
+      "heading": "Password game nights",
+      "body": "Teams spin letters to seed codenames before the guessing round begins. Spin once per team so every team starts from a different letter."
+    },
+    {
+      "heading": "ESL vocabulary starts",
+      "body": "Tutors spin a letter and ask the learner to say three words that begin with it. Uncheck letters the learner finds especially hard, or add them back later as confidence grows."
+    }
+  ],
+  "howToSteps": [
+    "Open the page. The wheel starts with all 26 capital letters, and the line under the checkboxes reads \"26 letters active on the wheel\".",
+    "Under Set, press All letters, Vowels or Consonants. The wheel and the checkboxes switch to that set at once, with every letter in it checked.",
+    "Under Case, press a to z for lowercase letters or A to Z for capitals. The letters you unchecked stay unchecked when you switch case.",
+    "Uncheck any letter you want to leave out. The wheel rebuilds at once and the count updates. Every letter that stays has the same chance.",
+    "Keep at least two letters checked. With fewer than two, the wheel is replaced by a message asking you to enable at least two letters.",
+    "Optional: press Projector fullscreen for a classroom screen. The spin button becomes a large TAP TO SPIN control, and Exit projector returns to the normal page.",
+    "Press SPIN THE WHEEL. The spin timer is 7 seconds by default and can be set from 3 seconds to 1 minute. The letter under the pointer when the wheel stops is the result.",
+    "If a letter should not come up again, uncheck it before the next spin. Letters are not removed automatically after a spin."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "How the odds work",
+      "body": "Every active letter has a slice of the same size, so its chance is 1 divided by the number of active letters. With all 26 letters that is about 3.8% each. The Consonants set has 21 letters, about 4.8% each, and the Vowels set has 5, so 20% each. With 20 letters it is 5% each, and with only two letters left it is a plain 50/50. Switching between capitals and lowercase changes how the letters look, not the odds. Unchecking a letter never favours any other letter: the remaining letters simply share the odds equally."
+    },
+    {
+      "heading": "How each spin is decided",
+      "body": "Your browser's cryptographic random generator, crypto.getRandomValues, decides the rotation the instant spin is pressed, falling back to Math.random only on browsers without that API. The spin itself is the outcome being revealed, not a cosmetic delay before one gets picked separately. Every active letter occupies an equal-sized slice, so none is favoured over another, and each spin stands entirely on its own regardless of what landed before. The full explanation is on our How Randomness Works page."
+    },
+    {
+      "heading": "What this wheel does not do",
+      "body": "It does not remember which letters you used, check spelling or supply word lists. It gives you a random letter and leaves the game to you. For multiple-choice call-outs use the ABCD Spin Wheel, and for random words use the random word wheel."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How does exclude-letters work?",
+      "answer": "Uncheck a letter and it leaves the wheel immediately, so the next spin only considers the letters that are still checked. The checkboxes list only the letters in the current set, and the line under them shows how many are active. Pressing a set button again checks all of its letters."
+    },
+    {
+      "question": "Are all letters equally likely?",
+      "answer": "Yes. Each active letter has a slice of the same size, so each has the same chance, about 3.8% with all 26 letters and higher as you uncheck more."
+    },
+    {
+      "question": "Why does the wheel disappear?",
+      "answer": "The wheel needs at least two letters. If you uncheck all but one, it is replaced by a message asking you to enable at least two letters. Check another letter and the wheel returns."
+    },
+    {
+      "question": "Does it remember my unchecked letters?",
+      "answer": "Not after a reload. The set, the case and the unchecked letters live only on the page you have open, and a reload goes back to all 26 capitals. Keep your own list if a game runs across several sessions."
+    },
+    {
+      "question": "Can I spin lowercase letters?",
+      "answer": "Yes. Under Case, press a to z and every letter on the wheel and in the checkboxes turns lowercase. Press A to Z to go back to capitals. It works with all three sets."
+    },
+    {
+      "question": "Is Y a vowel or a consonant on this wheel?",
+      "answer": "The Consonants set includes Y and the Vowels set does not, so Vowels gives exactly A, E, I, O and U. Y does work as a vowel in words such as gym and fly, so if your lesson counts it, press All letters and uncheck every consonant except Y. That leaves six letters, each with about a 16.7% chance."
+    },
+    {
+      "question": "Is it smartboard friendly?",
+      "answer": "Use Projector fullscreen to expand the wheel with a large tap-to-spin button so back-row students can read slices clearly."
+    },
+    {
+      "question": "Can it generate several random letters at once?",
+      "answer": "No. Each spin gives one letter. For a string of letters, spin once per letter and write each one down. Letters are not removed after a spin, so the same letter can come up twice. To stop that, uncheck each letter as it lands."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "random-word-generator-wheel",
+      "anchor": "Random vocabulary word wheel"
+    },
+    {
+      "slug": "abcd-spin-wheel",
+      "anchor": "Multiple-choice ABCD spinner"
+    },
+    {
+      "slug": "random-student-picker",
+      "anchor": "Call on students fairly"
+    },
+    {
+      "slug": "random-name-picker-wheel",
+      "anchor": "Student name picker"
+    },
+    {
+      "slug": "what-to-draw-wheel",
+      "anchor": "Art prompt drawing wheel"
+    },
+    {
+      "slug": "random-country-wheel",
+      "anchor": "Geography letter quizzes"
+    }
+  ]
+}

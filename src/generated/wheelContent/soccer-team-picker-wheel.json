@@ -1,0 +1,105 @@
+{
+  "directAnswer": "This random soccer team generator spins the 96 clubs of Europe's top five leagues for the 2026-27 season: the Premier League, La Liga, the Bundesliga, Serie A and Ligue 1. One press keeps a single league on the wheel, and each result shows the club and its league. Enter up to 12 players to hand out clubs in turn, and turn on removal for a football video game career mode where every club goes to one person.",
+  "title": "Random Soccer Team Generator, Top 5 European Leagues",
+  "h1": "Random Soccer Team Generator, Top 5 European Leagues",
+  "metaDescription": "Random soccer team generator: spin 96 clubs from the Premier League, La Liga, Bundesliga, Serie A and Ligue 1 (2026-27), or one league at a time.",
+  "useCases": [
+    {
+      "heading": "Career mode challenges",
+      "body": "Fans of football video games spin for the club they must manage this season, then try to win the league with it. Pressing one league keeps the challenge to that country."
+    },
+    {
+      "heading": "Online tournaments with friends",
+      "body": "Each player is given a different club, so the bracket mixes title favourites with newly promoted sides."
+    },
+    {
+      "heading": "Matchday watch picks",
+      "body": "Undecided viewers spin a club and watch its next fixture, a simple way to see more of Europe's leagues."
+    },
+    {
+      "heading": "Five-a-side kit nights",
+      "body": "Amateur teams spin to decide which club's colours to wear for a themed game."
+    },
+    {
+      "heading": "Football quiz rounds",
+      "body": "A host spins a club and asks for its stadium, city or manager, and the league label on the result card helps guests narrow it down."
+    }
+  ],
+  "howToSteps": [
+    "All 96 clubs from the five leagues are on the wheel when the page opens, shown by their usual short names.",
+    "Press Premier League (20), La Liga (20), Bundesliga (18), Serie A (20) or Ligue 1 (18) to spin one league. All 96 clubs returns to the full set.",
+    "To share clubs out, type up to 12 names in the Players box, comma separated or one per line, and spins follow that order.",
+    "Turn on Remove each soccer club after it is picked so the same club never comes up twice.",
+    "Press SPIN THE WHEEL; the result card shows the club and its league, and the Clubs picked list records each spin."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "Clubs per league and the odds",
+      "body": "Premier League 20, La Liga 20, Serie A 20, Bundesliga 18 and Ligue 1 18, which makes 96. With all of them on the wheel each club has a 1 in 96 chance, about 1%. Inside a 20-club league it is 5%, and inside an 18-club league about 5.6%."
+    },
+    {
+      "heading": "Which season the lists cover",
+      "body": "Each list was checked on 22 December 2026 against the league's official site for the 2026-27 season: the Premier League and LALIGA club pages, the Bundesliga club page, and the Serie A and Ligue 1 standings. Promotion and relegation change these lists every summer, so they will be updated for 2027-28. Short names such as Bayern Munich, Inter and Paris Saint-Germain are used so each fits a slice."
+    },
+    {
+      "heading": "How the club is drawn",
+      "body": "As soon as you press spin, the browser's cryptographic random number generator chooses where the wheel stops, with Math.random only on browsers missing it. Every club has the same slice, whatever its league or size."
+    },
+    {
+      "heading": "What is outside the wheel",
+      "body": "Only these five leagues are included, not second divisions, other countries or national teams. There are no badges, squads, ratings or fixtures. The last 2 slices always stay on the wheel, so an 18-club league deals unique clubs to up to 12 players without trouble. Names and picks clear on reload. The page has no affiliation with any league or club."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Which leagues are on the soccer wheel?",
+      "answer": "The Premier League, La Liga, the Bundesliga, Serie A and Ligue 1, with all 96 of their clubs for the 2026-27 season."
+    },
+    {
+      "question": "Can I spin only Premier League teams?",
+      "answer": "Yes. Press Premier League (20) and only its 20 clubs stay on the wheel. Each other league has its own button."
+    },
+    {
+      "question": "Are the club lists up to date?",
+      "answer": "They are the 2026-27 lists from each league's own site, checked on 22 December 2026, so this season's clubs are in and relegated clubs are out. The lists will be updated after next summer's promotions."
+    },
+    {
+      "question": "How do I give every player a different club?",
+      "answer": "Type the names in the Players box and turn on Remove each soccer club after it is picked. Clubs go to the names in order and leave the wheel once drawn."
+    },
+    {
+      "question": "What are the chances for one club?",
+      "answer": "About 1% with all 96, 5% inside a 20-club league and about 5.6% inside an 18-club league."
+    },
+    {
+      "question": "Is this linked to any league or club?",
+      "answer": "No. It is an independent spinner, not endorsed by the Premier League, LALIGA, the Bundesliga, Serie A, Ligue 1 or any club."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "nhl-team-picker-wheel",
+      "anchor": "Random NHL team generator"
+    },
+    {
+      "slug": "college-football-team-picker-wheel",
+      "anchor": "Random college football team"
+    },
+    {
+      "slug": "nfl-team-picker-wheel",
+      "anchor": "Random NFL team generator"
+    },
+    {
+      "slug": "team-generator-wheel",
+      "anchor": "Pick five-a-side teams"
+    },
+    {
+      "slug": "coin-flip-wheel",
+      "anchor": "Kickoff coin toss"
+    },
+    {
+      "slug": "random-number-wheel",
+      "anchor": "Random shirt number"
+    }
+  ]
+}

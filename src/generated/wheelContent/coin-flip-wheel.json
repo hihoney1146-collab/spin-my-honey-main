@@ -1,0 +1,125 @@
+{
+  "directAnswer": "The Coin Flip Wheel is a digital heads-or-tails toss with CSS 3D animation, variable flip physics, and a rare edge landing (about 1 in 6,000). Tap the coin or press FLIP THE COIN; upload local face images per side; use match toss mode for cricket or football kickoffs; track a session journal; toggle Web Audio sound (off by default); and share proof links. Outcomes are chosen with crypto.getRandomValues before the animation plays, so physics and sound never change the result.",
+  "title": "Coin Flip Wheel, Heads or Tails Online",
+  "metaDescription": "Flip a 3D coin online: tap to flip, match toss mode, edge landings, local face images, session journal, optional sound, weighted odds, and proof links.",
+  "useCases": [
+    {
+      "heading": "Board game first-player picks",
+      "body": "Add a short question, flip once, and share the result card or proof link so everyone sees the same outcome."
+    },
+    {
+      "heading": "Pickup sports kickoffs",
+      "body": "Rename sides Team A and Team B, use blue/gold presets, and track streak stats across the match."
+    },
+    {
+      "heading": "Couples debate tiebreakers",
+      "body": "Type the question above the coin, flip, and download a text-only PNG without uploading photos to any server."
+    },
+    {
+      "heading": "Classroom probability labs",
+      "body": "Shift the weight slider to 70/30, run multi-flip batches, and compare empirical totals to the displayed odds."
+    }
+  ],
+  "howToSteps": [
+    "Optional: type a question of up to 120 characters, such as \"Who goes first?\". It appears above the coin and is saved with the result.",
+    "Optional: choose a Face preset (Classic gold with Heads and Tails, Blue / Gold, Check / Cross with Yes and No, or the thumbs-up and thumbs-down set) or type your own text for Side A and Side B. You can also add your own image to either side; images stay on your device.",
+    "Optional: move the Weighted odds slider to change Side A's chance anywhere from 1% to 99%. The label next to it always shows the exact odds, for example 70% Heads / 30% Tails.",
+    "Flip: tap the coin, press FLIP THE COIN, or press Space when no text box is selected. The result appears under the coin, and the tally and streak counters update.",
+    "For a match toss, switch on Match toss mode, choose which side calls and which side they call, then flip. The caller wins the toss if the coin lands on the side they called; otherwise the other side wins.",
+    "For many flips at once, set Multi-flip count between 1 and 100 and press the Flip N times button, where N is your count. Up to 20 flips play one by one; larger batches spin the coin once and then show every result. The page lists the sequence and the totals for each side. Reset stats clears the counters."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "What a fair coin looks like over a few flips",
+      "body": "On a fair 50/50 setting, 10 flips give exactly 5 of each side only 24.6% of the time, and 4 to 6 of one side 65.6% of the time, so uneven short runs are normal. Streaks are common too: in 20 flips there is a 45.8% chance of at least one run of 5 or more identical results, and in 50 flips there is a 54.4% chance of a run of 6 or more. A streak on its own is not evidence that the coin is biased."
+    },
+    {
+      "heading": "What weighted odds do",
+      "body": "The slider sets the chance of Side A on every flip, and Side B gets the rest. At 70/30, Side A wins on average 7 flips in 10, but a short run can still look off: Side A wins 7 or more of 10 flips only about 65% of the time, and 5 or fewer about 15% of the time. Weighted flips are useful for demonstrations and games with handicaps, not for fair decisions between people."
+    },
+    {
+      "heading": "Edge landings",
+      "body": "About 1 flip in 6,000 (roughly 0.017%) lands on its edge, and the coin stands upright with a Flip again button. In 50 flips the chance of seeing at least one edge is about 0.8%, and in 100 flips about 1.7%. Edge results do not count toward either side's tally, are not affected by the weighted odds, and are skipped in a multi-flip batch."
+    },
+    {
+      "heading": "How each flip is decided",
+      "body": "Before the animation starts, the page draws the result with your browser's cryptographic random number generator (crypto.getRandomValues, with Math.random only as a fallback in browsers that lack it): first whether the coin lands on its edge, then which side. The spinning and the sound are visual only and cannot change a result that has already been drawn. Our How Randomness Works page and the spin wheel fairness study explain the method in more depth."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I upload photos for each coin face?",
+      "answer": "Yes. Each side has a Use your own image button in the controls card. Images stay on your device (PNG, JPEG, or WebP under 5 MB), are downscaled locally, and never upload to our servers."
+    },
+    {
+      "question": "How do I flip the coin?",
+      "answer": "Tap the coin, click FLIP THE COIN below it, or press Space when no input is focused. All three paths use the same fair draw."
+    },
+    {
+      "question": "What is match toss mode?",
+      "answer": "Enable Match toss mode to name both sides, pick who calls, and choose heads or tails before the flip. The page announces who wins the toss, useful for cricket, football, or playground kickoffs, and includes toss details in proof links."
+    },
+    {
+      "question": "How do I flip a coin 100 times?",
+      "answer": "Type 100 in Multi-flip count and press Flip 100 times. The coin spins once, then the page lists all 100 results in order with the total for each side. On a fair coin, exactly 50 of each comes up only about 8% of the time, while anything from 40 to 60 heads happens about 96.5% of the time, so a split such as 46 to 54 is normal.",
+      "link": {
+        "href": "/dice-roller",
+        "label": "Dice Roller for several dice and a total"
+      }
+    },
+    {
+      "question": "Can the coin land on its edge?",
+      "answer": "Rarely, about 1 in 6,000 flips, matching real-world physics. An edge result shows the coin standing upright, offers Flip again, and does not count toward either side's tally or weighted odds."
+    },
+    {
+      "question": "How does randomness work on this page?",
+      "answer": "Each flip draws from crypto.getRandomValues before the animation starts. Weighted odds only change the side probabilities among heads and tails; edge landings are separate. Animation length and spin count are visual only. Read more at /how-randomness-works and our /spin-wheel-fairness-study."
+    },
+    {
+      "question": "How does weighted flip work?",
+      "answer": "Move the slider to set Side A win percentage; the label always shows the exact odds (e.g. 70% Heads / 30% Tails). Randomness still uses crypto.getRandomValues and edge landings stay at ~1 in 6,000."
+    },
+    {
+      "question": "Does the coin make sound?",
+      "answer": "Optional Web Audio toss and landing sounds are generated in-browser, no large downloads. Sound defaults off for classrooms and offices; use the Sound off/on toggle next to the flip button after your first click."
+    },
+    {
+      "question": "What is the session journal?",
+      "answer": "An in-memory list of this tab's flips: question, both labels, winner, toss winner if applicable, and time. Copy it as plain text or clear it anytime. Nothing is saved to disk or uploaded; refresh clears it."
+    },
+    {
+      "question": "What is on the downloadable result image?",
+      "answer": "Question, both labels, winner, UTC timestamp, odds if weighted, and the site URL. Custom uploaded face images are not included in exports or proof links."
+    },
+    {
+      "question": "What does the proof link contain?",
+      "answer": "Question, both labels, winner, toss caller/call/winner when match toss mode was used, UTC time, crypto RNG method, and odds if weighted, encoded in the URL with no server lookup. Proof pages are noindex."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "yes-or-no-wheel",
+      "anchor": "Yes-no-maybe decision wheel"
+    },
+    {
+      "slug": "random-number-wheel",
+      "anchor": "Number range picker"
+    },
+    {
+      "slug": "winner-picker-wheel",
+      "anchor": "Giveaway winner picker"
+    },
+    {
+      "slug": "abcd-spin-wheel",
+      "anchor": "ABCD quiz guess wheel"
+    },
+    {
+      "slug": "random-student-picker",
+      "anchor": "Classroom student picker"
+    },
+    {
+      "slug": "nfl-team-picker-wheel",
+      "anchor": "NFL team wheel for game day"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "directAnswer": "The Random Day Picker Wheel chooses weekdays, Monday through Sunday, for chore charts, study schedules, and toddler calendar lessons. Spin to assign dish duty, rotate which child picks dinner, or teach young kids the sequence of days with a colorful spinner. Swap slices for months when you need a random January-through-December picker instead of weekdays.",
+  "title": "Random Day Picker, Weekday Scheduler",
+  "metaDescription": "Assign chores or study blocks fairly. Spin Monday through Sunday, or swap in months, and let the calendar pick who does what.",
+  "useCases": [
+    {
+      "heading": "Sibling chore rotation",
+      "body": "Each child spins; whichever day lands is their laundry responsibility that week."
+    },
+    {
+      "heading": "Toddler calendar time",
+      "body": "Preschool teachers spin while singing days-of-the-week songs on circle rugs."
+    },
+    {
+      "heading": "Study subject planner",
+      "body": "College students map calculus, history, and lab prep to specific weekdays via random assignment."
+    },
+    {
+      "heading": "Weekly meeting themes",
+      "body": "Remote teams spin a weekday to decide which stand-up includes a show-and-tell segment."
+    },
+    {
+      "heading": "Podcast release scheduling",
+      "body": "Indie hosts spin among Tue, Thu, and Sat to pick the next episode drop when their calendar is open."
+    }
+  ],
+  "howToSteps": [
+    "Open the page. The wheel loads with all 7 days: Monday through Sunday.",
+    "Press SPIN THE WHEEL. The day under the pointer when it stops is the result.",
+    "Assign the chore, study block, or meeting theme to that day.",
+    "Running a chore rotation where every day should get used once? Delete each day from the entries list under the wheel after it is assigned, so later spins only draw from days not yet used.",
+    "Want months instead of weekdays, or a weekend-only wheel? Replace the entries list with January through December, or delete the weekdays and keep only Saturday and Sunday, before spinning."
+  ],
+  "faqs": [
+    {
+      "question": "Can I switch to months?",
+      "answer": "Replace weekday labels with January through December for monthly random picks."
+    },
+    {
+      "question": "What if Saturday lands twice in a row?",
+      "answer": "Each spin is independent, remove Saturday temporarily if you need variety."
+    },
+    {
+      "question": "Does it integrate with Google Calendar?",
+      "answer": "No export, you manually add the chosen day to your planner."
+    },
+    {
+      "question": "Can I add holidays?",
+      "answer": "Insert Thanksgiving or Spring Break as custom slices alongside weekdays."
+    },
+    {
+      "question": "Can I spin for weekends only?",
+      "answer": "Delete weekdays and keep Saturday and Sunday slices for weekend-only picks."
+    },
+    {
+      "question": "What are the odds of landing on a specific day?",
+      "answer": "With all 7 default days on the wheel, each has an equal 1 in 7 chance, about 14.3%, since every slice is the same size. Deleting a day after it is used raises the odds on whichever days remain."
+    }
+  ],
+  "supplementalSections": [
+    {
+      "heading": "Calendar fairness for families",
+      "body": "Weekday slices are equal size, so Monday is no more likely than Friday. That matters when siblings track chore charts or when teachers rotate line-leader duty. Remove a day after it wins if you need each weekday used once before repeats, or swap in month names when you want a January-through-December picker instead."
+    },
+    {
+      "heading": "How a spin is decided, and what carries over to months",
+      "body": "The browser's cryptographic random number generator, crypto.getRandomValues, settles the result the instant spin is pressed, with Math.random as a fallback only on browsers that lack it. Swapping the 7 weekday slices for 12 month names does not change the mechanism, only the odds: each of 12 equal months becomes about an 8.3% chance instead of the weekdays' 14.3%. Any swapped-in list, months, holidays, or a weekend-only pair, lasts only for the current visit; reloading the page restores the original 7 weekdays."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "random-student-picker",
+      "anchor": "Daily student caller"
+    },
+    {
+      "slug": "self-care-wheel",
+      "anchor": "Daily wellness activity"
+    },
+    {
+      "slug": "exercise-picker-wheel",
+      "anchor": "Workout day randomizer"
+    },
+    {
+      "slug": "dinner-picker-wheel",
+      "anchor": "Meal plan by day"
+    },
+    {
+      "slug": "family-game-night-picker-wheel",
+      "anchor": "Game night scheduler"
+    },
+    {
+      "slug": "random-hobby-generator-wheel",
+      "anchor": "Weekend hobby picker"
+    }
+  ]
+}

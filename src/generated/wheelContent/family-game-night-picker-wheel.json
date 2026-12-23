@@ -1,0 +1,92 @@
+{
+  "directAnswer": "The Family Game Night Picker Wheel selects board games, card games, or active games like Twister when kids and parents argue over what to play. Load Monopoly, Uno, Charades, or video-game titles, let the youngest spin, and setup starts immediately. Removing played games keeps month-long Friday traditions fresh without repeating the same shelf favorite every week.",
+  "title": "Family Game Night Wheel, Pick What to Play",
+  "metaDescription": "Kids fighting over Monopoly versus Mario Kart? Spin your family's game list and start playing whatever the wheel chooses.",
+  "useCases": [
+    {
+      "heading": "Rainy Friday rituals",
+      "body": "Families keep a shelf list on the wheel and spin before pizza arrives."
+    },
+    {
+      "heading": "Mixed-age households",
+      "body": "Parents tag slices 5+, 10+, or teen so results match the youngest player present."
+    },
+    {
+      "heading": "Holiday cousin visits",
+      "body": "Extended family bulk-pastes party games before everyone arrives."
+    },
+    {
+      "heading": "Screen-time tradeoffs",
+      "body": "Board-game slices sit next to Switch titles so digital and analog nights rotate fairly."
+    }
+  ],
+  "howToSteps": [
+    "Open the page. The wheel loads with 8 default games: Monopoly, Uno, Scrabble, Charades, Hide and Seek, Pictionary, Jenga and Twister.",
+    "Let the youngest family member press SPIN THE WHEEL. The game under the pointer when it stops is tonight's pick.",
+    "Start setting up that game right away, since the result is final once the wheel stops.",
+    "Running a month of Friday nights? Delete each game from the entries list under the wheel after it is played, so later spins only draw from games not yet used that month.",
+    "Want to mix in video games or trim to quick card games on school nights? Edit the entries list under the wheel before spinning; the wheel rebuilds from whatever is there."
+  ],
+  "faqs": [
+    {
+      "question": "Can we add video games?",
+      "answer": "Yes, Mario Kart and Minecraft slices coexist with Jenga and Scrabble."
+    },
+    {
+      "question": "What if setup takes too long?",
+      "answer": "Remove heavy games on school nights and keep quick card games active."
+    },
+    {
+      "question": "Does it teach fairness?",
+      "answer": "Kids see the wheel, not parents, pick, which reduces my-game-was-ignored meltdowns."
+    },
+    {
+      "question": "Can grandparents use it on tablets?",
+      "answer": "Large tap targets and bright slices work well for older relatives."
+    },
+    {
+      "question": "What are the odds of landing on a specific game?",
+      "answer": "With the default 8 games, each has an equal 1 in 8 chance, 12.5%, since every slice is the same size. Deleting a game once it is played raises the odds on whichever games remain."
+    }
+  ],
+  "supplementalSections": [
+    {
+      "heading": "Why the pick feels fair to kids",
+      "body": "All 8 default games sit on equal-sized slices, so Monopoly is exactly as likely to come up as Twister. That equal weighting is the whole point for a family audience: nobody can argue a parent steered the result toward a particular game, since the wheel, not a person, made the call."
+    },
+    {
+      "heading": "How a spin is actually decided",
+      "body": "The browser's cryptographic random number generator, crypto.getRandomValues, commits to a game the instant spin is pressed, not while the wheel is still visibly turning, falling back to Math.random only on browsers without that API. Every game keeps the same odds regardless of how recently it was played, unless you delete it from the list yourself. The How Randomness Works page covers the mechanism in full."
+    },
+    {
+      "heading": "What this wheel cannot do",
+      "body": "It names a game only; it has no rulebook, player-count filter, or age-rating check built in, so confirm a game suits your group's ages before setup begins. Any edited list, added video-game titles or a trimmed quick-games set, lasts only for the current visit; reload the page, and the original 8 default games come back."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "twister-spinner-online",
+      "anchor": "Twister virtual spinner"
+    },
+    {
+      "slug": "truth-or-dare-spinner-online",
+      "anchor": "Teen party dare wheel"
+    },
+    {
+      "slug": "bedtime-story-picker-wheel",
+      "anchor": "Post-game bedtime story"
+    },
+    {
+      "slug": "random-student-picker",
+      "anchor": "Pick who goes first"
+    },
+    {
+      "slug": "movie-picker-wheel",
+      "anchor": "Movie after game night"
+    },
+    {
+      "slug": "secret-santa-wheel-generator",
+      "anchor": "Holiday gift exchange"
+    }
+  ]
+}

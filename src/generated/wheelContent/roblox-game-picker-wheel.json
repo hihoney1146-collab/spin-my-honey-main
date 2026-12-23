@@ -1,0 +1,92 @@
+{
+  "directAnswer": "The Roblox Game Picker Wheel chooses experiences, Adopt Me, Blox Fruits, Tower of Hell, when millions of titles overwhelm players. Paste favorites, spin before opening the app, and commit to the result for YouTube challenge videos or friend-group nights. No account linking occurs; the wheel only outputs the next game name to search.",
+  "title": "Roblox Game Picker, Experience Roulette",
+  "metaDescription": "Bored of the same Roblox sim? Spin Adopt Me, Blox Fruits, or your favorites list and play whatever experience the wheel names.",
+  "useCases": [
+    {
+      "heading": "YouTube challenge videos",
+      "body": "Creators film whatever game the wheel picks for the thumbnail hook."
+    },
+    {
+      "heading": "Birthday party lobbies",
+      "body": "Guests spin together before joining a private server of the winning title."
+    },
+    {
+      "heading": "Parent screen-time variety",
+      "body": "Families limit slices to approved games so randomness stays within house rules."
+    },
+    {
+      "heading": "Developer playtesting breaks",
+      "body": "Studios spin competitor experiences for research nights."
+    }
+  ],
+  "howToSteps": [
+    "Open the page. The wheel loads with 8 default experiences: Adopt Me, Brookhaven, Tower of Hell, Murder Mystery 2, Blox Fruits, MeepCity, Piggy and Arsenal.",
+    "Press SPIN THE WHEEL. The experience under the pointer when it stops is this round's pick.",
+    "Open Roblox and search for that exact title to start playing.",
+    "Running a themed stream or party? Delete each title from the entries list under the wheel once it has been played, so later spins only draw from experiences not yet used.",
+    "Want to limit results to approved games or a favorites list instead? Replace the entries list with your own titles before spinning; the wheel rebuilds from whatever is there."
+  ],
+  "faqs": [
+    {
+      "question": "Does it launch Roblox automatically?",
+      "answer": "No, you copy the title into Roblox search yourself after the spin."
+    },
+    {
+      "question": "Can I mix horror and tycoon games?",
+      "answer": "Any genre fits on one wheel; organize by deleting slices you dislike."
+    },
+    {
+      "question": "How often should I update the list?",
+      "answer": "Refresh when trending games change so spins feel current."
+    },
+    {
+      "question": "Is login required?",
+      "answer": "The picker runs in your browser without Roblox credentials."
+    },
+    {
+      "question": "What are the odds of landing on a specific experience?",
+      "answer": "With the default 8 experiences, each has an equal 1 in 8 chance, 12.5%, since every slice is the same size. Deleting a title after it is played raises the odds on whichever titles remain."
+    }
+  ],
+  "supplementalSections": [
+    {
+      "heading": "Defaults are a snapshot, not a live trending list",
+      "body": "The 8 titles this wheel ships with were popular Roblox experiences at the time they were added, not a feed pulled from Roblox's own trending page. Roblox's catalog changes constantly with new releases and shifting popularity, so swap in whatever experiences your group is actually into rather than treating the defaults as current recommendations."
+    },
+    {
+      "heading": "How the pick is actually made",
+      "body": "Whatever list is loaded, the 8 defaults or your own titles, each sits on an equal-sized slice, so the chance of any one is 1 divided by how many are on the wheel. The browser's cryptographic random number generator, crypto.getRandomValues, commits to a slice the moment spin is pressed, falling back to Math.random only on browsers without that API. The How Randomness Works page explains the full mechanism."
+    },
+    {
+      "heading": "What this wheel cannot do",
+      "body": "It has no connection to a Roblox account, no live player counts, and no age-rating lookup for the experiences it names; verifying a game suits your household's rules is on you before playing. Any custom list you paste in lasts only for the current visit; reload the page, and the original 8 default titles come back."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "fortnite-drop-location-wheel",
+      "anchor": "Fortnite landing picker"
+    },
+    {
+      "slug": "pokemon-randomizer-wheel",
+      "anchor": "Pokemon character wheel"
+    },
+    {
+      "slug": "family-game-night-picker-wheel",
+      "anchor": "Offline family games"
+    },
+    {
+      "slug": "team-generator-wheel",
+      "anchor": "Roblox squad teams"
+    },
+    {
+      "slug": "winner-picker-wheel",
+      "anchor": "Roblox giveaway draw"
+    },
+    {
+      "slug": "random-hobby-generator-wheel",
+      "anchor": "Offline hobby ideas"
+    }
+  ]
+}

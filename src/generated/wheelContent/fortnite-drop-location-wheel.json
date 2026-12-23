@@ -1,0 +1,92 @@
+{
+  "directAnswer": "The Fortnite Drop Location Wheel picks map POIs, Tilted Towers, Retail Row, Loot Lake, for squads tired of landing the same hotspot. Update slice labels each season, spin in the lobby, and drop wherever the wheel mandates for challenge streams or casual nights. Streamers boost engagement by letting chat suggest locations before the spin.",
+  "title": "Fortnite Drop Wheel, Squad Landing Picker",
+  "metaDescription": "Squad stuck asking where we dropping? Spin current POIs, land on the result, and add randomness to every battle bus jump.",
+  "useCases": [
+    {
+      "heading": "Streamer challenge runs",
+      "body": "Creators spin every match so viewers watch them fight unfamiliar zones."
+    },
+    {
+      "heading": "Squad rank nights",
+      "body": "Friends agree the wheel overrides habitual sweaty drops for one evening."
+    },
+    {
+      "heading": "Zero-build experiments",
+      "body": "Teams spin only remote POIs to practice survival without city loot."
+    },
+    {
+      "heading": "Tournament warmups",
+      "body": "Esports trainees randomize drops to rehearse varied rotation paths."
+    }
+  ],
+  "howToSteps": [
+    "Open the page. The wheel loads with 8 default POIs: Tilted Towers, Pleasant Park, Retail Row, Greasy Grove, Salty Springs, Tomato Town, Fatal Fields and Loot Lake.",
+    "Press SPIN THE WHEEL before the battle bus takes off. The location under the pointer when it stops is where the squad drops.",
+    "Commit to that drop, hot zone or quiet edge, for the whole match.",
+    "Running a themed night? Delete hot-drop names like Tilted Towers from the entries list under the wheel if the group wants slower starts only.",
+    "These 8 names are last known defaults, not the current season's actual map. Replace the entries list with this season's real POIs before spinning, since Epic reshapes the island every season."
+  ],
+  "faqs": [
+    {
+      "question": "Does it update automatically each season?",
+      "answer": "You edit slice names when Epic reshapes the island, no live API sync."
+    },
+    {
+      "question": "Can I ban hot drops?",
+      "answer": "Remove Tilted or Mega City slices if you want slower starts."
+    },
+    {
+      "question": "Will it run on a second monitor?",
+      "answer": "Lightweight page fits beside the game on laptops or phones."
+    },
+    {
+      "question": "Does it work for Zero Build?",
+      "answer": "Same POI names apply, strategy changes but landing points do not."
+    },
+    {
+      "question": "What are the odds of landing on a specific POI?",
+      "answer": "With the default 8 locations, each has an equal 1 in 8 chance, 12.5%, since every slice is the same size. Removing a location after a match raises the odds on whichever locations remain."
+    }
+  ],
+  "supplementalSections": [
+    {
+      "heading": "These defaults are classic POI names, not the live map",
+      "body": "The 8 names this wheel ships with are POIs from earlier Fortnite seasons, kept as recognizable examples rather than a synced copy of the current island. Fortnite's map changes every season, and this wheel has no live connection to Epic's servers, so treat the defaults as a starting template and replace them with whatever locations are actually on the map you are playing."
+    },
+    {
+      "heading": "How a drop location is actually chosen",
+      "body": "Whatever list is loaded, default or your own current-season POIs, each entry sits on an equal-sized slice, so the odds are 1 divided by how many locations are on the wheel. The browser's cryptographic random number generator, crypto.getRandomValues, commits to a slice the instant spin is pressed, before the wheel finishes turning for effect, with Math.random as a fallback on browsers without that API. The How Randomness Works page covers the mechanism in full."
+    },
+    {
+      "heading": "What this wheel cannot do",
+      "body": "It has no live feed of the storm circle, loot tiers, or which POIs are currently in rotation; it only names a location from whatever list you have loaded. Any current-season list you paste in lasts only for this visit; reload the page, and the original 8 classic-era defaults come back."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "roblox-game-picker-wheel",
+      "anchor": "Roblox game randomizer"
+    },
+    {
+      "slug": "pokemon-randomizer-wheel",
+      "anchor": "Pokemon challenge wheel"
+    },
+    {
+      "slug": "team-generator-wheel",
+      "anchor": "Squad team generator"
+    },
+    {
+      "slug": "winner-picker-wheel",
+      "anchor": "Stream giveaway picker"
+    },
+    {
+      "slug": "nfl-team-picker-wheel",
+      "anchor": "Sports team randomizer"
+    },
+    {
+      "slug": "yes-or-no-wheel",
+      "anchor": "Drop or glide yes-no"
+    }
+  ]
+}

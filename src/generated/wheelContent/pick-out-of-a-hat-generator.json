@@ -1,0 +1,67 @@
+{
+  "directAnswer": "The Pick Out of a Hat Generator replaces crumpled paper slips with a digital draw that feels like reaching into a top hat. Paste names or ticket numbers, spin, and reveal one random entry while optionally removing it from the pool for the next round. PTA raffles, podcast giveaways, and coffee clubs use it when nobody brought a real hat.",
+  "title": "Pick Out of a Hat, Digital Name Draw",
+  "metaDescription": "Forgot the paper slips? Paste names into our magic hat spinner, draw winners fairly, and remove picks so nobody wins twice.",
+  "useCases": [
+    {
+      "heading": "School carnival booths",
+      "body": "Volunteers spin for prize bucket numbers while kids watch the colorful wheel instead of a fishbowl."
+    },
+    {
+      "heading": "Podcast listener drawings",
+      "body": "Hosts paste Patreon names, spin on-air, and read the winner live with audible drumroll energy."
+    },
+    {
+      "heading": "Office coffee fund",
+      "body": "Teams spin monthly to pick who buys beans, removing names until everyone contributes once."
+    },
+    {
+      "heading": "Wedding reception games",
+      "body": "MCs spin among guest table numbers for bouquet-adjacent mini prizes."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How is this different from Wheel of Names?",
+      "answer": "Same fair random engine, this page frames the experience as a classic hat draw for users searching that phrase."
+    },
+    {
+      "question": "Can I put numbers instead of names?",
+      "answer": "Yes. Ticket stubs, bingo cards, or seat numbers work as slice text."
+    },
+    {
+      "question": "What happens after someone wins?",
+      "answer": "Remove or deactivate that entry so subsequent draws only include remaining slips."
+    },
+    {
+      "question": "Does it work on a phone at the event?",
+      "answer": "The responsive layout fits phones held by emcees walking the crowd."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "random-name-picker-wheel",
+      "anchor": "Wheel of Names picker"
+    },
+    {
+      "slug": "winner-picker-wheel",
+      "anchor": "Giveaway winner spinner"
+    },
+    {
+      "slug": "secret-santa-wheel-generator",
+      "anchor": "Secret Santa hat draw"
+    },
+    {
+      "slug": "random-number-wheel",
+      "anchor": "Numbered ticket spinner"
+    },
+    {
+      "slug": "instagram-wheel-picker",
+      "anchor": "Social media comment draw"
+    },
+    {
+      "slug": "coin-flip-wheel",
+      "anchor": "Quick hat-or-tails flip"
+    }
+  ]
+}

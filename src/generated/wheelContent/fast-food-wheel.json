@@ -1,0 +1,67 @@
+{
+  "directAnswer": "The Fast Food Wheel picks chains like Taco Bell, Wendy's, or local spots when lunch debates stall at the office. Load drive-thru favorites, spin once, and whoever suggested the wheel pays, or follow house rules. Road trips, dorm dinners, and DoorDash groups use it to escape the same three delivery apps every weekday.",
+  "title": "Fast Food Wheel, Lunch Roulette Picker",
+  "metaDescription": "Office lunch stalemate again? Spin McDonald's, Taco Bell, local spots, or your own list and head to whatever restaurant wins.",
+  "useCases": [
+    {
+      "heading": "Office Friday rituals",
+      "body": "Teams spin at eleven-thirty and walk together to the winning franchise before lines peak."
+    },
+    {
+      "heading": "Road trip drive-thru",
+      "body": "Families spin at each highway exit to try regional chains they would normally skip."
+    },
+    {
+      "heading": "Dorm delivery pools",
+      "body": "Roommates spin, split the app bill, and rate the surprise cuisine afterward."
+    },
+    {
+      "heading": "Diet cheat-day picks",
+      "body": "Fitness trackers spin among approved treat meals so indulgence still feels structured."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I add local-only restaurants?",
+      "answer": "Delete national defaults and paste city-specific taco trucks or delis."
+    },
+    {
+      "question": "What if someone is vegetarian?",
+      "answer": "Keep only places with reliable plant-based menus on the wheel."
+    },
+    {
+      "question": "Does it integrate with delivery apps?",
+      "answer": "It names the restaurant, you still order through your preferred app."
+    },
+    {
+      "question": "Can we ban a result permanently?",
+      "answer": "Remove that slice after a bad experience so it never spins again."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "dinner-picker-wheel",
+      "anchor": "Home dinner meal wheel"
+    },
+    {
+      "slug": "date-night-wheel",
+      "anchor": "Date night restaurant spin"
+    },
+    {
+      "slug": "random-color-wheel",
+      "anchor": "Order the color meal challenge"
+    },
+    {
+      "slug": "yes-or-no-wheel",
+      "anchor": "Delivery or cook yes-no"
+    },
+    {
+      "slug": "self-care-wheel",
+      "anchor": "Mindful eating break wheel"
+    },
+    {
+      "slug": "movie-picker-wheel",
+      "anchor": "Movie after fast food"
+    }
+  ]
+}

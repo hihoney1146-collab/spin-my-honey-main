@@ -1,0 +1,99 @@
+{
+  "directAnswer": "Spin this truth or dare wheel instead of a bottle. The 8 default slices are Truth and Dare twice each, plus Double Dare, Pass to Left, Pass to Right and Skip. Type the players' names and the page says who spins next. With Suggest a prompt on, it works as a truth or dare generator, drawing from 15 mild truths and 15 dares with no repeats until a list runs out.",
+  "title": "Truth or Dare Wheel, Spin Online With Suggested Prompts",
+  "h1": "Truth or Dare Wheel, Spin Online With Suggested Prompts",
+  "metaDescription": "Spin a truth or dare wheel online. It says whose turn it is and can suggest one of 15 mild truths or 15 dares, with no drinking, or use your own.",
+  "useCases": [
+    {
+      "heading": "Teen sleepovers",
+      "body": "Guests add mild dares to slices before parents hand over the phone."
+    },
+    {
+      "heading": "Bachelorette weekends",
+      "body": "Bridal parties load inside jokes as dares and spin between brunch and shows."
+    },
+    {
+      "heading": "Remote friend groups",
+      "body": "Share the screen on a video call and whoever lands Dare does it on camera for the group."
+    },
+    {
+      "heading": "Icebreaker retreats",
+      "body": "Corporate trainers use tame Truth slices only for PG-rated team bonding."
+    }
+  ],
+  "howToSteps": [
+    "Open the page. The wheel loads with 8 default slices: Truth and Dare twice each, plus one each of Double Dare, Pass to Left, Pass to Right and Skip.",
+    "Gather the group in a circle. Optional: type the players' names in clockwise order under Players, so the page tracks whose turn it is.",
+    "Press SPIN THE WHEEL. The slice under the pointer when it stops is the player's result.",
+    "Truth or Dare: the player answers honestly or completes the dare before the next turn. With Suggest a prompt on, the page shows a question or dare to use, or the group can make up its own.",
+    "Double Dare: raise the stakes with a harder version of a dare, agreed by the group beforehand.",
+    "Pass to Left or Pass to Right: the current player does no task and the turn moves to that neighbor, who spins next. Skip also ends the turn with no task. With players entered, the page names who spins next.",
+    "Before spinning for a younger or mixed group, edit the entries list under the wheel to replace Dare and Double Dare with milder prompts, or delete them outright for a Truth-only round."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "The default odds, which are not equal per label",
+      "body": "8 slices total, but two labels repeat: Truth appears twice and Dare appears twice, so each has a 2 in 8 chance, 25%. Double Dare, Pass to Left, Pass to Right and Skip each appear once, so each has a 1 in 8 chance, 12.5%. Deleting or editing any slice changes these odds immediately for the next spin. The Truth or Dare only wheel has 2 slices, so each comes up 1 in 2 times, 50%."
+    },
+    {
+      "heading": "How the spin is actually settled",
+      "body": "The result is fixed before the animation finishes playing, not during it: pressing spin hands the decision to the browser's cryptographic random number generator, crypto.getRandomValues, which commits to a slice right away, with Math.random used only as a fallback on browsers without that API. Since Truth and Dare occupy two slices each, they are twice as likely to come up as Double Dare or either Pass option, by design, not by chance of the code. One spin's outcome never affects the next. The How Randomness Works page explains the mechanism in full."
+    },
+    {
+      "heading": "What this wheel cannot do",
+      "body": "It cannot judge whether a dare suits your group or your room. The 30 suggested prompts avoid drinking, touching other players, phones and private messages, but a few are physical, such as jumping jacks or a plank, so skip any that do not suit someone. Anything riskier only appears if a player types it in. Edited or deleted slices last only for the current visit, so reloading the page restores the original 8 defaults with their original 2x Truth and 2x Dare weighting. The player list and the turn log are cleared on reload too."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I write custom dares on slices?",
+      "answer": "Edit every label with text specific to your group before spinning. Edits last only for the current visit; reloading the page restores the original 8 defaults."
+    },
+    {
+      "question": "Is the default wheel spicy?",
+      "answer": "No. The slices only say Truth, Dare and the pass options, and the suggested prompts are mild: an embarrassing song, a robot voice, an impression of someone in the room. None involve drinking, touching other players, phones or private messages. Anything stronger only appears if someone types it in."
+    },
+    {
+      "question": "Does Pass mean skip?",
+      "answer": "Close, but not quite. Pass to Left or Pass to Right means the current player does no task and the turn moves to that neighbor, who spins next. Skip also ends the turn with no task, and play carries on to the left. With players entered, the page names who spins next in each case."
+    },
+    {
+      "question": "Can younger kids play?",
+      "answer": "Yes. The suggested prompts are written for mixed ages. For a gentler round, press Truth or Dare only to drop Double Dare, or delete the Dare slices in the entries list for a truths-only game."
+    },
+    {
+      "question": "Where do the suggested prompts come from?",
+      "answer": "They are a fixed list of 15 truths and 15 dares written for this page. Each one is drawn at random, and none repeats until every prompt of that type has been used. Double Dare shows two dares. Turn off Suggest a prompt if your group wants to make up its own."
+    },
+    {
+      "question": "Are Truth and Dare equally likely?",
+      "answer": "Yes to each other, but not to the rest of the wheel: Truth and Dare each occupy 2 of the 8 default slices, a 25% chance apiece, while Double Dare, Pass to Left, Pass to Right and Skip each hold 1 slice, 12.5% apiece. On the Truth or Dare only wheel it is a straight 50/50."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "twister-spinner-online",
+      "anchor": "Twister mat spinner"
+    },
+    {
+      "slug": "should-i-text-him-wheel",
+      "anchor": "Relationship truth wheel"
+    },
+    {
+      "slug": "family-game-night-picker-wheel",
+      "anchor": "Family game selector"
+    },
+    {
+      "slug": "date-night-wheel",
+      "anchor": "Couples date dare night"
+    },
+    {
+      "slug": "yes-or-no-wheel",
+      "anchor": "Accept dare yes-no"
+    },
+    {
+      "slug": "random-word-generator-wheel",
+      "anchor": "Word-based dare prompts"
+    }
+  ]
+}

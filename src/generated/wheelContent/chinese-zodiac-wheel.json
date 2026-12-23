@@ -1,0 +1,109 @@
+{
+  "directAnswer": "This Chinese zodiac calculator finds your animal from your birth date. Type a year, and add the month and day for an exact answer: the animal changes at Lunar New Year, between 21 January and 20 February, and the page uses the Hong Kong Observatory's date for every year from 1901 to 2100. The answer also gives the element, such as Fire Goat for 2027, and moves your animal to the first slice of the twelve-animal wheel.",
+  "title": "Chinese Zodiac Calculator and Wheel, Find Your Animal",
+  "h1": "Chinese Zodiac Calculator and Wheel, Find Your Animal",
+  "metaDescription": "Chinese zodiac calculator: enter a birth date for your animal and element, using Lunar New Year dates for 1901 to 2100. 2027 is the Fire Goat.",
+  "useCases": [
+    {
+      "heading": "Lunar New Year classroom units",
+      "body": "Students type their birth year, press Show animal, and see their animal pinned first on the wheel. Classmates born in January or February add their month and day, so the page checks that year's Lunar New Year date for them. Each student can then present customs or traits linked to that animal."
+    },
+    {
+      "heading": "Restaurant promotion nights",
+      "body": "Owners look up the year of the table host and feature a zodiac-themed dish special. Spinning the twelve-animal wheel with the whole table gives everyone a quick, shared moment before ordering."
+    },
+    {
+      "heading": "Family reunion games",
+      "body": "Relatives enter their birth dates and the page shows lines such as \"Born 20 March 1958: Dog (Earth Dog)\". Spin the wheel afterwards to pick whose animal everyone talks about next."
+    },
+    {
+      "heading": "Museum scavenger hunts",
+      "body": "Visitors work out their animal, then find one artifact related to that creature in the gallery. The wheel gives groups a random animal to hunt for when nobody wants to go first."
+    },
+    {
+      "heading": "Checking one year quickly",
+      "body": "You do not need to spin to use the lookup. Type any year from 1901 to 2100 and press Show animal: 1994 gives Dog, 2000 gives Dragon and 2026 gives Horse, together with the date that animal's year begins."
+    }
+  ],
+  "howToSteps": [
+    "Type a four-digit year between 1901 and 2100 into the Birth year box.",
+    "For an exact answer, also type the month (1 to 12) and the day. Leave both empty to check the year only.",
+    "Press Show animal. The line under the boxes gives the animal and element, for example \"Born 5 February 2027: Horse (Fire Horse)\", and names the Lunar New Year date that decided it. That animal moves to the first slice of the wheel.",
+    "If you only want a random animal, skip the lookup and spin the twelve-animal wheel as it is.",
+    "Press SPIN THE WHEEL. The spin timer is 7 seconds by default and can be set from 3 seconds to 1 minute. The animal under the pointer when the wheel stops is the result."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "How the calculator works",
+      "body": "The twelve animals repeat in a fixed cycle, counted from 1900, a Rat year: Rat, Ox, Tiger, Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog and Pig. A new animal starts on Lunar New Year, the first day of the first lunar month, which falls between 21 January and 20 February. The page stores that date for every year from 1901 to 2100, taken from the Hong Kong Observatory's Gregorian-Lunar calendar conversion tables, so a birthday on 5 February 2027 gives Horse and 6 February 2027 gives Goat. The element comes from the last digit of the zodiac year: 0 or 1 Metal, 2 or 3 Water, 4 or 5 Wood, 6 or 7 Fire, 8 or 9 Earth."
+    },
+    {
+      "heading": "The 12 Chinese zodiac animals in order, with recent years",
+      "body": "Rat 2020 (from 25 January), Ox 2021 (12 February), Tiger 2022 (1 February), Rabbit 2023 (22 January), Dragon 2024 (10 February), Snake 2025 (29 January), Horse 2026 (17 February), Goat 2027 (6 February), Monkey 2028 (26 January), Rooster 2029 (13 February), Dog 2030 (3 February) and Pig 2031 (23 January). Each animal comes back every 12 years, so 2032 is a Rat year again, starting on 11 February 2032."
+    },
+    {
+      "heading": "Does pinning an animal change the odds?",
+      "body": "No. Pressing Show animal only moves that animal to the first slice so it is easy to find. All twelve slices are the same size, so each animal has a 1 in 12 chance, about 8.3%, on every spin. The animation is the selection: the wheel picks a random total rotation with your browser's cryptographic random number generator (crypto.getRandomValues, with Math.random only as a fallback) and the animal at the pointer is the result."
+    },
+    {
+      "heading": "What this wheel does not do",
+      "body": "It does not give personality readings, fortunes or compatibility, and it is meant for games, classes and curiosity rather than predictions. Dates before 1901 or after 2100 are not covered. Traditions vary between cultures and regions: the Goat in this list is called the Sheep or the Ram in some places, and some astrologers start the animal year at Lichun, the start of spring around 4 February, rather than at Lunar New Year."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How does the Chinese zodiac calculator work?",
+      "answer": "Type a birth year from 1901 to 2100, and the month and day if you know them, then press Show animal. The page compares the date with that year's Lunar New Year and gives the animal and element. For example, 10 February 1994 gives Dog (Wood Dog) and 9 February 1994 gives Rooster, because Lunar New Year 1994 was on 10 February."
+    },
+    {
+      "question": "What is the Chinese zodiac animal for 2027?",
+      "answer": "The Goat, also called the Sheep or Ram, and its element is Fire, so 2027 is a Fire Goat year. It begins on Lunar New Year, 6 February 2027, and runs until 25 January 2028, the day before the Monkey year starts."
+    },
+    {
+      "question": "Is the result exact for January and February birthdays?",
+      "answer": "Yes, when you enter the month and day. The page uses the Hong Kong Observatory's Lunar New Year date for each year from 1901 to 2100. With the year alone, it tells you the date that year's animal starts and which animal applies if you were born before it."
+    },
+    {
+      "question": "What happens if I type a year outside 1901 to 2100?",
+      "answer": "The page asks for a year from 1901 to 2100 and nothing is highlighted. Its Lunar New Year dates only cover that range."
+    },
+    {
+      "question": "Does my animal have a better chance on the wheel?",
+      "answer": "No. Show animal only moves your animal to the first slice. All twelve animals have the same 1 in 12 chance on every spin."
+    },
+    {
+      "question": "What are the 12 Chinese zodiac animals in order?",
+      "answer": "Rat, Ox, Tiger, Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog and Pig. The cycle repeats every 12 years: 2020 was a Rat year and 2031 is a Pig year."
+    },
+    {
+      "question": "How is this different from Western zodiac?",
+      "answer": "Chinese astrology uses a twelve-year animal cycle, not monthly sun signs. Use the Western zodiac wheel for month-and-day signs."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "zodiac-sign-wheel",
+      "anchor": "Western star sign wheel"
+    },
+    {
+      "slug": "secret-santa-wheel-generator",
+      "anchor": "Holiday gift exchange wheel"
+    },
+    {
+      "slug": "random-name-picker-wheel",
+      "anchor": "Name picker for party games"
+    },
+    {
+      "slug": "yes-or-no-wheel",
+      "anchor": "Quick yes-no decision wheel"
+    },
+    {
+      "slug": "date-night-wheel",
+      "anchor": "Date night idea wheel"
+    },
+    {
+      "slug": "self-care-wheel",
+      "anchor": "Wellness self-care wheel"
+    }
+  ]
+}

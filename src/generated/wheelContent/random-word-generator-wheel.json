@@ -1,0 +1,92 @@
+{
+  "directAnswer": "The Random Word Generator Wheel surfaces vocabulary words for Pictionary, Charades, creative writing, and ESL drills. Spin to land on nouns like Ocean or Whisper, then draw, act, or define the term. Authors break writer's block, teachers review spelling lists, and party hosts avoid repeating the same easy words every round by editing slices between games.",
+  "title": "Random Word Generator, Vocabulary Spinner",
+  "metaDescription": "Running Pictionary or fighting writer's block? Spin nouns and verbs from our word list or paste your own vocabulary for instant prompts.",
+  "useCases": [
+    {
+      "heading": "Pictionary night",
+      "body": "Teams spin, sketch the word in sixty seconds, and score points before the timer buzzes."
+    },
+    {
+      "heading": "Creative writing warm-ups",
+      "body": "Students spin three words and weave all three into a paragraph opening exercise."
+    },
+    {
+      "heading": "ESL pronunciation pairs",
+      "body": "Tutors spin, learners use the word in a sentence, then spin again for the next partner."
+    },
+    {
+      "heading": "Spelling bee practice",
+      "body": "Coaches load weekly lists so contestants rehearse whatever word appears."
+    }
+  ],
+  "howToSteps": [
+    "Open the page. The wheel loads with 10 default words: Apple, Galaxy, Ocean, Whisper, Dragon, Mountain, Journey, Secret, Sunlight and Castle.",
+    "Press SPIN THE WHEEL. The word under the pointer when it stops is this round's prompt.",
+    "Draw it for Pictionary, act it out for Charades, or use it as a writing or vocabulary prompt.",
+    "Running a round where repeats would be unfair? Delete each word from the entries list under the wheel once it has been used, so later spins only draw from the words still left.",
+    "Need classroom spelling words or a foreign-language list instead? Bulk-paste your own words into the entries list before spinning; the wheel rebuilds from whatever is there."
+  ],
+  "faqs": [
+    {
+      "question": "Can I paste my own word list?",
+      "answer": "Bulk paste replaces defaults with classroom spelling words or foreign-language vocabulary."
+    },
+    {
+      "question": "Are words filtered for kids?",
+      "answer": "Defaults are family-friendly; review custom lists before projecting in class."
+    },
+    {
+      "question": "Does it generate definitions?",
+      "answer": "Only the word appears, you look up meanings or act them out in games."
+    },
+    {
+      "question": "Can I weight harder words?",
+      "answer": "Duplicate challenging terms on multiple slices to make them appear more often."
+    },
+    {
+      "question": "What are the odds of landing on a specific word?",
+      "answer": "With the default 10 words, each has an equal 1 in 10 chance, 10%, since every slice is the same size. Deleting a word after it comes up raises the odds on whichever words remain."
+    }
+  ],
+  "supplementalSections": [
+    {
+      "heading": "Equal odds, no word bank behind the scenes",
+      "body": "The 10 default words sit on equal-sized slices, each a 1 in 10 chance, 10%. There is no larger hidden word bank feeding fresh terms in; the wheel only ever draws from whatever list is currently loaded, default or pasted. Duplicating a tricky word across two or three slices is the only built-in way to raise its odds, since there is no separate weighting control."
+    },
+    {
+      "heading": "How a spin actually picks the word",
+      "body": "The outcome is fixed the instant spin is pressed, not while the wheel is still turning for effect: the browser's cryptographic random number generator, crypto.getRandomValues, commits to a slice right away, falling back to Math.random only on browsers without that API. Every word on the wheel carries the same weight unless you duplicate one, and a word landing twice in a row is simply chance, not a pattern. The How Randomness Works page covers the mechanism in full."
+    },
+    {
+      "heading": "What this wheel cannot do",
+      "body": "It has no dictionary lookup, no difficulty rating, and no built-in profanity filter beyond the family-friendly defaults it ships with, so review any pasted list before showing it to a class. Any custom list you paste in, spelling words or a foreign vocabulary set, lasts only for the current visit; reload the page, and the original 10 default words come back."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "alphabet-spinner-wheel",
+      "anchor": "A-Z letter spinner"
+    },
+    {
+      "slug": "what-to-draw-wheel",
+      "anchor": "Drawing prompt wheel"
+    },
+    {
+      "slug": "abcd-spin-wheel",
+      "anchor": "Quiz letter ABCD wheel"
+    },
+    {
+      "slug": "random-animal-picker-wheel",
+      "anchor": "Animal vocabulary wheel"
+    },
+    {
+      "slug": "random-country-wheel",
+      "anchor": "Country name wheel"
+    },
+    {
+      "slug": "truth-or-dare-spinner-online",
+      "anchor": "Party game word dares"
+    }
+  ]
+}

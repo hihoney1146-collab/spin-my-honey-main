@@ -1,0 +1,92 @@
+{
+  "directAnswer": "The Bedtime Story Picker Wheel chooses fairy tales and bedtime titles so kids feel involved in storytime while parents escape reading the same book nightly. Let children tap spin on a tablet, read whichever tale lands, and remove stories already heard this week. Custom slices can list library books on the shelf for a personalized routine.",
+  "title": "Bedtime Story Wheel, Nightly Tale Picker",
+  "metaDescription": "Kids demanding the same book again? Spin Cinderella, Peter Pan, or your shelf titles and make bedtime stories feel brand new.",
+  "useCases": [
+    {
+      "heading": "Rotating sibling picks",
+      "body": "Each child spins on alternate nights so both feel ownership over storytime."
+    },
+    {
+      "heading": "Travel bedtime routine",
+      "body": "Hotels use the wheel on phones when packed books are not available."
+    },
+    {
+      "heading": "Early reader practice",
+      "body": "First graders spin short tales and read aloud to parents instead of listening."
+    },
+    {
+      "heading": "Grandparent video calls",
+      "body": "Grandma spins remotely while grandchildren listen through FaceTime."
+    }
+  ],
+  "howToSteps": [
+    "Open the page. The wheel loads with 6 default options: Cinderella, The Three Little Pigs, Little Red Riding Hood, Peter Pan, A Custom Story and Jack and the Beanstalk.",
+    "Let your child press SPIN THE WHEEL. The title under the pointer when it stops is tonight's story.",
+    "Read that tale, or if A Custom Story lands, make one up together on the spot.",
+    "Want results to match books already on the shelf? Replace the entries list under the wheel with your exact titles before spinning; the wheel rebuilds from whatever is there.",
+    "Running through a themed week? Delete each title from the entries list once it is read, so later spins only draw from titles not yet used."
+  ],
+  "faqs": [
+    {
+      "question": "Can I add our physical book titles?",
+      "answer": "Type exact names from the shelf so results match books you already own."
+    },
+    {
+      "question": "What if the story runs too long?",
+      "answer": "Remove lengthy tales on weeknights and keep five-minute options active."
+    },
+    {
+      "question": "Are defaults scary?",
+      "answer": "Classic gentle fairy tales ship by default, edit if your child prefers nonfiction."
+    },
+    {
+      "question": "Can we spin twice for chapter books?",
+      "answer": "Use one slice per chapter series and spin to pick which installment tonight."
+    },
+    {
+      "question": "What are the odds of landing on a specific story?",
+      "answer": "With the default 6 options, each has an equal 1 in 6 chance, about 16.7%, since every slice is the same size. Deleting a title once it is read raises the odds on whichever titles remain."
+    }
+  ],
+  "supplementalSections": [
+    {
+      "heading": "Why one default slice has no fixed story",
+      "body": "A Custom Story is one of the 6 default slices on equal footing with the five named fairy tales, each at about 16.7%. It is not a placeholder to be edited out before use; when it lands, the parent or child simply makes up an original tale on the spot, which keeps the wheel honest about what it actually offers: five set titles and one open invitation to improvise."
+    },
+    {
+      "heading": "How the story is actually picked",
+      "body": "Nothing is decided while the wheel is still turning for effect: pressing spin hands the outcome to the browser's cryptographic random number generator, crypto.getRandomValues, which commits to a slice immediately, with Math.random used only as a fallback on browsers lacking that API. Every title shares the same odds, so a story is never skipped in favor of another by anything other than chance. The How Randomness Works page explains the mechanism in full."
+    },
+    {
+      "heading": "What this wheel cannot do",
+      "body": "It names a story only; it holds no text, narration audio, or reading-level rating of its own, so you still need the actual book or your own storytelling for whatever lands. Any custom list you paste in, your real shelf titles or a themed week's set, lasts only for the current visit; reload the page, and the original 6 defaults come back."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "family-game-night-picker-wheel",
+      "anchor": "Pre-bed game picker"
+    },
+    {
+      "slug": "random-animal-picker-wheel",
+      "anchor": "Animal character stories"
+    },
+    {
+      "slug": "self-care-wheel",
+      "anchor": "Parent wind-down rituals"
+    },
+    {
+      "slug": "random-color-wheel",
+      "anchor": "Color-themed story night"
+    },
+    {
+      "slug": "what-to-draw-wheel",
+      "anchor": "Draw tomorrow's story scene"
+    },
+    {
+      "slug": "movie-picker-wheel",
+      "anchor": "Teen scary movie wheel"
+    }
+  ]
+}

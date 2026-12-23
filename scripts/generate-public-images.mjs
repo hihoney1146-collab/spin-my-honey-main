@@ -40,6 +40,13 @@ for (const [name, size] of iconTargets) {
     .toFile(path.join(publicDir, name));
 }
 
+// Header logo: shown at 40 to 56 CSS px, so 112 px covers 2x screens. Palette PNG,
+// 5.5 KB instead of the old 168 px file at 32 KB (no visible difference, 2026-12-23).
+await sharp(logoSrc)
+  .resize(112, 112, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+  .png({ palette: true, quality: 90, compressionLevel: 9 })
+  .toFile(path.join(root, "src", "assets", "logo-small.png"));
+
 const rajaSrc = path.join(root, "src", "assets", "Jahangir-SEO.jpeg");
 const rajaDest = path.join(publicDir, "raja-jahangir.jpg");
 if (fs.existsSync(rajaSrc)) {

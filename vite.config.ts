@@ -30,6 +30,8 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
       },
     },
     copyPublicDir: !isSsrBuild,
+    // generate-static-pages.mjs reads this to preload each route's own chunk, then deletes it.
+    manifest: !isSsrBuild,
     cssCodeSplit: true,
     minify: "terser",
     terserOptions: {

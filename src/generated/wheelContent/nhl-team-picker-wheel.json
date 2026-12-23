@@ -1,0 +1,105 @@
+{
+  "directAnswer": "This random NHL team generator spins all 32 National Hockey League teams, or narrows the wheel to the Eastern or Western Conference or to one of four divisions such as the Metropolitan. Each landing shows the complete team name, conference and division. Add up to 12 players to deal teams in turn, and turn on removal for a hockey video game league where nobody may share a team.",
+  "title": "Random NHL Team Generator, Spin All 32 NHL Teams",
+  "h1": "Random NHL Team Generator, Spin All 32 NHL Teams",
+  "metaDescription": "Random NHL team generator: spin all 32 hockey teams, one conference or one division, and hand teams to players for a game night with no repeats.",
+  "useCases": [
+    {
+      "heading": "Hockey video game nights",
+      "body": "Players enter their names, switch removal on and take one spin each, so the online league starts with 32 possible teams and no doubles."
+    },
+    {
+      "heading": "Playoff bracket parties",
+      "body": "Hosts give every guest a random team before the postseason. Press a conference button to keep the draw to the side of the bracket the party is following."
+    },
+    {
+      "heading": "Picking a team to follow",
+      "body": "Someone new to hockey spins once and adopts whatever comes up for the season, which is a low-stakes way to start watching."
+    },
+    {
+      "heading": "Rink trivia rounds",
+      "body": "A quizmaster spins a division and asks the room to name its 8 teams before the timer runs out."
+    },
+    {
+      "heading": "Jersey swap challenges",
+      "body": "Friends with a box of old jerseys spin to decide which team's colours each person wears to the next game night."
+    }
+  ],
+  "howToSteps": [
+    "All 32 NHL teams load onto the wheel by nickname the moment the page opens.",
+    "Use Eastern Conference (16) or Western Conference (16) to halve the field, or a division button such as Pacific (8) for 8 teams. All 32 teams restores the full league.",
+    "Optionally fill in the Players box with up to 12 names, divided by commas or line breaks, to send each spin to the next person.",
+    "Optionally switch on Remove each NHL team after it is picked so no team can be drawn twice.",
+    "Press SPIN THE WHEEL; the result card gives the full team name with its conference and division, and the log keeps every pick."
+  ],
+  "supplementalSections": [
+    {
+      "heading": "Chances per button",
+      "body": "All 32 teams means a 1 in 32 chance each, about 3.1%. A conference has 16 teams, 6.25% each, and a division has 8, so each team there has a 1 in 8 chance, 12.5%. With removal on, every pick improves the odds for the teams still waiting."
+    },
+    {
+      "heading": "How the list was checked",
+      "body": "Teams, conferences and divisions match the NHL's team page as read on 22 December 2026, including the Utah Mammoth in the Central Division. Nicknames such as Golden Knights and Maple Leafs fill the slices because each slice holds up to 20 characters."
+    },
+    {
+      "heading": "Fairness of each spin",
+      "body": "The result is picked by your browser's cryptographic random generator the instant you press spin, with Math.random used only by browsers without it. The animation shows that result, and all teams have slices of identical size."
+    },
+    {
+      "heading": "What it leaves out",
+      "body": "No logos, rosters, line combinations, standings or schedules. Two slices always stay on the wheel, so an 8-team division hands out different teams to 7 players. Reloading clears players and picks. The page is not affiliated with or endorsed by the National Hockey League or any team."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Are all 32 NHL teams on the wheel?",
+      "answer": "Yes. The full league is there when the page opens, matching the NHL's team page as read on 22 December 2026."
+    },
+    {
+      "question": "Can I spin teams from one division only?",
+      "answer": "Yes. Atlantic, Metropolitan, Central and Pacific each put their 8 teams on the wheel, and the two conference buttons put 16."
+    },
+    {
+      "question": "How do I make sure every player gets a different NHL team?",
+      "answer": "Fill in the Players box and switch on Remove each NHL team after it is picked. The page works through the names in order and drops each team once it comes up. Because two slices always remain, one division serves 7 players; choose a conference or all 32 for more."
+    },
+    {
+      "question": "What are the odds for each team?",
+      "answer": "About 3.1% with all 32 teams, 6.25% inside a conference and 12.5% inside a division, since every slice is equal."
+    },
+    {
+      "question": "Is the Utah team included?",
+      "answer": "Yes, as the Utah Mammoth in the Central Division of the Western Conference, the name used on the NHL's team page."
+    },
+    {
+      "question": "Is this connected to the NHL?",
+      "answer": "No. It is an independent spinner that the NHL and its teams have not endorsed; team names are there only so you can recognise the teams."
+    }
+  ],
+  "relatedWheels": [
+    {
+      "slug": "nba-team-picker-wheel",
+      "anchor": "Random NBA team generator"
+    },
+    {
+      "slug": "mlb-team-picker-wheel",
+      "anchor": "Random MLB team generator"
+    },
+    {
+      "slug": "nfl-team-picker-wheel",
+      "anchor": "Random NFL team generator"
+    },
+    {
+      "slug": "soccer-team-picker-wheel",
+      "anchor": "Random soccer club wheel"
+    },
+    {
+      "slug": "team-generator-wheel",
+      "anchor": "Make random pickup teams"
+    },
+    {
+      "slug": "coin-flip-wheel",
+      "anchor": "Coin toss for faceoff"
+    }
+  ]
+}

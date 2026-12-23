@@ -9,7 +9,6 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { StaticJsonLdHandoff } from "@/components/StaticJsonLdHandoff";
 import { Suspense, useLayoutEffect, type ElementType } from "react";
 import Index from "./pages/Index";
-import BlogPost from "./pages/BlogPost";
 import AuthorRajaJahangir from "./pages/AuthorRajaJahangir";
 import AuthorFaisalZahir from "./pages/AuthorFaisalZahir";
 import AuthorArmghanaZeeshan from "./pages/AuthorArmghanaZeeshan";
@@ -38,8 +37,9 @@ import {
   NotFound,
   Embed,
   ResultPage,
+  WheelProgrammaticPage,
+  BlogPost,
 } from "./lazyPages";
-import WheelProgrammaticPage from "./pages/WheelProgrammaticPage";
 import { ReferralTracker } from "./components/ReferralTracker";
 import { CookieConsent } from "./components/CookieConsent";
 import { PageLoadingFallback } from "./components/PageLoadingFallback";
@@ -271,7 +271,14 @@ export const AppTree = ({ Router, routerProps = {} }: AppRouterProps) => {
                   </Suspense>
                 }
               />
-              <Route path="/blog/:slug" element={<BlogPost />} />
+              <Route
+                path="/blog/:slug"
+                element={
+                  <Suspense fallback={<PageLoadingFallback />}>
+                    <BlogPost />
+                  </Suspense>
+                }
+              />
               <Route path="/author/raja-jahangir" element={<AuthorRajaJahangir />} />
               <Route path="/author/armghana-zeeshan" element={<AuthorArmghanaZeeshan />} />
               <Route path="/author/zoha-zeeshan" element={<AuthorZohaZeeshan />} />
@@ -355,7 +362,14 @@ export const AppTree = ({ Router, routerProps = {} }: AppRouterProps) => {
                   </Suspense>
                 }
               />
-              <Route path="/:slug" element={<WheelProgrammaticPage />} />
+              <Route
+                path="/:slug"
+                element={
+                  <Suspense fallback={<PageLoadingFallback />}>
+                    <WheelProgrammaticPage />
+                  </Suspense>
+                }
+              />
             </Route>
             <Route
               path="/embed/:slug"

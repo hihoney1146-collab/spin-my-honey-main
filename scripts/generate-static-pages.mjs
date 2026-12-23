@@ -595,10 +595,78 @@ if (ssrRender) console.log("SSG: rendering pages from the React app (dist-server
 else console.warn("WARN: SSG disabled or dist-server missing; falling back to the legacy static shell.");
 /** Routes that stay client-redirect stubs or dynamic shells: keep the legacy HTML. */
 const SSG_SKIP = new Set(["/result"]);
+
+/*
+ * Route chunk preloads. Lazy pages (src/lazyPages.ts) load their code with a dynamic import
+ * that only starts after the main bundle has downloaded and run, and main.tsx waits for it
+ * before hydrating. A <link rel="modulepreload"> for the route's own chunk and its static
+ * imports lets the browser fetch them in parallel with the main bundle instead.
+ */
+const viteManifestPath = path.join(distPath, ".vite", "manifest.json");
+const viteManifest = fs.existsSync(viteManifestPath)
+  ? JSON.parse(fs.readFileSync(viteManifestPath, "utf8"))
+  : null;
+const lazyPagesSrc = fs.readFileSync(path.join(root, "src", "lazyPages.ts"), "utf8");
+const lazySourceByName = Object.fromEntries(
+  [...lazyPagesSrc.matchAll(/export const (\w+) = lazyWithPreload\(\s*\(\) => import\("\.\/pages\/(\w+)"\)/g)].map(
+    ([, name, file]) => [name, `src/pages/${file}.tsx`],
+  ),
+);
+const lazyNameByPath = Object.fromEntries(
+  [...lazyPagesSrc.matchAll(/^\s+"(\/[^"]*)": (\w+),$/gm)].map(([, p, name]) => [p, name]),
+);
+
+const modeRegistrySrc = fs.readFileSync(
+  path.join(root, "src", "components", "wheelModes", "wheelModeRegistry.ts"),
+  "utf8",
+);
+const sportsModeFile = /const sports = \(\) => import\("\.\/(\w+)"\)/.exec(modeRegistrySrc)?.[1];
+const modeFileBySlug = Object.fromEntries(
+  [...modeRegistrySrc.matchAll(/^\s+"([a-z0-9-]+)": mode\((?:\(\) => import\("\.\/(\w+)"\)|(sports))/gm)].map(
+    ([, slug, file, isSports]) => [slug, isSports ? sportsModeFile : file],
+  ),
+);
+
+/** Extra manifest keys a wheel page needs before hydrating: its mode and its copy. */
+function wheelChunkKeys(slug) {
+  const keys = [`src/generated/wheelContent/${slug}.json`];
+  if (modeFileBySlug[slug]) keys.push(`src/components/wheelModes/${modeFileBySlug[slug]}.tsx`);
+  return keys;
+}
+
+function routeLazyName(route) {
+  if (route.wheel) return "WheelProgrammaticPage";
+  if (/^\/blog\/[^/]+$/.test(route.path)) return "BlogPost";
+  return lazyNameByPath[route.path];
+}
+
+function chunkFilesFor(manifestKey, seen = new Set()) {
+  const entry = viteManifest?.[manifestKey];
+  if (!entry || entry.isEntry || seen.has(manifestKey)) return [];
+  seen.add(manifestKey);
+  return [entry.file, ...(entry.imports || []).flatMap((k) => chunkFilesFor(k, seen))];
+}
+
+function addRoutePreloads(html, route) {
+  const name = routeLazyName(route);
+  const source = name && lazySourceByName[name];
+  if (!viteManifest || !source) return html;
+  const seen = new Set();
+  const keys = [source, ...(route.wheel ? wheelChunkKeys(route.wheel.slug) : [])];
+  const files = [...new Set(keys.flatMap((k) => chunkFilesFor(k, seen)))].filter(
+    (f) => !html.includes(`/${f}"`),
+  );
+  if (!files.length) return html;
+  const links = files.map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`).join("\n");
+  return html.replace("</head>", `${links}\n</head>`);
+}
 function injectApp(html, appHtml) {
   return html.replace(/<div id="root"><\/div>/i, () => `<div id="root" data-ssr="true">${appHtml}</div>`);
 }
 async function buildPageHtml(route) {
+  return addRoutePreloads(await buildPageHtmlInner(route), route);
+}
+async function buildPageHtmlInner(route) {
   if (!ssrRender || SSG_SKIP.has(route.path)) return applyRouteHead(template, route);
   const appHtml = await ssrRender(route.path);
   if (!/<h1[\s>]/i.test(appHtml)) {
@@ -653,5 +721,8 @@ notFoundHtml = notFoundHtml.replace(/<link\s+rel="canonical"[^>]*>\s*/i, "");
 notFoundHtml = stripJsonLdScripts(notFoundHtml);
 fs.writeFileSync(path.join(distPath, "404.html"), notFoundHtml);
 console.log("✅ /404.html (noindex, served with HTTP 404 for unknown URLs)");
+
+// The manifest has done its job; do not publish it.
+fs.rmSync(path.join(distPath, ".vite"), { recursive: true, force: true });
 
 console.log(`\n✨ Generated ${routes.length} route HTML files.`);
