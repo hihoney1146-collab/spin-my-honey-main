@@ -445,10 +445,10 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               </ul>
             </div>
 
-            {/* Column 3: Popular Wheels */}
+            {/* Column 3: Featured Wheels (list and reasons in siteInternalLinks.ts) */}
             <div>
               <h3 className="font-semibold text-base mb-4 text-foreground">
-                Popular Wheels
+                Featured Wheels
               </h3>
               <ul className="space-y-3">
                 {getFeaturedWheelLinks().map((link) => (

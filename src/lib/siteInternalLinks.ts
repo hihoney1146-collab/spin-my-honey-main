@@ -93,19 +93,30 @@ export const comparisonLinks: SiteLinkItem[] = [
 ];
 
 /**
- * The six indexed wheels people actually reach, newest ranking first.
- * Chosen from measured Search Console clicks, not from guesswork: over the 28 days
- * from 2026-09-23 to 2026-10-20 these six took 127 of the site's clicks, while the
- * six listed here before took 0 between them. Re-check this list against a fresh
- * export every few months rather than leaving it to drift.
+ * Footer "Featured Wheels" column.
+ *
+ * The first six are the indexed wheels people actually reach, by Search Console
+ * clicks. Re-checked 2026-12-23: over 2026-09-23 to 2026-12-21 they are still the
+ * top six wheel pages (ABCD 258, Secret Santa 174, should-I-text-him 48, outfit 43,
+ * alphabet 29, self-care 14). Kept, so pages that already earn clicks keep their
+ * sitewide link.
+ *
+ * The last three are the site's core tools, added 2026-12-23 (audit Decision 3):
+ * they had the thinnest contextual linking of the main tools (raffle wheel from
+ * 9 pages, classroom spinner 12, name picker 24, against 76 for the footer wheels)
+ * and rank weakly for their own terms. Re-check this list against a fresh export
+ * every few months rather than leaving it to drift.
  */
 const FEATURED_WHEEL_SLUGS = [
   "abcd-spin-wheel",
-  "should-i-text-him-wheel",
   "secret-santa-wheel-generator",
+  "should-i-text-him-wheel",
   "outfit-picker-wheel",
   "alphabet-spinner-wheel",
   "self-care-wheel",
+  "random-name-picker-wheel",
+  "raffle-wheel",
+  "classroom-spinner",
 ] as const;
 
 /** Featured indexed wheels; full lists live on WHEEL_HUB_PATH. */
