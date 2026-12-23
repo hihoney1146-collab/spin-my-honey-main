@@ -539,7 +539,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       "The Should I Text Him Wheel swaps curated outcome sets with context chips (casual, mixed signals, high emotion), then starts a one-minute cooldown after each spin so you cannot rapid-fire re-rolls when emotions run hot.",
     title: "Should I Text Him Wheel, End the Draft Loop",
     metaDescription:
-      "Pick a texting context to swap outcomes, spin once, then wait out the cooldown before another roll so overthinking slows down.",
+      "Should I text him? Spin for a next step instead of a plain yes or no, like Send a short hello or Wait until tomorrow. A one-minute cooldown stops re-spins.",
     useCases: [
       { heading: "Post-first-date anxiety", body: "Pick Casual. Its six outcomes mix light contact (send a short hello, react to their story first, ask one low-stakes question) with holding back (wait until tomorrow, draft it but do not send, leave it for now). Half the wheel says go and half says wait, so the spin works as a nudge to stop circling rather than as a verdict." },
       { heading: "Mixed signals nights", body: "Mixed signals loads: send a clarifying question, wait for them to reply first, call instead of texting, delete the draft, text a friend for a sanity check, and sleep on it. Only two of the six involve contacting them (a clarifying question or a call); the rest slow things down or bring in a second opinion." },

@@ -63,8 +63,8 @@ export const WHEEL_BULK_PLACEHOLDERS: Record<string, WheelBulkPlaceholder> = {
     hint: "Paste your own self-care prompts, one per line.",
   },
   "pokemon-randomizer-wheel": {
-    sample: "Pikachu\nCharmander\nBulbasaur\nSquirtle\nEevee\nSnorlax",
-    hint: "Paste Pokémon names or challenge labels, one per line.",
+    sample: "Grass starter run\nFire starter run\nWater starter run\nRandom starter only\nNo starter evolves",
+    hint: "Paste your own challenge rules, one per line.",
   },
   "outfit-picker-wheel": {
     sample: "Jeans + tee\nMidi dress\nBlazer look\nSneakers day\nRain boots",
