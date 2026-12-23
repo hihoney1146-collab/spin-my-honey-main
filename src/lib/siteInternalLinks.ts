@@ -84,7 +84,7 @@ export const caseStudyLinks: SiteLinkItem[] = [
 export const comparisonLinks: SiteLinkItem[] = [
   {
     to: "/wheel-of-names-alternative",
-    label: "Feature comparison",
+    label: "How we compare with other pickers",
   },
   {
     to: "/comparison-spin-wheel-vs-traditional-methods",

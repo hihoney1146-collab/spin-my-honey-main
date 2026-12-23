@@ -177,7 +177,7 @@ function exploreNav() {
         ["/how-randomness-works", "How randomness works"],
         ["/spin-wheel-fairness-study", "Fairness study"],
         ["/tutorial-adding-images-to-spin-wheels", "Add images to wheels"],
-        ["/wheel-of-names-alternative", "Feature comparison"],
+        ["/wheel-of-names-alternative", "How we compare with other pickers"],
         ["/comparison-spin-wheel-vs-traditional-methods", "Wheel vs hat draw vs number generator"],
         ["/case-study-school-using-spin-wheels", "Example: school scenario"],
         ["/case-study-community-event-using-spin-wheels", "Example: community event scenario"],
@@ -254,7 +254,7 @@ function homeContent(wheels) {
     <li><strong>Prize &amp; promo spins:</strong> label slices for store giveaways with the <a href="/raffle-wheel">raffle &amp; prize wheel</a>.</li>
     <li><strong>Food &amp; movie nights:</strong> settle "where do we eat?" and "what do we watch?" with the <a href="/dinner-picker-wheel">dinner picker wheel</a> and <a href="/movie-picker-wheel">movie picker wheel</a>.</li>
     <li><strong>Games &amp; streams:</strong> run live giveaways with the <a href="/winner-picker-wheel">winner picker</a> (paste @handles, dedupe, proof link).</li>
-    <li><strong>Feature comparison:</strong> see how we stack up on our <a href="/wheel-of-names-alternative">Online Spin Wheel feature comparison</a> page.</li>
+    <li><strong>Comparing pickers:</strong> see <a href="/wheel-of-names-alternative">how we compare with other name pickers</a>.</li>
   </ul>
 </section>
 
@@ -1420,7 +1420,7 @@ ${extrasSections}</section>`
   <li><a href="/raffle-wheel">Raffle wheel</a>, ticket-number mode, multi-winner draws, proof links</li>
   <li><a href="/classroom-spinner">Classroom spinner</a>, student picker, teams, and timer hub</li>
   <li><a href="/random-name-picker-wheel">Random name picker</a>, remove-after-pick, history, optional weights</li>
-  <li><a href="/wheel-of-names-alternative">Feature comparison</a>, compare free picker tools</li>
+  <li><a href="/wheel-of-names-alternative">Wheel of Names alternative</a>, how we compare with other free pickers</li>
 </ul></section>
 <section><h2>Indexed tools (${indexed.length})</h2>
 <p>These ${indexed.length} tools are indexed in search. Each has distinct controls or modes, not just a relabeled default list. Use the category notes below to see why each group exists.</p>

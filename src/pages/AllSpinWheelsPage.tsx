@@ -162,7 +162,7 @@ const AllSpinWheelsPage = () => {
             </li>
             <li>
               <Link to="/wheel-of-names-alternative" className="text-primary font-medium hover:underline">
-                Online Spin Wheel, feature comparison
+                Wheel of Names alternative
               </Link>
             </li>
           </ul>

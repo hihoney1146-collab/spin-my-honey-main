@@ -196,11 +196,11 @@ const USE_CASES: {
     title: "Name picker comparisons",
     body: (
       <>
-        Evaluating WheelOfNames-style tools? Read our{" "}
+        Evaluating WheelOfNames-style tools? See{" "}
         <Link to="/wheel-of-names-alternative" className="text-primary underline underline-offset-2 font-medium">
-          feature comparison
-        </Link>{" "}
-        comparison or spin the{" "}
+          how we compare with other name pickers
+        </Link>
+        , or spin the{" "}
         <Link to="/random-name-picker-wheel" className="text-primary underline underline-offset-2 font-medium">
           random name picker
         </Link>

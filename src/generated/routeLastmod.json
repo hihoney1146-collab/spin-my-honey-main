@@ -1,83 +1,83 @@
 {
   "routes": {
     "/": {
-      "hash": "e849daac95f48a86",
-      "lastmod": "2026-12-22"
+      "hash": "330c2e7b7aafdbcc",
+      "lastmod": "2026-12-23"
     },
     "/all-spin-wheels": {
-      "hash": "abdf50a78aac1759",
-      "lastmod": "2026-12-22"
+      "hash": "099576f12fb8e39f",
+      "lastmod": "2026-12-23"
     },
     "/blog": {
-      "hash": "1087ca821a8fb5c6",
+      "hash": "6693c214ab33f99b",
       "lastmod": "2026-12-22"
     },
     "/about-us": {
-      "hash": "bc549f0cfc1a674a",
+      "hash": "15671211118d46b0",
       "lastmod": "2026-09-21"
     },
     "/author/raja-jahangir": {
-      "hash": "d28fd3f682f4b811",
+      "hash": "df9b3288577141a1",
       "lastmod": "2026-09-03"
     },
     "/author/armghana-zeeshan": {
-      "hash": "e70951bdfeb3c8b9",
+      "hash": "ee1695ee612b4de3",
       "lastmod": "2026-09-03"
     },
     "/author/zoha-zeeshan": {
-      "hash": "e05fd865672d490d",
+      "hash": "98929c04266a0c3e",
       "lastmod": "2026-09-03"
     },
     "/author/faisal-zahir": {
-      "hash": "eda1923a64af6246",
+      "hash": "57ccc5c391304469",
       "lastmod": "2026-09-03"
     },
     "/contact-us": {
-      "hash": "0730b1448450626d",
+      "hash": "a108a647c71d2566",
       "lastmod": "2026-10-12"
     },
     "/privacy-policy": {
-      "hash": "49266b482462241d",
+      "hash": "f3b734a63f257c9e",
       "lastmod": "2026-09-21"
     },
     "/terms-and-conditions": {
-      "hash": "026ca0c2aec6ee07",
+      "hash": "eba1f37c0cfe2332",
       "lastmod": "2026-09-21"
     },
     "/cookie-policy": {
-      "hash": "033fd2ea5b722e77",
+      "hash": "23b2db46139c3b61",
       "lastmod": "2026-09-21"
     },
     "/disclaimer": {
-      "hash": "f220938cf38e4b63",
+      "hash": "fc5708df0d16455f",
       "lastmod": "2026-09-21"
     },
     "/how-randomness-works": {
-      "hash": "bf4aa16fefbd8d99",
+      "hash": "1033c94332ea1fa8",
       "lastmod": "2026-09-03"
     },
     "/tutorial-adding-images-to-spin-wheels": {
-      "hash": "8a2d9b115a7c686c",
+      "hash": "f097d21f36540dd2",
       "lastmod": "2026-09-03"
     },
     "/case-study-school-using-spin-wheels": {
-      "hash": "cca15c4eb101498b",
+      "hash": "517c018d7850042d",
       "lastmod": "2026-10-09"
     },
     "/case-study-community-event-using-spin-wheels": {
-      "hash": "32ea79f44f4e78bd",
+      "hash": "967384095ca8cf97",
       "lastmod": "2026-10-09"
     },
     "/comparison-spin-wheel-vs-traditional-methods": {
-      "hash": "1d913f74401924b1",
+      "hash": "4a48187b1e6f7807",
       "lastmod": "2026-10-09"
     },
     "/wheel-of-names-alternative": {
-      "hash": "e5fba1ba3a2ea030",
+      "hash": "57b20ae5b0343d0b",
       "lastmod": "2026-12-23"
     },
     "/spin-wheel-fairness-study": {
-      "hash": "3132dc1d421dc35a",
+      "hash": "76a0f844eb341710",
       "lastmod": "2026-10-17"
     },
     "/press-kit": {
@@ -97,35 +97,35 @@
       "lastmod": "2026-12-06"
     },
     "/blog/best-icebreaker-games-office-meetings": {
-      "hash": "da5fc6bd904bc9e0",
+      "hash": "0bafd66ad115ab04",
       "lastmod": "2026-12-21"
     },
     "/blog/best-spin-wheel-games-for-students": {
-      "hash": "b9e76ec5d0f6d97c",
+      "hash": "cae5bb8f223f4dd6",
       "lastmod": "2026-10-11"
     },
     "/blog/spin-wheel-team-building-activities": {
-      "hash": "96df2df00f3ad4a0",
+      "hash": "3fc7b886a47a4af2",
       "lastmod": "2026-12-21"
     },
     "/blog/classroom-spinner-beyond-name-picking": {
-      "hash": "52d25df84c26d279",
+      "hash": "072a84593b7e476c",
       "lastmod": "2026-12-03"
     },
     "/blog/fair-raffle-without-paper-tickets": {
-      "hash": "71fd9e330622269c",
+      "hash": "4c3336164c52fc9e",
       "lastmod": "2026-09-03"
     },
     "/blog/kris-kringle-vs-secret-santa-guide": {
-      "hash": "25f02f821c5be221",
+      "hash": "731d4c901b9e0b6c",
       "lastmod": "2026-12-22"
     },
     "/blog/christmas-activity-ideas": {
-      "hash": "c5ae89f16aae5dd8",
+      "hash": "c8cbc088d2c26d35",
       "lastmod": "2026-12-06"
     },
     "/blog/truth-or-dare-questions": {
-      "hash": "08e4db5eaba409b0",
+      "hash": "b4c2b3ea8308305f",
       "lastmod": "2026-12-22"
     },
     "/yes-or-no-wheel": {

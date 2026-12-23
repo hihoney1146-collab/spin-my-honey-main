@@ -15,6 +15,15 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const REGISTRY_PATH = path.join(root, "src", "generated", "routeLastmod.json");
 
+/**
+ * The sitewide "Explore more" link list (exploreNav() in static-content.mjs) is the
+ * same block on every page. Leave it out of the hash, so relabelling one shared link
+ * does not move lastmod on every page that carries it.
+ */
+export function stripSharedNav(html) {
+  return html.replace(/<nav aria-label="Explore more">[\s\S]*?<\/nav>/g, "");
+}
+
 function hashContent(text) {
   return createHash("sha256").update(text, "utf8").digest("hex").slice(0, 16);
 }
@@ -57,7 +66,7 @@ export function updateRouteLastmodRegistry(rootDir = root) {
   const next = { routes: {} };
 
   for (const route of routes) {
-    const html = renderRouteContent(route, ctx, { forHash: true }) || "";
+    const html = stripSharedNav(renderRouteContent(route, ctx, { forHash: true }) || "");
     const hash = hashContent(html);
     const old = prev.routes[route.path];
     const lastmod =
