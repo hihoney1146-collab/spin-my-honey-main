@@ -117,7 +117,7 @@ const WheelOfNamesAlternative = () => {
             breadcrumbListJsonLd([
               { name: "Home", url: `${SITE_ORIGIN}/` },
               { name: "Comparisons", url: `${SITE_ORIGIN}/all-spin-wheels` },
-              { name: "Feature Comparison" },
+              { name: "Wheel of Names Alternative" },
             ]),
             articleJsonLd({
               title,
@@ -148,7 +148,7 @@ const WheelOfNamesAlternative = () => {
             </div>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
-            Online Spin Wheel, Feature Comparison
+            Wheel of Names Alternative: Online Spin Wheel Compared
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
             See how Online Spin Wheel compares with other free online pickers and

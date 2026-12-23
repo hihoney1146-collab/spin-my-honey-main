@@ -19,7 +19,7 @@ export const WHEEL_MODE_FEATURES: Record<string, string> = {
   "classroom-spinner":
     "Teacher hub with three tabs: student picker (remove-after-pick + history + spin wheel), balanced team generator (same roster pattern + spin wheel), and a countdown timer, all in one fullscreen smartboard layout.",
   "random-name-picker-wheel":
-    "Name picker (Wheel of Names / digital hat draw) with remove-after-pick, session history, optional Name:weight entries that multiply slices, proof link, and streamer-mode controls.",
+    "Name picker (digital hat draw) with remove-after-pick, session history, optional Name:weight entries that multiply slices, proof link, and streamer-mode controls.",
   "abcd-spin-wheel":
     "Sets the wheel to AB, ABC, ABCD or ABCDE for multiple-choice call-outs, optional remove-after-pick, projector fullscreen, and a session list of answers already called.",
   "should-i-text-him-wheel":

@@ -1161,10 +1161,10 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
 
   "random-name-picker-wheel": {
     directAnswer:
-      "The Random Name Picker Wheel (Wheel of Names) is a digital hat draw: paste names, spin, and optionally remove the winner so the next pick comes from the remaining slips. Turn on weighted entries with Name:weight lines when someone deserves extra chances, review session history for substitutes, then share a proof link for livestreams.",
-    title: "Random Name Picker, Wheel of Names Online",
+      "The Random Name Picker Wheel is a digital hat draw: paste names, spin, and optionally remove the winner so the next pick comes from the remaining slips. Turn on weighted entries with Name:weight lines when someone deserves extra chances, review session history for substitutes, then share a proof link for livestreams.",
+    title: "Random Name Picker Wheel, Pick a Name Online",
     metaDescription:
-      "Paste names, spin a fair Wheel of Names, remove winners after each pick, add optional weights, and keep session history for class or stream giveaways.",
+      "Paste names, spin a fair name picker wheel, remove winners after each pick, add optional weights, and keep session history for class or stream giveaways.",
     useCases: [
       {
         heading: "Classroom participation",
@@ -1618,7 +1618,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
     ],
     relatedWheels: [
-      { slug: "random-name-picker-wheel", anchor: "General Wheel of Names" },
+      { slug: "random-name-picker-wheel", anchor: "General random name picker" },
       { slug: "secret-santa-wheel-generator", anchor: "Holiday name assignment" },
       { slug: "raffle-wheel", anchor: "Multi-winner prize draw" },
       { slug: "coin-flip-wheel", anchor: "Coin-flip tiebreaker" },
@@ -4323,7 +4323,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
     relatedWheels: [
       { slug: "random-student-picker", anchor: "Standalone student picker" },
       { slug: "team-generator-wheel", anchor: "Dedicated team generator" },
-      { slug: "random-name-picker-wheel", anchor: "Wheel of names style picker" },
+      { slug: "random-name-picker-wheel", anchor: "Name picker wheel for any list" },
       { slug: "abcd-spin-wheel", anchor: "Multiple-choice quiz wheel" },
       { slug: "alphabet-spinner-wheel", anchor: "Letter-of-the-day spinner" },
       { slug: "winner-picker-wheel", anchor: "Classroom reward draw" },

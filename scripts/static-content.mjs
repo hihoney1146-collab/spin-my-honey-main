@@ -804,7 +804,7 @@ ${exploreNav()}`);
 }
 
 function wheelOfNamesAlternativeContent() {
-  return mainWrap(`<h1>Online Spin Wheel, Feature Comparison</h1>
+  return mainWrap(`<h1>Wheel of Names Alternative: Online Spin Wheel Compared</h1>
 <p>See how Online Spin Wheel compares with other free online pickers and spinner apps, what we include by default, and what often varies elsewhere.</p>
 <p>Online Spin Wheel is a free browser spinner for classrooms, meetings, and giveaways. Beyond a basic name list, we ship ${INDEXED_WHEEL_COUNT} indexed specialty tools, including <a href="/raffle-wheel">raffles and prize draws</a>, a <a href="/classroom-spinner">classroom hub</a>, weighted yes/no, dinner and movie filters, and birth-date helpers, all without signup, with entries processed on your device. Try our <a href="/random-name-picker-wheel">random name picker wheel</a> for a direct name-list spinner.</p>
 
@@ -1165,7 +1165,7 @@ const WHEEL_MODE_FEATURES = {
   "classroom-spinner":
     "Teacher hub with three tabs: student picker (remove-after-pick + history + spin wheel), balanced team generator (same roster pattern + spin wheel), and a countdown timer, all in one fullscreen smartboard layout.",
   "random-name-picker-wheel":
-    "Name picker (Wheel of Names / digital hat draw) with remove-after-pick, session history, optional Name:weight entries that multiply slices, proof link, and streamer-mode controls.",
+    "Name picker (digital hat draw) with remove-after-pick, session history, optional Name:weight entries that multiply slices, proof link, and streamer-mode controls.",
   "abcd-spin-wheel":
     "Sets the wheel to AB, ABC, ABCD or ABCDE for multiple-choice call-outs, optional remove-after-pick, projector fullscreen, and a session list of answers already called.",
   "should-i-text-him-wheel":
