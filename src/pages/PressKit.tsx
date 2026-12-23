@@ -23,7 +23,7 @@ const PressKit = () => {
         <title>Press Kit and Resources - Online Spin Wheel</title>
         <meta
           name="description"
-          content="Free resources for teachers, writers, and streamers covering Online Spin Wheel: an embeddable wheel widget, the 100,000-spin fairness study, a printable classroom PDF, and who built the tool."
+          content="Free for teachers, writers and streamers: an embeddable wheel widget, the 100,000-spin fairness study, a printable classroom PDF, and who built the tool."
         />
         <link rel="canonical" href={CANONICAL} />
         <meta property="og:title" content="Press Kit and Resources - Online Spin Wheel" />

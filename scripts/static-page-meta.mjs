@@ -73,7 +73,7 @@ export const fixedRouteMeta = [
     path: "/",
     title: "Spin the Wheel, Free Online Spin Wheel & Random Picker",
     description:
-      "Spin the wheel for a fair, random pick. Add names, numbers, or choices and let crypto-grade randomness decide, no signup, works on any phone, tablet, or computer.",
+      "Spin the wheel for a fair, random pick. Add names, numbers, or choices and let crypto-grade randomness decide. No signup, and it works on any device.",
     ogType: "website",
     jsonLd: [
       ...siteIdentityJsonLd(),
@@ -431,7 +431,7 @@ export const fixedRouteMeta = [
     title: "Spin Wheel Fairness Study: 100,000 Spins",
     h1: "Spin Wheel Fairness Study",
     description:
-      "Original data: 100,000 automated spin-wheel simulations across segment counts. Chi-square uniformity tests, distribution tables, methodology, and downloadable CSV.",
+      "Original data from 100,000 automated spin-wheel simulations across segment counts: chi-square tests, distribution tables, method and a downloadable CSV.",
     ogType: "article",
     jsonLd: [
       articleNode({
@@ -449,7 +449,7 @@ export const fixedRouteMeta = [
     title: "Press Kit and Resources - Online Spin Wheel",
     h1: "Press Kit and Resources",
     description:
-      "Free resources for teachers, writers, and streamers covering Online Spin Wheel: an embeddable wheel widget, the 100,000-spin fairness study, a printable classroom PDF, and who built the tool.",
+      "Free for teachers, writers and streamers: an embeddable wheel widget, the 100,000-spin fairness study, a printable classroom PDF, and who built the tool.",
     ogType: "website",
   },
   {

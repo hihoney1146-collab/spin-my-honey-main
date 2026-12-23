@@ -24,13 +24,13 @@ const SpinWheelFairnessStudy = () => {
         <title>Spin Wheel Fairness Study: 100,000 Spins</title>
         <meta
           name="description"
-          content="Original data: 100,000 automated spin-wheel simulations across segment counts. Chi-square uniformity tests, distribution tables, methodology, and downloadable CSV."
+          content="Original data from 100,000 automated spin-wheel simulations across segment counts: chi-square tests, distribution tables, method and a downloadable CSV."
         />
         <link rel="canonical" href={canonical} />
         <meta property="og:title" content="Spin Wheel Fairness Study: 100,000 Spins" />
         <meta
           property="og:description"
-          content="Original data: 100,000 automated spin-wheel simulations across segment counts. Chi-square uniformity tests, distribution tables, methodology, and downloadable CSV."
+          content="Original data from 100,000 automated spin-wheel simulations across segment counts: chi-square tests, distribution tables, method and a downloadable CSV."
         />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={canonical} />

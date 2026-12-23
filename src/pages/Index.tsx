@@ -224,7 +224,7 @@ const Index = () => {
         </title>
         <meta
           name="description"
-          content="Spin the wheel for a fair, random pick. Add names, numbers, or choices and let crypto-grade randomness decide, no signup, works on any phone, tablet, or computer."
+          content="Spin the wheel for a fair, random pick. Add names, numbers, or choices and let crypto-grade randomness decide. No signup, and it works on any device."
         />
         <link rel="canonical" href="https://onlinespinwheel.fun/" />
 
