@@ -1,21 +1,25 @@
 /**
  * Resizes/compresses blog hero images from src/assets into src/assets/blog-featured/
- * (WebP + JPEG, max 1200px wide). Run when source art changes:
+ * (WebP + JPEG). Run when source art changes:
  *   npm run optimize:blog-images
+ *
+ * Each output gets the exact width × height recorded for its slug under
+ * "blogFeatured" in src/data/pageImages.json. That file also feeds the <img> size,
+ * og:image:width/height, the JSON-LD and the image sitemap, so the files and the
+ * markup can't drift apart. When new art has a different shape, update the size
+ * there first (usually 1200 wide, height in proportion to the source).
  */
 
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import sharp from "sharp";
+import { getBlogFeaturedSize } from "./page-images.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const assetsDir = path.join(root, "src", "assets");
 const outDir = path.join(assetsDir, "blog-featured");
-
-const FEATURED_WIDTH = 1200;
-const FEATURED_HEIGHT = 630;
 
 /** Source filename in src/assets → output basename (no extension) */
 const jobs = [
@@ -89,6 +93,14 @@ for (const { slug, src } of activeJobs) {
     process.exit(1);
   }
 
+  const size = getBlogFeaturedSize(slug);
+  if (!size?.width || !size?.height) {
+    console.error(
+      `❌ No width/height for "${slug}" under blogFeatured in src/data/pageImages.json`,
+    );
+    process.exit(1);
+  }
+
   const srcBytes = fs.statSync(inputPath).size;
   const srcKb = (srcBytes / 1024).toFixed(1);
   const srcMeta = await sharp(inputPath).metadata();
@@ -97,9 +109,11 @@ for (const { slug, src } of activeJobs) {
   );
 
   const base = sharp(inputPath).rotate();
+  // "cover" only trims when the recorded shape differs from the source's
+  // (the 630-high heroes); same-shape sizes are a plain resize.
   const resized = base.resize({
-    width: FEATURED_WIDTH,
-    height: FEATURED_HEIGHT,
+    width: size.width,
+    height: size.height,
     fit: "cover",
     position: "centre",
   });
@@ -120,6 +134,15 @@ for (const { slug, src } of activeJobs) {
   const wKb = (fs.statSync(webpPath).size / 1024).toFixed(1);
   const jKb = (fs.statSync(jpgPath).size / 1024).toFixed(1);
   const outMeta = await sharp(jpgPath).metadata();
+  const webpMeta = await sharp(webpPath).metadata();
+  for (const [label, meta] of [["jpg", outMeta], ["webp", webpMeta]]) {
+    if (meta.width !== size.width || meta.height !== size.height) {
+      console.error(
+        `❌ ${slug}.${label} is ${meta.width}×${meta.height}, expected ${size.width}×${size.height}`,
+      );
+      process.exit(1);
+    }
+  }
   const savedPct = ((1 - fs.statSync(jpgPath).size / srcBytes) * 100).toFixed(0);
   console.log(
     `   output: webp ${wKb} KB, jpg ${jKb} KB (${outMeta.width ?? "?"}×${outMeta.height ?? "?"}, −${savedPct}% vs source)`,
