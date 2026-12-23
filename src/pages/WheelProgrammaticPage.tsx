@@ -2,6 +2,8 @@ import { Helmet } from "react-helmet";
 import { Link, useParams } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { PageSources } from "@/components/PageSources";
+import { getPageSources } from "@/lib/pageSources";
 import { WheelBySlug } from "@/components/wheelModes/WheelBySlug";
 import { getRouteLastmod } from "@/lib/routeLastmod";
 import { getWheelPageBySlug, getRelatedWheelLinks } from "@/lib/wheelPages";
@@ -394,6 +396,12 @@ const WheelProgrammaticPage = () => {
                 includeSchema
                 preserveAnswerWhitespace
               />
+            </Card>
+          ) : null}
+
+          {getPageSources(`/${page.slug}`).length > 0 ? (
+            <Card className="p-6 md:p-8">
+              <PageSources path={`/${page.slug}`} />
             </Card>
           ) : null}
 

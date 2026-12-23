@@ -154,6 +154,28 @@ ${inner}
 </main>`;
 }
 
+const PAGE_SOURCES = JSON.parse(
+  fs.readFileSync(path.join(__rootContent, "src", "data", "pageSources.json"), "utf8"),
+);
+const SOURCE_MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+/** Static twin of src/components/PageSources.tsx (data: src/data/pageSources.json). */
+function sourcesHtml(routePath) {
+  const sources = PAGE_SOURCES.pages[routePath];
+  if (!sources?.length) return "";
+  const [y, m, d] = PAGE_SOURCES.checked.split("-").map(Number);
+  const items = sources
+    .map(
+      (s) =>
+        `  <li><a href="${esc(s.href)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a> (${esc(s.supports)}).</li>`,
+    )
+    .join("\n");
+  return `<section><h2>Sources</h2><p>Each source was opened and checked on ${d} ${SOURCE_MONTHS[m - 1]} ${y}.</p>\n<ul>\n${items}\n</ul></section>`;
+}
+
 function exploreNav() {
   const groups = [
     [
@@ -607,6 +629,7 @@ function howRandomnessWorksContent() {
 <section><h2>How that seed becomes a winner</h2><p>The secure random value seeds the wheel's physics: a starting velocity, a friction curve, and a natural deceleration. The wheel is not told the answer in advance and then animated backward, it genuinely spins and slows to a stop, and wherever the pointer lands is the result. The winning entry is simply the segment beneath the pointer. Each segment's probability equals its arc divided by 360 degrees, so when every slice is the same size, every entry has exactly the same chance of being chosen.</p></section>
 <section><h2>Why every spin is independent</h2><p>The wheel has no memory. Each spin requests a fresh random seed, so previous results have zero effect on the next outcome. A name that just won is exactly as likely to win again on the following spin, there is no "due" entry and no streak-balancing. This property is called statistical independence, and it is what makes the wheel trustworthy for repeated draws. If you want unique winners across rounds, remove each winner from the wheel after they are picked; otherwise, leaving them in keeps every spin a clean, equal-odds event.</p></section>
 <section><h2>Fairness you can verify</h2><p>All of this runs in your browser. Your entries are never sent to a server, so there is no hidden step where an outcome could be edited. Because the spin is visible and continuous, you can screen-record it as proof for a giveaway or classroom draw. Ready to try it? Spin the <a href="/">free online spin wheel</a> on the homepage, or browse the <a href="/all-spin-wheels">full specialty wheel directory</a>. The same fair randomness powers every wheel on the site, from the <a href="/random-name-picker-wheel">random name picker wheel</a> to the <a href="/winner-picker-wheel">winner picker wheel</a>.</p></section>
+${sourcesHtml("/how-randomness-works")}
 ${exploreNav()}`);
 }
 
@@ -944,6 +967,7 @@ ${exploreNav()}`);
 <p>This simulation evaluates the random-selection and landing-angle model used by the wheel; it does not measure physical-wheel effects such as friction or pointer mechanics.</p>
 </section>
 ${detailSections}
+${sourcesHtml("/spin-wheel-fairness-study")}
 <section><h2>Related</h2><ul>
 <li><a href="/how-randomness-works">How randomness works</a></li>
 <li><a href="/">Free online spin wheel</a></li>
@@ -1352,6 +1376,9 @@ function wheelContent(wheel, wheels, { forHash = false } = {}) {
         .join("\n")}</section>`,
     );
   }
+
+  const sources = sourcesHtml(`/${wheel.slug}`);
+  if (sources) parts.push(sources);
 
   const related = relatedWheelLinksFromUnique(wheel, wheels);
   if (related.length) {

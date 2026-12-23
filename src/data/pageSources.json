@@ -1,0 +1,110 @@
+{
+  "checked": "2026-12-23",
+  "pages": {
+    "/how-randomness-works": [
+      {
+        "label": "MDN Web Docs: Crypto getRandomValues() method",
+        "href": "https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues",
+        "supports": "the browser function behind every spin, documented as giving cryptographically strong random values"
+      },
+      {
+        "label": "MDN Web Docs: Math.random()",
+        "href": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random",
+        "supports": "the built-in random formula, documented as not cryptographically secure"
+      }
+    ],
+    "/spin-wheel-fairness-study": [
+      {
+        "label": "NIST/SEMATECH e-Handbook of Statistical Methods: Chi-Square Goodness-of-Fit Test",
+        "href": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35f.htm",
+        "supports": "the test statistic and degrees of freedom used in this study"
+      }
+    ],
+    "/random-country-wheel": [
+      {
+        "label": "United Nations: Member States",
+        "href": "https://www.un.org/en/about-us/member-states",
+        "supports": "lists all 193 member states with their dates of admission"
+      },
+      {
+        "label": "United Nations: Non-member States",
+        "href": "https://www.un.org/en/about-us/non-member-states",
+        "supports": "the Holy See and the State of Palestine as permanent observers"
+      },
+      {
+        "label": "UN Statistics Division: Standard country or area codes (M49)",
+        "href": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "supports": "the Africa, Americas, Asia, Europe and Oceania regions the region buttons use"
+      }
+    ],
+    "/chinese-zodiac-wheel": [
+      {
+        "label": "Hong Kong Observatory: Gregorian-Lunar Calendar Conversion Table",
+        "href": "https://www.hko.gov.hk/en/gts/time/conversion.htm",
+        "supports": "the Lunar New Year dates for 1901 to 2100 that the birthday lookup uses"
+      }
+    ],
+    "/nfl-team-picker-wheel": [
+      {
+        "label": "NFL.com: NFL Football Teams",
+        "href": "https://www.nfl.com/teams/",
+        "supports": "all 32 teams, split into AFC and NFC"
+      }
+    ],
+    "/nba-team-picker-wheel": [
+      {
+        "label": "NBA.com: NBA Teams",
+        "href": "https://www.nba.com/teams",
+        "supports": "all 30 teams, listed by division"
+      }
+    ],
+    "/mlb-team-picker-wheel": [
+      {
+        "label": "MLB.com: All 30 MLB Teams",
+        "href": "https://www.mlb.com/team",
+        "supports": "all 30 clubs"
+      }
+    ],
+    "/nhl-team-picker-wheel": [
+      {
+        "label": "NHL.com: Teams",
+        "href": "https://www.nhl.com/info/teams",
+        "supports": "all 32 teams in the Metropolitan, Atlantic, Central and Pacific divisions"
+      }
+    ],
+    "/college-football-team-picker-wheel": [
+      {
+        "label": "Wikipedia: List of NCAA Division I FBS football programs",
+        "href": "https://en.wikipedia.org/wiki/List_of_NCAA_Division_I_FBS_football_programs",
+        "supports": "the 138 programs and their conferences for the 2026 season; this is the list the wheel was built from, not an NCAA publication"
+      }
+    ],
+    "/soccer-team-picker-wheel": [
+      {
+        "label": "Premier League: Clubs",
+        "href": "https://www.premierleague.com/en/clubs",
+        "supports": "the 20 clubs for 2026/27"
+      },
+      {
+        "label": "LALIGA: Clubs of LALIGA EA SPORTS",
+        "href": "https://www.laliga.com/en-GB/laliga-easports/clubs",
+        "supports": "the 20 clubs for 2026/27"
+      },
+      {
+        "label": "Bundesliga: Clubs",
+        "href": "https://www.bundesliga.com/en/bundesliga/clubs",
+        "supports": "the 18 clubs for 2026-2027"
+      },
+      {
+        "label": "Lega Serie A: Standings",
+        "href": "https://en.legaseriea.it/serie-a/standings",
+        "supports": "the 20 clubs for 2026/2027"
+      },
+      {
+        "label": "Ligue 1: Standings",
+        "href": "https://ligue1.com/en/competitions/ligue1mcdonalds/standings",
+        "supports": "the 18 clubs for 2026/2027"
+      }
+    ]
+  }
+}

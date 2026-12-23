@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Helmet } from "react-helmet";
+import { PageSources } from "@/components/PageSources";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Download, FlaskConical } from "lucide-react";
@@ -198,6 +199,8 @@ const SpinWheelFairnessStudy = () => {
             {studyData.csvUrl}
           </p>
         </section>
+
+        <PageSources path="/spin-wheel-fairness-study" className="mb-8" />
 
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="outline">

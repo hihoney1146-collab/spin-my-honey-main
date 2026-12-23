@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Helmet } from "react-helmet";
+import { PageSources } from "@/components/PageSources";
 import { Link } from "react-router-dom";
 import { WHEEL_HUB_PATH } from "@/lib/siteInternalLinks";
 
@@ -142,6 +143,10 @@ const HowRandomnessWorks = () => {
               </Link>
               .
             </p>
+          </Card>
+
+          <Card className="p-6 md:p-8">
+            <PageSources path="/how-randomness-works" />
           </Card>
         </div>
       </article>
