@@ -6,6 +6,8 @@ export type ToolScreenshot = {
   height: number;
   alt: string;
   caption: string;
+  /** ISO date when this image was retaken after the shared capturedOn date. */
+  capturedOn?: string;
 };
 
 export type BlogFeaturedMeta = {

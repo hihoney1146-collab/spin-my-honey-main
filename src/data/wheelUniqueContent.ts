@@ -3985,16 +3985,20 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
     ],
     howToSteps: [
-      "Open the page. The wheel loads with 9 default hobbies: Photography, Gardening, Baking, Painting, Coding, Knitting, Writing, Yoga and Calligraphy.",
-      "Before spinning, delete any hobby you already do, so the wheel only offers something genuinely new.",
-      "Press SPIN THE WHEEL. The slice under the pointer when it stops is this week's hobby to try.",
-      "Set a time box, a week is the common choice, and actually attempt the activity before judging whether to continue it.",
-      "Want to steer toward a budget or an age group? Edit the entries list under the wheel first, for example removing gear-heavy options like photography, or adding a teen-specific one like skateboarding, then spin.",
+      "Open the page. The wheel loads with all 30 hobbies, from photography and baking to bouldering and geocaching.",
+      "Narrow the list with three filters: Cost to start (any, free to start, or free or small spend), Where (indoors or outdoors) and Company (on my own or with other people). Each choice rebuilds the wheel straight away.",
+      "Delete any hobby you already do from the entries list, so the wheel only offers something new.",
+      "Press SPIN THE WHEEL. The slice under the pointer when it stops is this week's hobby, and a first step for it appears under the wheel.",
+      "Give that first step one honest week before you judge the hobby, then spin again if it did not stick.",
     ],
     supplementalSections: [
       {
-        heading: "The default list, in exact counts",
-        body: "9 hobbies ship by default, each the same size slice, so each has a 1 in 9 chance, about 11.1%. Delete any you already do or cannot try this week; with 6 left, for example, each remaining hobby rises to about 16.7%.",
+        heading: "The list, in exact counts",
+        body: "30 hobbies are on the wheel when the page opens, each the same size slice, so each has a 1 in 30 chance, about 3.3%. Filters shrink the pool: Free to start leaves 16 hobbies (1 in 16, about 6.3%), and Free to start with Indoors and On my own leaves 9 (1 in 9, about 11.1%). Every combination of filters keeps at least 4 hobbies on the wheel.",
+      },
+      {
+        heading: "How the cost tags are set",
+        body: "Free to start means you can begin with things most people already have, such as a phone, a computer, paper and a pencil, or a park nearby. Free or small spend adds the hobbies that need one small purchase, like a ball of yarn, a marker or a pack of seeds. The five that need equipment, a class or a venue fee (learning an instrument, cycling, bouldering, fishing and woodworking) only appear under Any cost. The tags describe a typical beginner's start, and prices vary by country, so no prices are quoted.",
       },
       {
         heading: "How the wheel actually picks",
@@ -4002,19 +4006,24 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
       {
         heading: "What this wheel cannot do",
-        body: "It has no record of what you tried last month or whether a hobby stuck; tracking progress is left to you. Any edit, a deleted hobby or a custom one typed in, holds only for the current visit to the page. Leave or reload, and the original 9 defaults come back, since the list is not saved anywhere between sessions.",
+        body: "It has no record of what you tried last month or whether a hobby stuck; tracking progress is left to you. Filters and edits, a deleted hobby or a custom one typed in, hold only for the current visit. Changing a filter replaces your edits with the filtered list, and a reload brings back all 30 hobbies with every filter on its widest setting. A custom entry you add gets no stored first step.",
       },
     ],
     faqs: [
       {
         question: "Are hobbies expensive to start?",
         answer:
-          "Defaults mix free options like writing with gear-based ones like photography, edit to match your budget.",
+          "Many are not. Choose Free to start and the wheel keeps 16 hobbies you can begin with things most people already own, such as writing, running or origami. Free or small spend adds 9 more that need one small purchase.",
       },
       {
         question: "Can I remove hobbies I already do?",
         answer:
-          "Delete mastered skills so spins surface novel activities. The change only lasts for this visit; reloading the page brings back all 9 defaults.",
+          "Yes. Delete them from the entries list under the wheel before you spin. The change lasts until you change a filter or reload the page, which brings back the full list.",
+      },
+      {
+        question: "What does the first step card show?",
+        answer:
+          "After each spin, the card under the wheel gives one small, concrete thing to do this week for the hobby that landed, such as knitting a small square using only the knit stitch, and says whether it is free to start or needs a purchase or equipment.",
       },
       {
         question: "Should I spin daily or weekly?",
@@ -4024,12 +4033,12 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "Can teens customize slices?",
         answer:
-          "Yes, add skateboarding, coding, or baking tailored to their interests.",
+          "Yes, add skateboarding or any hobby they care about. A custom entry spins like any other, but the first step card only covers the 30 built-in hobbies.",
       },
       {
         question: "What are the odds of landing on a given hobby?",
         answer:
-          "With the default 9 hobbies, each has an equal 1 in 9 chance, about 11.1%, since every slice is the same size. Deleting entries raises the odds on what remains.",
+          "With all 30 hobbies on the wheel, each has an equal 1 in 30 chance, about 3.3%, since every slice is the same size. Filters and deletions shrink the pool and raise the odds on what remains; Free to start leaves 16, so each is 1 in 16.",
       },
     ],
     relatedWheels: [

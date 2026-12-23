@@ -1202,6 +1202,8 @@ const WHEEL_MODE_FEATURES = {
     "Challenge-pool filters (starters, types, nuzlocke-style rules, generation vibe) rebuild the wheel from rule labels rather than a static character list.",
   "outfit-picker-wheel":
     "Separate occasion (work / casual / date) and weather (any / rain / heat) toggles filter a tagged outfit dataset onto the wheel.",
+  "random-hobby-generator-wheel":
+    "Cost (any, free to start, free or small spend), place (indoors, outdoors) and company (on my own, with other people) filters rebuild the wheel from 30 tagged hobbies. After each spin, a first step for that hobby appears under the wheel.",
   "yes-or-no-wheel":
     "Editable Yes / No / Maybe weights rebuild slice sizes (and shown percentages), plus an optional Best of 3 run that reports the majority.",
   "dinner-picker-wheel":

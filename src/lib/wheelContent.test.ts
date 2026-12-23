@@ -21,7 +21,7 @@ describe("per-wheel content chunks", () => {
 });
 
 describe("wheel mode registry", () => {
-  it("covers the 32 wheels that have their own mode", () => {
-    expect(Object.keys(WHEEL_MODES)).toHaveLength(32);
+  it("covers the 33 wheels that have their own mode", () => {
+    expect(Object.keys(WHEEL_MODES)).toHaveLength(33);
   });
 });

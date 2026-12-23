@@ -46,6 +46,7 @@ export const WHEEL_MODES: Record<string, ModeEntry> = {
   "self-care-wheel": mode(() => import("./SelfCareWheel"), "SelfCareWheel", "preset"),
   "pokemon-randomizer-wheel": mode(() => import("./PokemonRandomizerWheel"), "PokemonRandomizerWheel", "preset"),
   "outfit-picker-wheel": mode(() => import("./OutfitPickerWheel"), "OutfitPickerWheel", "preset"),
+  "random-hobby-generator-wheel": mode(() => import("./HobbyGeneratorWheel"), "HobbyGeneratorWheel", "none"),
   "yes-or-no-wheel": mode(() => import("./YesOrNoWheel"), "YesOrNoWheel", "preset"),
   "dinner-picker-wheel": mode(() => import("./DinnerPickerWheel"), "DinnerPickerWheel", "preset"),
   "movie-picker-wheel": mode(() => import("./MoviePickerWheel"), "MoviePickerWheel", "preset"),
