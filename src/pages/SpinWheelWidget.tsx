@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { Code2, Ruler, ShieldCheck, GraduationCap, Tv, PenLine } from "lucide-react";
 import {
   SITE_ORIGIN,
-  siteIdentityJsonLd,
   breadcrumbListJsonLd,
   faqPageJsonLd,
 } from "@/lib/schema";
@@ -92,7 +91,6 @@ const SpinWheelWidget = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json">
           {JSON.stringify([
-            ...siteIdentityJsonLd(),
             breadcrumbListJsonLd([
               { name: "Home", url: `${SITE_ORIGIN}/` },
               { name: "Embed a Spin Wheel" },

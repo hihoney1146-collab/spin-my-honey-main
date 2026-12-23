@@ -6,7 +6,6 @@ import { Download, FlaskConical } from "lucide-react";
 import {
   SITE_ORIGIN,
   RAJA_AUTHOR,
-  siteIdentityJsonLd,
   articleJsonLd,
   breadcrumbListJsonLd,
 } from "@/lib/schema";
@@ -42,7 +41,6 @@ const SpinWheelFairnessStudy = () => {
         <meta name="twitter:image:alt" content="Spin Wheel Fairness Study, preview" />
         <script type="application/ld+json">
           {JSON.stringify([
-            ...siteIdentityJsonLd(),
             breadcrumbListJsonLd([
               { name: "Home", url: `${SITE_ORIGIN}/` },
               { name: "Spin Wheel Fairness Study" },

@@ -2,7 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Helmet } from "react-helmet";
 import { GraduationCap, Users, ArrowRight, CheckCircle2, Info } from "lucide-react";
 import { Link } from "react-router-dom";
-import { SITE_ORIGIN, RAJA_AUTHOR, siteIdentityJsonLd, articleJsonLd, breadcrumbListJsonLd } from "@/lib/schema";
+import { SITE_ORIGIN, RAJA_AUTHOR, articleJsonLd, breadcrumbListJsonLd } from "@/lib/schema";
 
 const TITLE = "Fair Student Selection Example Scenario | Online Spin Wheel";
 const DESCRIPTION =
@@ -20,7 +20,6 @@ const CaseStudySchoolUsingSpinWheels = () => {
         />
         <script type="application/ld+json">
           {JSON.stringify([
-            ...siteIdentityJsonLd(),
             breadcrumbListJsonLd([
               { name: "Home", url: `${SITE_ORIGIN}/` },
               { name: "Fair Student Selection Example Scenario" },

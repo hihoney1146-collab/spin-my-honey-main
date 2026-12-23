@@ -22,6 +22,7 @@ import {
   faqPageJsonLd,
   SITE_ORIGIN,
   screenshotImageObject,
+  siteIdentityJsonLd,
 } from "@/lib/schema";
 import { getToolScreenshot } from "@/lib/pageImages";
 import { ToolScreenshotFigure } from "@/components/ToolScreenshotFigure";
@@ -250,6 +251,8 @@ const Index = () => {
         <meta name="twitter:site" content="@OnlineSpinWheel" />
         <meta name="twitter:creator" content="@OnlineSpinWheel" />
 
+        <script type="application/ld+json">{JSON.stringify(siteIdentityJsonLd())}</script>
+
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -290,38 +293,6 @@ const Index = () => {
           })}
         </script>
 
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "HowTo",
-            name: "How to spin the wheel",
-            description:
-              "Add your entries, spin the online wheel, and use the randomly selected winner.",
-            step: [
-              {
-                "@type": "HowToStep",
-                position: 1,
-                name: "Add your entries",
-                text: "Type or paste names, numbers, or choices into the panel beside the wheel, one per line, up to 400 at a time.",
-                url: "https://onlinespinwheel.fun/#how-to-spin",
-              },
-              {
-                "@type": "HowToStep",
-                position: 2,
-                name: "Spin it",
-                text: "Click Spin the Wheel or tap the wheel, then watch it slow down until the pointer on the right settles on one segment.",
-                url: "https://onlinespinwheel.fun/#how-to-spin",
-              },
-              {
-                "@type": "HowToStep",
-                position: 3,
-                name: "Use the winner",
-                text: "Read the highlighted result, then remove that entry for a multi-round draw or spin again to pick another.",
-                url: "https://onlinespinwheel.fun/#how-to-spin",
-              },
-            ],
-          })}
-        </script>
 
         <script type="application/ld+json">
           {JSON.stringify(

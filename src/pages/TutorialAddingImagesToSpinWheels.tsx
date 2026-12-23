@@ -2,7 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Helmet } from "react-helmet";
 import { Image, CheckCircle2, Upload, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { SITE_ORIGIN, RAJA_AUTHOR, siteIdentityJsonLd, articleJsonLd, breadcrumbListJsonLd } from "@/lib/schema";
+import { SITE_ORIGIN, RAJA_AUTHOR, articleJsonLd, breadcrumbListJsonLd } from "@/lib/schema";
 
 const TutorialAddingImagesToSpinWheels = () => {
   return (
@@ -23,7 +23,6 @@ const TutorialAddingImagesToSpinWheels = () => {
         />
         <script type="application/ld+json">
           {JSON.stringify([
-            ...siteIdentityJsonLd(),
             breadcrumbListJsonLd([
               { name: "Home", url: `${SITE_ORIGIN}/` },
               { name: "Tutorials", url: `${SITE_ORIGIN}/` },

@@ -10,6 +10,7 @@ import {
   WEBSITE_ID,
   TEAM_AUTHORS,
 } from "./team-constants.mjs";
+import fs from "fs";
 import { INDEXED_WHEEL_COUNT } from "./wheel-index-policy.mjs";
 import {
   ARTICLE_TIME_SUFFIX,
@@ -18,6 +19,14 @@ import {
 } from "./page-images.mjs";
 
 const HOME_SCREENSHOT = getToolScreenshot("home");
+
+/** Same lookup as getRouteLastmod() in src/lib/routeLastmod.ts. */
+const ROUTE_LASTMOD = JSON.parse(
+  fs.readFileSync(new URL("../src/generated/routeLastmod.json", import.meta.url), "utf8"),
+).routes;
+function routeLastmod(routePath) {
+  return ROUTE_LASTMOD[routePath]?.lastmod ?? "2026-07-08";
+}
 
 const SITE = "https://onlinespinwheel.fun";
 const DEFAULT_OG_IMAGE = `${SITE}/og-image.png`;
@@ -82,36 +91,6 @@ export const fixedRouteMeta = [
         publisher: { "@id": ORG_ID },
         provider: { "@id": ORG_ID },
         ...(HOME_SCREENSHOT ? { screenshot: screenshotImageObject(HOME_SCREENSHOT) } : {}),
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "HowTo",
-        name: "How to spin the wheel",
-        description:
-          "Add your entries, spin the online wheel, and use the randomly selected winner.",
-        step: [
-          {
-            "@type": "HowToStep",
-            position: 1,
-            name: "Add your entries",
-            text: "Type or paste names, numbers, or choices into the panel beside the wheel, one per line, up to 400 at a time.",
-            url: `${SITE}/#how-to-spin`,
-          },
-          {
-            "@type": "HowToStep",
-            position: 2,
-            name: "Spin it",
-            text: "Click Spin the Wheel or tap the wheel, then watch it slow down until the pointer on the right settles on one segment.",
-            url: `${SITE}/#how-to-spin`,
-          },
-          {
-            "@type": "HowToStep",
-            position: 3,
-            name: "Use the winner",
-            text: "Read the highlighted result, then remove that entry for a multi-round draw or spin again to pick another.",
-            url: `${SITE}/#how-to-spin`,
-          },
-        ],
       },
       {
         "@context": "https://schema.org",
@@ -232,6 +211,8 @@ export const fixedRouteMeta = [
     title: "About Us - Online Spin Wheel",
     description:
       "Online Spin Wheel is built by a small dedicated team. How every wheel is tested across 10,000 spins, and what data we do and don't collect.",
+    // Full Organization + team Person entities: home and this page only.
+    jsonLd: siteIdentityJsonLd(),
   },
   {
     path: "/author/raja-jahangir",
@@ -318,24 +299,56 @@ export const fixedRouteMeta = [
     title: "How to Add Images to a Spin Wheel | Online Spin Wheel",
     description:
       "Learn how to add images to your spin wheel entries. Discover best practices for image selection, file formats, sizing, and creating visually engaging wheels.",
+    // Mirrors the articleJsonLd() call in TutorialAddingImagesToSpinWheels.tsx.
+    jsonLd: articleNode({
+      title: "How to Add Images to Spin Wheels - Complete Tutorial | Online Spin Wheel",
+      description:
+        "Learn how to add images to your spin wheel entries. Discover best practices for image selection, file formats, sizing, and creating visually engaging wheels.",
+      url: `${SITE}/tutorial-adding-images-to-spin-wheels`,
+      dateModified: "2026-05-10",
+    }),
   },
   {
     path: "/case-study-school-using-spin-wheels",
     title: "Fair Student Selection Example Scenario | Online Spin Wheel",
     description:
       "An example scenario showing how a teacher could use a spin wheel for fair student selection, group forming and classroom routines, with setup steps and tips.",
+    // Mirrors the articleJsonLd() call in CaseStudySchoolUsingSpinWheels.tsx.
+    jsonLd: articleNode({
+      title: "Example Scenario: Fair Student Selection with a Spin Wheel",
+      description:
+        "An example scenario showing how a teacher could use a spin wheel for fair student selection, group forming and classroom routines, with setup steps and tips.",
+      url: `${SITE}/case-study-school-using-spin-wheels`,
+      dateModified: "2026-10-09",
+    }),
   },
   {
     path: "/case-study-community-event-using-spin-wheels",
     title: "Community Event Prize Draw Example | Online Spin Wheel",
     description:
       "An example scenario showing how organizers could run transparent prize draws and raffles at a community event with a spin wheel, with setup steps and tips.",
+    // Mirrors the articleJsonLd() call in CaseStudyCommunityEventUsingSpinWheels.tsx.
+    jsonLd: articleNode({
+      title: "Example Scenario: Transparent Prize Draws at a Community Event",
+      description:
+        "An example scenario showing how organizers could run transparent prize draws and raffles at a community event with a spin wheel, with setup steps and tips.",
+      url: `${SITE}/case-study-community-event-using-spin-wheels`,
+      dateModified: "2026-10-09",
+    }),
   },
   {
     path: "/comparison-spin-wheel-vs-traditional-methods",
     title: "Wheel vs Hat Draw vs Number Generator | Online Spin Wheel",
     description:
       "When to use a spin wheel, a hat draw or a random number generator: how each one picks, a worked 30-name example, and the limits of each method.",
+    // Mirrors the articleJsonLd() call in ComparisonSpinWheelVsTraditionalMethods.tsx.
+    jsonLd: articleNode({
+      title: "Spin wheel vs hat draw vs random number generator",
+      description:
+        "When to use a spin wheel, a hat draw or a random number generator: how each one picks, a worked 30-name example, and the limits of each method.",
+      url: `${SITE}/comparison-spin-wheel-vs-traditional-methods`,
+      dateModified: routeLastmod("/comparison-spin-wheel-vs-traditional-methods"),
+    }),
   },
   {
     path: "/wheel-of-names-alternative",

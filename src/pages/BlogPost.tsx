@@ -20,7 +20,6 @@ import {
   RAJA_AUTHOR,
   articleJsonLd,
   faqPageJsonLd,
-  siteIdentityJsonLd,
   ARTICLE_TIME_SUFFIX,
 } from "@/lib/schema";
 
@@ -203,7 +202,6 @@ const BlogPost = () => {
 
   const jsonLd = isIndexed
     ? [
-        ...siteIdentityJsonLd(),
         articleJsonLd({
           title: post.title,
           description: post.metaDescription,
@@ -217,7 +215,7 @@ const BlogPost = () => {
           ? [faqPageJsonLd(post.faqs, { pageUrl: canonical })]
           : []),
       ]
-    : [...siteIdentityJsonLd()];
+    : [];
 
   return (
     <>
@@ -251,7 +249,9 @@ const BlogPost = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={post.title} />
         <meta name="twitter:description" content={post.metaDescription} />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        {jsonLd.length ? (
+          <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        ) : null}
       </Helmet>
 
       <article className="container mx-auto px-4 py-8 md:py-12 max-w-[800px]">

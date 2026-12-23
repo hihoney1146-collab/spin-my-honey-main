@@ -8,7 +8,6 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Dices, RotateCcw } from "lucide-react";
 import {
   SITE_ORIGIN,
-  siteIdentityJsonLd,
   breadcrumbListJsonLd,
   faqPageJsonLd,
   webApplicationJsonLd,
@@ -140,7 +139,6 @@ const DiceRoller = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json">
           {JSON.stringify([
-            ...siteIdentityJsonLd(),
             breadcrumbListJsonLd([
               { name: "Home", url: `${SITE_ORIGIN}/` },
               { name: "Dice Roller" },

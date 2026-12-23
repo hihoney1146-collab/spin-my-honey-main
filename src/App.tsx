@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { LayoutWrapper } from "@/components/LayoutWrapper";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { StaticJsonLdHandoff } from "@/components/StaticJsonLdHandoff";
 import { Suspense, useLayoutEffect, type ElementType } from "react";
 import Index from "./pages/Index";
 import BlogPost from "./pages/BlogPost";
@@ -65,6 +66,7 @@ export const AppTree = ({ Router, routerProps = {} }: AppRouterProps) => {
         <ReferralTracker />
         <Router {...routerProps}>
           <ScrollToTop />
+          <StaticJsonLdHandoff />
           <CookieConsent />
           <Routes>
             <Route element={<LayoutWrapper />}>

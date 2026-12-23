@@ -3,7 +3,6 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import {
   SITE_ORIGIN,
-  siteIdentityJsonLd,
   articleJsonLd,
   breadcrumbListJsonLd,
   RAJA_AUTHOR,
@@ -56,7 +55,6 @@ const ComparisonSpinWheelVsTraditionalMethods = () => {
         <link rel="canonical" href={PAGE_URL} />
         <script type="application/ld+json">
           {JSON.stringify([
-            ...siteIdentityJsonLd(),
             breadcrumbListJsonLd([
               { name: "Home", url: `${SITE_ORIGIN}/` },
               { name: "Wheel vs hat draw vs number generator" },

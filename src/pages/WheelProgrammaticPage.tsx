@@ -19,9 +19,7 @@ import {
   webPageJsonLd,
   webApplicationJsonLd,
   faqPageJsonLd,
-  siteIdentityJsonLd,
   breadcrumbListJsonLd,
-  howToJsonLd,
   parseHowToSteps,
   screenshotImageObject,
 } from "@/lib/schema";
@@ -131,7 +129,6 @@ const WheelProgrammaticPage = () => {
         <meta name="twitter:image:alt" content={`${page.h1}, preview`} />
         <script type="application/ld+json">
           {JSON.stringify([
-            ...siteIdentityJsonLd(),
             breadcrumbListJsonLd(breadcrumbItems),
             webPageJsonLd({
               name: page.title,
@@ -154,15 +151,6 @@ const WheelProgrammaticPage = () => {
                     })),
                     { pageUrl: canonical },
                   ),
-                ]
-              : []),
-            ...(howToSteps.length > 0
-              ? [
-                  howToJsonLd({
-                    name: `How to use the ${page.keywordPrimary || page.h1}`,
-                    description: page.metaDescription,
-                    steps: howToSteps,
-                  }),
                 ]
               : []),
           ])}

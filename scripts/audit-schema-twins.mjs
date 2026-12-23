@@ -28,7 +28,6 @@ const src = path.join(root, "src");
 /** Helper call in a component -> schema @type it is guaranteed to emit. */
 const HELPER_TYPES = {
   "faqPageJsonLd(": "FAQPage",
-  "howToJsonLd(": "HowTo",
   "articleJsonLd(": "Article",
   "breadcrumbListJsonLd(": "BreadcrumbList",
   "webApplicationJsonLd(": "WebApplication",
@@ -37,15 +36,14 @@ const HELPER_TYPES = {
 
 /**
  * Types we do not compare.
- * Organization, WebSite and Person come from siteIdentityJsonLd() and are
- * emitted site-wide by the static layer already; HowToStep and PostalAddress
+ * Organization, WebSite and Person come from siteIdentityJsonLd() (home and
+ * /about-us only) and the author pages' own Person; PostalAddress and the rest
  * are nested children, never declared on their own.
  */
 const IGNORED_TYPES = new Set([
   "Organization",
   "WebSite",
   "Person",
-  "HowToStep",
   "PostalAddress",
   "Offer",
   "ListItem",

@@ -2,7 +2,7 @@
  * The browser gets wheelIndex.json, not wheelPages.json.
  *
  * wheelPages.json carries faqs, howToSteps and introduction for the build scripts, which
- * read them to write the static HTML and the FAQ and HowTo structured data. The browser
+ * read them to write the static HTML and the FAQ structured data. The browser
  * renders those from wheelUniqueContent instead, so shipping them twice cost 81 KB in the
  * main bundle. Related-wheel anchors come from their own generated map for the same reason:
  * reading six anchor strings per slug used to pull all 222 KB of wheelUniqueContent into

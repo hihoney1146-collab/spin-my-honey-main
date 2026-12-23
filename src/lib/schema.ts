@@ -121,7 +121,12 @@ export function websiteJsonLd() {
   };
 }
 
-/** Sitewide identity graph: WebSite + Organization + team Person entities. */
+/**
+ * Full identity graph: WebSite + Organization + the four team Person entities.
+ * Only the home page and /about-us carry it (Google's Organization guidance: home
+ * or about page, not every page). Other pages point at these by @id, and an author
+ * page carries its own Person via teamPersonJsonLd.
+ */
 export function siteIdentityJsonLd() {
   return [
     websiteJsonLd(),
@@ -133,7 +138,20 @@ export function siteIdentityJsonLd() {
   ];
 }
 
-/** Parse numbered steps from CSV "How To Use" text */
+const TEAM_PEOPLE: ReadonlyArray<[AuthorProfile, string]> = [
+  [ARMGHANA_AUTHOR, ARMGHANA_PERSON_ID],
+  [ZOHA_AUTHOR, ZOHA_PERSON_ID],
+  [RAJA_AUTHOR, RAJA_PERSON_ID],
+  [FAISAL_AUTHOR, FAISAL_PERSON_ID],
+];
+
+/** The one team Person an author profile page is about. */
+export function teamPersonJsonLd(personId: string) {
+  const match = TEAM_PEOPLE.find(([, id]) => id === personId);
+  return match ? personJsonLd(match[0], match[1]) : undefined;
+}
+
+/** Parse numbered steps from CSV "How To Use" text (the visible how-to list). */
 export function parseHowToSteps(howToUse: string): string[] {
   return howToUse
     .split(/\n+/)
@@ -141,25 +159,6 @@ export function parseHowToSteps(howToUse: string): string[] {
     .filter(Boolean)
     .map((line) => line.replace(/^\d+\.\s*/, "").trim())
     .filter(Boolean);
-}
-
-export function howToJsonLd(opts: {
-  name: string;
-  description: string;
-  steps: string[];
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: opts.name,
-    description: opts.description,
-    step: opts.steps.map((text, index) => ({
-      "@type": "HowToStep",
-      position: index + 1,
-      name: text.length > 72 ? `${text.slice(0, 69)}...` : text,
-      text,
-    })),
-  };
 }
 
 export function webPageJsonLd(opts: {

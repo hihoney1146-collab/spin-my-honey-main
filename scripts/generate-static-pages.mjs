@@ -16,7 +16,7 @@ import {
   collectBlogPostsFull,
 } from "./blog-data-sources.mjs";
 import { renderRouteContent } from "./static-content.mjs";
-import { siteIdentityJsonLd as teamSiteIdentity, ORG_ID, TEAM_AUTHORS, profilePageJsonLd, personJsonLd } from "./team-constants.mjs";
+import { ORG_ID, TEAM_AUTHORS, profilePageJsonLd, personJsonLd } from "./team-constants.mjs";
 import {
   getWheelUniqueContent,
   wheelOgImageUrl,
@@ -269,10 +269,6 @@ function buildGenericSeoContent(route, wheels, blogRoutes) {
 const PERSON_ID = `${SITE}/author/raja-jahangir#person`;
 const WEBSITE_ID = `${SITE}/#website`;
 
-function siteIdentityJsonLd() {
-  return teamSiteIdentity();
-}
-
 function faqJsonLd(faqs = [], pageUrl) {
   if (!faqs.length) return null;
   const base = pageUrl ? pageUrl.replace(/\/$/, "") : "";
@@ -375,33 +371,6 @@ function webApplicationJsonLd(route, name) {
   };
 }
 
-/** Mirrors src/lib/schema.ts's parseHowToSteps, for the build-time/Node context. */
-function parseHowToSteps(howToUse) {
-  if (!howToUse) return [];
-  return String(howToUse)
-    .split(/\n+/)
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .map((line) => line.replace(/^\d+\.\s*/, "").trim())
-    .filter(Boolean);
-}
-
-/** Mirrors src/lib/schema.ts's howToJsonLd, for the build-time/Node context. */
-function howToJsonLd({ name, description, steps }) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name,
-    description,
-    step: steps.map((text, index) => ({
-      "@type": "HowToStep",
-      position: index + 1,
-      name: text.length > 72 ? `${text.slice(0, 69)}...` : text,
-      text,
-    })),
-  };
-}
-
 function enrichRoute(route, wheels, blogRoutes, blogPosts) {
   const title = pageTitle(route);
   const label = routeHeading({ ...route, title });
@@ -425,22 +394,10 @@ function enrichRoute(route, wheels, blogRoutes, blogPosts) {
 
   let seoContent;
   if (route.wheel) {
-    jsonLd.push(...siteIdentityJsonLd());
+    // No site identity graph here: Organization and the team live on / and /about-us,
+    // referenced by @id. No HowTo: Google deprecated How-to rich results in Sept 2023.
     jsonLd.push(wheelBreadcrumbJsonLd(route.wheel));
     jsonLd.push(webApplicationJsonLd(route, route.wheel.h1 || wheelLabel(route.wheel)));
-    const howToSteps =
-      Array.isArray(route.wheel.howToSteps) && route.wheel.howToSteps.length > 0
-        ? route.wheel.howToSteps
-        : parseHowToSteps(route.wheel.howToUse);
-    if (howToSteps.length > 0) {
-      jsonLd.push(
-        howToJsonLd({
-          name: `How to use the ${route.wheel.keywordPrimary || route.wheel.h1 || wheelLabel(route.wheel)}`,
-          description: route.wheel.metaDescription || route.wheel.h1 || "",
-          steps: howToSteps,
-        }),
-      );
-    }
     const faqLd = faqJsonLd(
       route.wheel.faqs,
       canonicalUrl(route.path),
@@ -522,18 +479,23 @@ function setRobots(html, content) {
 
 function stripJsonLdScripts(html) {
   return html.replace(
-    /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/gi,
+    /<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi,
     "",
   );
 }
 
+/**
+ * data-static-jsonld lets src/components/StaticJsonLdHandoff.tsx drop each block once
+ * the hydrated page renders the same @type itself, so the rendered DOM holds one copy
+ * of every entity instead of two. Blocks the page does not render stay.
+ */
 function injectJsonLd(html, jsonLd) {
   if (!jsonLd) return html;
   const items = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
   const scripts = items
     .map(
       (obj) =>
-        `  <script type="application/ld+json">\n${JSON.stringify(obj, null, 2)}\n  </script>`,
+        `  <script type="application/ld+json" data-static-jsonld="true">\n${JSON.stringify(obj, null, 2)}\n  </script>`,
     )
     .join("\n");
   return html.replace("</head>", `${scripts}\n</head>`);

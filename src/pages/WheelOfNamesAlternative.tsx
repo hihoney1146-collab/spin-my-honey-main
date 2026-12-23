@@ -6,7 +6,6 @@ import { Link } from "react-router-dom";
 import {
   SITE_ORIGIN,
   RAJA_AUTHOR,
-  siteIdentityJsonLd,
   articleJsonLd,
   breadcrumbListJsonLd,
   faqPageJsonLd,
@@ -115,7 +114,6 @@ const WheelOfNamesAlternative = () => {
         <link rel="canonical" href={canonical} />
         <script type="application/ld+json">
           {JSON.stringify([
-            ...siteIdentityJsonLd(),
             breadcrumbListJsonLd([
               { name: "Home", url: `${SITE_ORIGIN}/` },
               { name: "Comparisons", url: `${SITE_ORIGIN}/all-spin-wheels` },

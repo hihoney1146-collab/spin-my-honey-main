@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, ExternalLink, MapPin } from "lucide-react";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import type { ReactNode } from "react";
-import { ORG_NAME, siteIdentityJsonLd, profilePageJsonLd } from "@/lib/schema";
+import { ORG_NAME, profilePageJsonLd, teamPersonJsonLd } from "@/lib/schema";
 
 type AuthorProfilePageProps = {
   canonical: string;
@@ -55,11 +55,11 @@ export function AuthorProfilePage({
         <meta property="og:type" content="profile" />
         <meta property="og:url" content={canonical} />
         {ogImage ? <meta property="og:image" content={ogImage} /> : null}
-        {siteIdentityJsonLd().map((node, i) => (
-          <script type="application/ld+json" key={i}>
-            {JSON.stringify(node)}
+        {teamPersonJsonLd(personId) ? (
+          <script type="application/ld+json">
+            {JSON.stringify(teamPersonJsonLd(personId))}
           </script>
-        ))}
+        ) : null}
         <script type="application/ld+json">
           {JSON.stringify(
             profilePageJsonLd({

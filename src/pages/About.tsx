@@ -2,7 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Helmet } from "react-helmet";
 import { Mail, ArrowRight, Shield, Zap, FlaskConical, Bug, Database, Users } from "lucide-react";
 import { Link } from "react-router-dom";
-import { CONTACT_EMAIL } from "@/lib/schema";
+import { CONTACT_EMAIL, siteIdentityJsonLd } from "@/lib/schema";
 import { TEAM_AUTHOR_LINKS } from "@/lib/teamLinks";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import armghanaZeeshan from "@/assets/armghana-zeeshan.jpg";
@@ -33,6 +33,9 @@ const About = () => {
         <meta property="og:image" content="https://onlinespinwheel.fun/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="About Us - Online Spin Wheel" />
+        {/* The team is described on this page, so the full Organization and Person
+            entities live here and on the home page only (Google's Organization guidance). */}
+        <script type="application/ld+json">{JSON.stringify(siteIdentityJsonLd())}</script>
       </Helmet>
 
       <article className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">

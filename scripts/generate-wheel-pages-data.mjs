@@ -149,7 +149,7 @@ fs.writeFileSync(outFile, JSON.stringify(records, null, 0), "utf8");
  * The browser bundle gets two smaller files instead of wheelPages.json.
  *
  * wheelPages.json stays whole because the build scripts read faqs, howToSteps and
- * introduction from it to write the static HTML and the FAQ and HowTo structured data.
+ * introduction from it to write the static HTML and the FAQ structured data.
  * The browser never reads those three: every slug has an entry in wheelUniqueContent,
  * so the page renders from there instead. Shipping them anyway put 86 KB of the file's
  * 113 KB into the main bundle for nothing.

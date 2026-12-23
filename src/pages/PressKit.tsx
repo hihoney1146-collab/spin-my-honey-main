@@ -6,7 +6,6 @@ import { Download, FlaskConical, Code2, Printer, Users, Mail } from "lucide-reac
 import {
   SITE_ORIGIN,
   CONTACT_EMAIL,
-  siteIdentityJsonLd,
   breadcrumbListJsonLd,
 } from "@/lib/schema";
 import { WHEEL_HUB_PATH } from "@/lib/siteInternalLinks";
@@ -38,7 +37,6 @@ const PressKit = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json">
           {JSON.stringify([
-            ...siteIdentityJsonLd(),
             breadcrumbListJsonLd([
               { name: "Home", url: `${SITE_ORIGIN}/` },
               { name: "Press Kit and Resources" },
