@@ -349,8 +349,8 @@ function aboutContent() {
 </section>
 
 <section>
-  <h2>How every wheel is tested</h2>
-  <p>Fairness is a team practice, not a marketing line. Every wheel is tested for uniform distribution across 10,000 automated spins before launch. If any equal-sized segment wins noticeably more or less often than the rest, the wheel is not published until the distribution is even. Randomness comes from the browser's built-in secure generator, never a simple predictable formula. Read the full explanation on our <a href="/how-randomness-works">how randomness works</a> page and our <a href="/spin-wheel-fairness-study">100,000-spin fairness study</a>.</p>
+  <h2>How fairness is checked</h2>
+  <p>Fairness is a team practice, not a marketing line. Every spin picks its result with the browser's built-in secure random generator, never a simple predictable formula. We also ran an automated fairness check: 100,000 simulated spins across ten common wheel sizes, from 2 to 36 segments, tested with a chi-square test for uniform distribution, with every result published, including the one size that fell outside the test's cutoff. Read the full explanation on our <a href="/how-randomness-works">how randomness works</a> page and our <a href="/spin-wheel-fairness-study">100,000-spin fairness study</a>.</p>
 </section>
 
 <section>
@@ -435,7 +435,7 @@ function authorArmghanaContent() {
 <p>I'm ${esc(a.name)}, CEO of <a href="/">${ORG_NAME}</a>. Our team built this site because too many online spinners were slow, cluttered, or vague about fairness. We focus on one product, free, browser-based wheels for classrooms, giveaways, and everyday decisions.</p>
 <p>As CEO, I set product direction and business priorities: which wheels ship next, how we keep the core tool free without sacrificing speed, and how we communicate honestly about randomness and privacy. I work with <a href="${TEAM_AUTHORS.zoha.path}">${esc(TEAM_AUTHORS.zoha.name)}</a> on company direction and with <a href="${TEAM_AUTHORS.raja.path}">${esc(TEAM_AUTHORS.raja.name)}</a> on content quality, SEO, and the testing bar every page must meet before it goes live.</p>
 <p>Our team works only on Online Spin Wheel, no unrelated products or agency side projects. Every decision ties back to users who need a fair pick in front of a class, a livestream, or a comment section. When we add a specialty wheel or publish a guide, it is because real hosts and teachers asked for something we could verify works.</p>
-<p>Fairness is a team practice. Before launch, wheels are checked for uniform distribution across 10,000 automated spins; if segments drift, the wheel does not ship. Randomness comes from the browser's secure generator, and user entries stay on the device.</p>
+<p>Fairness is a team practice. Every spin draws its result from the browser's secure generator, user entries stay on the device, and our 100,000-spin fairness simulation is published openly.</p>
 
 <section>
   <h2>What I focus on as CEO</h2>
@@ -450,7 +450,7 @@ function authorArmghanaContent() {
 
 <section>
   <h2>How our team works together</h2>
-  <p>${esc(TEAM_AUTHORS.zoha.name)} shapes user experience and co-founder direction. ${esc(TEAM_AUTHORS.raja.name)} owns content, SEO, and the 10,000-spin checks documented on our <a href="/how-randomness-works">how randomness works</a> page and in the <a href="/spin-wheel-fairness-study">fairness study</a>. I align those streams so releases stay coordinated, a new wheel always ships with accurate copy, working embeds, and verifiable randomness.</p>
+  <p>${esc(TEAM_AUTHORS.zoha.name)} shapes user experience and co-founder direction. ${esc(TEAM_AUTHORS.raja.name)} owns content, SEO, and the fairness write-ups on our <a href="/how-randomness-works">how randomness works</a> page and in the <a href="/spin-wheel-fairness-study">fairness study</a>. I align those streams so releases stay coordinated, a new wheel always ships with accurate copy, working embeds, and verifiable randomness.</p>
   <p>We refresh visible last-updated dates when published content changes, respond to bug reports at <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>, and keep server-rendered HTML so crawlers and screen readers see the same facts users do in the app.</p>
 </section>
 
@@ -467,7 +467,7 @@ function authorZohaContent() {
 <p>I'm ${esc(a.name)}, Co-Founder of <a href="/">${ORG_NAME}</a>. Together with <a href="${TEAM_AUTHORS.armghana.path}">${esc(TEAM_AUTHORS.armghana.name)}</a>, I help steer a small team that builds one thing well: free spin wheels that load instantly, work on any device, and explain how they pick, without logins, paywalls, or hidden scripts.</p>
 <p>My work sits at the intersection of product experience and company direction. I focus on what users need when they open a wheel under time pressure: a teacher before period one, a streamer mid-giveaway, a couple deciding where to eat. That means clear defaults, responsive layouts, and specialty pages that answer a real question.</p>
 <p>Online Spin Wheel is intentionally narrow in scope. We do not operate unrelated properties. Every roadmap item must earn its place by making the core product more useful or more trustworthy.</p>
-<p>We test wheels for even segment distribution across 10,000 automated spins before launch, document randomness on our <a href="/how-randomness-works">how randomness works</a> page, and stamp visible last-updated dates when content changes. <a href="${TEAM_AUTHORS.raja.path}">${esc(TEAM_AUTHORS.raja.name)}</a> leads the content and SEO review that keeps those pages accurate.</p>
+<p>We publish a 100,000-spin fairness simulation, document randomness on our <a href="/how-randomness-works">how randomness works</a> page, and stamp visible last-updated dates when content changes. <a href="${TEAM_AUTHORS.raja.path}">${esc(TEAM_AUTHORS.raja.name)}</a> leads the content and SEO review that keeps those pages accurate.</p>
 
 <section>
   <h2>Co-Founder responsibilities</h2>
@@ -489,7 +489,7 @@ function authorZohaContent() {
 
 <section>
   <h2>Connect</h2>
-  <p>Feedback shapes what we build next. Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> or connect on <a href="${a.linkedIn}" rel="noopener noreferrer author">LinkedIn</a>. Read the full team story on <a href="/about-us">About us</a> and learn how ${esc(TEAM_AUTHORS.raja.name)} tests every wheel before launch on the <a href="${TEAM_AUTHORS.raja.path}">content team page</a>.</p>
+  <p>Feedback shapes what we build next. Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> or connect on <a href="${a.linkedIn}" rel="noopener noreferrer author">LinkedIn</a>. Read the full team story on <a href="/about-us">About us</a> and learn how ${esc(TEAM_AUTHORS.raja.name)} documents the site's fairness work on the <a href="${TEAM_AUTHORS.raja.path}">content team page</a>.</p>
 </section>
 ${exploreNav()}`);
 }
@@ -514,13 +514,13 @@ function authorFaisalContent() {
 
 <section>
   <h2>How marketing fits the team</h2>
-  <p>${esc(TEAM_AUTHORS.armghana.name)} sets product direction; ${esc(TEAM_AUTHORS.zoha.name)} shapes user experience and roadmap priorities; ${esc(TEAM_AUTHORS.raja.name)} owns search, discovery, and the 10,000-spin testing checklist. My job is to carry that same honesty into paid and organic reach, no fake urgency, no misleading claims, and always a path back to the free tool on <a href="/">onlinespinwheel.fun</a>.</p>
+  <p>${esc(TEAM_AUTHORS.armghana.name)} sets product direction; ${esc(TEAM_AUTHORS.zoha.name)} shapes user experience and roadmap priorities; ${esc(TEAM_AUTHORS.raja.name)} owns search, discovery, and the fairness documentation. My job is to carry that same honesty into paid and organic reach, no fake urgency, no misleading claims, and always a path back to the free tool on <a href="/">onlinespinwheel.fun</a>.</p>
   <p>When we publish a new specialty wheel or a guide like the <a href="/spin-wheel-fairness-study">fairness study</a>, I help make sure the audiences who need it, teachers, streamers, small businesses, hear about it in a way that matches what is on the page. Brand profiles on <a href="https://www.instagram.com/onlinespinwheel/" rel="noopener noreferrer">Instagram</a>, <a href="https://x.com/onlinespinwheel" rel="noopener noreferrer">X</a>, <a href="https://www.youtube.com/@OnlineSpinWheel" rel="noopener noreferrer">YouTube</a>, and <a href="https://www.pinterest.com/onlinespinwheel/" rel="noopener noreferrer">Pinterest</a> share practical tips alongside paid campaigns.</p>
 </section>
 
 <section>
   <h2>Connect</h2>
-  <p>Questions about partnerships, campaigns, or audience ideas? Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> or connect on <a href="${a.linkedIn}" rel="noopener noreferrer author">LinkedIn</a>. Read the full team story on <a href="/about-us">About us</a> and learn how ${esc(TEAM_AUTHORS.raja.name)} tests every wheel before launch on the <a href="${TEAM_AUTHORS.raja.path}">discovery team page</a>.</p>
+  <p>Questions about partnerships, campaigns, or audience ideas? Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> or connect on <a href="${a.linkedIn}" rel="noopener noreferrer author">LinkedIn</a>. Read the full team story on <a href="/about-us">About us</a> and learn how ${esc(TEAM_AUTHORS.raja.name)} documents the site's fairness work on the <a href="${TEAM_AUTHORS.raja.path}">discovery team page</a>.</p>
 </section>
 ${exploreNav()}`);
 }
@@ -530,14 +530,14 @@ function authorContent() {
   return mainWrap(`<h1>${esc(a.name)}, ${esc(a.shortRole)}, ${ORG_NAME}</h1>
 <p>I'm ${esc(a.name)}, ${esc(a.shortRole)} at <a href="/">${ORG_NAME}</a>. I work with <a href="${TEAM_AUTHORS.armghana.path}">${esc(TEAM_AUTHORS.armghana.name)}</a> and <a href="${TEAM_AUTHORS.zoha.path}">${esc(TEAM_AUTHORS.zoha.name)}</a> on a small team dedicated solely to this product, free spin wheels that are fast, honest, and privacy-respecting for teachers, creators, and small businesses worldwide.</p>
 <p>I own the words on the site: specialty wheel copy, comparison guides, blog posts, and the SEO structure that helps people find the right tool. Before a page ships, I check that it answers a real use case, links to the live wheel, and does not overpromise what the software does.</p>
-<p>Fairness is measured, not assumed. Before any wheel goes live, I run automated checks across 10,000 spins to confirm each equal-sized segment wins at the same rate. Randomness comes from the browser's secure generator, not a simple predictable formula, and entries you type stay on your device. I document that mechanism on the <a href="/how-randomness-works">how randomness works</a> page and in our <a href="/spin-wheel-fairness-study">fairness study</a>.</p>
+<p>Fairness is measured, not assumed. Our fairness study ran 10,000 simulated spins at each of ten wheel sizes and checked whether equal-sized segments won at the same rate. Randomness comes from the browser's secure generator, not a simple predictable formula, and entries you type stay on your device. I document that mechanism on the <a href="/how-randomness-works">how randomness works</a> page and in our <a href="/spin-wheel-fairness-study">fairness study</a>.</p>
 <p>When I update a tool page or guide, I refresh its visible last-updated date. Editorial corrections and bug reports go to <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>, include the page URL and what you expected versus what happened.</p>
 
 <section>
   <h2>How I work on the team</h2>
   <ul>
     <li>Write and review wheel pages, guides, and blog posts for accuracy and clarity.</li>
-    <li>Test each wheel for uniform distribution across 10,000 automated spins before launch.</li>
+    <li>Keep the fairness study and the randomness explanation accurate.</li>
     <li>Use cryptographically secure randomness and keep processing on the user's device.</li>
     <li>Maintain server-rendered, structured content so pages stay accessible.</li>
     <li>Refresh visible last-updated dates when published content changes.</li>

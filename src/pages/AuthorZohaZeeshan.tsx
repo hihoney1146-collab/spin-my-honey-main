@@ -77,7 +77,7 @@ const AuthorZohaZeeshan = () => (
     </p>
     <p>
       Trust is built through visible mechanics and team discipline. Every spin uses the browser&apos;s
-      secure random generator, we run an automated fairness simulation on every build and publish the
+      secure random generator, we ran an automated fairness simulation and publish the
       results openly, document how randomness works on our{" "}
       <Link to="/how-randomness-works" className="font-medium text-primary underline underline-offset-2">
         how randomness works

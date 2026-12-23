@@ -51,9 +51,9 @@ const AuthorArmghanaZeeshan = () => (
     </p>
     <p>
       Fairness is a team practice here. Every spin draws its result from the browser&apos;s secure
-      random generator, and user entries stay on the device. We also run an automated fairness
-      simulation on every build, 100,000 spins across the common wheel sizes our tools use, and
-      publish the results openly on our fairness-study page. I hold the team to that standard on
+      random generator, and user entries stay on the device. We also ran an automated fairness
+      simulation, 100,000 spins across the common wheel sizes our tools use, and published the
+      results openly on our fairness-study page. I hold the team to that standard on
       every release.
     </p>
     <p>

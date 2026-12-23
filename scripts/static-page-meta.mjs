@@ -210,7 +210,7 @@ export const fixedRouteMeta = [
     path: "/about-us",
     title: "About Us - Online Spin Wheel",
     description:
-      "Online Spin Wheel is built by a small dedicated team. How every wheel is tested across 10,000 spins, and what data we do and don't collect.",
+      "Online Spin Wheel is built by a small dedicated team. How every spin is randomized, what our fairness study found, and what data we do and don't collect.",
     // Full Organization + team Person entities: home and this page only.
     jsonLd: siteIdentityJsonLd(),
   },
@@ -218,7 +218,7 @@ export const fixedRouteMeta = [
     path: "/author/raja-jahangir",
     title: "Raja Jahangir, SEO Specialist | Online Spin Wheel",
     description:
-      "Raja Jahangir is the SEO Specialist for Online Spin Wheel. How the team tests every wheel for fair, uniform random results.",
+      "Raja Jahangir is the SEO Specialist for Online Spin Wheel. How the team documents the randomness behind every spin.",
     ogType: "profile",
   },
   {

@@ -20,7 +20,7 @@ const About = () => {
         <title>About Us - Online Spin Wheel</title>
         <meta
           name="description"
-          content="Online Spin Wheel is built by a small dedicated team: Armghana Zeeshan (CEO), Zoha Zeeshan (Co-Founder), Raja Jahangir (SEO Specialist), and Faisal Zahir (Digital Marketing). Learn how we test every wheel across 10,000 spins."
+          content="Online Spin Wheel is built by a small dedicated team: Armghana Zeeshan (CEO), Zoha Zeeshan (Co-Founder), Raja Jahangir (SEO Specialist), and Faisal Zahir (Digital Marketing). Learn how every spin is randomized and what our fairness study found."
         />
         <link rel="canonical" href="https://onlinespinwheel.fun/about-us" />
         <meta property="og:title" content="About Us - Online Spin Wheel" />
@@ -218,7 +218,7 @@ const About = () => {
         <Card className="p-6 md:p-8 lg:p-10 mb-6 md:mb-8">
           <div className="flex items-center gap-3 mb-4 md:mb-6">
             <FlaskConical className="h-6 w-6 text-primary" />
-            <h2 className="text-2xl md:text-3xl font-bold">How every wheel is tested</h2>
+            <h2 className="text-2xl md:text-3xl font-bold">How fairness is checked</h2>
           </div>
           <div className="space-y-4 text-muted-foreground leading-relaxed">
             <p className="text-base md:text-lg">
@@ -227,10 +227,10 @@ const About = () => {
               for encryption keys, never a simple predictable formula.
             </p>
             <p className="text-base md:text-lg">
-              We also run an automated fairness check on every build: 100,000 simulated spins across
-              the common wheel sizes our tools use, from 2 to 36 segments, tested with a chi-square
-              test for uniform distribution. The results are published openly, including any
-              configuration that would need review. Read the full explanation on our{" "}
+              We also ran an automated fairness check: 100,000 simulated spins across ten common
+              wheel sizes, from 2 to 36 segments, tested with a chi-square test for uniform
+              distribution. The results are published openly, including the one size that fell
+              outside the test&apos;s cutoff. Read the full explanation on our{" "}
               <Link to="/how-randomness-works" className="text-primary underline underline-offset-2 font-medium">
                 how randomness works
               </Link>{" "}

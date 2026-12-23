@@ -12,8 +12,8 @@ const AuthorRajaJahangir = () => {
     <AuthorProfilePage
       canonical={RAJA_AUTHOR.url}
       title="Raja Jahangir, SEO Specialist | Online Spin Wheel"
-      metaDescription="Raja Jahangir is the SEO Specialist for Online Spin Wheel. Learn how the team tests every wheel for fair, uniform random results."
-      ogDescription="Meet Raja Jahangir, SEO Specialist at Online Spin Wheel, content quality, discovery strategy, and 10,000-spin fairness checks."
+      metaDescription="Raja Jahangir is the SEO Specialist for Online Spin Wheel. Learn how the team documents the randomness behind every spin."
+      ogDescription="Meet Raja Jahangir, SEO Specialist at Online Spin Wheel, content quality, discovery strategy, and the site's fairness study."
       name={RAJA_AUTHOR.name}
       jobTitle={RAJA_AUTHOR.jobTitle}
       personId={RAJA_PERSON_ID}
@@ -32,7 +32,7 @@ const AuthorRajaJahangir = () => {
           <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
             <li>Write and review wheel pages, guides, and blog posts for accuracy and clarity.</li>
             <li>
-              Test each wheel for uniform distribution across 10,000 automated spins before launch.
+              Keep the fairness study and the randomness explanation accurate.
             </li>
             <li>
               Use cryptographically secure randomness and keep processing on the user&apos;s device.
@@ -70,8 +70,8 @@ const AuthorRajaJahangir = () => {
       <p>
         Fairness is measured, not assumed. Every spin uses the browser&apos;s secure random
         generator, not a simple predictable formula, and entries you type stay on your device. I
-        also keep an automated fairness simulation running on every build, 100,000 spins across the
-        common wheel sizes our tools use, published openly on the{" "}
+        also ran an automated fairness simulation, 100,000 spins across the common wheel sizes our
+        tools use, published openly on the{" "}
         <Link to="/spin-wheel-fairness-study" className="font-medium text-primary underline underline-offset-2">
           fairness study
         </Link>{" "}
