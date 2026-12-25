@@ -72,7 +72,7 @@ const ComparisonSpinWheelVsTraditionalMethods = () => {
 
       <article className="container mx-auto px-4 py-8 md:py-12 max-w-4xl">
         <header className="mb-8">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+          <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
             Spin wheel, hat draw or number generator: which one fits?
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed mb-4">
@@ -97,7 +97,7 @@ const ComparisonSpinWheelVsTraditionalMethods = () => {
           </div>
         </header>
 
-        <Card className="p-6 md:p-8 mb-8">
+        <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8 mb-8">
           <ComparisonFeatureTable
             title="Which method fits which situation"
             caption="Best fit by situation"
@@ -116,7 +116,7 @@ const ComparisonSpinWheelVsTraditionalMethods = () => {
 
         <div className="space-y-8">
           <Card className="p-6 md:p-8">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               How each method picks a result
             </h2>
 
@@ -179,7 +179,7 @@ const ComparisonSpinWheelVsTraditionalMethods = () => {
           </Card>
 
           <Card className="p-6 md:p-8">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               A worked example: three prizes among 30 names
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -208,7 +208,7 @@ const ComparisonSpinWheelVsTraditionalMethods = () => {
           </Card>
 
           <Card className="p-6 md:p-8">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Remote calls and big groups
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -233,7 +233,7 @@ const ComparisonSpinWheelVsTraditionalMethods = () => {
           </Card>
 
           <Card className="p-6 md:p-8">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Proof, records and trust
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -253,7 +253,7 @@ const ComparisonSpinWheelVsTraditionalMethods = () => {
           </Card>
 
           <Card className="p-6 md:p-8">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               When the older ways are the better choice
             </h2>
             <ul className="space-y-3 text-muted-foreground leading-relaxed list-disc pl-6">
@@ -272,7 +272,7 @@ const ComparisonSpinWheelVsTraditionalMethods = () => {
           </Card>
 
           <Card className="p-6 md:p-8">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               What this comparison does not claim
             </h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -284,7 +284,7 @@ const ComparisonSpinWheelVsTraditionalMethods = () => {
           </Card>
 
           <Card className="p-6 md:p-8">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">Questions people ask</h2>
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">Questions people ask</h2>
             <div className="space-y-5">
               {faqs.map((f) => (
                 <div key={f.q}>

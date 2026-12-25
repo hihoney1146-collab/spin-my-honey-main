@@ -255,6 +255,7 @@ const BlogPost = () => {
       </Helmet>
 
       <article className="container mx-auto px-4 py-8 md:py-12 max-w-[800px]">
+        <div className="dz-progress" aria-hidden="true" />
         <nav className="mb-8">
           <Button asChild variant="ghost" size="sm" className="-ml-3 text-muted-foreground">
             <Link to={BLOG_INDEX_PATH} className="inline-flex items-center gap-2">
@@ -265,7 +266,7 @@ const BlogPost = () => {
         </nav>
 
         <header className="mb-10 space-y-4 text-foreground">
-          <h1 className="m-0 text-2xl sm:text-[1.75rem] font-bold leading-snug text-foreground">
+          <h1 className="dz-display m-0 text-3xl sm:text-4xl md:text-[2.75rem] font-bold leading-tight text-foreground">
             {metaTitle}
           </h1>
           <p className="m-0 text-base leading-[1.6] text-muted-foreground">
@@ -290,7 +291,7 @@ const BlogPost = () => {
         </header>
 
         {hasBlogFeaturedImage(post.slug) ? (
-          <div className="mb-10 overflow-hidden rounded-xl border border-border/60 bg-muted/20 shadow-sm">
+          <div className="dz-plate mb-12 overflow-clip rounded-[1.75rem] bg-muted/20">
             <BlogFeaturedImage
               slug={post.slug}
               alt={metaTitle}
@@ -430,7 +431,7 @@ const BlogPost = () => {
                   {block.images?.map((img, k) => (
                     <figure
                       key={k}
-                      className="my-8 overflow-hidden rounded-xl border border-border/60 bg-muted/20"
+                      className="dz-rise my-10 overflow-clip rounded-2xl border border-border/60 bg-muted/20 shadow-[0_24px_48px_-30px_hsl(var(--dz-shadow)/0.6)]"
                     >
                       <img
                         src={img.src}
@@ -449,7 +450,7 @@ const BlogPost = () => {
                     </figure>
                   ))}
                   {block.checklist?.items?.length ? (
-                    <div className="my-8 rounded-xl border border-primary/20 bg-primary/5 p-6">
+                    <div className="dz-rise my-10 rounded-2xl border border-primary/25 bg-primary/5 p-6 md:p-8">
                       <h3 className="text-lg font-bold mb-4 text-foreground">
                         {block.checklist.title}
                       </h3>
@@ -472,7 +473,7 @@ const BlogPost = () => {
                     </div>
                   ) : null}
                   {block.download?.href ? (
-                    <div className="my-8 rounded-xl border border-border bg-card p-6">
+                    <div className="dz-rise dz-plate my-10 rounded-2xl p-6 md:p-8">
                       <Button asChild size="lg" className="gap-2 h-auto min-h-11 max-w-full whitespace-normal text-left py-2">
                         <a href={block.download.href} download>
                           <Download className="h-4 w-4" />
@@ -534,8 +535,8 @@ const BlogPost = () => {
             );
           if (wheels.length === 0) return null;
           return (
-            <section className="mt-10 rounded-xl border border-primary/15 bg-primary/5 p-6 md:p-8">
-              <h2 className="text-xl font-bold mb-4">Try These Wheels</h2>
+            <section className="dz-rise dz-plate mt-12 rounded-[1.75rem] p-6 md:p-8">
+              <h2 className="dz-display text-xl md:text-2xl font-bold mb-4">Try These Wheels</h2>
               <p className="text-sm text-muted-foreground mb-4">
                 Put what you just read into practice with these free tools:
               </p>
@@ -544,7 +545,7 @@ const BlogPost = () => {
                   <li key={w.slug}>
                     <Link
                       to={`/${w.slug}`}
-                      className="group block rounded-lg border border-border bg-card p-4 hover:border-primary/40 transition-colors"
+                      className="dz-lift group block h-full rounded-xl border border-border bg-background/60 p-4 hover:border-primary/40"
                     >
                       <span className="font-medium text-primary group-hover:underline">
                         {w.keywordPrimary || w.h1}

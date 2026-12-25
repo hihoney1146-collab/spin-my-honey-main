@@ -58,7 +58,7 @@ const PressKit = () => {
           </ol>
         </nav>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+        <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
           Press Kit and Resources
         </h1>
         <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-10 max-w-2xl">
@@ -68,10 +68,10 @@ const PressKit = () => {
         </p>
 
         <div className="space-y-6 md:space-y-8">
-          <Card className="p-6 md:p-8">
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
             <div className="flex items-center gap-3 mb-4">
               <Code2 className="h-6 w-6 text-primary" />
-              <h2 className="text-xl md:text-2xl font-bold">Embed a wheel on your site</h2>
+              <h2 className="dz-display text-xl md:text-2xl font-bold">Embed a wheel on your site</h2>
             </div>
             <p className="text-muted-foreground leading-relaxed mb-4">
               Every wheel page includes a ready-to-copy iframe snippet, free to use on
@@ -86,10 +86,10 @@ const PressKit = () => {
             </Button>
           </Card>
 
-          <Card className="p-6 md:p-8">
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
             <div className="flex items-center gap-3 mb-4">
               <FlaskConical className="h-6 w-6 text-primary" />
-              <h2 className="text-xl md:text-2xl font-bold">Original research: the fairness study</h2>
+              <h2 className="dz-display text-xl md:text-2xl font-bold">Original research: the fairness study</h2>
             </div>
             <p className="text-muted-foreground leading-relaxed mb-3">
               We ran {studyData.totalSpins.toLocaleString()} automated spin simulations across{" "}
@@ -109,10 +109,10 @@ const PressKit = () => {
             </p>
           </Card>
 
-          <Card className="p-6 md:p-8">
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
             <div className="flex items-center gap-3 mb-4">
               <Printer className="h-6 w-6 text-primary" />
-              <h2 className="text-xl md:text-2xl font-bold">Printable classroom resource</h2>
+              <h2 className="dz-display text-xl md:text-2xl font-bold">Printable classroom resource</h2>
             </div>
             <p className="text-muted-foreground leading-relaxed mb-4">
               A free printable PDF of classroom spinner game setup cards, useful for a
@@ -126,10 +126,10 @@ const PressKit = () => {
             </Button>
           </Card>
 
-          <Card className="p-6 md:p-8">
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
             <div className="flex items-center gap-3 mb-4">
               <Users className="h-6 w-6 text-primary" />
-              <h2 className="text-xl md:text-2xl font-bold">Who built Online Spin Wheel</h2>
+              <h2 className="dz-display text-xl md:text-2xl font-bold">Who built Online Spin Wheel</h2>
             </div>
             <p className="text-muted-foreground leading-relaxed mb-4">
               A small independent team dedicated to one product. Read the full story on{" "}
@@ -153,10 +153,10 @@ const PressKit = () => {
             </ul>
           </Card>
 
-          <Card className="p-6 md:p-8">
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
             <div className="flex items-center gap-3 mb-4">
               <Mail className="h-6 w-6 text-primary" />
-              <h2 className="text-xl md:text-2xl font-bold">Logo and media contact</h2>
+              <h2 className="dz-display text-xl md:text-2xl font-bold">Logo and media contact</h2>
             </div>
             <p className="text-muted-foreground leading-relaxed mb-4">
               The Online Spin Wheel logo is free to use in articles or roundups that

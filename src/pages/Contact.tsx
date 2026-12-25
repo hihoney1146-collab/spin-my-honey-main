@@ -156,7 +156,7 @@ const Contact = () => {
 
       <section className="container mx-auto px-4 py-12 max-w-4xl">
         <div className="text-center mb-12">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
+          <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
             Get in Touch
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground">
@@ -166,8 +166,8 @@ const Contact = () => {
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
-          <Card className="p-8">
-            <h2 className="text-2xl font-semibold mb-6">Send Us a Message</h2>
+          <Card className="dz-rise rounded-[1.5rem] p-8">
+            <h2 className="dz-display text-2xl font-semibold mb-6">Send Us a Message</h2>
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               {status === "success" && (
                 <Alert className="border-primary/30 bg-primary/5">

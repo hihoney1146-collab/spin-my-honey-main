@@ -41,7 +41,7 @@ export function BlogFeaturedImage({
 
   return (
     <div
-      className={`relative ${BLOG_FEATURED_ASPECT_CLASS} w-full overflow-hidden bg-muted/30 ${className}`}
+      className={`relative ${BLOG_FEATURED_ASPECT_CLASS} w-full overflow-clip bg-muted/30 ${className}`}
     >
       <picture>
         {webpSrc ? (

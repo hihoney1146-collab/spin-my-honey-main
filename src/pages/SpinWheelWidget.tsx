@@ -120,7 +120,7 @@ const SpinWheelWidget = () => {
           </ol>
         </nav>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+        <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
           Embed a free spin wheel on your site
         </h1>
         <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-10 max-w-2xl">
@@ -131,10 +131,10 @@ const SpinWheelWidget = () => {
         </p>
 
         <div className="space-y-6 md:space-y-8">
-          <Card className="p-6 md:p-8">
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
             <div className="flex items-center gap-3 mb-4">
               <Code2 className="h-6 w-6 text-primary" aria-hidden="true" />
-              <h2 className="text-xl md:text-2xl font-bold">The basic embed code</h2>
+              <h2 className="dz-display text-xl md:text-2xl font-bold">The basic embed code</h2>
             </div>
             <p className="text-sm md:text-base text-muted-foreground mb-4">
               This drops a fixed 500 by 520 pixel name picker onto your page. Change
@@ -151,10 +151,10 @@ const SpinWheelWidget = () => {
             </pre>
           </Card>
 
-          <Card className="p-6 md:p-8">
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
             <div className="flex items-center gap-3 mb-4">
               <Ruler className="h-6 w-6 text-primary" aria-hidden="true" />
-              <h2 className="text-xl md:text-2xl font-bold">Making it responsive</h2>
+              <h2 className="dz-display text-xl md:text-2xl font-bold">Making it responsive</h2>
             </div>
             <p className="text-sm md:text-base text-muted-foreground mb-4">
               A fixed width can overflow a narrow phone screen. This wrapper keeps the
@@ -174,10 +174,10 @@ const SpinWheelWidget = () => {
             </p>
           </Card>
 
-          <Card className="p-6 md:p-8">
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
             <div className="flex items-center gap-3 mb-4">
               <ShieldCheck className="h-6 w-6 text-primary" aria-hidden="true" />
-              <h2 className="text-xl md:text-2xl font-bold">
+              <h2 className="dz-display text-xl md:text-2xl font-bold">
                 What the embed does and does not do
               </h2>
             </div>
@@ -214,8 +214,8 @@ const SpinWheelWidget = () => {
             </ul>
           </Card>
 
-          <Card className="p-6 md:p-8">
-            <h2 className="text-xl md:text-2xl font-bold mb-5">Who tends to embed it</h2>
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
+            <h2 className="dz-display text-xl md:text-2xl font-bold mb-5">Who tends to embed it</h2>
             <div className="grid gap-5 sm:grid-cols-3">
               <div>
                 <GraduationCap className="h-5 w-5 text-primary mb-2" aria-hidden="true" />
@@ -255,8 +255,8 @@ const SpinWheelWidget = () => {
             </p>
           </Card>
 
-          <Card className="p-6 md:p-8" id="faq">
-            <h2 className="text-xl md:text-2xl font-bold mb-5">
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8" id="faq">
+            <h2 className="dz-display text-xl md:text-2xl font-bold mb-5">
               Embed questions, answered
             </h2>
             <div className="space-y-5">

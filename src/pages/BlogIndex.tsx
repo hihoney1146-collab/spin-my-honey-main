@@ -6,6 +6,7 @@ import { BLOG_INDEX_PATH } from "@/lib/siteInternalLinks";
 import { getAllBlogPosts } from "@/data/blogPosts";
 import { BlogFeaturedImage } from "@/components/BlogFeaturedImage";
 import { hasBlogFeaturedImage } from "@/lib/blogFeaturedImages";
+import { staggerVars } from "@/components/depth/depthVars";
 
 const SITE_ORIGIN = "https://onlinespinwheel.fun";
 
@@ -32,9 +33,9 @@ const BlogIndex = () => {
       </Helmet>
 
       <article className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
-        <header className="text-center mb-10 md:mb-14">
+        <header className="dz-horizon text-center mb-12 md:mb-16 pt-4 pb-14 md:pt-8 md:pb-20">
           <p className="text-sm font-medium text-primary mb-2">Blog</p>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-foreground">
+          <h1 className="dz-display text-3xl sm:text-4xl md:text-6xl font-bold mb-5 text-foreground">
             Guides & ideas
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-[1.6] m-0">
@@ -43,12 +44,12 @@ const BlogIndex = () => {
           </p>
         </header>
 
-        <ul className="space-y-6 md:space-y-8 list-none p-0 m-0">
-          {posts.map((post) => {
+        <ul className="space-y-8 md:space-y-12 list-none p-0 m-0">
+          {posts.map((post, i) => {
             const shortTitle = post.title.split("|")[0].trim();
             return (
-              <li key={post.slug}>
-                <Card className="overflow-hidden border-border/60 hover:border-primary/30 transition-colors">
+              <li key={post.slug} className="dz-rise" style={staggerVars(i)}>
+                <Card className="dz-plate dz-lift overflow-clip rounded-[1.75rem] hover:border-primary/30">
                 <Link
                   to={`${BLOG_INDEX_PATH}/${post.slug}`}
                   className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset rounded-xl"
@@ -58,7 +59,7 @@ const BlogIndex = () => {
                       slug={post.slug}
                       alt={shortTitle}
                       className="border-b border-border/50"
-                      imageClassName="transition-transform duration-300 group-hover:scale-[1.02]"
+                      imageClassName="dz-media transition-[scale] duration-500 group-hover:[scale:1.03]"
                       loading="lazy"
                       sizes="(min-width: 1056px) 992px, 100vw"
                     />
@@ -66,7 +67,7 @@ const BlogIndex = () => {
                   <div className="p-6 md:p-8">
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                     <div className="min-w-0 flex-1">
-                      <h2 className="text-xl md:text-2xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors leading-snug">
+                      <h2 className="dz-display text-xl md:text-3xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors leading-snug">
                         {shortTitle}
                       </h2>
                       <p className="text-muted-foreground m-0 mb-4 text-base md:text-lg leading-[1.6] last:mb-0">

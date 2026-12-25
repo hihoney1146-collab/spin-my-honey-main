@@ -64,7 +64,7 @@ const SpinWheelFairnessStudy = () => {
           <FlaskConical className="h-7 w-7" />
           <p className="text-sm font-semibold uppercase tracking-wide">Original research</p>
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+        <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
           Spin Wheel Fairness Study
         </h1>
         <p className="text-sm text-muted-foreground mb-4">
@@ -90,7 +90,7 @@ const SpinWheelFairnessStudy = () => {
           Download the CSV to cite or reproduce the results.
         </p>
 
-        <Card className="p-5 md:p-6 mb-8 border-primary/20 bg-primary/5">
+        <Card className="dz-rise rounded-[1.5rem] p-5 md:p-6 mb-8 border-primary/20 bg-primary/5">
           <p className="font-semibold mb-2">Summary</p>
           <ul className="text-sm text-muted-foreground space-y-1 list-disc pl-5">
             <li>Total spins: {studyData.totalSpins.toLocaleString()}</li>
@@ -118,7 +118,7 @@ const SpinWheelFairnessStudy = () => {
         </Card>
 
         <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-4">Methodology</h2>
+          <h2 className="dz-display text-2xl font-bold mb-4">Methodology</h2>
           <div className="space-y-4 text-muted-foreground leading-relaxed">
             <p>
               For each segment count k, we simulated {studyData.spinsPerConfig.toLocaleString()}{" "}
@@ -147,7 +147,7 @@ const SpinWheelFairnessStudy = () => {
 
         {studyData.summaries.map((summary) => (
           <section key={summary.segmentCount} className="mb-10">
-            <h2 className="text-xl md:text-2xl font-bold mb-2">
+            <h2 className="dz-display text-xl md:text-2xl font-bold mb-2">
               {summary.segmentCount} segments, {summary.totalSpins.toLocaleString()} spins
             </h2>
             <p className="text-sm text-muted-foreground mb-4">
@@ -190,7 +190,7 @@ const SpinWheelFairnessStudy = () => {
         ))}
 
         <section className="mb-8">
-          <h2 className="text-2xl font-bold mb-4">How to cite</h2>
+          <h2 className="dz-display text-2xl font-bold mb-4">How to cite</h2>
           {/* The citation carries two long URLs; let them wrap on narrow phones instead of widening the page */}
           <p className="text-muted-foreground leading-relaxed [overflow-wrap:anywhere]">
             Raja Jahangir, Online Spin Wheel Fairness Study ({studyData.generatedAt}),{" "}

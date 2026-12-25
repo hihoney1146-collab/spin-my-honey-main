@@ -46,7 +46,7 @@ const TutorialAddingImagesToSpinWheels = () => {
               <Image className="h-8 w-8 text-primary" />
             </div>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
+          <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
             How to Add Images to Spin Wheels
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground">
@@ -54,7 +54,7 @@ const TutorialAddingImagesToSpinWheels = () => {
           </p>
         </div>
 
-        <Card className="p-6 md:p-8 lg:p-10 mb-6 md:mb-8 space-y-8">
+        <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-8 space-y-8">
           <section>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p className="text-lg">
@@ -75,7 +75,7 @@ const TutorialAddingImagesToSpinWheels = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Why Add Images to Your Wheel?
             </h2>
             <div className="grid md:grid-cols-2 gap-4 mt-6">
@@ -123,7 +123,7 @@ const TutorialAddingImagesToSpinWheels = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Step-by-Step: Adding Images
             </h2>
             <div className="space-y-6">
@@ -240,7 +240,7 @@ const TutorialAddingImagesToSpinWheels = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Best Practices for Image Selection
             </h2>
             <div className="space-y-4">
@@ -291,7 +291,7 @@ const TutorialAddingImagesToSpinWheels = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Common Use Cases
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -341,7 +341,7 @@ const TutorialAddingImagesToSpinWheels = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Removing or Replacing Images
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -369,7 +369,7 @@ const TutorialAddingImagesToSpinWheels = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Troubleshooting
             </h2>
             <div className="space-y-4">
@@ -422,7 +422,7 @@ const TutorialAddingImagesToSpinWheels = () => {
           </section>
 
           <section className="bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 rounded-lg p-6 border border-primary/20">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Start Adding Images to Your Wheels Today
             </h2>
             <p className="text-muted-foreground mb-4 leading-relaxed">

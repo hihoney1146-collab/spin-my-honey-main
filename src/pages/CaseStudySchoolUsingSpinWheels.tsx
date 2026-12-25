@@ -42,7 +42,7 @@ const CaseStudySchoolUsingSpinWheels = () => {
               <GraduationCap className="h-8 w-8 text-primary" />
             </div>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
+          <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
             Example Scenario: Fair Student Selection with a Spin Wheel
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground">
@@ -50,7 +50,7 @@ const CaseStudySchoolUsingSpinWheels = () => {
           </p>
         </div>
 
-        <Card className="p-6 md:p-8 lg:p-10 mb-6 md:mb-8 space-y-8">
+        <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-8 space-y-8">
           <section>
             <div className="bg-muted/50 rounded-lg p-4 flex items-start gap-3">
               <Info className="h-5 w-5 text-primary mt-0.5 shrink-0" />
@@ -65,7 +65,7 @@ const CaseStudySchoolUsingSpinWheels = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">The situation</h2>
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">The situation</h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
                 Imagine a teacher with a class of about 25 students. A few
@@ -79,7 +79,7 @@ const CaseStudySchoolUsingSpinWheels = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Setting it up
             </h2>
             <div className="bg-primary/5 border-l-4 border-primary p-4 rounded-r-lg">
@@ -117,7 +117,7 @@ const CaseStudySchoolUsingSpinWheels = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Ways to adapt it
             </h2>
             <ul className="space-y-2 text-sm text-muted-foreground ml-4 leading-relaxed">
@@ -159,7 +159,7 @@ const CaseStudySchoolUsingSpinWheels = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               How to tell whether it is working
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -174,7 +174,7 @@ const CaseStudySchoolUsingSpinWheels = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Things to keep in mind
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -190,7 +190,7 @@ const CaseStudySchoolUsingSpinWheels = () => {
           </section>
 
           <section className="bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 rounded-lg p-6 border border-primary/20">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Try it in your classroom
             </h2>
             <p className="text-muted-foreground mb-6 leading-relaxed">

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Card } from "@/components/ui/card";
+import { sliceVars, staggerVars } from "@/components/depth/depthVars";
 import { getWheelsGroupedByCategory } from "@/lib/wheelPages";
 import { hasDedicatedWheelMode } from "@/data/wheelIndexPolicy";
 
@@ -16,13 +16,13 @@ export function WheelDirectory() {
     <section
       id="browse-indexed-wheels"
       aria-labelledby="wheel-directory-heading"
-      className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-12 md:py-14 bg-muted/20 border-t border-border/60"
+      className="w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20 md:py-24 bg-muted/20 border-t border-border/60 overflow-clip"
     >
       <div className="max-w-7xl mx-auto">
         <header className="mb-8 md:mb-10 text-center lg:text-left max-w-3xl lg:max-w-none mx-auto lg:mx-0">
           <h2
             id="wheel-directory-heading"
-            className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight"
+            className="dz-display text-2xl sm:text-3xl md:text-5xl font-bold text-foreground"
           >
             Indexed specialty wheels
           </h2>
@@ -34,13 +34,15 @@ export function WheelDirectory() {
           </p>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 lg:gap-7">
-          {groups.map(({ category, items }) => (
-            <Card
+        <div className="dz-stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 lg:gap-7">
+          {groups.map(({ category, items }, groupIndex) => (
+            <div
               key={category}
-              className="flex flex-col h-full p-5 sm:p-6 border border-border/70 bg-card/80 shadow-sm hover:shadow-md hover:border-primary/20 transition-all duration-300"
+              style={staggerVars(groupIndex % 4)}
+              className="dz-plate dz-lift flex flex-col h-full p-5 sm:p-6"
             >
-              <h3 className="text-base sm:text-lg font-semibold text-foreground mb-4 pb-3 border-b border-border/60 leading-snug">
+              <h3 className="flex items-center gap-3 text-base sm:text-lg font-semibold text-foreground mb-4 pb-3 border-b border-border/60 leading-snug">
+                <span aria-hidden="true" className="dz-tile w-3 h-3 rounded-full shrink-0" style={sliceVars(groupIndex)} />
                 {category}
               </h3>
               <nav className="flex-1 min-h-0" aria-label={`${category} spin wheels`}>
@@ -60,7 +62,7 @@ export function WheelDirectory() {
                   })}
                 </ul>
               </nav>
-            </Card>
+            </div>
           ))}
         </div>
       </div>

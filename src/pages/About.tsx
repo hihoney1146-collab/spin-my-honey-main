@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Helmet } from "react-helmet";
 import { Mail, ArrowRight, Shield, Zap, FlaskConical, Bug, Database, Users } from "lucide-react";
 import { Link } from "react-router-dom";
+import { staggerVars } from "@/components/depth/depthVars";
 import { CONTACT_EMAIL, siteIdentityJsonLd } from "@/lib/schema";
 import { TEAM_AUTHOR_LINKS } from "@/lib/teamLinks";
 import { OptimizedImage } from "@/components/OptimizedImage";
@@ -39,8 +40,8 @@ const About = () => {
       </Helmet>
 
       <article className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
-        <div className="text-center mb-8 md:mb-12">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
+        <div className="dz-horizon text-center mb-10 md:mb-16 pt-6 pb-14 md:pt-10 md:pb-20">
+          <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
             About Online Spin Wheel
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground">
@@ -48,7 +49,7 @@ const About = () => {
           </p>
         </div>
 
-        <Card className="p-6 md:p-8 lg:p-10 mb-6 md:mb-8 border-primary/15 bg-primary/5">
+        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-10 border-primary/15 bg-primary/5">
           <div className="flex items-center gap-3 mb-4">
             <Users className="h-6 w-6 text-primary" />
             <h2 className="text-2xl font-bold">Our team</h2>
@@ -58,12 +59,12 @@ const About = () => {
             this product, not a multi-property agency. We focus on one job: free, fast, trustworthy
             spin wheels for classrooms, giveaways, streamers, and everyday decisions.
           </p>
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <ul className="dz-stagger grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {TEAM_AUTHOR_LINKS.map((member, i) => (
-              <li key={member.to}>
+              <li key={member.to} style={staggerVars(i)}>
                 <Link
                   to={member.to}
-                  className="flex flex-col items-center text-center gap-3 rounded-lg border border-border/60 bg-background/60 p-4 hover:border-primary/40 transition-colors"
+                  className="dz-plate dz-lift flex flex-col items-center text-center gap-3 rounded-2xl p-5 hover:border-primary/40"
                 >
                   <div className="h-20 w-20 rounded-full overflow-hidden border border-border/60 shrink-0">
                     <OptimizedImage
@@ -85,8 +86,8 @@ const About = () => {
           </ul>
         </Card>
 
-        <Card className="p-6 md:p-8 lg:p-10 mb-6 md:mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4 md:mb-6">Why we built it</h2>
+        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
+          <h2 className="dz-display text-2xl md:text-4xl font-bold mb-4 md:mb-6">Why we built it</h2>
           <div className="space-y-4 text-muted-foreground leading-relaxed">
             <p className="text-base md:text-lg">
               The site started because too many online spinners were slow, buried in ads, or vague
@@ -102,8 +103,8 @@ const About = () => {
           </div>
         </Card>
 
-        <Card className="p-6 md:p-8 lg:p-10 mb-6 md:mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4 md:mb-6">What each of us does</h2>
+        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
+          <h2 className="dz-display text-2xl md:text-4xl font-bold mb-4 md:mb-6">What each of us does</h2>
           <div className="space-y-6 text-muted-foreground leading-relaxed">
             <div className="flex items-start gap-4">
               <Link to="/author/armghana-zeeshan" className="shrink-0">
@@ -215,10 +216,10 @@ const About = () => {
           </div>
         </Card>
 
-        <Card className="p-6 md:p-8 lg:p-10 mb-6 md:mb-8">
+        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
           <div className="flex items-center gap-3 mb-4 md:mb-6">
             <FlaskConical className="h-6 w-6 text-primary" />
-            <h2 className="text-2xl md:text-3xl font-bold">How fairness is checked</h2>
+            <h2 className="dz-display text-2xl md:text-4xl font-bold">How fairness is checked</h2>
           </div>
           <div className="space-y-4 text-muted-foreground leading-relaxed">
             <p className="text-base md:text-lg">
@@ -247,8 +248,8 @@ const About = () => {
           </div>
         </Card>
 
-        <Card className="p-6 md:p-8 lg:p-10 mb-6 md:mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4 md:mb-6">The science of fairness</h2>
+        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
+          <h2 className="dz-display text-2xl md:text-4xl font-bold mb-4 md:mb-6">The science of fairness</h2>
           <div className="grid sm:grid-cols-2 gap-4 md:gap-6">
             <Card className="p-4 bg-primary/5 border border-primary/20">
               <div className="flex items-center gap-3 mb-2">
@@ -273,10 +274,10 @@ const About = () => {
           </div>
         </Card>
 
-        <Card className="p-6 md:p-8 lg:p-10 mb-6 md:mb-8">
+        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
           <div className="flex items-center gap-3 mb-4 md:mb-6">
             <Database className="h-6 w-6 text-primary" />
-            <h2 className="text-2xl md:text-3xl font-bold">
+            <h2 className="dz-display text-2xl md:text-4xl font-bold">
               What data we do &amp; don&apos;t collect
             </h2>
           </div>
@@ -318,10 +319,10 @@ const About = () => {
           </div>
         </Card>
 
-        <Card className="p-6 md:p-8 lg:p-10 mb-6 md:mb-8">
+        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
           <div className="flex items-center gap-3 mb-4 md:mb-6">
             <Bug className="h-6 w-6 text-primary" />
-            <h2 className="text-2xl md:text-3xl font-bold">Updates &amp; reporting a bug</h2>
+            <h2 className="dz-display text-2xl md:text-4xl font-bold">Updates &amp; reporting a bug</h2>
           </div>
           <div className="space-y-4 text-muted-foreground leading-relaxed">
             <p className="text-base md:text-lg">
@@ -341,10 +342,10 @@ const About = () => {
           </div>
         </Card>
 
-        <Card className="p-6 md:p-8 lg:p-10 mb-6 md:mb-8 bg-primary/5 border border-primary/20">
+        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-10 bg-primary/5 border border-primary/20">
           <div className="flex flex-col items-center text-center">
             <Mail className="h-12 w-12 md:h-16 md:w-16 text-primary mb-4" />
-            <h2 className="text-2xl md:text-3xl font-bold mb-4 md:mb-6">Get in touch</h2>
+            <h2 className="dz-display text-2xl md:text-4xl font-bold mb-4 md:mb-6">Get in touch</h2>
             <p className="text-base md:text-lg text-muted-foreground mb-4 max-w-2xl leading-relaxed">
               Questions, feedback, or ideas for a new wheel are always welcome.
             </p>
@@ -358,7 +359,7 @@ const About = () => {
           </div>
         </Card>
 
-        <Card className="p-6 md:p-8 bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 border-2 border-primary/20">
+        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 border-2 border-primary/20">
           <div className="text-center mb-4">
             <h3 className="text-xl md:text-2xl font-bold mb-2">Ready to get started?</h3>
             <p className="text-muted-foreground">Have questions or need help? We&apos;re here for you.</p>

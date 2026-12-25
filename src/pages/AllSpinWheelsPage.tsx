@@ -45,7 +45,7 @@ function WheelCategoryCards({
       {groups.map(({ category, wheels: categoryWheels }) => (
         <Card
           key={`${keyPrefix}-${category}`}
-          className={dashed ? "p-4 md:p-6 border-dashed" : "p-4 md:p-6"}
+          className={`dz-rise dz-plate rounded-[1.5rem] p-5 md:p-7 ${dashed ? "border-dashed" : ""}`}
         >
           <h3 className="text-base md:text-lg font-semibold mb-3 text-foreground border-b border-border/60 pb-2">
             {category}
@@ -111,7 +111,8 @@ const AllSpinWheelsPage = () => {
           </Link>
         </nav>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+        <div className="dz-horizon pb-12 md:pb-16">
+        <h1 className="dz-display text-3xl sm:text-4xl md:text-6xl font-bold mb-5 text-gray-900 dark:text-white">
           All specialty spin wheels
         </h1>
         <p className="text-lg text-muted-foreground mb-6 max-w-3xl">
@@ -137,8 +138,9 @@ const AllSpinWheelsPage = () => {
           </Link>
           .
         </p>
+        </div>
 
-        <Card className="p-5 md:p-6 mb-8 border-primary/20 bg-primary/5">
+        <Card className="dz-rise rounded-[1.5rem] p-5 md:p-7 mb-10 border-primary/25 bg-primary/5">
           <h2 className="text-lg font-bold mb-3">Popular tools</h2>
           <p className="text-sm text-muted-foreground mb-4">
             High-intent tools for raffles and prize draws, classrooms, and
@@ -227,7 +229,7 @@ const AllSpinWheelsPage = () => {
         </div>
 
         <div className="space-y-8" id="wheels-with-own-controls">
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="dz-display text-xl md:text-3xl font-bold text-foreground">
             Wheels with their own controls ({withMode.length})
           </h2>
           <WheelCategoryCards groups={groupedWithMode} keyPrefix="mode" />
@@ -235,7 +237,7 @@ const AllSpinWheelsPage = () => {
 
         {topicWheels.length > 0 ? (
           <div className="space-y-8 mt-12" id="topic-wheels">
-            <h2 className="text-lg font-semibold text-foreground">
+            <h2 className="dz-display text-xl md:text-3xl font-bold text-foreground">
               Topic wheels with a ready-made list ({topicWheels.length})
             </h2>
             <p className="text-sm text-muted-foreground max-w-3xl">

@@ -48,7 +48,7 @@ const HowRandomnessWorks = () => {
           </ol>
         </nav>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+        <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
           How Randomness Works on Online Spin Wheel
         </h1>
         <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-8 max-w-2xl">
@@ -60,8 +60,8 @@ const HowRandomnessWorks = () => {
         </p>
 
         <div className="space-y-6 md:space-y-8">
-          <Card className="p-6 md:p-8">
-            <h2 className="text-xl md:text-2xl font-bold mb-4">
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
+            <h2 className="dz-display text-xl md:text-2xl font-bold mb-4">
               Where the randomness comes from
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-3">
@@ -78,8 +78,8 @@ const HowRandomnessWorks = () => {
             </p>
           </Card>
 
-          <Card className="p-6 md:p-8">
-            <h2 className="text-xl md:text-2xl font-bold mb-4">
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
+            <h2 className="dz-display text-xl md:text-2xl font-bold mb-4">
               How that seed becomes a winner
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-3">
@@ -96,8 +96,8 @@ const HowRandomnessWorks = () => {
             </p>
           </Card>
 
-          <Card className="p-6 md:p-8">
-            <h2 className="text-xl md:text-2xl font-bold mb-4">
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
+            <h2 className="dz-display text-xl md:text-2xl font-bold mb-4">
               Why every spin is independent
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-3">
@@ -114,8 +114,8 @@ const HowRandomnessWorks = () => {
             </p>
           </Card>
 
-          <Card className="p-6 md:p-8">
-            <h2 className="text-xl md:text-2xl font-bold mb-4">
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
+            <h2 className="dz-display text-xl md:text-2xl font-bold mb-4">
               Fairness you can verify
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-3">
@@ -145,7 +145,7 @@ const HowRandomnessWorks = () => {
             </p>
           </Card>
 
-          <Card className="p-6 md:p-8">
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
             <PageSources path="/how-randomness-works" />
           </Card>
         </div>
