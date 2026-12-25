@@ -32,12 +32,12 @@ const CookiePolicy = () => {
               <Cookie className="h-8 w-8 text-primary" />
             </div>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white">
+          <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white">
             Cookie Policy
           </h1>
         </div>
 
-        <Card className="p-6 md:p-8 lg:p-10 mb-6 md:mb-8 space-y-8">
+        <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-8 space-y-8">
           <section>
             <p className="text-muted-foreground leading-relaxed">
               This Cookie Policy explains how Online Spin Wheel (&quot;we&quot;,
@@ -55,7 +55,7 @@ const CookiePolicy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               What Are Cookies?
             </h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -68,7 +68,7 @@ const CookiePolicy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Types of Cookies We Use
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -152,7 +152,7 @@ const CookiePolicy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Local storage (not always a cookie)
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -163,7 +163,7 @@ const CookiePolicy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Google Consent Mode
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -176,7 +176,7 @@ const CookiePolicy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Third-Party Cookies (Google AdSense &amp; Analytics)
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -215,7 +215,7 @@ const CookiePolicy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               How You Can Manage Cookies
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -304,7 +304,7 @@ const CookiePolicy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Data Transfers and Security
             </h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -316,7 +316,7 @@ const CookiePolicy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Changes to This Policy
             </h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -327,7 +327,7 @@ const CookiePolicy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">Contact Us</h2>
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">Contact Us</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
               If you have any questions or concerns regarding our use of cookies,
               please contact us:
@@ -376,7 +376,7 @@ const CookiePolicy = () => {
           </section>
         </Card>
 
-        <Card className="p-6 md:p-8 bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 border-2 border-primary/20 mt-8">
+        <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8 bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 border-2 border-primary/20 mt-8">
           <div className="text-center mb-4">
             <h3 className="text-xl md:text-2xl font-bold mb-2">Related policies</h3>
             <p className="text-muted-foreground">Privacy, terms, and disclaimer</p>

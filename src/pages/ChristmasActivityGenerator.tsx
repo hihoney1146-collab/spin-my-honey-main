@@ -236,7 +236,7 @@ const ChristmasActivityGenerator = () => {
           </ol>
         </nav>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+        <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
           Generate a whole month of Christmas activities in one click
         </h1>
         <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-10 max-w-2xl">
@@ -363,8 +363,8 @@ const ChristmasActivityGenerator = () => {
             </Card>
           )}
 
-          <Card className="p-6 md:p-8">
-            <h2 className="text-xl md:text-2xl font-bold mb-4">Need something more specific?</h2>
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
+            <h2 className="dz-display text-xl md:text-3xl font-bold mb-4">Need something more specific?</h2>
             <p className="text-sm md:text-base text-muted-foreground mb-4">
               This generator covers open-ended activities, not every holiday task.
               A few of those are already their own tool:
@@ -391,8 +391,8 @@ const ChristmasActivityGenerator = () => {
             </ul>
           </Card>
 
-          <Card className="p-6 md:p-8">
-            <h2 className="text-xl md:text-2xl font-bold mb-4">
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
+            <h2 className="dz-display text-xl md:text-3xl font-bold mb-4">
               How this differs from an advent calendar
             </h2>
             <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-3">
@@ -409,8 +409,8 @@ const ChristmasActivityGenerator = () => {
             </p>
           </Card>
 
-          <Card className="p-6 md:p-8" id="faq">
-            <h2 className="text-xl md:text-2xl font-bold mb-5">
+          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8" id="faq">
+            <h2 className="dz-display text-xl md:text-3xl font-bold mb-5">
               Christmas activity generator questions, answered
             </h2>
             <div className="space-y-5">

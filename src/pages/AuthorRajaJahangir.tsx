@@ -28,7 +28,7 @@ const AuthorRajaJahangir = () => {
       brandSocialLinks={SITE_SOCIAL_LINKS}
       extraSections={
         <section className="mt-8">
-          <h2 className="text-xl font-bold mb-4 text-foreground">How I work on the team</h2>
+          <h2 className="dz-display text-xl md:text-2xl font-bold mb-4 text-foreground">How I work on the team</h2>
           <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
             <li>Write and review wheel pages, guides, and blog posts for accuracy and clarity.</li>
             <li>

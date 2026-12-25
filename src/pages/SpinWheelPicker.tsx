@@ -45,7 +45,7 @@ const SpinWheelPicker = () => {
 
         <article className="container relative mx-auto px-4 py-12 md:py-20 max-w-5xl z-10">
           <div className="text-center mb-8 md:mb-12">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
+            <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
               Spin Wheel Picker
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground">
@@ -55,7 +55,7 @@ const SpinWheelPicker = () => {
 
           <div className="space-y-12 md:space-y-16">
             <section className="relative">
-              <Card className="p-8 md:p-12 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-0 shadow-2xl rounded-3xl overflow-hidden">
+              <Card className="dz-rise rounded-[1.5rem] p-8 md:p-12 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-0 shadow-2xl rounded-3xl overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 via-yellow-500 to-blue-500"></div>
                 <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/5 to-purple-500/5 rounded-full blur-3xl -mr-32 -mt-32"></div>
                 <div className="space-y-6 text-muted-foreground leading-relaxed text-lg relative z-10">
@@ -80,7 +80,7 @@ const SpinWheelPicker = () => {
               <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-6">
                   <Lightbulb className="h-8 w-8 text-yellow-400" />
-                  <h2 className="text-3xl md:text-4xl font-bold">
+                  <h2 className="dz-display text-3xl md:text-4xl font-bold">
                     What is a Spin Wheel Picker?
                   </h2>
                 </div>
@@ -120,11 +120,11 @@ const SpinWheelPicker = () => {
                 <div className="p-3 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl shadow-lg">
                   <Wand2 className="h-6 w-6 text-white" />
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                <h2 className="dz-display text-3xl md:text-4xl font-bold text-foreground">
                   Why Use a Spin Wheel Picker Instead of Other Random Tools?
                 </h2>
               </div>
-              <Card className="p-8 md:p-10 bg-white dark:bg-slate-800/50 shadow-xl rounded-3xl border border-slate-200 dark:border-slate-700">
+              <Card className="dz-rise rounded-[1.5rem] p-8 md:p-10 bg-white dark:bg-slate-800/50 shadow-xl rounded-3xl border border-slate-200 dark:border-slate-700">
                 <p className="text-muted-foreground mb-6">
                   You could flip a coin or use a basic number generator, but a spin wheel picker has several advantages.
                 </p>
@@ -174,11 +174,11 @@ const SpinWheelPicker = () => {
                 <div className="p-3 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl shadow-lg">
                   <PlayCircle className="h-6 w-6 text-white" />
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                <h2 className="dz-display text-3xl md:text-4xl font-bold text-foreground">
                   How to Use Our Spin Wheel Picker (Step by Step)
                 </h2>
               </div>
-              <Card className="p-8 md:p-10 bg-white dark:bg-slate-800/50 shadow-xl rounded-3xl border border-slate-200 dark:border-slate-700">
+              <Card className="dz-rise rounded-[1.5rem] p-8 md:p-10 bg-white dark:bg-slate-800/50 shadow-xl rounded-3xl border border-slate-200 dark:border-slate-700">
                 <p className="text-muted-foreground mb-6 text-lg">
                   Using a spin wheel picker tool should be fast and simple. Here is a clear, beginner‑friendly workflow based on
                   how most popular wheels work.
@@ -260,11 +260,11 @@ const SpinWheelPicker = () => {
                 <div className="p-3 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl shadow-lg">
                   <Trophy className="h-6 w-6 text-white" />
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                <h2 className="dz-display text-3xl md:text-4xl font-bold text-foreground">
                   Best Ways to Use a Spin Wheel Picker
                 </h2>
               </div>
-              <Card className="p-8 md:p-10 bg-white dark:bg-slate-800/50 shadow-xl rounded-3xl border border-slate-200 dark:border-slate-700">
+              <Card className="dz-rise rounded-[1.5rem] p-8 md:p-10 bg-white dark:bg-slate-800/50 shadow-xl rounded-3xl border border-slate-200 dark:border-slate-700">
                 <p className="text-muted-foreground mb-6">
                   A spin wheel picker tool is flexible and can be used in many real‑life situations.
                 </p>
@@ -325,11 +325,11 @@ const SpinWheelPicker = () => {
                 <div className="p-3 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl shadow-lg">
                   <Shield className="h-6 w-6 text-white" />
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                <h2 className="dz-display text-3xl md:text-4xl font-bold text-foreground">
                   What Makes Our Spin Wheel Picker Different?
                 </h2>
               </div>
-              <Card className="p-8 md:p-10 bg-white dark:bg-slate-800/50 shadow-xl rounded-3xl border border-slate-200 dark:border-slate-700">
+              <Card className="dz-rise rounded-[1.5rem] p-8 md:p-10 bg-white dark:bg-slate-800/50 shadow-xl rounded-3xl border border-slate-200 dark:border-slate-700">
                 <p className="text-muted-foreground mb-6">
                   Many spin wheel picker tools exist online, but onlinespinwheel.fun focuses on staying simple, fast, and
                   user‑first, similar to the best random name picker wheels on the web.
@@ -361,11 +361,11 @@ const SpinWheelPicker = () => {
                 <div className="p-3 bg-gradient-to-br from-emerald-500 to-green-600 rounded-xl shadow-lg">
                   <Sparkles className="h-6 w-6 text-white" />
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                <h2 className="dz-display text-3xl md:text-4xl font-bold text-foreground">
                   Tips for Getting the Best Results from a Spin Wheel Picker
                 </h2>
               </div>
-              <Card className="p-8 md:p-10 bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-900 border-0 shadow-xl rounded-3xl">
+              <Card className="dz-rise rounded-[1.5rem] p-8 md:p-10 bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-900 border-0 shadow-xl rounded-3xl">
                 <p className="text-muted-foreground mb-6">
                   To make your spin wheel picker as helpful as possible, follow these simple tips:
                 </p>
@@ -389,10 +389,10 @@ const SpinWheelPicker = () => {
 
             <section className="relative mt-16">
               <div className="absolute inset-0 bg-gradient-to-r from-primary via-purple-600 to-primary rounded-3xl blur opacity-20"></div>
-              <Card className="relative p-8 md:p-12 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white rounded-3xl border-0 shadow-2xl overflow-hidden">
+              <Card className="dz-rise rounded-[1.5rem] relative p-8 md:p-12 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white rounded-3xl border-0 shadow-2xl overflow-hidden">
                 <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djZoNnYtNmgtNnptMC0zMGg2djZoLTZ2LTZ6bS0zMCAwdjZoLTZ2LTZoNnptMCAzMGgtNnYtNmg2djZ6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-20"></div>
                 <div className="relative z-10 text-center space-y-6">
-                  <h2 className="text-3xl md:text-5xl font-bold mb-4">
+                  <h2 className="dz-display text-3xl md:text-5xl font-bold mb-4">
                     Ready to Spin?
                   </h2>
                   <p className="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">

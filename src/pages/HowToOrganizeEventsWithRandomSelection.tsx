@@ -39,7 +39,7 @@ const HowToOrganizeEventsWithRandomSelection = () => {
               <Calendar className="h-8 w-8 text-primary" />
             </div>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
+          <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
             How to Organize Events with Random Selection
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground">
@@ -47,7 +47,7 @@ const HowToOrganizeEventsWithRandomSelection = () => {
           </p>
         </div>
 
-        <Card className="p-6 md:p-8 lg:p-10 mb-6 md:mb-8 space-y-8">
+        <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-8 space-y-8">
           <section>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p className="text-lg">
@@ -70,7 +70,7 @@ const HowToOrganizeEventsWithRandomSelection = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Benefits of Random Selection in Event Planning
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -130,7 +130,7 @@ const HowToOrganizeEventsWithRandomSelection = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Pre-Event Planning Applications
             </h2>
             <div className="space-y-6">
@@ -196,7 +196,7 @@ const HowToOrganizeEventsWithRandomSelection = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               During-Event Applications
             </h2>
             <div className="space-y-6">
@@ -290,7 +290,7 @@ const HowToOrganizeEventsWithRandomSelection = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Event Type-Specific Strategies
             </h2>
             <div className="space-y-6">
@@ -377,7 +377,7 @@ const HowToOrganizeEventsWithRandomSelection = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Technical Setup for Events
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -449,7 +449,7 @@ const HowToOrganizeEventsWithRandomSelection = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Best Practices for Event Organizers
             </h2>
             <div className="space-y-4">
@@ -500,7 +500,7 @@ const HowToOrganizeEventsWithRandomSelection = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Common Challenges and Solutions
             </h2>
             <div className="space-y-4">
@@ -543,7 +543,7 @@ const HowToOrganizeEventsWithRandomSelection = () => {
           </section>
 
           <section className="bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 rounded-lg p-6 border border-primary/20">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Plan Your Next Event with Confidence
             </h2>
             <p className="text-muted-foreground mb-4 leading-relaxed">

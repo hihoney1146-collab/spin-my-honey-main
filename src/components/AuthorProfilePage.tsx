@@ -82,9 +82,9 @@ export function AuthorProfilePage({
           </Button>
         </nav>
 
-        <header className="flex flex-col sm:flex-row items-center gap-6 mb-10 text-center sm:text-left">
+        <header className="dz-horizon flex flex-col sm:flex-row items-center gap-6 mb-12 pt-4 pb-12 text-center sm:text-left">
           {image ? (
-            <div className="h-40 w-40 rounded-full overflow-hidden border border-border/60 shrink-0">
+            <div className="h-40 w-40 rounded-full overflow-hidden border border-border/60 shrink-0 shadow-[0_24px_48px_-24px_hsl(var(--dz-shadow)/0.7),0_0_0_6px_hsl(var(--dz-glow)/0.12)]">
               <OptimizedImage
                 src={image.src}
                 alt={image.alt}
@@ -104,7 +104,7 @@ export function AuthorProfilePage({
             </div>
           )}
           <div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-2">{name}</h1>
+            <h1 className="dz-display text-3xl sm:text-5xl font-bold text-foreground mb-2">{name}</h1>
             <p className="text-lg text-muted-foreground">{jobTitle}</p>
             {location ? (
               <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-muted-foreground">
@@ -115,7 +115,7 @@ export function AuthorProfilePage({
           </div>
         </header>
 
-        <Card className="p-6 md:p-8 space-y-4 text-muted-foreground leading-relaxed">
+        <Card className="dz-rise dz-plate rounded-[1.5rem] p-6 md:p-8 space-y-4 text-muted-foreground leading-relaxed">
           {children}
         </Card>
 
@@ -140,7 +140,7 @@ export function AuthorProfilePage({
 
         {showBrandSocial && brandSocialLinks.length ? (
           <section className="mt-8">
-            <h2 className="text-xl font-bold mb-4 text-foreground">Follow {ORG_NAME}</h2>
+            <h2 className="dz-display text-xl md:text-2xl font-bold mb-4 text-foreground">Follow {ORG_NAME}</h2>
             <ul className="flex flex-wrap gap-x-4 gap-y-2">
               {brandSocialLinks.map((link) => (
                 <li key={link.href}>

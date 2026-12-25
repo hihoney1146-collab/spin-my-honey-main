@@ -30,7 +30,7 @@ const AuthorFaisalZahir = () => (
     brandSocialLinks={SITE_SOCIAL_LINKS}
     extraSections={
       <section className="mt-8">
-        <h2 className="text-xl font-bold mb-4 text-foreground">What I focus on</h2>
+        <h2 className="dz-display text-xl md:text-2xl font-bold mb-4 text-foreground">What I focus on</h2>
         <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
           <li>
             Performance marketing that sends the right audience to the right specialty wheel or guide.

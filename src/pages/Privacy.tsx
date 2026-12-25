@@ -27,7 +27,7 @@ const Privacy = () => {
 
       <article className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
         <div className="text-center mb-8 md:mb-12">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
+          <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
             Privacy Policy
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground">
@@ -35,7 +35,7 @@ const Privacy = () => {
           </p>
         </div>
 
-        <Card className="p-6 md:p-8 lg:p-10 mb-6 md:mb-8 space-y-8">
+        <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-8 space-y-8">
           <section>
             <p className="text-muted-foreground leading-relaxed mb-4">
               This Privacy Policy describes how Online Spin Wheel (&quot;we&quot;,
@@ -56,7 +56,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Information We Collect
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -98,7 +98,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Cookies and Web Beacons
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -137,7 +137,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Local browser storage
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -183,7 +183,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Contact form processing (Web3Forms)
             </h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -203,7 +203,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Google Analytics, Consent Mode, and Google AdSense
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -288,7 +288,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Do Not Track and Global Privacy Control
             </h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -301,7 +301,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Opting Out of Personalized Advertising
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -367,7 +367,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               CCPA/CPRA Privacy Rights (For California Residents)
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -421,7 +421,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               GDPR Data Protection Rights (For EEA/UK Residents)
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -492,7 +492,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Children&apos;s Privacy (COPPA Compliance)
             </h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -506,7 +506,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Third-Party Privacy Policies
             </h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -518,7 +518,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Changes to This Privacy Policy
             </h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -530,7 +530,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">Contact Us</h2>
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">Contact Us</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
               If you have any questions, concerns or requests regarding this Privacy
               Policy or how your data is handled, please reach out to us:
@@ -577,7 +577,7 @@ const Privacy = () => {
           </div>
         </Card>
 
-        <Card className="p-6 md:p-8 bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 border-2 border-primary/20 mt-8">
+        <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8 bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 border-2 border-primary/20 mt-8">
           <div className="text-center mb-4">
             <h3 className="text-xl md:text-2xl font-bold mb-2">
               Know Your Rights

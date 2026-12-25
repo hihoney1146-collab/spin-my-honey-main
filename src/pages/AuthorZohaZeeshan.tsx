@@ -22,7 +22,7 @@ const AuthorZohaZeeshan = () => (
     linkedIn={TEAM_LINKEDIN.zohaZeeshan}
     extraSections={
       <section className="mt-8">
-        <h2 className="text-xl font-bold mb-4 text-foreground">
+        <h2 className="dz-display text-xl md:text-2xl font-bold mb-4 text-foreground">
           Co-Founder responsibilities
         </h2>
         <ul className="list-disc pl-5 space-y-2 text-muted-foreground">

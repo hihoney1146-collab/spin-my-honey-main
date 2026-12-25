@@ -3,7 +3,8 @@ import { useEffect } from "react";
 import { Helmet } from "react-helmet";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Home, Search, Mail, ArrowLeft, Sparkles } from "lucide-react";
+import { Home, Mail, ArrowLeft, Sparkles } from "lucide-react";
+import { DepthDisc } from "@/components/depth/DepthDisc";
 
 const NotFound = () => {
   const location = useLocation();
@@ -26,11 +27,11 @@ const NotFound = () => {
         <meta name="robots" content="noindex, follow" />
       </Helmet>
 
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-muted/20 px-4 py-12">
-        <Card className="max-w-2xl w-full p-8 md:p-12 text-center">
+      <div className="dz-horizon min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-muted/20 px-4 py-12 overflow-clip">
+        <Card className="dz-plate max-w-2xl w-full p-8 md:p-12 text-center rounded-[1.75rem]">
           <div className="mb-8">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 mb-6">
-              <Search className="w-10 h-10 text-primary" />
+            <div className="mx-auto mb-2 w-36 sm:w-44">
+              <DepthDisc pose="flat" showChip={false} />
             </div>
             <h1 className="text-6xl md:text-7xl font-bold mb-4 bg-gradient-to-r from-primary via-purple-500 to-pink-500 bg-clip-text text-transparent">
               404

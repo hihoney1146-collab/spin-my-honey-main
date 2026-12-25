@@ -56,7 +56,7 @@ const HowToCreateFairGiveawaysWithSpinWheels = () => {
 
         <article className="container relative mx-auto px-4 py-12 md:py-20 max-w-5xl z-10">
           <div className="text-center mb-8 md:mb-12">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
+            <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
               Spin Wheel Winner Picker
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground">
@@ -66,7 +66,7 @@ const HowToCreateFairGiveawaysWithSpinWheels = () => {
 
           <div className="space-y-12 md:space-y-16">
             <section className="relative">
-              <Card className="p-8 md:p-12 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-0 shadow-2xl rounded-3xl overflow-hidden">
+              <Card className="dz-rise rounded-[1.5rem] p-8 md:p-12 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-0 shadow-2xl rounded-3xl overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 via-yellow-500 to-blue-500"></div>
                 <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/5 to-purple-500/5 rounded-full blur-3xl -mr-32 -mt-32"></div>
                 
@@ -96,7 +96,7 @@ const HowToCreateFairGiveawaysWithSpinWheels = () => {
               <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-6">
                   <Lightbulb className="h-8 w-8 text-yellow-400" />
-                  <h2 className="text-3xl md:text-4xl font-bold">
+                  <h2 className="dz-display text-3xl md:text-4xl font-bold">
                     What is a Spin Wheel Winner Picker?
                   </h2>
                 </div>
@@ -155,12 +155,12 @@ const HowToCreateFairGiveawaysWithSpinWheels = () => {
                 <div className="p-3 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl shadow-lg">
                   <Layers className="h-6 w-6 text-white" />
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                <h2 className="dz-display text-3xl md:text-4xl font-bold text-foreground">
                   How Does a Spin Wheel Random Winner Picker Work?
                 </h2>
               </div>
 
-              <Card className="p-8 md:p-10 bg-white dark:bg-slate-800/50 shadow-xl rounded-3xl border border-slate-200 dark:border-slate-700">
+              <Card className="dz-rise rounded-[1.5rem] p-8 md:p-10 bg-white dark:bg-slate-800/50 shadow-xl rounded-3xl border border-slate-200 dark:border-slate-700">
                 <div className="space-y-6 text-muted-foreground leading-relaxed">
                   <p>
                     Most modern spin wheel winner tools follow a two‑step logic: first they choose a random winner in code, then
@@ -182,12 +182,12 @@ const HowToCreateFairGiveawaysWithSpinWheels = () => {
                 <div className="p-3 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl shadow-lg">
                   <Wand2 className="h-6 w-6 text-white" />
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                <h2 className="dz-display text-3xl md:text-4xl font-bold text-foreground">
                   Why Use a Spin Wheel for Winner Instead of Manual Draws?
                 </h2>
               </div>
 
-              <Card className="p-8 md:p-10 bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-900 border-0 shadow-xl rounded-3xl">
+              <Card className="dz-rise rounded-[1.5rem] p-8 md:p-10 bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-900 border-0 shadow-xl rounded-3xl">
                 <p className="text-muted-foreground mb-6">
                   If you already pick winners with paper slips, spreadsheets, or simple random number generators, switching to a
                   spin wheel brings several benefits that matter for both organizers and participants.
@@ -241,12 +241,12 @@ const HowToCreateFairGiveawaysWithSpinWheels = () => {
                 <div className="p-3 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl shadow-lg">
                   <Settings className="h-6 w-6 text-white" />
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                <h2 className="dz-display text-3xl md:text-4xl font-bold text-foreground">
                   Key Features to Look For in a Spin Wheel Winner Tool
                 </h2>
               </div>
 
-              <Card className="p-8 md:p-10 bg-white dark:bg-slate-800/50 shadow-xl rounded-3xl border border-slate-200 dark:border-slate-700">
+              <Card className="dz-rise rounded-[1.5rem] p-8 md:p-10 bg-white dark:bg-slate-800/50 shadow-xl rounded-3xl border border-slate-200 dark:border-slate-700">
                 <p className="text-muted-foreground mb-6 text-lg">
                   Not all wheels are equal. Our best online spin wheel winner pickers usually share a core feature set that makes
                   them practical for real‑world use.
@@ -291,12 +291,12 @@ const HowToCreateFairGiveawaysWithSpinWheels = () => {
                 <div className="p-3 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl shadow-lg">
                   <PlayCircle className="h-6 w-6 text-white" />
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                <h2 className="dz-display text-3xl md:text-4xl font-bold text-foreground">
                   Step-by-Step: How to Pick a Winner with a Spin Wheel
                 </h2>
               </div>
 
-              <Card className="p-8 md:p-10 bg-white dark:bg-slate-800/50 shadow-xl rounded-3xl border border-slate-200 dark:border-slate-700">
+              <Card className="dz-rise rounded-[1.5rem] p-8 md:p-10 bg-white dark:bg-slate-800/50 shadow-xl rounded-3xl border border-slate-200 dark:border-slate-700">
                 <div className="space-y-6 text-muted-foreground leading-relaxed">
                   <p className="text-lg">
                     Using a spin wheel winner picker is straight forward, even if you are not technical. Here is a clear workflow you
@@ -377,7 +377,7 @@ const HowToCreateFairGiveawaysWithSpinWheels = () => {
                 <div className="p-3 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl shadow-lg">
                   <Trophy className="h-6 w-6 text-white" />
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                <h2 className="dz-display text-3xl md:text-4xl font-bold text-foreground">
                   Best Use Cases and Practical Ideas
                 </h2>
               </div>
@@ -432,10 +432,10 @@ const HowToCreateFairGiveawaysWithSpinWheels = () => {
 
             <section className="relative">
               <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-purple-500/20 to-primary/20 rounded-3xl blur-3xl"></div>
-              <Card className="relative p-8 md:p-12 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-0 shadow-2xl rounded-3xl overflow-hidden">
+              <Card className="dz-rise rounded-[1.5rem] relative p-8 md:p-12 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-0 shadow-2xl rounded-3xl overflow-hidden">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/20 to-purple-500/20 rounded-full blur-3xl"></div>
                 
-                <h2 className="text-3xl md:text-4xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-600">
+                <h2 className="dz-display text-3xl md:text-4xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-600">
                   A Spin Wheel for Winner
                 </h2>
                 
@@ -458,7 +458,7 @@ const HowToCreateFairGiveawaysWithSpinWheels = () => {
                 <div className="p-3 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl shadow-lg">
                   <Smartphone className="h-6 w-6 text-white" />
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                <h2 className="dz-display text-3xl md:text-4xl font-bold text-foreground">
                   FAQs: Spin Wheel Winner Picker
                 </h2>
               </div>
@@ -521,11 +521,11 @@ const HowToCreateFairGiveawaysWithSpinWheels = () => {
 
             <section className="relative mt-16">
               <div className="absolute inset-0 bg-gradient-to-r from-primary via-purple-600 to-primary rounded-3xl blur opacity-20"></div>
-              <Card className="relative p-8 md:p-12 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white rounded-3xl border-0 shadow-2xl overflow-hidden">
+              <Card className="dz-rise rounded-[1.5rem] relative p-8 md:p-12 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white rounded-3xl border-0 shadow-2xl overflow-hidden">
                 <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djZoNnYtNmgtNnptMC0zMGg2djZoLTZ2LTZ6bS0zMCAwdjZoLTZ2LTZoNnptMCAzMGgtNnYtNmg2djZ6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-20"></div>
                 
                 <div className="relative z-10 text-center space-y-6">
-                  <h2 className="text-3xl md:text-5xl font-bold mb-4">
+                  <h2 className="dz-display text-3xl md:text-5xl font-bold mb-4">
                     Spin a Winner Today
                   </h2>
                   <p className="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">

@@ -162,7 +162,7 @@ const DiceRoller = () => {
       </Helmet>
 
       <main className="container mx-auto px-4 py-8 max-w-4xl">
-        <h1 className="text-3xl md:text-4xl font-bold mb-3">
+        <h1 className="dz-display text-3xl md:text-5xl font-bold mb-3">
           Dice Roller: roll d4 to d100 with one tap
         </h1>
         <p className="text-muted-foreground mb-8 max-w-2xl">
@@ -322,8 +322,8 @@ const DiceRoller = () => {
           </Card>
         )}
 
-        <section className="mb-8">
-          <h2 className="text-2xl font-bold mb-3">How the roll is decided</h2>
+        <section className="dz-rise mb-10">
+          <h2 className="dz-display text-2xl md:text-3xl font-bold mb-3">How the roll is decided</h2>
           <p className="text-muted-foreground mb-3">
             Pressing Roll asks your browser's cryptographic random number generator,
             crypto.getRandomValues, for a value, and that value is converted into a face using
@@ -345,8 +345,8 @@ const DiceRoller = () => {
           </p>
         </section>
 
-        <section className="mb-8">
-          <h2 className="text-2xl font-bold mb-3">What this tool cannot do</h2>
+        <section className="dz-rise mb-10">
+          <h2 className="dz-display text-2xl md:text-3xl font-bold mb-3">What this tool cannot do</h2>
           <p className="text-muted-foreground">
             It rolls one die size per roll, so mixed sets such as 1d8 plus 2d6 need two rolls
             added together yourself. It has no character sheet, no advantage or disadvantage
@@ -367,8 +367,8 @@ const DiceRoller = () => {
           </p>
         </section>
 
-        <section className="mb-8">
-          <h2 className="text-2xl font-bold mb-4">Frequently asked questions</h2>
+        <section className="dz-rise mb-10">
+          <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">Frequently asked questions</h2>
           <div className="space-y-4">
             {FAQS.map((faq) => (
               <div key={faq.question}>

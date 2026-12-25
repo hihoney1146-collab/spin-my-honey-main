@@ -27,12 +27,12 @@ const Terms = () => {
 
       <article className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
         <div className="text-center mb-8 md:mb-12">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white">
+          <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white">
             Terms and Conditions
           </h1>
         </div>
 
-        <Card className="p-6 md:p-8 lg:p-10 mb-6 md:mb-8 space-y-8">
+        <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-8 space-y-8">
           <section>
             <p className="text-muted-foreground leading-relaxed mb-4">
               These Terms and Conditions (&quot;Terms&quot;) govern your use of the Online
@@ -52,7 +52,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               About the Service
             </h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -65,7 +65,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Ad-Supported Model
             </h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -91,7 +91,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Eligibility and Acceptable Use
             </h2>
             <ul className="space-y-3 text-muted-foreground ml-1">
@@ -127,7 +127,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Randomness and Decision-Making
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -157,7 +157,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               No Accounts and User Content
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -175,7 +175,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Intellectual Property
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -207,7 +207,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Third-Party Services and Links
             </h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -219,7 +219,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Disclaimer of Warranties
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -236,7 +236,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Limitation of Liability
             </h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -249,7 +249,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">Indemnification</h2>
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">Indemnification</h2>
             <p className="text-muted-foreground leading-relaxed">
               You agree to defend, indemnify and hold harmless Online Spin Wheel and
               Raja Jahangir from and against any claims, damages, liabilities, losses
@@ -259,7 +259,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Governing Law and Jurisdiction
             </h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -271,7 +271,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">
               Changes to These Terms
             </h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -283,7 +283,7 @@ const Terms = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">Contact Us</h2>
+            <h2 className="dz-display text-2xl md:text-3xl font-bold mb-4">Contact Us</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
               If you have any questions or concerns about these Terms and Conditions,
               please contact us at:
@@ -324,7 +324,7 @@ const Terms = () => {
           </section>
         </Card>
 
-        <Card className="p-6 md:p-8 bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 border-2 border-primary/20 mt-8">
+        <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8 bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 border-2 border-primary/20 mt-8">
           <div className="text-center mb-4">
             <h3 className="text-xl md:text-2xl font-bold mb-2">Related policies</h3>
             <p className="text-muted-foreground">
