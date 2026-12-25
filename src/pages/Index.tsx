@@ -313,7 +313,7 @@ const Index = () => {
         <section
           id="spin-wheel"
           className={`w-full pt-2 sm:pt-3 md:pt-4 lg:pt-5 pb-4 sm:pb-6 md:pb-8 lg:pb-10 relative ${
-            streamerMode ? "" : "dz-horizon dz-horizon--still overflow-clip bg-gradient-to-b from-background to-muted/20"
+            streamerMode ? "" : "bg-gradient-to-b from-background to-muted/20"
           }`}
           itemScope
           itemType="https://schema.org/WebPageElement"
