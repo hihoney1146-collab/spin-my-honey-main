@@ -1,3 +1,4 @@
+import { startTransition } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
 import { preloadRouteForPath } from "./lazyPages";
@@ -24,7 +25,10 @@ if (rootEl.dataset.ssr === "true" && !hasRenderAffectingParams) {
   // Load the current lazy page's code first so its Suspense boundary hydrates with the rest of the page.
   // Without this, an update during the download window caused React error #421 (boundary client-rendered).
   void preloadRouteForPath(window.location.pathname).then(() => {
-    hydrateRoot(rootEl, <App />);
+    // Hydrate as a transition so React works in small time slices instead of one long task.
+    startTransition(() => {
+      hydrateRoot(rootEl, <App />);
+    });
   });
 } else {
   createRoot(rootEl).render(<App />);

@@ -185,9 +185,16 @@
       }
     </script>
 
-  <!-- Analytics after first paint; Consent Mode defaults already set above. AdSense is gated by CookieConsent. -->
+  <!-- Analytics load on the visitor's first interaction (or after 10 s), so the tag's ~0.9 s of script work on
+       slow phones never competes with the page becoming usable. Consent Mode defaults are already set above.
+       AdSense is gated by CookieConsent. -->
   <script>
+    var deferredScriptsLoaded = false;
+    var deferredTriggers = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'mousemove'];
     function loadDeferredScripts() {
+      if (deferredScriptsLoaded) return;
+      deferredScriptsLoaded = true;
+      deferredTriggers.forEach(function (type) { window.removeEventListener(type, loadDeferredScripts, true); });
       var g = document.createElement('script');
       g.async = true;
       g.src = 'https://www.googletagmanager.com/gtag/js?id=G-T8K7H6GMZW';
@@ -197,8 +204,12 @@
       };
       document.head.appendChild(g);
     }
-    if (document.readyState === 'complete') loadDeferredScripts();
-    else window.addEventListener('load', loadDeferredScripts, { once: true });
+    deferredTriggers.forEach(function (type) {
+      window.addEventListener(type, loadDeferredScripts, { capture: true, passive: true });
+    });
+    function startDeferredFallback() { setTimeout(loadDeferredScripts, 10000); }
+    if (document.readyState === 'complete') startDeferredFallback();
+    else window.addEventListener('load', startDeferredFallback, { once: true });
   </script>
 </head>
 
