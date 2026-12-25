@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/components/ThemeProvider";
 import { useStreamerMode } from "./useStreamerMode";
 
 /**

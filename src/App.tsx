@@ -54,12 +54,7 @@ type AppRouterProps = {
 export const AppTree = ({ Router, routerProps = {} }: AppRouterProps) => {
   return (
   <QueryClientProvider client={queryClient}>
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="dark"
-      enableSystem={false}
-      storageKey="onlinespinwheel-theme"
-    >
+    <ThemeProvider defaultTheme="dark" storageKey="onlinespinwheel-theme">
       <TooltipProvider>
         <Toaster />
         <Sonner />
