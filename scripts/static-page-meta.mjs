@@ -107,7 +107,7 @@ export const fixedRouteMeta = [
             acceptedAnswer: {
               "@type": "Answer",
               "@id": `${SITE}/#faq-q1-answer`,
-              text: "There is no hard limit. You can paste hundreds of names at once (up to 400 lines per paste) and the wheel resizes every segment automatically. For readability, keep it under about 20 visible slices; larger lists still pick fairly.",
+              text: "You can add 5,000+ entries. Paste them all at once, one per line, and the wheel resizes every segment automatically. For readability, keep it under about 20 visible slices; very large lists show colors without names on the slices and still pick fairly.",
             },
           },
           {
@@ -409,7 +409,7 @@ export const fixedRouteMeta = [
             acceptedAnswer: {
               "@type": "Answer",
               "@id": `${SITE}/wheel-of-names-alternative#faq-q4-answer`,
-              text: "Yes, paste one name per line (up to 400). The classroom spinner adds remove-after-pick, teams, and a timer.",
+              text: "Yes, paste one name per line (5,000+ names fit). The classroom spinner adds remove-after-pick, teams, and a timer.",
             },
           },
         ],

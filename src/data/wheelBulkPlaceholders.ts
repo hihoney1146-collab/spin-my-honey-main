@@ -1,11 +1,11 @@
-/** Bulk-add textarea placeholder + hint per indexed wheel (UI only — never wheel state). */
+/** Hint above the names box, and the example it shows if a wheel starts empty (UI only, never wheel state). */
 export type WheelBulkPlaceholder = {
   sample: string;
   hint: string;
 };
 
 export const GENERIC_BULK_PLACEHOLDER: WheelBulkPlaceholder = {
-  sample: "Alice\nBob\nCharlie\nDana\nSam\nJordan",
+  sample: "Jahangir\nMudabber\nFaisal\nJacob\nCasey\nSila\nHuda",
   hint: "Paste a list, one option per line (from Notes, Excel, etc.).",
 };
 

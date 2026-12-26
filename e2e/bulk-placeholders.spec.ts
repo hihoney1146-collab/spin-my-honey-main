@@ -1,42 +1,27 @@
 import { test, expect } from "@playwright/test";
 
-const cases = [
-  {
-    path: "/random-student-picker",
-    sampleSnippet: "Emma",
-    hintSnippet: "class roster",
-  },
-  {
-    path: "/winner-picker-wheel",
-    sampleSnippet: "@alex_reads",
-    hintSnippet: "commenter @handles",
-  },
-  {
-    path: "/raffle-wheel",
-    sampleSnippet: "1042",
-    hintSnippet: "ticket numbers",
-  },
-  {
-    path: "/dinner-picker-wheel",
-    sampleSnippet: "Tacos",
-    hintSnippet: "meals or cuisines",
-  },
-  {
-    path: "/movie-picker-wheel",
-    sampleSnippet: "Coco",
-    hintSnippet: "watchlist",
-  },
+const paths = [
+  "/",
+  "/random-student-picker",
+  "/winner-picker-wheel",
+  "/raffle-wheel",
+  "/dinner-picker-wheel",
+  "/movie-picker-wheel",
 ] as const;
 
-test.describe("Per-wheel bulk-add placeholders", () => {
-  for (const { path, sampleSnippet, hintSnippet } of cases) {
-    test(`${path} shows page-specific placeholder and hint`, async ({ page }) => {
-      await page.goto(path, { waitUntil: "domcontentloaded" });
-      const textarea = page.getByLabel("Paste multiple wheel entries, one per line");
-      await expect(textarea).toBeVisible({ timeout: 30_000 });
-      await expect(textarea).toHaveAttribute("placeholder", new RegExp(sampleSnippet));
-      const hintLine = textarea.locator("xpath=preceding-sibling::p[1]");
-      await expect(hintLine).toContainText(new RegExp(hintSnippet, "i"));
+const NAMES_BOX = "Names on the wheel, one per line";
+
+test.describe("Names box in Manage Entries", () => {
+  for (const path of paths) {
+    test(`${path} lists the names on the wheel and applies edits`, async ({ page }) => {
+      await page.goto(path, { waitUntil: "networkidle" });
+      const box = page.getByLabel(NAMES_BOX);
+      const names = (await box.inputValue()).split("\n").filter(Boolean);
+      await expect(page.getByText(`${names.length} Active`)).toBeVisible();
+
+      await box.fill([...names, "Zed"].join("\n"));
+      await box.blur();
+      await expect(page.getByText(`${names.length + 1} Active`)).toBeVisible();
     });
   }
 });

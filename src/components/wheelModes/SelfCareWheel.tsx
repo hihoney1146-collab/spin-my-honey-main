@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Heart } from "lucide-react";
+import { previewLabels } from "@/lib/wheelEntryLabels";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
 import {
   AREA_IDEAS,
@@ -110,7 +111,7 @@ export function SelfCareWheel({ presetOptionLabels: _presetOptionLabels }: SelfC
           On the wheel now ({wheelSync.entryLabels.length})
         </p>
         <ul className="dz-inline-list text-sm text-foreground">
-          {wheelSync.entryLabels.map((label) => (
+          {previewLabels(wheelSync.entryLabels).map((label) => (
             <li key={label}>{label}</li>
           ))}
         </ul>

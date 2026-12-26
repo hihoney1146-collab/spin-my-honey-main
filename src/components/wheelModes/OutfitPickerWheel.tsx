@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Shirt } from "lucide-react";
+import { previewLabels } from "@/lib/wheelEntryLabels";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
 
 type OutfitPickerWheelProps = {
@@ -115,7 +116,7 @@ export function OutfitPickerWheel({
           switch filters. Then the new combination replaces them.
         </p>
         <ul className="dz-inline-list text-sm text-foreground">
-          {wheelSync.entryLabels.map((label) => (
+          {previewLabels(wheelSync.entryLabels).map((label) => (
             <li key={label}>{label}</li>
           ))}
         </ul>

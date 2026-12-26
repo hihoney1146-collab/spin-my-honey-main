@@ -250,7 +250,8 @@ export const createWheelScene = (
     const body = chain(rotationX(pose.rx), rotationY(pose.ry));
     const disc = multiply(body, rotationZ(pose.spin));
     const step = (Math.PI * 2) / count;
-    const winner = count - 1;
+    /** The first name on the wheel: it wins the how-to spin, and stays in view while the others fly. */
+    const winner = 0;
     /** A spot in the middle of slice i, near its outer edge: that slice's plain color. */
     const colorOf = (i: number): FaceSpot => {
       const a = -(i + 0.5) * step;
@@ -259,7 +260,7 @@ export const createWheelScene = (
 
     for (let i = 0; i < count; i++) {
       const loose = clamp(pose.scatter * 1.7 - noise(i, 1) * 0.7);
-      const flown = loose * loose;
+      const flown = loose * loose * (i === winner ? 0.3 : 1);
       const lift = i === winner ? pose.lift : 0;
       const outward = pose.apart + flown * (0.6 + noise(i, 2) * 0.75) + lift * 0.1;
       const mid = 0.58;
@@ -304,7 +305,8 @@ export const createWheelScene = (
       for (let i = 0; i < CONFETTI; i++) {
         const angle = noise(i, 7) * Math.PI * 2;
         const speed = 0.6 + noise(i, 8) * 1.4;
-        const out = 1 - (1 - t) ** 2.4;
+        // Starts as a loose ring, so the burst never hides the winning name.
+        const out = 0.42 + 0.58 * (1 - (1 - t) ** 2.4);
         const model = chain(
           translation(
             0.6 + Math.cos(angle) * speed * out,

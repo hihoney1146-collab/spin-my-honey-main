@@ -912,7 +912,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
     ],
     howToSteps: [
       "Open the page. The wheel loads with 8 default moves, Pushups, Squats, Cardio, Planks, Lunges, Burpees, Yoga, and Weight Lifting, each with an equal 12.5% chance.",
-      "Edit the list to match your equipment, injury limits, or workout split: type over any entry, press Remove next to one, or use Bulk Add Entries to paste up to 400 lines at once.",
+      "Edit the list to match your equipment, injury limits, or workout split: type over any entry, press Remove next to one, or use Bulk Add Entries to paste a whole list at once.",
       "Use Shuffle to reorder the list, Sort to alphabetize it, or Clear all to start from an empty wheel.",
       "Press SPIN THE WHEEL. The spin timer is 7 seconds by default and can be set from 3 seconds to 1 minute.",
       "The move under the pointer when the wheel stops is added to the circuit under the wheel. Keep spinning to add more, up to 12. With Skip moves already in the circuit switched on, a repeat is not added and the page asks you to spin again.",
@@ -2541,7 +2541,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
       {
         heading: "Building a fresh roster each term",
-        body: "Paste up to 400 names at once, one per line, replacing the 8 placeholder names. Pasted names are added on top of whatever is already on the wheel rather than swapped in, so press Clear all first if a new term's list should fully replace the last one.",
+        body: "The Bulk add entries box shows every name on the wheel, one per line. Select them all and paste your roster over them to replace the 8 placeholder names, or paste below the last name to add to the list. The box holds a whole year group: 5,000+ names fit.",
       },
       {
         heading: "Running the wheel on a classroom projector",
@@ -2549,8 +2549,8 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
     ],
     howToSteps: [
-      "The wheel starts loaded with 8 placeholder names, Student 1 through Student 8. Paste your real roster to add to them, or press Clear all first to remove the placeholders.",
-      "Use Bulk add entries to paste up to 400 names at once, one per line. Names longer than 20 characters are trimmed. Pasted names are added on top of the current list, not swapped in for it.",
+      "The wheel starts loaded with 8 placeholder names, Student 1 through Student 8. Replace them with your real roster in the Bulk add entries box.",
+      "In Bulk add entries, select the names already there and paste your own over them, one per line, then press Add all lines to wheel. Names longer than 20 characters are trimmed. To add latecomers, type them below the last name instead.",
       "Leave Remove after pick on, the default, so a called student drops off the wheel automatically after each spin. Turn it off if repeat picks are fine for your activity.",
       "Press Spin the wheel, or press Fullscreen classroom first for a projector view, where the spin button reads Tap to spin.",
       "Each pick is added to Session history at the top of the list, numbered so the most recent call has the highest number and the first call of the period is numbered 1.",
@@ -2558,8 +2558,8 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
     ],
     supplementalSections: [
       {
-        heading: "Bulk-pasted names add to the wheel, they do not replace it",
-        body: "Pasting a new list through Bulk add entries appends those names to whatever is already loaded. Tested directly: starting from the 8 default placeholder names and pasting 2 more produced 10 total entries, not 2. To fully swap in a new class roster, press Clear all before pasting the new list.",
+        heading: "The names box and the wheel always match",
+        body: "Whatever is on the wheel is also written in the Bulk add entries box, so you can check the roster at a glance. Change a name in the box, delete a line or add one, then press Add all lines to wheel, click away or spin, and the wheel follows. Removing a student with Remove after pick also takes the name out of the box.",
       },
       {
         heading: "How session history numbering works",
@@ -2583,7 +2583,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "Does pasting a new roster replace the old one?",
         answer:
-          "No. Bulk add entries adds the pasted names on top of whatever is already loaded. Press Clear all first if you want a completely new roster rather than a combined one.",
+          "It is up to you. Bulk add entries shows the names already on the wheel. Select them all before pasting to replace them, or paste below the last name to keep them and add the new ones.",
       },
       {
         question: "Where does session history appear, and how is it numbered?",
@@ -2598,7 +2598,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       {
         question: "How many names can I paste at once?",
         answer:
-          "Up to 400 lines in one paste, with any name longer than 20 characters trimmed to fit a slice label.",
+          "5,000+ lines in one paste, with any name longer than 20 characters trimmed to fit a slice label.",
       },
       {
         question: "What happens once only two students are left with Remove after pick on?",

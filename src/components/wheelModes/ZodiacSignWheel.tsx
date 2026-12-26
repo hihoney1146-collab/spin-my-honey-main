@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Star } from "lucide-react";
+import { previewLabels } from "@/lib/wheelEntryLabels";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
 
 type ZodiacSignWheelProps = {
@@ -128,10 +129,10 @@ export function ZodiacSignWheel({
           </p>
         ) : null}
         <p className="text-sm font-semibold text-foreground">
-          On the wheel now ({labels.length})
+          On the wheel now ({wheelSync.entryLabels.length})
         </p>
         <ul className="dz-inline-list text-sm text-foreground">
-          {labels.map((label) => (
+          {previewLabels(wheelSync.entryLabels).map((label) => (
             <li key={label}>
               {label}
               {highlight === label ? " (highlighted)" : ""}

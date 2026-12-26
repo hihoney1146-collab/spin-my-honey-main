@@ -48,7 +48,7 @@ const introPose = (through: number): Pose => ({
   spin: (0.5 - through) * 1.1,
 });
 
-/** Turns before the last slice stops, centered, at the pointer on the right. */
+/** Turns before the first slice comes round again and stops, centered, at the pointer on the right. */
 const FULL_TURNS = Math.PI * 2 * 3;
 
 /**
@@ -61,7 +61,7 @@ const storyPose = (step: number, slices: number): Pose => {
   return {
     rx: mix(-16, -8, won) * DEG,
     ry: (mix(-30, -14, ramp(step, -0.2, 0.7)) + mix(0, -8, won)) * DEG,
-    spin: -(FULL_TURNS + Math.PI / slices) * spinning,
+    spin: -(FULL_TURNS - Math.PI / slices) * spinning,
     scatter: 1 - ramp(step, -0.45, 0.36),
     apart: 0,
     lift: won,

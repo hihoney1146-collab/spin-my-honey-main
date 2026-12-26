@@ -26,7 +26,6 @@ import {
 import { OptimizedImage } from "./OptimizedImage";
 import { SocialShare } from "./SocialShare";
 import { ThemeToggle } from "./ThemeToggle";
-import { WheelFace } from "@/components/depth/WheelFace";
 import {
   BLOG_INDEX_PATH,
   WHEEL_HUB_PATH,
@@ -250,15 +249,12 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
         {children}
       </main>
 
-      {/* The page ends on the top edge of a giant wheel. The footer is always dark, in both themes. */}
-      <footer className="dark mt-16 sm:mt-24 text-foreground">
-        <div className="dz-arc" aria-hidden="true">
-          <WheelFace face="home" className="dz-arc__wheel dz-turn--page" />
-        </div>
-        <div className="bg-background -mt-px">
+      {/* The footer is always dark, in both themes. */}
+      <footer className="dark mt-6 sm:mt-10 text-foreground">
+        <div className="bg-background border-t">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Main Footer Content */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 sm:gap-10 lg:gap-8 pt-6 pb-12 md:pb-20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 sm:gap-10 lg:gap-8 pt-12 md:pt-16 pb-12 md:pb-16">
             {/* Column 1: Brand + contact */}
             <div className="sm:col-span-2 lg:col-span-1">
               <Link to="/" className="inline-flex items-center gap-2 mb-4 group">

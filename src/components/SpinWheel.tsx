@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, useId } from "react";
 import { useTheme } from "@/components/ThemeProvider";
 import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -49,6 +49,7 @@ import {
 import { getWheelBulkPlaceholder } from "@/data/wheelBulkPlaceholders";
 import {
   contrastForeground,
+  contrastRatio,
   readableOnSurface,
 } from "@/lib/contrastColor";
 import {
@@ -87,7 +88,16 @@ const fewEntryColors: Record<number, string[]> = {
 };
 
 const MAX_ENTRY_TEXT_LEN = 20;
-const MAX_BULK_LINES = 400;
+/** Tested with this many: about a second to load, 60 fps while spinning. */
+const MAX_ENTRIES = 10_000;
+/** Above this, a slice is too thin to hold a readable name, so names are left off the wheel. */
+const MAX_LABELLED_SLICES = 150;
+/** Above this, a slice is about two pixels wide. Bands of color stand in for single slices. */
+const MAX_PAINTED_SLICES = 480;
+const CROWDED_BANDS = 240;
+/** The spin button changes color at most this often: a fast spin must not make it flash, and a crowded
+ *  wheel turning at rest must not make it restless. */
+const BUTTON_COLOR_MS = { spinning: 350, resting: 2500 };
 const ENTRIES_PAGE_SIZE = 10;
 const SPIN_DURATION_STORAGE_KEY = "spinWheelDurationSeconds";
 const DEFAULT_SPIN_DURATION_SECONDS = 7;
@@ -273,7 +283,7 @@ export type SpinWheelProps = {
   entryLabels?: string[];
   /** Called when entries change inside Manage Entries (edit, remove, shuffle, etc.). */
   onEntryLabelsChange?: (labels: string[]) => void;
-  /** Hide bulk-add when the mode card owns roster paste. */
+  /** The mode card owns roster paste, so the names box is labelled as a mirror of the wheel. */
   hideBulkPaste?: boolean;
   /** Slice color for a label (e.g. "Blue" -> a blue hex). When set, new
    *  entries use it instead of the default palette, and the 2 to 4 entry
@@ -296,28 +306,53 @@ function newEntryColor(
   return colorForLabel?.(text) ?? defaultColors[index % defaultColors.length];
 }
 
+/** Turn a list of names into entries, keeping the color, picture and id of names already there. */
 function mergeEntriesFromLabels(
   prev: WheelEntry[],
   labels: string[],
   colorForLabel?: (label: string) => string | undefined,
 ): WheelEntry[] {
-  const prevByText = new Map<string, WheelEntry>();
+  const unused = new Map<string, WheelEntry[]>();
   for (const entry of prev) {
-    if (!prevByText.has(entry.text)) prevByText.set(entry.text, entry);
+    const sameText = unused.get(entry.text);
+    if (sameText) sameText.push(entry);
+    else unused.set(entry.text, [entry]);
   }
+  const kept = labels.map((text) => unused.get(text)?.shift());
 
+  let left: string | undefined;
   return labels.map((text, i) => {
-    const existing = prevByText.get(text);
-    if (existing) {
-      return { ...existing, active: true };
+    const existing = kept[i];
+    let color = existing?.color ?? colorForLabel?.(text);
+    // A name added between two others must not take a neighbor's color.
+    for (let k = 0; !color; k++) {
+      const candidate = defaultColors[(i + k) % defaultColors.length];
+      if (candidate !== left && candidate !== kept[i + 1]?.color) color = candidate;
     }
-    return {
-      id: `sync-${i}-${Math.random().toString(36).slice(2, 9)}`,
-      text,
-      color: newEntryColor(text, i, colorForLabel),
-      active: true,
-    };
+    left = color;
+    return existing
+      ? { ...existing, active: true }
+      : { id: `sync-${i}-${Math.random().toString(36).slice(2, 9)}`, text, color, active: true };
   });
+}
+
+/** The colors the wheel paints, in order around it: one per slice, or one per band when crowded. */
+function paintedColors(active: WheelEntry[], hasOwnColors: boolean): string[] {
+  if (active.length > MAX_PAINTED_SLICES) {
+    return Array.from({ length: CROWDED_BANDS }, (_, i) => defaultColors[i % defaultColors.length]);
+  }
+  const few = hasOwnColors ? undefined : fewEntryColors[active.length];
+  return active.map((entry, i) => few?.[i] ?? entry.color);
+}
+
+/** Dark first: every default slice color reads well with it, so the text does not flip during a spin. */
+const BUTTON_INKS = ["#0e1222", "#000000", "#ffffff"];
+
+/** CSS variables that paint the spin button in a slice color, with text that stays readable on it. */
+function spinButtonColors(color: string | undefined): Record<string, string> {
+  if (!color) return {};
+  const ink = BUTTON_INKS.find((c) => contrastRatio(c, color) >= 4.5) ?? contrastForeground(color);
+  return { "--spin": color, "--spin-ink": ink };
 }
 
 function entriesFromLabels(
@@ -399,7 +434,9 @@ export const SpinWheel = ({
     ];
   });
 
-  const [bulkPasteText, setBulkPasteText] = useState("");
+  /** What the visitor is typing in the names box; null while it simply shows the wheel's names. */
+  const [namesDraft, setNamesDraft] = useState<string | null>(null);
+  const [firstNames] = useState(() => labelsFromEntries(entries).slice(0, 7).join("\n"));
   const emitLabelChange = useCallback(
     (next: WheelEntry[]) => {
       if (isControlled && onEntryLabelsChangeRef.current) {
@@ -484,8 +521,16 @@ export const SpinWheel = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const namesBoxId = useId();
   const pointerRef = useRef<HTMLDivElement>(null);
   const faceVersionRef = useRef(0);
+  const spinButtonRef = useRef<HTMLButtonElement>(null);
+  // The first slice sits under the pointer at rest, so the server can send the button in its color.
+  const [firstButtonColor] = useState(
+    () => paintedColors(entries.filter((e) => e.active), Boolean(colorForLabel))[0] as string | undefined,
+  );
+  const [firstButtonStyle] = useState(() => spinButtonColors(firstButtonColor) as React.CSSProperties);
+  const buttonPaintRef = useRef<{ color: string | undefined; at: number }>({ color: firstButtonColor, at: 0 });
   const [loadedImages, setLoadedImages] = useState<
     Map<string, HTMLImageElement>
   >(new Map());
@@ -626,7 +671,11 @@ export const SpinWheel = ({
   // Save entries to localStorage whenever they change (skip preset/programmatic wheels)
   useEffect(() => {
     if (!usePreset && storageReady) {
-      localStorage.setItem("spinWheelEntries", JSON.stringify(entries));
+      try {
+        localStorage.setItem("spinWheelEntries", JSON.stringify(entries));
+      } catch {
+        /* Storage full (many entry pictures): the wheel still works, it just is not remembered. */
+      }
     }
     entriesRef.current = entries;
   }, [entries, usePreset, storageReady]);
@@ -693,7 +742,7 @@ export const SpinWheel = ({
   useEffect(() => {
     drawWheel();
     setCanvasRotation(rotationRef.current);
-    updatePointerColor(rotationRef.current);
+    updatePointerColor(rotationRef.current, true);
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -844,21 +893,30 @@ export const SpinWheel = ({
     const spinFontPx = Math.round(segmentFontPx * 0.55);
     const sliceAngle = (2 * Math.PI) / entryCount;
 
-    // Build slice-color lookup for pointer
-    const colors: string[] = [];
-    activeEntries.forEach((entry, i) => {
-      colors.push(
-        entryCount <= 4 && fewEntryColors[entryCount] && !colorForLabel
-          ? fewEntryColors[entryCount][i]
-          : entry.color,
-      );
-    });
+    const colors = paintedColors(activeEntries, Boolean(colorForLabel));
     sliceColorsRef.current = colors;
+    const isCrowded = entryCount > MAX_LABELLED_SLICES;
+    const paintedAngle = (2 * Math.PI) / colors.length;
 
     ctx.save();
     ctx.translate(centerX, centerY);
 
-    activeEntries.forEach((entry, index) => {
+    if (isCrowded) {
+      colors.forEach((color, i) => {
+        const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
+        gradient.addColorStop(0, color);
+        gradient.addColorStop(1, adjustColorBrightness(color, -20));
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        // A hair of overlap, so no background shows between slices.
+        ctx.arc(0, 0, radius, i * paintedAngle, (i + 1) * paintedAngle + (i < colors.length - 1 ? 0.002 : 0));
+        ctx.closePath();
+        ctx.fillStyle = gradient;
+        ctx.fill();
+      });
+    }
+
+    (isCrowded ? [] : activeEntries).forEach((entry, index) => {
       const startAngle = index * sliceAngle;
       const endAngle = startAngle + sliceAngle;
 
@@ -977,15 +1035,32 @@ export const SpinWheel = ({
   };
 
   // Update pointer color based on current rotation (no canvas work)
-  const updatePointerColor = (deg: number) => {
-    const ptr = pointerRef.current;
-    if (!ptr) return;
+  /** The color painted under the pointer at this rotation. */
+  const colorAtPointer = (deg: number): string | undefined => {
     const colors = sliceColorsRef.current;
-    if (colors.length === 0) return;
+    if (colors.length === 0) return undefined;
     const sliceArc = 360 / colors.length;
     const normAngle = ((360 - deg) % 360 + 360) % 360;
-    const hitIndex = Math.floor(normAngle / sliceArc) % colors.length;
-    ptr.style.borderRightColor = colors[hitIndex];
+    return colors[Math.floor(normAngle / sliceArc) % colors.length];
+  };
+
+  const updatePointerColor = (deg: number, isFinal = false) => {
+    const color = colorAtPointer(deg);
+    if (color && pointerRef.current) pointerRef.current.style.borderRightColor = color;
+
+    // The spin button follows the pointer, a little slower.
+    const button = spinButtonRef.current;
+    const painted = buttonPaintRef.current;
+    const now = performance.now();
+    if (!button || painted.color === color) return;
+    const pause = isSpinningRef.current ? BUTTON_COLOR_MS.spinning : BUTTON_COLOR_MS.resting;
+    if (!isFinal && now - painted.at < pause) return;
+    buttonPaintRef.current = { color, at: now };
+    const vars = spinButtonColors(color);
+    for (const name of ["--spin", "--spin-ink"]) {
+      if (vars[name]) button.style.setProperty(name, vars[name]);
+      else button.style.removeProperty(name);
+    }
   };
 
   // Apply CSS rotation to the canvas (GPU-composited, zero canvas redraws)
@@ -1017,59 +1092,62 @@ export const SpinWheel = ({
     );
   };
 
-  const addBulkEntries = () => {
-    const parsed = bulkPasteText
+  /**
+   * The names box always shows the wheel's own names. Edits are applied when the visitor leaves the
+   * box, presses the button under it, or spins, so half-typed names never reach the wheel.
+   */
+  const applyNamesDraft = (): "unchanged" | "applied" => {
+    if (namesDraft === null) return "unchanged";
+    setNamesDraft(null);
+    const prev = entriesRef.current;
+    const typed = namesDraft
       .split(/\r?\n/)
-      .map((line) => line.trim())
-      .filter((line) => line.length > 0)
-      .map((line) => line.slice(0, MAX_ENTRY_TEXT_LEN));
-
-    if (parsed.length === 0) {
-      toast.error("Add at least one line with text.");
-      return;
+      .map((line) => line.trim().slice(0, MAX_ENTRY_TEXT_LEN).trim())
+      .filter(Boolean);
+    const labels = typed.slice(0, MAX_ENTRIES);
+    if (typed.length > MAX_ENTRIES) {
+      toast.message(`The wheel holds ${MAX_ENTRIES.toLocaleString("en-US")} entries, so the rest were left out.`);
     }
+    const current = labelsFromEntries(prev);
+    if (labels.length === current.length && labels.every((text, i) => text === current[i])) return "unchanged";
 
-    const lines = parsed.slice(0, MAX_BULK_LINES);
-    if (parsed.length > MAX_BULK_LINES) {
-      toast.message(`Only the first ${MAX_BULK_LINES} lines were added.`);
-    }
-
-    if (isControlled) {
-      const current = labelsFromEntries(entries);
-      commitEntries(
-        mergeEntriesFromLabels(entries, [...current, ...lines], colorForLabel),
-      );
-      setBulkPasteText("");
-      playSoundEffect("click");
-      toast.success(`Added ${lines.length} entr${lines.length === 1 ? "y" : "ies"}.`);
-      return;
-    }
-
-    commitEntries((prev) => {
-      let colorIdx = prev.length;
-      const additions: WheelEntry[] = lines.map((text, i) => ({
-        id: `${Date.now()}-${i}-${Math.random().toString(36).slice(2, 9)}`,
-        text,
-        color: defaultColors[colorIdx++ % defaultColors.length],
-        active: true,
-      }));
-      return [...prev, ...additions];
+    const next = mergeEntriesFromLabels(prev, labels, colorForLabel);
+    // Switched-off entries are not in the box; keep them where they were.
+    const used = new Set(next.map((entry) => entry.id));
+    prev.forEach((entry, i) => {
+      if (!entry.active && !used.has(entry.id)) next.splice(Math.min(i, next.length), 0, entry);
     });
-    setBulkPasteText("");
-    playSoundEffect("click");
-    toast.success(`Added ${lines.length} entr${lines.length === 1 ? "y" : "ies"}.`);
+    commitEntries(next);
+    gtagEvent("wheel_customized", {
+      event_category: "engagement",
+      event_label: "bulk_added_options",
+      value: labels.length,
+    });
+    return "applied";
+  };
 
-    if (typeof window !== "undefined") {
-      (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.(
-        "event",
-        "wheel_customized",
-        {
-          event_category: "engagement",
-          event_label: "bulk_added_options",
-          value: lines.length,
-        },
-      );
-    }
+  const pressAddAll = () => {
+    // Leaving the box may already have applied the edit a moment ago; both paths end here.
+    applyNamesDraft();
+    playSoundEffect("click");
+    const count = labelsFromEntries(entriesRef.current).length;
+    toast.success(`${count.toLocaleString("en-US")} entr${count === 1 ? "y is" : "ies are"} on the wheel.`);
+  };
+
+  /** Pasting a list with the cursor inside a name must not glue two names together. */
+  const pasteNames = (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
+    const pasted = e.clipboardData.getData("text/plain").replace(/\r\n?/g, "\n").replace(/^\n+|\n+$/g, "");
+    const box = e.currentTarget;
+    if (!pasted.includes("\n") || box.selectionStart !== box.selectionEnd || box.readOnly) return;
+    e.preventDefault();
+    const text = box.value;
+    const at = box.selectionStart;
+    const isLineStart = at === 0 || text[at - 1] === "\n";
+    const lineEnd = text.indexOf("\n", at);
+    const cutAt = isLineStart ? at : lineEnd === -1 ? text.length : lineEnd;
+    const before = text.slice(0, cutAt);
+    const after = text.slice(cutAt).replace(/^\n/, "");
+    setNamesDraft(`${before}${before && !before.endsWith("\n") ? "\n" : ""}${pasted}\n${after}`);
   };
 
   const removeEntry = (id: string) => {
@@ -1199,8 +1277,10 @@ export const SpinWheel = ({
   };
 
   const spinWheel = () => {
-    const activeEntries = entries.filter((entry) => entry.active);
-    if (isSpinningRef.current || activeEntries.length < 2) return;
+    if (isSpinningRef.current) return;
+    applyNamesDraft();
+    const activeEntries = entriesRef.current.filter((entry) => entry.active);
+    if (activeEntries.length < 2) return;
 
     warmUpAudio();
     spinAbortRef.current = false;
@@ -1291,12 +1371,12 @@ export const SpinWheel = ({
         // Sync CSS rotation + pointer, then update React state
         rotationRef.current = finalRotation;
         setCanvasRotation(finalRotation);
-        updatePointerColor(finalRotation);
+        updatePointerColor(finalRotation, true);
         setRotation(finalRotation);
         setWinner(winningEntry.text);
         // Use the color the slice was actually painted with. Wheels with 2 to 4 slices
         // paint from fewEntryColors, not entry.color, so entry.color could differ.
-        setWinnerColor(sliceColorsRef.current[winningIndex] ?? winningEntry.color);
+        setWinnerColor(colorAtPointer(finalRotation) ?? winningEntry.color);
         setWinnerId(winningEntry.id);
         isSpinningRef.current = false;
         setIsSpinning(false);
@@ -1345,6 +1425,8 @@ export const SpinWheel = ({
   };
 
   const activeEntries = entries.filter((entry) => entry.active);
+  // The empty last line is where a visitor lands when clicking below the names to add more.
+  const wheelNames = activeEntries.length > 0 ? `${activeEntries.map((e) => e.text).join("\n")}\n` : "";
   const entriesTotalPages = Math.max(1, Math.ceil(entries.length / ENTRIES_PAGE_SIZE));
   const pagedEntries = entries.slice(
     entriesPageIndex * ENTRIES_PAGE_SIZE,
@@ -1427,12 +1509,14 @@ export const SpinWheel = ({
         {/* Spin Button */}
         <div className="w-full max-w-[380px] xs:max-w-[420px] sm:max-w-[500px] md:max-w-[560px] lg:max-w-[580px] xl:max-w-[620px] 2xl:max-w-[660px] mx-auto space-y-2">
           <Button
+            ref={spinButtonRef}
             onClick={spinWheel}
             onTouchStart={warmUpAudio}
             onPointerDown={warmUpAudio}
             disabled={isSpinning || activeEntries.length < 2}
             size="lg"
-            className="text-sm sm:text-base lg:text-lg font-bold px-6 sm:px-8 lg:px-10 py-3 sm:py-4 h-auto dz-font text-primary-foreground w-full disabled:opacity-60 disabled:cursor-not-allowed rounded-2xl relative touch-manipulation tracking-wide"
+            style={firstButtonStyle}
+            className={`dz-spin text-sm sm:text-base lg:text-lg font-bold px-6 sm:px-8 lg:px-10 py-3 sm:py-4 h-auto dz-font w-full disabled:cursor-not-allowed rounded-2xl relative touch-manipulation tracking-wide ${isSpinning ? "disabled:opacity-100" : "disabled:opacity-60"}`}
           >
             {isSpinning ? (
               <>
@@ -1558,34 +1642,43 @@ export const SpinWheel = ({
             </div>
             <p className="text-xs text-muted-foreground font-medium">
               {hideBulkPaste
-                ? "Edit entries in the list below"
+                ? "Edit names in the box or in the list below"
                 : "Paste entries below or edit them in the list"}
             </p>
           </div>
 
           <Separator className="mb-3 lg:mb-4 flex-shrink-0" />
 
-          {/* Bulk paste, one entry per line */}
-          {!hideBulkPaste ? (
+          {/* The wheel's own names, one per line. Editing them edits the wheel. */}
           <div className="mb-3 lg:mb-4 relative z-10 flex-shrink-0">
-            <label className="text-xs font-semibold text-foreground mb-1.5 lg:mb-2 flex items-center gap-1.5">
-              Bulk add entries
+            <label
+              htmlFor={namesBoxId}
+              className="text-xs font-semibold text-foreground mb-1.5 lg:mb-2 flex items-center gap-1.5"
+            >
+              {hideBulkPaste ? "Names on this wheel" : "Bulk add entries"}
             </label>
             <p className="text-xs text-muted-foreground mb-2 leading-snug">
-              {bulkPlaceholder.hint} Longer names are trimmed to {MAX_ENTRY_TEXT_LEN} characters. Up
-              to {MAX_BULK_LINES} lines at once.
+              {hideBulkPaste ? "Add, change or delete names here, one per line." : bulkPlaceholder.hint}{" "}
+              Longer names are trimmed to {MAX_ENTRY_TEXT_LEN} characters.
+              {hideBulkPaste ? null : " Holds 5,000+ entries."}
             </p>
             <Textarea
-              value={bulkPasteText}
-              onChange={(e) => setBulkPasteText(e.target.value)}
-              placeholder={bulkPlaceholder.sample}
-              rows={5}
-              className="min-h-[120px] lg:min-h-[160px] text-base lg:text-sm border-2 border-border focus-visible:border-primary bg-background/80 backdrop-blur-sm resize-y font-medium leading-relaxed placeholder:text-muted-foreground/70"
-              aria-label="Paste multiple wheel entries, one per line"
+              id={namesBoxId}
+              value={namesDraft ?? wheelNames}
+              onChange={(e) => setNamesDraft(e.target.value)}
+              onPaste={pasteNames}
+              onBlur={applyNamesDraft}
+              readOnly={isSpinning}
+              placeholder={firstNames || bulkPlaceholder.sample}
+              // Up to eight names show without scrolling, plus an empty line for the next one.
+              rows={Math.min(9, Math.max(5, activeEntries.length + 1))}
+              spellCheck={false}
+              className="min-h-[120px] lg:min-h-[160px] max-h-[60vh] text-base lg:text-sm border-2 border-border focus-visible:border-primary bg-background/80 backdrop-blur-sm resize-y font-medium leading-relaxed placeholder:text-muted-foreground/70"
+              aria-label="Names on the wheel, one per line"
             />
             <Button
               type="button"
-              onClick={addBulkEntries}
+              onClick={pressAddAll}
               disabled={isSpinning}
               variant="outline"
               size="sm"
@@ -1595,7 +1688,6 @@ export const SpinWheel = ({
               Add all lines to wheel
             </Button>
           </div>
-          ) : null}
 
           {/* Action Buttons */}
           <div className="mb-3 lg:mb-4 relative z-10 flex-shrink-0">
@@ -1758,7 +1850,7 @@ export const SpinWheel = ({
                   No Entries Yet
                 </p>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Paste one name per line here, then tap Add all lines to wheel
+                  Paste one name per line in the box above, then tap Add all lines to wheel
                 </p>
               </div>
             ) : (

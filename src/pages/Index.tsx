@@ -41,7 +41,7 @@ const HOME_FAQS: { question: string; answer: string }[] = [
   {
     question: "What is the maximum number of entries I can add?",
     answer:
-      "There is no hard limit. You can paste hundreds of names at once (up to 400 lines per paste) and the wheel resizes every segment automatically. For readability, keep it under about 20 visible slices; larger lists still pick fairly.",
+      "You can add 5,000+ entries. Paste them all at once, one per line, and the wheel resizes every segment automatically. For readability, keep it under about 20 visible slices; very large lists show colors without names on the slices and still pick fairly.",
   },
   {
     question: "Can I save a wheel to reuse later?",
@@ -86,7 +86,7 @@ const HOW_TO_STEPS: {
 }[] = [
   {
     title: "Add your entries",
-    text: "Type or paste names, numbers, or choices into the panel beside the wheel, one per line, up to 400 at a time.",
+    text: "Type or paste names, numbers, or choices into the panel beside the wheel, one per line. It holds 5,000+ entries.",
   },
   {
     title: "Spin it",
@@ -340,7 +340,6 @@ const Index = () => {
           </div>
           <WheelStage
             name="intro"
-            live
             className="dz-stage--table !aspect-[2/1] mx-auto mt-4 sm:mt-8 w-full max-w-[1080px]"
           />
         </section>
@@ -356,7 +355,7 @@ const Index = () => {
                 How to spin the wheel
               </h2>
               <div className="dz-story__stage">
-                <WheelStage name="story" live className="h-full lg:h-auto lg:w-full mx-auto" />
+                <WheelStage name="story" className="h-full lg:h-auto lg:w-full mx-auto" />
               </div>
               <ol className="dz-story__steps">
                 {HOW_TO_STEPS.map((step, i) => (
@@ -399,8 +398,7 @@ const Index = () => {
                 What is an online spin wheel?
               </h2>
               <WheelStage
-                name="flip"
-                faces={["zodiac-sign-wheel", "yes-or-no-wheel", "raffle-wheel", "random-country-wheel"]}
+                name="tilt"
                 className="w-56 mx-auto mt-8 lg:w-80 lg:mx-0 lg:mt-12"
               />
             </div>
@@ -515,7 +513,6 @@ const Index = () => {
             </div>
             <WheelStage
               name="equal"
-              live
               className="w-64 mx-auto mt-10 lg:absolute lg:mt-0 lg:w-[600px] lg:top-1/2 lg:-translate-y-1/2 lg:left-[58%]"
             />
           </div>

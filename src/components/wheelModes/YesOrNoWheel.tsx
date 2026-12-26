@@ -6,6 +6,7 @@ import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Scale } from "lucide-react";
+import { previewLabels } from "@/lib/wheelEntryLabels";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
 
 type YesOrNoWheelProps = {
@@ -124,18 +125,25 @@ export function YesOrNoWheel({
           </Label>
         </div>
         <p className="text-sm font-semibold text-foreground">
-          On the wheel now ({labels.length} slices)
+          On the wheel now ({wheelSync.entryLabels.length} slices)
         </p>
         <ul className="dz-inline-list text-sm text-foreground">
-          <li>
-            Yes ×{yes} ({Math.round((yes / total) * 100)}%)
-          </li>
-          <li>
-            No ×{no} ({Math.round((no / total) * 100)}%)
-          </li>
-          <li>
-            Maybe ×{maybe} ({Math.round((maybe / total) * 100)}%)
-          </li>
+          {wheelSync.entryLabels === labels ? (
+            <>
+              <li>
+                Yes ×{yes} ({Math.round((yes / total) * 100)}%)
+              </li>
+              <li>
+                No ×{no} ({Math.round((no / total) * 100)}%)
+              </li>
+              <li>
+                Maybe ×{maybe} ({Math.round((maybe / total) * 100)}%)
+              </li>
+            </>
+          ) : (
+            // Names were edited by hand, so the weights above no longer describe the wheel.
+            previewLabels(wheelSync.entryLabels).map((label, i) => <li key={`${i}-${label}`}>{label}</li>)
+          )}
         </ul>
         {series.length > 0 ? (
           <div className="text-sm space-y-1">

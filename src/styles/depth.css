@@ -173,6 +173,29 @@ h4,
   box-shadow: none;
 }
 
+/* The spin button wears the color of the slice under the pointer. SpinWheel sets --spin and --spin-ink;
+   without them (an empty wheel) it is an ordinary primary button. */
+.dz-spin.dz-spin {
+  background-color: var(--spin, hsl(var(--primary)));
+  color: var(--spin-ink, hsl(var(--primary-foreground)));
+  transition:
+    translate 0.12s ease,
+    background-color 0.25s linear,
+    box-shadow 0.25s linear;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .dz-spin.dz-spin {
+    --press-edge: color-mix(in srgb, var(--spin, hsl(var(--primary))) 68%, black);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dz-spin.dz-spin:hover {
+    filter: brightness(1.07);
+  }
+}
+
 /* ------------------------------------------------------------------------------------------ */
 /* The 3D wheel. One fixed canvas draws into every .dz-stage box; see components/depth/wheel3d. */
 /* Layers inside a scene: page 0, sticky stage 1, canvas 2, headings and text that must win 3.  */
@@ -297,26 +320,6 @@ h4,
     min-height: 82vh;
     padding-block: 0;
   }
-}
-
-/* Footer: the homepage wheel sits half sunk behind the footer and turns with the page. */
-.dz-arc {
-  --wheel: min(84vw, 38rem);
-  position: relative;
-  height: calc(var(--wheel) * 0.42);
-  overflow: hidden;
-  overflow: clip;
-}
-
-.dz-arc__wheel {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: var(--wheel);
-  max-width: none;
-  height: auto;
-  margin-left: calc(var(--wheel) / -2);
-  border-radius: 50%;
 }
 
 /* ------------------------------------------------------------------------------------------ */

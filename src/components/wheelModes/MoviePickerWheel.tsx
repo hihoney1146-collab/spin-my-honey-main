@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Clapperboard } from "lucide-react";
-import { labelsToMultiline } from "@/lib/wheelEntryLabels";
+import { previewLabels, labelsToMultiline } from "@/lib/wheelEntryLabels";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
 
 type MoviePickerWheelProps = {
@@ -165,7 +165,7 @@ export function MoviePickerWheel({
           On the wheel now ({wheelSync.entryLabels.length})
         </p>
         <ul className="dz-inline-list text-sm text-foreground">
-          {wheelSync.entryLabels.map((label) => (
+          {previewLabels(wheelSync.entryLabels).map((label) => (
             <li key={label}>{label}</li>
           ))}
         </ul>

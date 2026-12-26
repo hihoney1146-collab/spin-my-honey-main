@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Palette } from "lucide-react";
+import { previewLabels } from "@/lib/wheelEntryLabels";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
 import {
   DEFAULT_HOBBY_FILTERS,
@@ -109,7 +110,7 @@ export function HobbyGeneratorWheel({ presetOptionLabels: _presetOptionLabels }:
           tagged hobbies. Your own edits stay until you change a filter.
         </p>
         <ul className="dz-inline-list text-sm text-foreground">
-          {wheelSync.entryLabels.map((label) => (
+          {previewLabels(wheelSync.entryLabels).map((label) => (
             <li key={label}>{label}</li>
           ))}
         </ul>

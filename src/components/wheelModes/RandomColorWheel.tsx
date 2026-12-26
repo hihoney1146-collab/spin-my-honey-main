@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Palette } from "lucide-react";
 import { useState } from "react";
+import { previewLabels } from "@/lib/wheelEntryLabels";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
 import { COLOR_SETS, colorForColorLabel, type ColorSetKey } from "@/lib/colorWheel";
 
@@ -49,7 +50,7 @@ export function RandomColorWheel() {
           On the wheel now ({wheelSync.entryLabels.length})
         </p>
         <ul className="flex flex-wrap gap-2 text-sm text-foreground">
-          {wheelSync.entryLabels.map((label) => {
+          {previewLabels(wheelSync.entryLabels).map((label) => {
             const hex = colorForColorLabel(label);
             return (
               <li key={label} className="flex items-center gap-1.5">

@@ -16,9 +16,9 @@ const fromBase64Url = base64UrlToUtf8;
 export function encodeWheelEntries(entries: string[]): string | null {
   const labels = entries
     .map((e) => e.trim())
-    .filter(Boolean)
-    .slice(0, MAX_SHARE_ENTRIES);
-  if (labels.length === 0) return null;
+    .filter(Boolean);
+  // Too many to fit: say so (null) rather than share a link that silently drops names.
+  if (labels.length === 0 || labels.length > MAX_SHARE_ENTRIES) return null;
   const raw = labels.join("|");
   const encoded = toBase64Url(raw);
   if (encoded.length > MAX_ENCODED_LEN) return null;

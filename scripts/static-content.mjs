@@ -255,7 +255,7 @@ function homeContent(wheels) {
 <section id="how-to-spin">
   <h2>How to spin the wheel</h2>
   <ol>
-    <li><strong>Add your entries.</strong> Type or paste names, numbers, or choices into the panel beside the wheel, one per line, up to 400 at a time.</li>
+    <li><strong>Add your entries.</strong> Type or paste names, numbers, or choices into the panel beside the wheel, one per line. It holds 5,000+ entries.</li>
     <li><strong>Spin it.</strong> Click "Spin the Wheel" or tap the wheel itself, then watch it decelerate naturally until the pointer on the right settles on one segment.</li>
     <li><strong>Use the winner.</strong> Read the highlighted result, then remove that entry for a multi-round draw or spin again to pick another.</li>
   </ol>
@@ -304,7 +304,7 @@ ${popular}
 <section id="homepage-faq">
   <h2>Frequently asked questions</h2>
   <h3>What is the maximum number of entries I can add?</h3>
-  <p>There is no hard limit. You can paste hundreds of names at once (up to 400 lines per paste) and the wheel resizes every segment automatically. For readability, keep it under about 20 visible slices; larger lists still pick fairly.</p>
+  <p>You can add 5,000+ entries. Paste them all at once, one per line, and the wheel resizes every segment automatically. For readability, keep it under about 20 visible slices; very large lists show colors without names on the slices and still pick fairly.</p>
   <h3>Can I save a wheel to reuse later?</h3>
   <p>Yes. Your entries are stored in your browser's local storage, so the same names are waiting the next time you open the page on that device. Use Reset to bring back the sample names, or Clear all to start fresh.</p>
   <h3>Can I share my wheel or the result?</h3>
@@ -902,7 +902,7 @@ function wheelOfNamesAlternativeContent() {
 <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
 <h3 itemprop="name">Can I import a class list?</h3>
 <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-<p itemprop="text">Yes, paste one name per line (up to 400). The classroom spinner adds remove-after-pick, teams, and a timer.</p>
+<p itemprop="text">Yes, paste one name per line (5,000+ names fit). The classroom spinner adds remove-after-pick, teams, and a timer.</p>
 </div>
 </div>
 </section>

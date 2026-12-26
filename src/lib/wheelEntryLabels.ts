@@ -74,3 +74,9 @@ export function duplicateNotice(
   }
   return null;
 }
+
+/** For the short "On the wheel now" lines above a wheel. A huge list must not push the wheel off the screen. */
+export function previewLabels(labels: string[], max = 40): string[] {
+  if (labels.length <= max) return labels;
+  return [...labels.slice(0, max), `and ${(labels.length - max).toLocaleString("en-US")} more`];
+}

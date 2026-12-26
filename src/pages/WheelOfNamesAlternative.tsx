@@ -31,7 +31,7 @@ const FAQS = [
   },
   {
     q: "Can I import a class list?",
-    a: "Yes, paste one name per line (up to 400). The classroom spinner hub adds remove-after-pick, teams, and a timer for teachers.",
+    a: "Yes, paste one name per line (5,000+ names fit). The classroom spinner hub adds remove-after-pick, teams, and a timer for teachers.",
   },
 ];
 

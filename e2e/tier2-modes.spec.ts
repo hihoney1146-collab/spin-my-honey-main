@@ -41,7 +41,7 @@ test.describe("Tier 2 mode differentiators", () => {
 
   test("date-night-wheel: location + budget rebuild pool", async ({ page }) => {
     await page.goto("/date-night-wheel", { waitUntil: "domcontentloaded" });
-    await expect(page.getByText("Cook together")).toBeVisible({
+    await expect(page.getByText("Cook together", { exact: true })).toBeVisible({
       timeout: 30_000,
     });
     await page.getByRole("button", { name: "At home" }).click();
