@@ -59,8 +59,13 @@ const BlogIndex = () => {
                       slug={post.slug}
                       alt={shortTitle}
                       className="border-b border-border/50"
-                      imageClassName="dz-media transition-[scale] duration-500 group-hover:[scale:1.03]"
-                      loading="lazy"
+                      imageClassName={
+                        i === 0
+                          ? "transition-[scale] duration-500 group-hover:[scale:1.03]"
+                          : "dz-media transition-[scale] duration-500 group-hover:[scale:1.03]"
+                      }
+                      loading={i === 0 ? "eager" : "lazy"}
+                      fetchPriority={i === 0 ? "high" : undefined}
                       sizes="(min-width: 1056px) 992px, 100vw"
                     />
                   ) : null}
