@@ -291,7 +291,7 @@ const BlogPost = () => {
         </header>
 
         {hasBlogFeaturedImage(post.slug) ? (
-          <div className="dz-plate mb-12 overflow-clip rounded-[1.75rem] bg-muted/20">
+          <div className="dz-plate mb-12 overflow-clip rounded-3xl bg-muted/20">
             <BlogFeaturedImage
               slug={post.slug}
               alt={metaTitle}
@@ -535,7 +535,7 @@ const BlogPost = () => {
             );
           if (wheels.length === 0) return null;
           return (
-            <section className="dz-rise dz-plate mt-12 rounded-[1.75rem] p-6 md:p-8">
+            <section className="dz-rise dz-plate mt-12 rounded-3xl p-6 md:p-8">
               <h2 className="dz-display text-xl md:text-2xl font-bold mb-4">Try These Wheels</h2>
               <p className="text-sm text-muted-foreground mb-4">
                 Put what you just read into practice with these free tools:

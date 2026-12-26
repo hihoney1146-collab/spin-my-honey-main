@@ -58,7 +58,7 @@ const PressKit = () => {
           </ol>
         </nav>
 
-        <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+        <h1 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-4 text-foreground">
           Press Kit and Resources
         </h1>
         <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-10 max-w-2xl">
@@ -68,7 +68,7 @@ const PressKit = () => {
         </p>
 
         <div className="space-y-6 md:space-y-8">
-          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
+          <Card className="dz-rise rounded-3xl p-6 md:p-8">
             <div className="flex items-center gap-3 mb-4">
               <Code2 className="h-6 w-6 text-primary" />
               <h2 className="dz-display text-xl md:text-2xl font-bold">Embed a wheel on your site</h2>
@@ -86,7 +86,7 @@ const PressKit = () => {
             </Button>
           </Card>
 
-          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
+          <Card className="dz-rise rounded-3xl p-6 md:p-8">
             <div className="flex items-center gap-3 mb-4">
               <FlaskConical className="h-6 w-6 text-primary" />
               <h2 className="dz-display text-xl md:text-2xl font-bold">Original research: the fairness study</h2>
@@ -109,7 +109,7 @@ const PressKit = () => {
             </p>
           </Card>
 
-          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
+          <Card className="dz-rise rounded-3xl p-6 md:p-8">
             <div className="flex items-center gap-3 mb-4">
               <Printer className="h-6 w-6 text-primary" />
               <h2 className="dz-display text-xl md:text-2xl font-bold">Printable classroom resource</h2>
@@ -126,7 +126,7 @@ const PressKit = () => {
             </Button>
           </Card>
 
-          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
+          <Card className="dz-rise rounded-3xl p-6 md:p-8">
             <div className="flex items-center gap-3 mb-4">
               <Users className="h-6 w-6 text-primary" />
               <h2 className="dz-display text-xl md:text-2xl font-bold">Who built Online Spin Wheel</h2>
@@ -153,7 +153,7 @@ const PressKit = () => {
             </ul>
           </Card>
 
-          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
+          <Card className="dz-rise rounded-3xl p-6 md:p-8">
             <div className="flex items-center gap-3 mb-4">
               <Mail className="h-6 w-6 text-primary" />
               <h2 className="dz-display text-xl md:text-2xl font-bold">Logo and media contact</h2>

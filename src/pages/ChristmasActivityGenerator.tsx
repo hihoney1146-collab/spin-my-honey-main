@@ -236,7 +236,7 @@ const ChristmasActivityGenerator = () => {
           </ol>
         </nav>
 
-        <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+        <h1 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-4 text-foreground">
           Generate a whole month of Christmas activities in one click
         </h1>
         <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-10 max-w-2xl">
@@ -363,7 +363,7 @@ const ChristmasActivityGenerator = () => {
             </Card>
           )}
 
-          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
+          <Card className="dz-rise rounded-3xl p-6 md:p-8">
             <h2 className="dz-display text-xl md:text-3xl font-bold mb-4">Need something more specific?</h2>
             <p className="text-sm md:text-base text-muted-foreground mb-4">
               This generator covers open-ended activities, not every holiday task.
@@ -391,7 +391,7 @@ const ChristmasActivityGenerator = () => {
             </ul>
           </Card>
 
-          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
+          <Card className="dz-rise rounded-3xl p-6 md:p-8">
             <h2 className="dz-display text-xl md:text-3xl font-bold mb-4">
               How this differs from an advent calendar
             </h2>
@@ -409,7 +409,7 @@ const ChristmasActivityGenerator = () => {
             </p>
           </Card>
 
-          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8" id="faq">
+          <Card className="dz-rise rounded-3xl p-6 md:p-8" id="faq">
             <h2 className="dz-display text-xl md:text-3xl font-bold mb-5">
               Christmas activity generator questions, answered
             </h2>

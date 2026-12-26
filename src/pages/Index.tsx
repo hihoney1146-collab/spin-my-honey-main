@@ -2,22 +2,21 @@ import { SpinWheel } from "@/components/SpinWheel";
 import { WheelDirectory } from "@/components/WheelDirectory";
 import { AdSlot } from "@/components/AdSlot";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { DepthDisc } from "@/components/depth/DepthDisc";
+import { BlogFeaturedImage } from "@/components/BlogFeaturedImage";
+import { WheelArt } from "@/components/depth/WheelArt";
+import { HowToArt } from "@/components/depth/HowToArt";
 import { fanVars, sliceVars, staggerVars } from "@/components/depth/depthVars";
 import {
-  ListPlus,
-  Play,
   Trophy,
   GraduationCap,
   Gift,
   Users,
   UtensilsCrossed,
   Gamepad2,
-  ShieldCheck,
 } from "lucide-react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   ORGANIZATION_ID,
   faqPageJsonLd,
@@ -89,29 +88,37 @@ const HOME_FAQS: { question: string; answer: string }[] = [
 ];
 
 const HOW_TO_STEPS: {
-  icon: typeof ListPlus;
   title: string;
   text: string;
 }[] = [
   {
-    icon: ListPlus,
     title: "Add your entries",
     text: "Type or paste names, numbers, or choices into the panel beside the wheel, one per line, up to 400 at a time.",
   },
   {
-    icon: Play,
     title: "Spin it",
     text: "Click \u201CSpin the Wheel\u201D or tap the wheel itself, then watch it slow down until the pointer on the right settles on one segment.",
   },
   {
-    icon: Trophy,
     title: "Use the winner",
     text: "Read the highlighted result, then remove that entry for a multi-round draw or spin again to pick another.",
   },
 ];
 
-/** Slice color per step: violet, gold, cyan. */
-const HOW_TO_SLICES = [0, 3, 5] as const;
+/** Slice color per step. */
+const HOW_TO_SLICES = [2, 4, 0] as const;
+
+/** Column span (of 6) for each use-case tile, so the grid reads 2 + 3 + 1 instead of six equal boxes. */
+const USE_CASE_SPANS = [
+  "lg:col-span-3",
+  "lg:col-span-3",
+  "lg:col-span-2",
+  "lg:col-span-2",
+  "lg:col-span-2",
+  "sm:col-span-2 lg:col-span-6",
+] as const;
+
+const USE_CASE_SLICES = [7, 5, 1, 3, 6, 4] as const;
 
 const USE_CASES: {
   icon: typeof GraduationCap;
@@ -124,11 +131,11 @@ const USE_CASES: {
     body: (
       <>
         Run ticket-number draws with proof links on the{" "}
-        <Link to="/raffle-wheel" className="text-primary underline underline-offset-2 font-medium">
+        <Link to="/raffle-wheel" className="font-semibold">
           raffle wheel
         </Link>{" "}
         or paste @handles on the{" "}
-        <Link to="/winner-picker-wheel" className="text-primary underline underline-offset-2 font-medium">
+        <Link to="/winner-picker-wheel" className="font-semibold">
           winner picker wheel
         </Link>
         .
@@ -141,11 +148,11 @@ const USE_CASES: {
     body: (
       <>
         Open the{" "}
-        <Link to="/classroom-spinner" className="text-primary underline underline-offset-2 font-medium">
+        <Link to="/classroom-spinner" className="font-semibold">
           classroom spinner
         </Link>{" "}
         for student picking, teams, and a timer, or use the{" "}
-        <Link to="/random-student-picker" className="text-primary underline underline-offset-2 font-medium">
+        <Link to="/random-student-picker" className="font-semibold">
           random student picker
         </Link>
         .
@@ -158,7 +165,7 @@ const USE_CASES: {
     body: (
       <>
         Label slices for store giveaways and stream rewards with the{" "}
-        <Link to="/raffle-wheel" className="text-primary underline underline-offset-2 font-medium">
+        <Link to="/raffle-wheel" className="font-semibold">
           raffle / prize wheel
         </Link>
         .
@@ -171,7 +178,7 @@ const USE_CASES: {
     body: (
       <>
         Assign tasks, pick a presenter, or split people into squads with the{" "}
-        <Link to="/team-generator-wheel" className="text-primary underline underline-offset-2 font-medium">
+        <Link to="/team-generator-wheel" className="font-semibold">
           team generator wheel
         </Link>
         .
@@ -184,11 +191,11 @@ const USE_CASES: {
     body: (
       <>
         Settle &ldquo;where do we eat?&rdquo; and &ldquo;what do we watch?&rdquo; with the{" "}
-        <Link to="/dinner-picker-wheel" className="text-primary underline underline-offset-2 font-medium">
+        <Link to="/dinner-picker-wheel" className="font-semibold">
           dinner picker wheel
         </Link>{" "}
         and{" "}
-        <Link to="/movie-picker-wheel" className="text-primary underline underline-offset-2 font-medium">
+        <Link to="/movie-picker-wheel" className="font-semibold">
           movie picker wheel
         </Link>
         .
@@ -201,11 +208,11 @@ const USE_CASES: {
     body: (
       <>
         Evaluating WheelOfNames-style tools? See{" "}
-        <Link to="/wheel-of-names-alternative" className="text-primary underline underline-offset-2 font-medium">
+        <Link to="/wheel-of-names-alternative" className="font-semibold">
           how we compare with other name pickers
         </Link>
         , or spin the{" "}
-        <Link to="/random-name-picker-wheel" className="text-primary underline underline-offset-2 font-medium">
+        <Link to="/random-name-picker-wheel" className="font-semibold">
           random name picker
         </Link>
         .
@@ -312,9 +319,7 @@ const Index = () => {
         {/* Hero Section, interactive wheel (unchanged) */}
         <section
           id="spin-wheel"
-          className={`w-full pt-2 sm:pt-3 md:pt-4 lg:pt-5 pb-4 sm:pb-6 md:pb-8 lg:pb-10 relative ${
-            streamerMode ? "" : "bg-gradient-to-b from-background to-muted/20"
-          }`}
+          className="w-full pt-2 sm:pt-3 md:pt-4 lg:pt-5 pb-4 sm:pb-6 md:pb-8 lg:pb-10 relative"
           itemScope
           itemType="https://schema.org/WebPageElement"
         >
@@ -323,16 +328,18 @@ const Index = () => {
 
         {!streamerMode ? (
           <>
-        {/* H1 + direct-answer paragraph, set on a perspective horizon of rings */}
+        {/* H1 + direct-answer paragraph, above the crown of a giant wheel that turns as you scroll */}
         <section
           id="intro-answer"
-          className="dz-horizon w-full px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-24 md:pb-28 overflow-clip"
+          className="dz-crown w-full px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 md:pt-28"
         >
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-5 sm:mb-6">
+          <WheelArt slices={16} hub={false} className="dz-crown__wheel" style={{ "--turn-from": "-14deg", "--turn-to": "50deg" } as CSSProperties} />
+          <span aria-hidden="true" className="dz-pointer" />
+          <div className="max-w-5xl mx-auto text-center">
+            <h1 className="dz-display text-[2.5rem] sm:text-6xl lg:text-7xl xl:text-[5.25rem] mb-6 sm:mb-8">
               Spin the Wheel, Free Online Spin Wheel &amp; Random Picker
             </h1>
-            <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
               Online Spin Wheel is a free random picker: add names, numbers, or
               choices, then spin to get one fair result. It chooses winners with
               the same secure randomness browsers use for encryption, so every
@@ -342,46 +349,41 @@ const Index = () => {
           </div>
         </section>
 
-        {/* How to spin the wheel: the wheel's layers pull apart as the three steps scroll past */}
+        {/* How to spin the wheel: three slices that stack as you scroll */}
         <section
           id="how-to-spin"
-          className="dz-timeline w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20 md:py-24 bg-muted/30 overflow-clip"
+          className="w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
         >
           <div className="max-w-6xl mx-auto">
-            <h2 className="dz-display text-2xl sm:text-3xl md:text-5xl font-bold mb-10 sm:mb-14 text-center">
+            <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-8 sm:mb-12">
               How to spin the wheel
             </h2>
-            <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16 items-start">
-              <div className="lg:sticky lg:top-28 mx-auto w-full max-w-[240px] sm:max-w-[320px] lg:max-w-[460px]">
-                <DepthDisc motion="separate" />
-              </div>
-              <ol className="dz-stagger space-y-4 sm:space-y-6 lg:py-10">
-                {HOW_TO_STEPS.map((step, i) => (
-                  <li
-                    key={step.title}
-                    style={staggerVars(i)}
-                    className="dz-plate flex gap-4 sm:gap-6 items-start p-5 sm:p-8"
-                  >
-                    <span aria-hidden="true" className="dz-numeral text-4xl sm:text-6xl w-11 sm:w-16 shrink-0 pt-1">
+            <ol className="dz-stack space-y-4 sm:space-y-6">
+              {HOW_TO_STEPS.map((step, i) => (
+                <li
+                  key={step.title}
+                  style={{ ...staggerVars(i), ...sliceVars(HOW_TO_SLICES[i]) }}
+                  className="dz-slice dz-step grid md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:min-h-[24rem]"
+                >
+                  <div className="flex flex-col justify-between gap-10 p-6 sm:p-10 lg:p-12">
+                    <span aria-hidden="true" className="dz-numeral text-7xl sm:text-8xl lg:text-9xl">
                       {`0${i + 1}`}
                     </span>
-                    <div className="min-w-0">
-                      <div className="dz-tile w-10 h-10 mb-4" style={sliceVars(HOW_TO_SLICES[i])}>
-                        <step.icon className="h-5 w-5" aria-hidden="true" />
-                      </div>
-                      <h3 className="text-lg sm:text-xl font-semibold mb-2">
+                    <div>
+                      <h3 className="dz-display text-3xl sm:text-4xl lg:text-5xl mb-3">
                         {step.title}
                       </h3>
-                      <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                      <p className="text-base sm:text-lg leading-relaxed max-w-md">
                         {step.text}
                       </p>
                     </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
+                  </div>
+                  <HowToArt step={i} />
+                </li>
+              ))}
+            </ol>
             {HOME_SCREENSHOT ? (
-              <div className="dz-tilt-in mt-12 sm:mt-16">
+              <div className="mt-16 sm:mt-24">
                 <ToolScreenshotFigure shot={HOME_SCREENSHOT} />
               </div>
             ) : null}
@@ -391,14 +393,14 @@ const Index = () => {
         {/* What is an online spin wheel */}
         <section
           id="what-is-a-spin-wheel"
-          className="w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20 md:py-24"
+          className="w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
         >
-          <div className="dz-rise max-w-3xl mx-auto">
-            <h2 className="dz-display text-2xl sm:text-3xl md:text-5xl font-bold mb-6 sm:mb-8 text-center">
+          <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+            <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl">
               What is an online spin wheel?
             </h2>
-            <div className="space-y-5 text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
-              <p className="text-base sm:text-lg md:text-2xl text-foreground/90 leading-snug md:leading-snug font-medium">
+            <div className="space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
+              <p className="text-xl md:text-[1.7rem] text-foreground leading-snug md:leading-[1.35] font-medium">
                 An online spin wheel is a browser tool that picks one option at
                 random from a list you type in. You add your entries, press spin,
                 and a pointer lands on a single result in front of everyone
@@ -428,49 +430,53 @@ const Index = () => {
           </div>
         </section>
 
-        {/* What people use this wheel for: cards fan in from depth and land flat */}
+        {/* What people use this wheel for: solid slices of different sizes */}
         <section
           id="use-cases"
-          className="w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20 md:py-24 overflow-clip"
+          className="w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24 overflow-clip"
         >
           <div className="max-w-6xl mx-auto">
-            <h2 className="dz-display text-2xl sm:text-3xl md:text-5xl font-bold mb-10 sm:mb-14 text-center">
+            <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-8 sm:mb-12">
               What people use this wheel for
             </h2>
-            <div className="dz-fan grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="dz-fan grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
               {USE_CASES.map((uc, i) => (
-                <div key={uc.title} style={fanVars(i)} className="dz-plate dz-lift h-full p-6 sm:p-7">
-                  <div className="dz-tile w-11 h-11 mb-5" style={sliceVars(i)}>
-                    <uc.icon className="h-5 w-5" aria-hidden="true" />
+                <div
+                  key={uc.title}
+                  style={{ ...fanVars(i), ...sliceVars(USE_CASE_SLICES[i]) }}
+                  className={`dz-slice rounded-[1.75rem] flex p-6 sm:p-8 ${
+                    i === USE_CASES.length - 1
+                      ? "flex-col sm:flex-row sm:items-center gap-8 sm:gap-10"
+                      : "flex-col justify-between gap-10 lg:min-h-[17rem]"
+                  } ${USE_CASE_SPANS[i]}`}
+                >
+                  <uc.icon className="h-11 w-11 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  <div>
+                    <h3 className="dz-display text-2xl sm:text-[1.75rem] mb-2">
+                      {uc.title}
+                    </h3>
+                    <p className="text-base leading-relaxed max-w-xl">
+                      {uc.body}
+                    </p>
                   </div>
-                  <h3 className="text-lg sm:text-xl font-semibold mb-2">
-                    {uc.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                    {uc.body}
-                  </p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Why our results are fair: the disc settles flat, every slice the same size */}
+        {/* Why our results are fair: eight equal slices, one full band of color */}
         <section
           id="why-fair"
-          className="dz-timeline w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20 md:py-24 bg-muted/30 overflow-clip"
+          style={sliceVars(3)}
+          className="dz-slice dz-timeline w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-32 my-8 sm:my-12 overflow-clip"
         >
-          <div className="max-w-6xl mx-auto grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 items-center">
-            <div className="dz-rise">
-              <div className="flex items-center gap-4 mb-6 sm:mb-8">
-                <div className="dz-tile w-12 h-12 shrink-0" style={sliceVars(4)}>
-                  <ShieldCheck className="h-6 w-6" aria-hidden="true" />
-                </div>
-                <h2 className="dz-display text-2xl sm:text-3xl md:text-5xl font-bold">
-                  Why our results are fair
-                </h2>
-              </div>
-              <div className="space-y-4 text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
+          <div className="relative max-w-6xl mx-auto">
+            <div className="relative z-10 lg:max-w-[56%]">
+              <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-8 sm:mb-10">
+                Why our results are fair
+              </h2>
+              <div className="space-y-5 text-base md:text-lg leading-relaxed">
                 <p>
                   Every spin starts with a fresh random value from the browser&apos;s
                   secure generator, the same kind of randomness used for encryption
@@ -491,34 +497,38 @@ const Index = () => {
                 <p>
                   It all runs on your device, your entries never touch our servers.
                   Learn more about{" "}
-                  <Link to="/how-randomness-works" className="text-primary underline underline-offset-2 font-medium">
+                  <Link to="/how-randomness-works" className="font-semibold">
                     how randomness works
                   </Link>{" "}
                   or read the{" "}
-                  <Link to="/spin-wheel-fairness-study" className="text-primary underline underline-offset-2 font-medium">
+                  <Link to="/spin-wheel-fairness-study" className="font-semibold">
                     spin wheel fairness study
                   </Link>
                   .
                 </p>
               </div>
             </div>
-            <div className="mx-auto w-full max-w-[240px] sm:max-w-[320px] lg:max-w-[420px] order-first lg:order-none">
-              <DepthDisc motion="settle" pose="flat" showChip={false} />
-            </div>
+            <WheelArt
+              color="hsl(0 0% 100%)"
+              rim={false}
+              hub={false}
+              faceClassName="dz-apart"
+              className="mx-auto mt-12 w-64 sm:w-80 lg:!absolute lg:mt-0 lg:w-[620px] lg:top-1/2 lg:-translate-y-1/2 lg:left-[64%]"
+            />
           </div>
         </section>
 
         {/* Is the wheel rigged */}
         <section
           id="is-the-wheel-rigged"
-          className="w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20 md:py-24"
+          className="w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
         >
-          <div className="dz-rise max-w-3xl mx-auto">
-            <h2 className="dz-display text-2xl sm:text-3xl md:text-5xl font-bold mb-6 sm:mb-8 text-center">
+          <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+            <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl lg:sticky lg:top-28 lg:self-start">
               Is the wheel rigged, and why does it repeat names?
             </h2>
-            <div className="space-y-5 text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
-              <p className="text-base sm:text-lg md:text-2xl text-foreground/90 leading-snug md:leading-snug font-medium">
+            <div className="space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
+              <p className="text-xl md:text-[1.7rem] text-foreground leading-snug md:leading-[1.35] font-medium">
                 The wheel is not rigged, and a repeat winner is what a fair wheel
                 genuinely looks like. Every spin is an independent event, so a name
                 that just won carries exactly the same chance on the next spin as
@@ -557,24 +567,30 @@ const Index = () => {
         {featuredPosts.length > 0 && (
           <section
             id="featured-blog-posts"
-            className="w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20 bg-background border-t border-border/40 overflow-clip"
+            className="w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24 overflow-clip"
           >
             <div className="max-w-6xl mx-auto">
-              <h2 className="dz-display text-2xl sm:text-3xl md:text-5xl font-bold mb-3 text-foreground">
+              <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-4 text-foreground">
                 From our blog
               </h2>
               <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-8 sm:mb-10">
                 Guides for fair picks, team icebreakers, and seasonal giveaways.
               </p>
-              <ul className="dz-stagger grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <ul className="dz-stagger grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
                 {featuredPosts.map((post, i) => (
                   <li key={post.slug} style={staggerVars(i)}>
                     <Link
                       to={`${BLOG_INDEX_PATH}/${post.slug}`}
-                      className="dz-plate dz-lift group flex flex-col h-full p-6 hover:border-primary/40"
+                      className="group flex flex-col h-full rounded-2xl"
                     >
-                      <span aria-hidden="true" className="block h-1 w-10 rounded-full mb-5" style={{ background: `hsl(var(--dz-s${(i % 8) + 1}))` }} />
-                      <h3 className="text-base sm:text-lg font-semibold text-foreground group-hover:text-primary transition-colors mb-2 line-clamp-3">
+                      <BlogFeaturedImage
+                        slug={post.slug}
+                        alt=""
+                        className="rounded-2xl mb-5 shrink-0"
+                        imageClassName="transition-[scale] duration-500 group-hover:[scale:1.04]"
+                        sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
+                      />
+                      <h3 className="text-xl font-bold leading-snug text-foreground group-hover:text-primary transition-colors mb-2 line-clamp-3">
                         {post.title.replace(/\s*\|\s*Online Spin Wheel\s*$/i, "")}
                       </h3>
                       <p className="text-sm text-muted-foreground line-clamp-3">
@@ -602,18 +618,18 @@ const Index = () => {
         {/* FAQ */}
         <section
           id="homepage-faq"
-          className="w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-20 md:py-24"
+          className="w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
         >
-          <div className="dz-rise max-w-3xl mx-auto">
-            <h2 className="dz-display text-2xl sm:text-3xl md:text-5xl font-bold mb-8 sm:mb-10 text-center">
+          <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+            <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl lg:sticky lg:top-28 lg:self-start">
               Frequently asked questions
             </h2>
             <FaqAccordion
               items={HOME_FAQS}
               includeSchema
-              itemClassName="mb-3 rounded-2xl border border-border/60 bg-card/60 px-4 sm:px-6 last:mb-0 data-[state=open]:border-primary/40"
-              triggerClassName="text-base sm:text-lg font-bold"
-              answerClassName="text-sm sm:text-base pb-1"
+              itemClassName="border-b border-border first:border-t"
+              triggerClassName="dz-font text-lg sm:text-xl font-bold py-5"
+              answerClassName="text-base md:text-lg max-w-2xl pb-3"
             />
           </div>
         </section>

@@ -147,7 +147,7 @@ const WheelOfNamesAlternative = () => {
               <GitCompare className="h-8 w-8 text-primary" />
             </div>
           </div>
-          <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+          <h1 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-4 text-foreground">
             Wheel of Names Alternative: Online Spin Wheel Compared
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
@@ -157,7 +157,7 @@ const WheelOfNamesAlternative = () => {
           </p>
         </div>
 
-        <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8 mb-8">
+        <Card className="dz-rise rounded-3xl p-6 md:p-8 mb-8">
           <p className="text-muted-foreground leading-relaxed mb-4">
             Online Spin Wheel is a free browser spinner for classrooms, meetings,
             and giveaways. Beyond a basic name list, we ship {INDEXED_WHEEL_COUNT_PHASE_C} indexed specialty
@@ -183,7 +183,7 @@ const WheelOfNamesAlternative = () => {
           </p>
         </Card>
 
-        <Card className="dz-rise rounded-[1.5rem] p-4 md:p-6 mb-8 overflow-x-auto">
+        <Card className="dz-rise rounded-3xl p-4 md:p-6 mb-8 overflow-x-auto">
           <h2 className="dz-display text-xl md:text-2xl font-bold mb-4">Feature comparison</h2>
           <table className="w-full text-sm md:text-base border-collapse min-w-[520px]">
             <thead>
@@ -235,7 +235,7 @@ const WheelOfNamesAlternative = () => {
           </Card>
         </div>
 
-        <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8 mb-8">
+        <Card className="dz-rise rounded-3xl p-6 md:p-8 mb-8">
           <h2 className="dz-display text-xl font-bold mb-4">Related pages</h2>
           <ul className="grid sm:grid-cols-2 gap-2 text-sm">
             <li>
@@ -271,7 +271,7 @@ const WheelOfNamesAlternative = () => {
           </ul>
         </Card>
 
-        <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8" id="faq">
+        <Card className="dz-rise rounded-3xl p-6 md:p-8" id="faq">
           <h2 className="dz-display text-xl font-bold mb-6">Frequently asked questions</h2>
           <FaqAccordion items={FAQS} includeSchema />
         </Card>

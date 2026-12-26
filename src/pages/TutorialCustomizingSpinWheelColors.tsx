@@ -103,7 +103,7 @@ const TutorialCustomizingSpinWheelColors = () => {
               <Palette className="h-8 w-8 text-primary" />
             </div>
           </div>
-          <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
+          <h1 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-6 text-foreground">
             Spin the Wheel 8 Colors
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground">
@@ -111,7 +111,7 @@ const TutorialCustomizingSpinWheelColors = () => {
           </p>
         </div>
 
-        <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-8 space-y-8">
+        <Card className="dz-rise rounded-3xl p-6 md:p-8 lg:p-10 mb-6 md:mb-8 space-y-8">
           <section>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p className="text-lg">
@@ -355,7 +355,7 @@ const TutorialCustomizingSpinWheelColors = () => {
         </Card>
 
         {/* FAQ Section */}
-        <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8 lg:p-10 mb-6 space-y-6">
+        <Card className="dz-rise rounded-3xl p-6 md:p-8 lg:p-10 mb-6 space-y-6">
           <h2 className="dz-display text-2xl md:text-3xl font-bold">
             Frequently Asked Questions
           </h2>

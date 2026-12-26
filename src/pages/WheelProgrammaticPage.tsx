@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet";
 import { Link, useParams } from "react-router-dom";
 import { Card } from "@/components/ui/card";
+import { sliceVars } from "@/components/depth/depthVars";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PageSources } from "@/components/PageSources";
 import { getPageSources } from "@/lib/pageSources";
@@ -184,12 +185,12 @@ const WheelProgrammaticPage = () => {
         </nav>
 
         {page.category ? (
-          <p className="text-sm uppercase tracking-wide text-primary font-semibold mb-2">
+          <p className="text-base text-primary font-semibold mb-2">
             {page.category}
           </p>
         ) : null}
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 text-gray-900 dark:text-white">
+        <h1 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-4 text-foreground">
           {page.h1}
         </h1>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -213,12 +214,12 @@ const WheelProgrammaticPage = () => {
 
         {!streamerMode ? (
           <>
-        <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-4 max-w-3xl">
+        <p className="text-xl md:text-2xl text-foreground leading-snug md:leading-[1.4] mt-12 md:mt-16 mb-10 md:mb-14 max-w-4xl">
           {enriched.directAnswer}
         </p>
 
         {showStreamerCallout ? (
-          <Card className="dz-rise rounded-[1.5rem] p-5 md:p-6 mb-6 border-primary/20 bg-primary/5">
+          <Card className="p-5 md:p-7 mb-6">
             <h2 className="text-lg font-bold mb-2">Streamer mode (OBS / Streamlabs)</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Toggle <strong className="text-foreground">Streamer mode</strong> above the wheel
@@ -236,7 +237,7 @@ const WheelProgrammaticPage = () => {
           <AdSlot className="mb-10 max-w-3xl mx-auto" />
         ) : null}
 
-        <Card className="dz-rise rounded-[1.5rem] p-5 md:p-6 mb-8 border-primary/15">
+        <Card className="p-5 md:p-7 mb-6">
           <h2 className="text-lg font-bold mb-3">More on Online Spin Wheel</h2>
           <p className="text-sm text-muted-foreground mb-4">
             Browse every specialty wheel we publish, or try one of the related
@@ -265,14 +266,15 @@ const WheelProgrammaticPage = () => {
         </Card>
 
         {related.length > 0 ? (
-          <Card className="dz-rise rounded-[1.5rem] p-5 md:p-6 mb-8">
+          <Card className="p-5 md:p-7 mb-12 md:mb-16">
             <h2 className="text-lg font-bold mb-3">Related Wheels</h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
-              {related.map((w) => (
+            <ul className="flex flex-wrap gap-2.5">
+              {related.map((w, i) => (
                 <li key={w.slug}>
                   <Link
                     to={`/${w.slug}`}
-                    className="text-muted-foreground hover:text-primary transition-colors"
+                    className="dz-pill"
+                    style={sliceVars(i)}
                   >
                     {w.anchor}
                   </Link>
@@ -282,46 +284,46 @@ const WheelProgrammaticPage = () => {
           </Card>
         ) : null}
 
-        <div className="space-y-6 md:space-y-8">
+        <div className="[&>.dz-row:last-child]:border-b">
           {enriched.useCaseSections.map((section, i) => (
-            <Card key={i} className="dz-rise rounded-[1.5rem] p-6 md:p-8">
-              <h2 className="dz-display text-xl md:text-3xl font-bold mb-4">
+            <section key={i} className="dz-row">
+              <h2 className="dz-display text-2xl md:text-[2rem]">
                 {section.heading}
               </h2>
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
                 {section.body}
               </p>
-            </Card>
+            </section>
           ))}
 
           {enriched.supplementalSections.map((section, i) => (
-            <Card key={`supp-${i}`} className="p-6 md:p-8 border-primary/20">
-              <h2 className="dz-display text-xl md:text-3xl font-bold mb-4">
+            <section key={`supp-${i}`} className="dz-row">
+              <h2 className="dz-display text-2xl md:text-[2rem]">
                 {section.heading}
               </h2>
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
                 {section.body}
               </p>
-            </Card>
+            </section>
           ))}
 
           {modeFeatures ? (
-            <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
-              <h2 className="dz-display text-xl md:text-3xl font-bold mb-4">
+            <section className="dz-row">
+              <h2 className="dz-display text-2xl md:text-[2rem]">
                 Built-in features
               </h2>
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
                 {modeFeatures}
               </p>
-            </Card>
+            </section>
           ) : null}
 
-          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
-            <h2 className="dz-display text-xl md:text-3xl font-bold mb-4">
+          <section className="dz-row">
+            <h2 className="dz-display text-2xl md:text-[2rem]">
               How to Use the {page.keywordPrimary || page.h1}
             </h2>
             {hasWrittenHowTo ? (
-              <ol className="list-decimal space-y-3 pl-6 text-base md:text-lg text-muted-foreground leading-relaxed">
+              <ol className="dz-steps space-y-5 text-base md:text-lg text-muted-foreground leading-relaxed">
                 {howToSteps.map((step, i) => (
                   <li key={i}>{step}</li>
                 ))}
@@ -332,11 +334,11 @@ const WheelProgrammaticPage = () => {
               </p>
             )}
             {screenshot ? <ToolScreenshotFigure shot={screenshot} className="mt-6" /> : null}
-          </Card>
+          </section>
 
           {absorbedSections.map((section, si) => (
-            <Card key={`absorbed-${si}`} className="p-6 md:p-8">
-              <h2 className="dz-display text-xl md:text-3xl font-bold mb-4">
+            <section key={`absorbed-${si}`} className="dz-row">
+              <h2 className="dz-display text-2xl md:text-[2rem]">
                 {section.heading}
               </h2>
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-4">
@@ -384,12 +386,12 @@ const WheelProgrammaticPage = () => {
                   </table>
                 </div>
               ) : null}
-            </Card>
+            </section>
           ))}
 
           {displayFaqs.length > 0 ? (
-            <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8" id="faq">
-              <h2 className="dz-display text-xl md:text-3xl font-bold mb-6">
+            <section className="dz-row" id="faq">
+              <h2 className="dz-display text-2xl md:text-[2rem]">
                 Frequently Asked Questions
               </h2>
               <FaqAccordion
@@ -397,18 +399,18 @@ const WheelProgrammaticPage = () => {
                 includeSchema
                 preserveAnswerWhitespace
               />
-            </Card>
+            </section>
           ) : null}
 
           {getPageSources(`/${page.slug}`).length > 0 ? (
-            <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
+            <section className="dz-row">
               <PageSources path={`/${page.slug}`} />
-            </Card>
+            </section>
           ) : null}
 
           {relatedBlogs.length > 0 ? (
-            <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
-              <h2 className="dz-display text-xl md:text-3xl font-bold mb-4">
+            <section className="dz-row">
+              <h2 className="dz-display text-2xl md:text-[2rem]">
                 Related Articles
               </h2>
               <p className="text-muted-foreground mb-4">
@@ -431,10 +433,10 @@ const WheelProgrammaticPage = () => {
                   </li>
                 ))}
               </ul>
-            </Card>
+            </section>
           ) : null}
 
-          <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8">
+          <section className="dz-row">
             <div className="flex flex-wrap gap-3 text-sm">
               <Link
                 to={WHEEL_HUB_PATH}
@@ -455,7 +457,7 @@ const WheelProgrammaticPage = () => {
                 Back to homepage
               </Link>
             </div>
-          </Card>
+          </section>
         </div>
           </>
         ) : null}

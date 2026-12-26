@@ -1,6 +1,8 @@
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
+import { sliceVars } from "@/components/depth/depthVars";
+import { WheelArt } from "@/components/depth/WheelArt";
 import { getAllWheelRecords } from "@/lib/wheelPages";
 import { BLOG_INDEX_PATH } from "@/lib/siteInternalLinks";
 import {
@@ -45,22 +47,27 @@ function WheelCategoryCards({
       {groups.map(({ category, wheels: categoryWheels }) => (
         <Card
           key={`${keyPrefix}-${category}`}
-          className={`dz-rise dz-plate rounded-[1.5rem] p-5 md:p-7 ${dashed ? "border-dashed" : ""}`}
+          className={`dz-plate rounded-3xl p-6 md:p-8 ${dashed ? "border-dashed" : ""}`}
         >
-          <h3 className="text-base md:text-lg font-semibold mb-3 text-foreground border-b border-border/60 pb-2">
+          <h3 className="flex items-center gap-3.5 text-2xl font-bold mb-5 text-foreground">
+            {/* A tiny wheel with one slice per tool in this category. */}
+            <WheelArt slices={categoryWheels.length} rim={false} hub={false} turn="none" className="w-11 shrink-0" />
+            <span>
             {category}
-            <span className="text-sm font-normal text-muted-foreground ml-2">
+            <span className="text-base font-normal text-muted-foreground ml-2">
               ({categoryWheels.length})
             </span>
+            </span>
           </h3>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
-            {categoryWheels.map((w) => (
+          <ul className="flex flex-wrap gap-2.5">
+            {categoryWheels.map((w, i) => (
               <li key={w.slug}>
                 <Link
                   to={`/${w.slug}`}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-2 group py-1"
+                  className="dz-pill"
+                  style={sliceVars(i)}
                 >
-                  <span className="group-hover:underline">{w.title}</span>
+                  {w.title}
                 </Link>
               </li>
             ))}
@@ -111,8 +118,8 @@ const AllSpinWheelsPage = () => {
           </Link>
         </nav>
 
-        <div className="dz-horizon pb-12 md:pb-16">
-        <h1 className="dz-display text-3xl sm:text-4xl md:text-6xl font-bold mb-5 text-gray-900 dark:text-white">
+        <div className="dz-horizon pb-14 md:pb-24 mb-8">
+        <h1 className="dz-display text-5xl sm:text-6xl md:text-7xl mb-6 text-foreground">
           All specialty spin wheels
         </h1>
         <p className="text-lg text-muted-foreground mb-6 max-w-3xl">
@@ -142,7 +149,7 @@ const AllSpinWheelsPage = () => {
         </p>
         </div>
 
-        <Card className="dz-rise rounded-[1.5rem] p-5 md:p-7 mb-10 border-primary/25 bg-primary/5">
+        <Card className="rounded-3xl p-6 md:p-8 mb-10">
           <h2 className="text-lg font-bold mb-3">Popular tools</h2>
           <p className="text-sm text-muted-foreground mb-4">
             High-intent tools for raffles and prize draws, classrooms, and
@@ -231,7 +238,7 @@ const AllSpinWheelsPage = () => {
         </div>
 
         <div className="space-y-8" id="wheels-with-own-controls">
-          <h2 className="dz-display text-xl md:text-3xl font-bold text-foreground">
+          <h2 className="dz-display text-3xl md:text-5xl text-foreground">
             Wheels with their own controls ({withMode.length})
           </h2>
           <WheelCategoryCards groups={groupedWithMode} keyPrefix="mode" />
@@ -239,7 +246,7 @@ const AllSpinWheelsPage = () => {
 
         {topicWheels.length > 0 ? (
           <div className="space-y-8 mt-12" id="topic-wheels">
-            <h2 className="dz-display text-xl md:text-3xl font-bold text-foreground">
+            <h2 className="dz-display text-3xl md:text-5xl text-foreground">
               Topic wheels with a ready-made list ({topicWheels.length})
             </h2>
             <p className="text-sm text-muted-foreground max-w-3xl">

@@ -82,7 +82,7 @@ export function AuthorProfilePage({
           </Button>
         </nav>
 
-        <header className="dz-horizon flex flex-col sm:flex-row items-center gap-6 mb-12 pt-4 pb-12 text-center sm:text-left">
+        <header className="dz-horizon flex flex-col sm:flex-row items-center gap-6 mb-12 pt-4 pb-20 md:pb-28 text-center sm:text-left">
           {image ? (
             <div className="h-40 w-40 rounded-full overflow-hidden border border-border/60 shrink-0 shadow-[0_24px_48px_-24px_hsl(var(--dz-shadow)/0.7),0_0_0_6px_hsl(var(--dz-glow)/0.12)]">
               <OptimizedImage
@@ -115,7 +115,7 @@ export function AuthorProfilePage({
           </div>
         </header>
 
-        <Card className="dz-rise dz-plate rounded-[1.5rem] p-6 md:p-8 space-y-4 text-muted-foreground leading-relaxed">
+        <Card className="dz-rise dz-plate rounded-3xl p-6 md:p-8 space-y-4 text-muted-foreground leading-relaxed">
           {children}
         </Card>
 

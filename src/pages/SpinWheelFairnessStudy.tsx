@@ -64,7 +64,7 @@ const SpinWheelFairnessStudy = () => {
           <FlaskConical className="h-7 w-7" />
           <p className="text-sm font-semibold uppercase tracking-wide">Original research</p>
         </div>
-        <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+        <h1 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-4 text-foreground">
           Spin Wheel Fairness Study
         </h1>
         <p className="text-sm text-muted-foreground mb-4">
@@ -90,7 +90,7 @@ const SpinWheelFairnessStudy = () => {
           Download the CSV to cite or reproduce the results.
         </p>
 
-        <Card className="dz-rise rounded-[1.5rem] p-5 md:p-6 mb-8 border-primary/20 bg-primary/5">
+        <Card className="dz-rise rounded-3xl p-5 md:p-6 mb-8 border-primary/20 bg-primary/5">
           <p className="font-semibold mb-2">Summary</p>
           <ul className="text-sm text-muted-foreground space-y-1 list-disc pl-5">
             <li>Total spins: {studyData.totalSpins.toLocaleString()}</li>

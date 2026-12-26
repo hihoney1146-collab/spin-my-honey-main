@@ -1395,7 +1395,7 @@ export const SpinWheel = ({
     (resolvedTheme !== "light" &&
       typeof document !== "undefined" &&
       document.documentElement.classList.contains("dark"));
-  const cardSurfaceHex = isDarkSurface ? "#23232A" : "#ffffff";
+  const cardSurfaceHex = isDarkSurface ? "#161C31" : "#ffffff";
   const winnerTextOnColor = winnerColor
     ? contrastForeground(winnerColor)
     : "#FFFFFF";
@@ -1478,7 +1478,7 @@ export const SpinWheel = ({
             className={
               streamerMode
                 ? "text-sm sm:text-base lg:text-lg font-bold px-6 sm:px-8 lg:px-10 py-3 sm:py-4 h-auto w-full rounded-xl border-2 !bg-transparent hover:!bg-transparent hover:!opacity-90 shadow-none touch-manipulation tracking-wide !text-[color:var(--stream-fg)] !border-[color:var(--stream-fg)] hover:!text-[color:var(--stream-fg)] [&_svg]:!text-[color:var(--stream-fg)]"
-                : "text-sm sm:text-base lg:text-lg font-bold px-6 sm:px-8 lg:px-10 py-3 sm:py-4 h-auto bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary text-primary-foreground w-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none rounded-xl border-t border-white/20 relative overflow-hidden group touch-manipulation tracking-wide"
+                : "text-sm sm:text-base lg:text-lg font-bold px-6 sm:px-8 lg:px-10 py-3 sm:py-4 h-auto dz-font text-primary-foreground w-full disabled:opacity-60 disabled:cursor-not-allowed rounded-2xl relative touch-manipulation tracking-wide"
             }
             style={
               streamerMode
@@ -1490,12 +1490,9 @@ export const SpinWheel = ({
                 : undefined
             }
           >
-            {!streamerMode ? (
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
-            ) : null}
             {isSpinning ? (
               <>
-                <div className="animate-spin mr-2.5 h-4 w-4 sm:h-5 sm:w-5 border-[3px] border-white/30 border-t-white rounded-full relative z-10" />
+                <div className="animate-spin mr-2.5 h-4 w-4 sm:h-5 sm:w-5 border-[3px] border-current border-t-transparent rounded-full relative z-10" />
                 <span className="relative z-10">Spinning...</span>
               </>
             ) : (
@@ -1628,10 +1625,10 @@ export const SpinWheel = ({
           className={`w-full min-w-0 ${streamerMode ? "max-w-[660px] mx-auto mt-2" : "mt-8 lg:mt-0 lg:z-40"} ${streamerMode && !streamEntriesExpanded ? "hidden" : ""}`}
         >
         <Card
-          className={`p-4 lg:p-6 border shadow-xl relative overflow-hidden w-full flex flex-col rounded-2xl ${
+          className={`p-4 lg:p-6 border relative overflow-hidden w-full flex flex-col rounded-3xl ${
             streamerMode
               ? "bg-transparent"
-              : "bg-card/95 border-border/50 backdrop-blur-xl"
+              : "bg-card border-border"
           }`}
           style={chromaCardStyle}
         >
@@ -1639,8 +1636,7 @@ export const SpinWheel = ({
           <div className="mb-4 relative z-10 flex-shrink-0">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2.5">
-                <div className="w-1 h-5 lg:h-6 bg-primary rounded-full shadow-[0_0_10px_rgba(var(--primary),0.5)]" />
-                <h2 className="text-base lg:text-lg font-bold text-foreground tracking-tight">
+                <h2 className="text-lg lg:text-xl font-bold text-foreground tracking-tight">
                   Manage Entries
                 </h2>
               </div>
@@ -1651,7 +1647,7 @@ export const SpinWheel = ({
                 {activeEntries.length} Active
               </Badge>
             </div>
-            <p className="text-[11px] text-muted-foreground ml-3.5 font-medium">
+            <p className="text-xs text-muted-foreground font-medium">
               {hideBulkPaste
                 ? "Edit entries in the list below"
                 : "Paste entries below or edit them in the list"}
@@ -1663,11 +1659,10 @@ export const SpinWheel = ({
           {/* Bulk paste, one entry per line */}
           {!hideBulkPaste ? (
           <div className="mb-3 lg:mb-4 relative z-10 flex-shrink-0">
-            <label className="text-[10px] lg:text-[11px] font-bold text-foreground/80 mb-1.5 lg:mb-2 flex items-center gap-1.5 uppercase tracking-wide">
-              <div className="w-1 h-1 rounded-full bg-primary" />
+            <label className="text-xs font-semibold text-foreground mb-1.5 lg:mb-2 flex items-center gap-1.5">
               Bulk add entries
             </label>
-            <p className="text-[10px] text-muted-foreground mb-2 leading-snug">
+            <p className="text-xs text-muted-foreground mb-2 leading-snug">
               {bulkPlaceholder.hint} Longer names are trimmed to {MAX_ENTRY_TEXT_LEN} characters. Up
               to {MAX_BULK_LINES} lines at once.
             </p>
@@ -1697,8 +1692,7 @@ export const SpinWheel = ({
 
           {/* Action Buttons */}
           <div className="mb-3 lg:mb-4 relative z-10 flex-shrink-0">
-            <label className="text-[10px] lg:text-[11px] font-bold text-foreground/80 mb-1.5 lg:mb-2 flex items-center gap-1.5 uppercase tracking-wide">
-              <div className="w-1 h-1 rounded-full bg-primary" />
+            <label className="text-xs font-semibold text-foreground mb-1.5 lg:mb-2 flex items-center gap-1.5">
               Quick Actions
             </label>
             <div className="grid grid-cols-2 gap-1.5 lg:gap-2">
@@ -1707,7 +1701,7 @@ export const SpinWheel = ({
                 disabled={isSpinning}
                 variant="outline"
                 size="sm"
-                className="h-8 lg:h-9 text-[10px] lg:text-[11px] font-bold hover:bg-blue-50 hover:border-blue-500 hover:text-blue-600 transition-all border-2 shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+                className="h-8 lg:h-9 text-xs font-bold hover:bg-muted transition-colors border disabled:opacity-50 disabled:cursor-not-allowed"
                 style={opaqueThemeStyle}
               >
                 <Shuffle className="h-3 w-3 lg:h-3.5 lg:w-3.5 mr-0.5 lg:mr-1" />
@@ -1718,7 +1712,7 @@ export const SpinWheel = ({
                 disabled={isSpinning}
                 variant="outline"
                 size="sm"
-                className="h-8 lg:h-9 text-[10px] lg:text-[11px] font-bold hover:bg-purple-50 hover:border-purple-500 hover:text-purple-600 transition-all border-2 shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+                className="h-8 lg:h-9 text-xs font-bold hover:bg-muted transition-colors border disabled:opacity-50 disabled:cursor-not-allowed"
                 style={opaqueThemeStyle}
               >
                 <ArrowUpDown className="h-3 w-3 lg:h-3.5 lg:w-3.5 mr-0.5 lg:mr-1" />
@@ -1729,7 +1723,7 @@ export const SpinWheel = ({
                 disabled={isSpinning}
                 variant="outline"
                 size="sm"
-                className="h-8 lg:h-9 text-[10px] lg:text-[11px] font-bold hover:bg-amber-50 hover:border-amber-500 hover:text-amber-700 transition-all border-2 shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+                className="h-8 lg:h-9 text-xs font-bold hover:bg-muted transition-colors border disabled:opacity-50 disabled:cursor-not-allowed"
                 style={opaqueThemeStyle}
               >
                 <RotateCcw className="h-3 w-3 lg:h-3.5 lg:w-3.5 mr-0.5 lg:mr-1" />
@@ -1740,7 +1734,7 @@ export const SpinWheel = ({
                 disabled={isSpinning || entries.length === 0}
                 variant="outline"
                 size="sm"
-                className="h-8 lg:h-9 text-[10px] lg:text-[11px] font-bold hover:bg-red-50 hover:border-red-500 hover:text-red-600 transition-all border-2 shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+                className="h-8 lg:h-9 text-xs font-bold hover:bg-muted transition-colors border disabled:opacity-50 disabled:cursor-not-allowed"
                 style={opaqueThemeStyle}
               >
                 <ListX className="h-3 w-3 lg:h-3.5 lg:w-3.5 mr-0.5 lg:mr-1" />
@@ -1753,9 +1747,8 @@ export const SpinWheel = ({
           <div className="mb-3 lg:mb-4 relative z-10 flex-shrink-0">
             <label
               htmlFor="spin-duration-slider"
-              className="mb-1.5 lg:mb-2 flex items-center gap-1.5 text-[10px] lg:text-[11px] font-bold text-foreground/80 uppercase tracking-wide"
+              className="mb-1.5 lg:mb-2 flex items-center gap-1.5 text-xs font-semibold text-foreground"
             >
-              <div className="w-1 h-1 rounded-full bg-primary" />
               Spin timer
             </label>
             <div
@@ -1791,7 +1784,7 @@ export const SpinWheel = ({
                   className="flex-1 py-2"
                 />
               </div>
-              <div className="mt-1 flex items-center justify-between pl-7 text-[9px] font-bold uppercase tracking-wide text-muted-foreground">
+              <div className="mt-1 flex items-center justify-between pl-7 text-xs font-medium text-muted-foreground">
                 <span>{formatSpinDuration(MIN_SPIN_DURATION_SECONDS)} fast</span>
                 <span>{formatSpinDuration(MAX_SPIN_DURATION_SECONDS)} max</span>
               </div>
@@ -1802,13 +1795,12 @@ export const SpinWheel = ({
 
           {/* Entries List, paginated; lg+ collapsible header so the panel stays short and avoids overlapping page content */}
           <div className="relative z-10 flex flex-col">
-            <div className="lg:hidden text-[10px] font-bold text-foreground/80 mb-1.5 flex items-center justify-between uppercase tracking-wide flex-shrink-0">
+            <div className="lg:hidden text-xs font-bold text-foreground/80 mb-1.5 flex items-center justify-between flex-shrink-0">
               <span className="flex items-center gap-1.5">
-                <div className="w-1 h-1 rounded-full bg-primary" />
                 Entries List
               </span>
               <span
-                className="text-muted-foreground font-bold text-[9px] bg-muted px-1.5 py-0.5 rounded-full"
+                className="text-muted-foreground font-bold text-xs bg-muted px-1.5 py-0.5 rounded-full"
                 style={opaqueThemeStyle}
               >
                 {entries.length} Total
@@ -1825,18 +1817,17 @@ export const SpinWheel = ({
                   : "Expand entries list"
               }
               onClick={() => setDesktopEntriesListExpanded((o) => !o)}
-              className="hidden lg:flex text-[11px] font-bold text-foreground/80 mb-2 w-full items-center justify-between gap-2 uppercase tracking-wide flex-shrink-0 rounded-lg text-left cursor-pointer px-2 py-1.5 -mx-2 hover:bg-muted/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="hidden lg:flex text-xs font-semibold text-foreground mb-2 w-full items-center justify-between gap-2 flex-shrink-0 rounded-lg text-left cursor-pointer px-2 py-1.5 -mx-2 hover:bg-muted/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               <span className="flex items-center gap-1.5 min-w-0">
-                <div className="w-1 h-1 rounded-full bg-primary flex-shrink-0" />
                 <span className="truncate">Entries List</span>
-                <span className="text-[9px] font-normal normal-case text-muted-foreground truncate">
+                <span className="text-xs font-normal normal-case text-muted-foreground truncate">
                   {desktopEntriesListExpanded ? "Hide" : "Expand"}
                 </span>
               </span>
               <span className="flex items-center gap-1.5 flex-shrink-0">
                 <span
-                  className="text-muted-foreground font-bold text-[10px] bg-muted px-2 py-0.5 rounded-full"
+                  className="text-muted-foreground font-bold text-xs bg-muted px-2 py-0.5 rounded-full"
                   style={opaqueThemeStyle}
                 >
                   {entries.length} Total
@@ -1866,7 +1857,7 @@ export const SpinWheel = ({
                 <p className="text-xs lg:text-sm font-bold text-foreground mb-1 lg:mb-1.5">
                   No Entries Yet
                 </p>
-                <p className="text-[10px] lg:text-[11px] text-muted-foreground leading-relaxed">
+                <p className="text-xs text-muted-foreground leading-relaxed">
                   Paste one name per line here, then tap Add all lines to wheel
                 </p>
               </div>
@@ -1886,7 +1877,7 @@ export const SpinWheel = ({
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </Button>
-                    <span className="text-[10px] lg:text-[11px] font-semibold text-muted-foreground tabular-nums">
+                    <span className="text-xs font-semibold text-muted-foreground tabular-nums">
                       Page {entriesPageIndex + 1} of {entriesTotalPages}
                       <span className="text-muted-foreground font-normal">
                         {" "}
@@ -1928,7 +1919,7 @@ export const SpinWheel = ({
                 >
                   {/* Entry Number (global index) */}
                   <div className="flex items-center justify-center min-w-[20px] lg:min-w-[24px] h-5 lg:h-6 rounded-md bg-muted border border-border flex-shrink-0">
-                    <span className="text-[9px] lg:text-[10px] font-bold text-foreground">
+                    <span className="text-xs lg:text-xs font-bold text-foreground">
                       {entriesPageIndex * ENTRIES_PAGE_SIZE + index + 1}
                     </span>
                   </div>

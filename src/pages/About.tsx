@@ -40,8 +40,8 @@ const About = () => {
       </Helmet>
 
       <article className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
-        <div className="dz-horizon text-center mb-10 md:mb-16 pt-6 pb-14 md:pt-10 md:pb-20">
-          <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 dark:text-white">
+        <div className="dz-horizon text-center mb-10 md:mb-16 pt-6 pb-16 md:pt-12 md:pb-28">
+          <h1 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-6 text-foreground">
             About Online Spin Wheel
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground">
@@ -49,7 +49,7 @@ const About = () => {
           </p>
         </div>
 
-        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-10 border-primary/15 bg-primary/5">
+        <Card className="dz-rise rounded-3xl p-6 md:p-8 lg:p-10 mb-6 md:mb-10 border-primary/15 bg-primary/5">
           <div className="flex items-center gap-3 mb-4">
             <Users className="h-6 w-6 text-primary" />
             <h2 className="text-2xl font-bold">Our team</h2>
@@ -86,7 +86,7 @@ const About = () => {
           </ul>
         </Card>
 
-        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
+        <Card className="dz-rise rounded-3xl p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
           <h2 className="dz-display text-2xl md:text-4xl font-bold mb-4 md:mb-6">Why we built it</h2>
           <div className="space-y-4 text-muted-foreground leading-relaxed">
             <p className="text-base md:text-lg">
@@ -103,7 +103,7 @@ const About = () => {
           </div>
         </Card>
 
-        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
+        <Card className="dz-rise rounded-3xl p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
           <h2 className="dz-display text-2xl md:text-4xl font-bold mb-4 md:mb-6">What each of us does</h2>
           <div className="space-y-6 text-muted-foreground leading-relaxed">
             <div className="flex items-start gap-4">
@@ -216,7 +216,7 @@ const About = () => {
           </div>
         </Card>
 
-        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
+        <Card className="dz-rise rounded-3xl p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
           <div className="flex items-center gap-3 mb-4 md:mb-6">
             <FlaskConical className="h-6 w-6 text-primary" />
             <h2 className="dz-display text-2xl md:text-4xl font-bold">How fairness is checked</h2>
@@ -248,7 +248,7 @@ const About = () => {
           </div>
         </Card>
 
-        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
+        <Card className="dz-rise rounded-3xl p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
           <h2 className="dz-display text-2xl md:text-4xl font-bold mb-4 md:mb-6">The science of fairness</h2>
           <div className="grid sm:grid-cols-2 gap-4 md:gap-6">
             <Card className="p-4 bg-primary/5 border border-primary/20">
@@ -274,7 +274,7 @@ const About = () => {
           </div>
         </Card>
 
-        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
+        <Card className="dz-rise rounded-3xl p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
           <div className="flex items-center gap-3 mb-4 md:mb-6">
             <Database className="h-6 w-6 text-primary" />
             <h2 className="dz-display text-2xl md:text-4xl font-bold">
@@ -319,7 +319,7 @@ const About = () => {
           </div>
         </Card>
 
-        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
+        <Card className="dz-rise rounded-3xl p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
           <div className="flex items-center gap-3 mb-4 md:mb-6">
             <Bug className="h-6 w-6 text-primary" />
             <h2 className="dz-display text-2xl md:text-4xl font-bold">Updates &amp; reporting a bug</h2>
@@ -342,7 +342,7 @@ const About = () => {
           </div>
         </Card>
 
-        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 lg:p-10 mb-6 md:mb-10 bg-primary/5 border border-primary/20">
+        <Card className="dz-rise rounded-3xl p-6 md:p-8 lg:p-10 mb-6 md:mb-10 bg-primary/5 border border-primary/20">
           <div className="flex flex-col items-center text-center">
             <Mail className="h-12 w-12 md:h-16 md:w-16 text-primary mb-4" />
             <h2 className="dz-display text-2xl md:text-4xl font-bold mb-4 md:mb-6">Get in touch</h2>
@@ -359,7 +359,7 @@ const About = () => {
           </div>
         </Card>
 
-        <Card className="dz-rise rounded-[1.75rem] p-6 md:p-8 bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 border-2 border-primary/20">
+        <Card className="dz-rise rounded-3xl p-6 md:p-8 bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 border-2 border-primary/20">
           <div className="text-center mb-4">
             <h3 className="text-xl md:text-2xl font-bold mb-2">Ready to get started?</h3>
             <p className="text-muted-foreground">Have questions or need help? We&apos;re here for you.</p>

@@ -4,7 +4,7 @@ import { Helmet } from "react-helmet";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Home, Mail, ArrowLeft, Sparkles } from "lucide-react";
-import { DepthDisc } from "@/components/depth/DepthDisc";
+import { WheelArt } from "@/components/depth/WheelArt";
 
 const NotFound = () => {
   const location = useLocation();
@@ -27,13 +27,13 @@ const NotFound = () => {
         <meta name="robots" content="noindex, follow" />
       </Helmet>
 
-      <div className="dz-horizon min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-muted/20 px-4 py-12 overflow-clip">
-        <Card className="dz-plate max-w-2xl w-full p-8 md:p-12 text-center rounded-[1.75rem]">
+      <div className="min-h-screen flex items-center justify-center px-4 py-12 overflow-clip">
+        <Card className="dz-plate max-w-2xl w-full p-8 md:p-12 text-center rounded-3xl">
           <div className="mb-8">
-            <div className="mx-auto mb-2 w-36 sm:w-44">
-              <DepthDisc pose="flat" showChip={false} />
+            <div className="mx-auto mb-8 w-36 sm:w-44">
+              <WheelArt turn="none" />
             </div>
-            <h1 className="text-6xl md:text-7xl font-bold mb-4 bg-gradient-to-r from-primary via-purple-500 to-pink-500 bg-clip-text text-transparent">
+            <h1 className="dz-display text-7xl md:text-8xl mb-4 text-foreground">
               404
             </h1>
             <h2 className="text-2xl md:text-3xl font-bold mb-4">

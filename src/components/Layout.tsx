@@ -8,6 +8,7 @@ import {
   Lock,
   FileText,
   BookOpen,
+  LayoutGrid,
   Instagram,
   Youtube,
   Twitter,
@@ -25,6 +26,7 @@ import {
 import { OptimizedImage } from "./OptimizedImage";
 import { SocialShare } from "./SocialShare";
 import { ThemeToggle } from "./ThemeToggle";
+import { WheelArt } from "@/components/depth/WheelArt";
 import {
   BLOG_INDEX_PATH,
   WHEEL_HUB_PATH,
@@ -71,6 +73,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
 
   const navLinks = [
     { to: "/", label: "Home", icon: Home },
+    { to: WHEEL_HUB_PATH, label: "All Wheels", icon: LayoutGrid },
     { to: "/about-us", label: "About", icon: Info },
     { to: BLOG_INDEX_PATH, label: "Blog", icon: BookOpen },
     { to: "/contact-us", label: "Contact", icon: Mail },
@@ -94,7 +97,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
   }));
 
   const footerLinkClass =
-    "text-sm text-muted-foreground hover:text-primary transition-all duration-200 inline-flex items-center gap-2 group";
+    "text-[0.95rem] leading-snug text-muted-foreground hover:text-foreground hover:underline underline-offset-4 decoration-primary decoration-2 inline-block py-0.5";
 
   const footerLinks = [
     { to: "/", label: "Home" },
@@ -161,66 +164,50 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       >
         Skip to content
       </a>
-      <header className="border-b bg-card/95 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+      <header className="bg-background border-b sticky top-0 z-50">
         <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between min-h-[4.25rem] h-[4.25rem] sm:h-20 md:h-20 lg:h-24">
+          <div className="flex items-center justify-between h-16 lg:h-[4.75rem]">
             {/* Logo. Larger on small screens for readability */}
             <Link
               to="/"
               className="flex items-center gap-2 sm:gap-2.5 group relative shrink min-w-0"
             >
               <div className="relative flex items-center justify-center flex-shrink-0">
-                <div className="will-change-transform motion-safe:animate-spin motion-safe:[animation-duration:12s] motion-safe:[animation-timing-function:linear]">
+                <div className="dz-turn--page">
                   <OptimizedImage
                     src={logo}
                     alt="Online Spin Wheel Logo - Spin Wheel Decision Maker"
                     width={56}
                     height={56}
-                    className="h-12 w-12 sm:h-11 md:h-12 lg:h-14 sm:w-11 md:w-12 lg:w-14 px-0.5 sm:px-1 transform group-hover:scale-110 transition-transform duration-300 object-contain"
+                    className="h-11 w-11 lg:h-12 lg:w-12 object-contain transition-[rotate] duration-700 ease-out group-hover:[rotate:180deg]"
                     loading="eager"
                     fetchPriority="high"
                   />
                 </div>
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="text-xl sm:text-xl md:text-2xl lg:text-2xl xl:text-3xl font-bold leading-tight">
-                  <span className="bg-gradient-to-r from-orange-500 via-yellow-500 to-green-500 bg-clip-text text-transparent">
-                    Online
-                  </span>
-                  <span className="bg-gradient-to-r from-green-500 via-cyan-500 to-blue-500 bg-clip-text text-transparent">
-                    {" "}
-                    Spin
-                  </span>
-                  <span className="bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
-                    {" "}
-                    Wheel
-                  </span>
+                <span className="dz-font text-[1.35rem] lg:text-2xl font-extrabold tracking-tight leading-none text-foreground whitespace-nowrap">
+                  Online Spin Wheel
                 </span>
               </div>
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-1.5 xl:gap-3">
+            <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
               {navLinks.map((link) => {
                 const active = isActive(link.to);
                 return (
                   <Link
                     key={link.to}
                     to={link.to}
-                    className={`
-                      relative px-3 xl:px-4 py-2 rounded-lg font-medium text-sm xl:text-base
-                      transition-all duration-300 ease-out
-                      ${active
-                        ? "text-foreground bg-muted shadow-sm"
-                        : "text-foreground/80 hover:text-primary hover:bg-primary/5"
-                      }
-                      whitespace-nowrap
-                    `}
+                    aria-current={active ? "page" : undefined}
+                    className={`px-3 xl:px-4 py-2 rounded-full font-semibold text-[0.95rem] whitespace-nowrap transition-colors duration-150 ${
+                      active
+                        ? "bg-foreground text-background"
+                        : "text-foreground/80 hover:text-foreground hover:bg-muted"
+                    }`}
                   >
                     <span>{link.label}</span>
-                    {active && (
-                      <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-8 h-1 bg-primary rounded-t-full" />
-                    )}
                   </Link>
                 );
               })}
@@ -238,7 +225,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="relative h-10 w-10 hover:bg-primary/10"
+                    className="relative h-11 w-11"
                     aria-label="Open menu"
                   >
                     <Menu className="h-5 w-5 sm:h-6 sm:w-6 transition-transform" aria-hidden="true" />
@@ -251,7 +238,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                 >
                   <SheetHeader>
                     <SheetTitle className="flex items-center gap-2">
-                      <div className="will-change-transform motion-safe:animate-spin motion-safe:[animation-duration:12s] motion-safe:[animation-timing-function:linear]">
+                      <div className="dz-turn--page">
                         <OptimizedImage
                           src={logo}
                           alt="Online Spin Wheel Logo"
@@ -261,24 +248,12 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                           loading="eager"
                         />
                       </div>
-                      <span className="font-bold text-base">
-                        <span className="bg-gradient-to-r from-orange-500 via-yellow-500 to-green-500 bg-clip-text text-transparent">
-                          Online
-                        </span>
-                        <span className="bg-gradient-to-r from-green-500 via-cyan-500 to-blue-500 bg-clip-text text-transparent">
-                          {" "}
-                          Spin
-                        </span>
-                        <span className="bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
-                          {" "}
-                          Wheel
-                        </span>
-                      </span>
+                      <span className="dz-font font-extrabold text-xl tracking-tight">Online Spin Wheel</span>
                     </SheetTitle>
                   </SheetHeader>
 
                   {/* Navigation Links */}
-                  <div className="flex flex-col gap-2 mt-8">
+                  <div className="flex flex-col gap-1 mt-6 -mx-2">
                     {navLinks.map((link) => {
                       const Icon = link.icon;
                       const active = isActive(link.to);
@@ -287,17 +262,15 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                           key={link.to}
                           to={link.to}
                           onClick={() => setMobileMenuOpen(false)}
-                          className={`
-                          flex items-center gap-3 px-4 py-3 rounded-lg
-                          transition-all duration-200
-                          ${active
-                              ? "bg-muted text-foreground font-semibold border-l-4 border-primary"
-                              : "text-foreground/70 hover:bg-primary/5 hover:text-primary border-l-4 border-transparent"
-                            }
-                        `}
+                          aria-current={active ? "page" : undefined}
+                          className={`dz-font flex items-center gap-4 px-4 py-3 rounded-2xl text-xl font-bold transition-colors duration-150 ${
+                            active
+                              ? "bg-foreground text-background"
+                              : "text-foreground hover:bg-muted"
+                          }`}
                         >
                           <Icon className="h-5 w-5 flex-shrink-0" />
-                          <span className="text-base">{link.label}</span>
+                          <span>{link.label}</span>
                         </Link>
                       );
                     })}
@@ -305,7 +278,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
 
                   {/* Contact Info - Bottom */}
                   <div className="absolute bottom-6 left-6 right-6">
-                    <div className="p-4 bg-primary/5 rounded-lg border border-primary/20">
+                    <div className="p-4 rounded-2xl border">
                       <p className="text-xs text-center text-muted-foreground mb-1">
                         Need help? Contact us
                       </p>
@@ -328,38 +301,28 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
         {children}
       </main>
 
-      <footer className="relative border-t bg-card/95 backdrop-blur-md mt-auto">
-        {/* Decorative line */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary/50 via-primary to-primary/50" />
-
+      {/* The page ends on the top edge of a giant wheel. The footer is always dark, in both themes. */}
+      <footer className="dark mt-16 sm:mt-24 text-foreground">
+        <div className="dz-arc" aria-hidden="true">
+          <WheelArt slices={48} hub={false} turn="none" className="dz-arc__wheel" />
+        </div>
+        <div className="bg-background -mt-px">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Main Footer Content */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8 lg:gap-8 py-8 sm:py-12 md:py-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 sm:gap-10 lg:gap-8 pt-6 pb-12 md:pb-20">
             {/* Column 1: Brand + contact */}
             <div className="sm:col-span-2 lg:col-span-1">
               <Link to="/" className="inline-flex items-center gap-2 mb-4 group">
-                <div className="will-change-transform motion-safe:animate-spin motion-safe:[animation-duration:12s] motion-safe:[animation-timing-function:linear]">
+                <div className="dz-turn--page">
                   <OptimizedImage
                     src={logo}
                     alt="Online Spin Wheel - Free Spin Wheel Tool"
                     width={40}
                     height={40}
-                    className="h-10 w-10 transform group-hover:scale-110 transition-transform duration-300"
+                    className="h-12 w-12 transition-[rotate] duration-700 ease-out group-hover:[rotate:180deg]"
                   />
                 </div>
-                <span className="font-bold text-base">
-                  <span className="bg-gradient-to-r from-orange-500 via-yellow-500 to-green-500 bg-clip-text text-transparent">
-                    Online
-                  </span>
-                  <span className="bg-gradient-to-r from-green-500 via-cyan-500 to-blue-500 bg-clip-text text-transparent">
-                    {" "}
-                    Spin
-                  </span>
-                  <span className="bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
-                    {" "}
-                    Wheel
-                  </span>
-                </span>
+                <span className="dz-font font-extrabold text-xl tracking-tight text-foreground">Online Spin Wheel</span>
               </Link>
               <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                 Making Decisions Fun, One Spin at a Time. The ultimate spin
@@ -384,7 +347,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                         rel="noopener noreferrer"
                         aria-label={`Follow Online Spin Wheel on ${link.label}`}
                         title={link.label}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-background/60 text-muted-foreground transition-all duration-200 hover:border-primary/40 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors duration-150 hover:bg-primary hover:border-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </a>
@@ -393,23 +356,23 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                 </div>
               </div>
               <div className="mt-6">
-                <h3 className="font-semibold text-base mb-3 flex items-center gap-2 text-foreground">
+                <h3 className="font-bold text-lg mb-3 flex items-center gap-2 text-foreground">
                   <Mail className="h-4 w-4 text-primary" />
                   Get in Touch
                 </h3>
-                <div className="p-4 bg-primary/5 rounded-lg border border-primary/20 hover:border-primary/40 transition-all duration-300 group">
+                <div>
                   <p className="text-xs text-muted-foreground mb-2">
                     Email us at:
                   </p>
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="text-sm font-semibold text-primary hover:underline flex items-center gap-2 group-hover:gap-3 transition-all duration-300"
+                    className="text-sm font-semibold text-primary hover:underline flex items-center gap-2"
                   >
                     <Mail className="h-4 w-4 flex-shrink-0" />
                     <span className="break-all">{CONTACT_EMAIL}</span>
                   </a>
                 </div>
-                <p className="text-xs text-muted-foreground italic mt-3">
+                <p className="text-sm text-muted-foreground mt-3">
                   We typically respond within 24-48 hours
                 </p>
               </div>
@@ -417,27 +380,25 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
 
             {/* Column 2: Quick Links + Team */}
             <div>
-              <h3 className="font-semibold text-base mb-4 text-foreground">
+              <h3 className="font-bold text-lg mb-4 text-foreground">
                 Quick Links
               </h3>
               <ul className="space-y-3">
                 {footerLinks.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className={footerLinkClass}>
-                      <span className="w-0 group-hover:w-4 h-px bg-primary transition-all duration-300" />
                       {link.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-              <h3 className="font-semibold text-base mb-3 mt-6 text-foreground">
+              <h3 className="font-bold text-lg mb-3 mt-6 text-foreground">
                 Team
               </h3>
               <ul className="space-y-3">
                 {teamAuthorFooterLinks.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className={footerLinkClass}>
-                      <span className="w-0 group-hover:w-4 h-px bg-primary transition-all duration-300" />
                       {link.label}
                     </Link>
                   </li>
@@ -447,14 +408,13 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
 
             {/* Column 3: Featured Wheels (list and reasons in siteInternalLinks.ts) */}
             <div>
-              <h3 className="font-semibold text-base mb-4 text-foreground">
+              <h3 className="font-bold text-lg mb-4 text-foreground">
                 Featured Wheels
               </h3>
               <ul className="space-y-3">
                 {getFeaturedWheelLinks().map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className={footerLinkClass}>
-                      <span className="w-0 group-hover:w-4 h-px bg-primary transition-all duration-300" />
                       {link.label}
                     </Link>
                   </li>
@@ -464,14 +424,13 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
 
             {/* Column 4: Resources */}
             <div>
-              <h3 className="font-semibold text-base mb-4 text-foreground">
+              <h3 className="font-bold text-lg mb-4 text-foreground">
                 Resources
               </h3>
               <ul className="space-y-3">
                 {resourceLinks.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className={footerLinkClass}>
-                      <span className="w-0 group-hover:w-4 h-px bg-primary transition-all duration-300" />
                       {link.label}
                     </Link>
                   </li>
@@ -481,21 +440,19 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
 
             {/* Column 5: Legal */}
             <div>
-              <h3 className="font-semibold text-base mb-4 text-foreground">
+              <h3 className="font-bold text-lg mb-4 text-foreground">
                 Legal
               </h3>
               <ul className="space-y-3">
                 {legalLinks.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className={footerLinkClass}>
-                      <span className="w-0 group-hover:w-4 h-px bg-primary transition-all duration-300" />
                       {link.label}
                     </Link>
                   </li>
                 ))}
                 <li>
                   <a href="/sitemap.xml" className={footerLinkClass}>
-                    <span className="w-0 group-hover:w-4 h-px bg-primary transition-all duration-300" />
                     Sitemap
                   </a>
                 </li>
@@ -520,8 +477,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
           </div>
         </div>
 
-        {/* Decorative background pattern */}
-        <div className="absolute inset-0 bg-grid-pattern opacity-5 pointer-events-none" />
+        </div>
       </footer>
     </div>
   );

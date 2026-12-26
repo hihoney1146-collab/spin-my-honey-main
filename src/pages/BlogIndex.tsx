@@ -1,12 +1,10 @@
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
-import { Card } from "@/components/ui/card";
 import { ArrowRight, Calendar, User } from "lucide-react";
 import { BLOG_INDEX_PATH } from "@/lib/siteInternalLinks";
 import { getAllBlogPosts } from "@/data/blogPosts";
 import { BlogFeaturedImage } from "@/components/BlogFeaturedImage";
 import { hasBlogFeaturedImage } from "@/lib/blogFeaturedImages";
-import { staggerVars } from "@/components/depth/depthVars";
 
 const SITE_ORIGIN = "https://onlinespinwheel.fun";
 
@@ -32,10 +30,10 @@ const BlogIndex = () => {
         <meta property="og:url" content={canonical} />
       </Helmet>
 
-      <article className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
-        <header className="dz-horizon text-center mb-12 md:mb-16 pt-4 pb-14 md:pt-8 md:pb-20">
-          <p className="text-sm font-medium text-primary mb-2">Blog</p>
-          <h1 className="dz-display text-3xl sm:text-4xl md:text-6xl font-bold mb-5 text-foreground">
+      <article className="container mx-auto px-4 py-8 md:py-12 max-w-6xl">
+        <header className="dz-horizon text-center mb-10 md:mb-14 pt-6 pb-16 md:pt-12 md:pb-28">
+          <p className="text-base font-semibold text-primary mb-2">Blog</p>
+          <h1 className="dz-display text-5xl sm:text-6xl md:text-7xl mb-5 text-foreground">
             Guides & ideas
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-[1.6] m-0">
@@ -44,35 +42,30 @@ const BlogIndex = () => {
           </p>
         </header>
 
-        <ul className="space-y-8 md:space-y-12 list-none p-0 m-0">
+        <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2 list-none p-0 m-0">
           {posts.map((post, i) => {
             const shortTitle = post.title.split("|")[0].trim();
             return (
-              <li key={post.slug} className="dz-rise" style={staggerVars(i)}>
-                <Card className="dz-plate dz-lift overflow-clip rounded-[1.75rem] hover:border-primary/30">
+              <li key={post.slug} className={i === 0 ? "md:col-span-2 md:mb-4" : undefined}>
                 <Link
                   to={`${BLOG_INDEX_PATH}/${post.slug}`}
-                  className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset rounded-xl"
+                  className={`group rounded-3xl ${i === 0 ? "grid gap-6 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-10 md:items-center" : "block"}`}
                 >
                   {hasBlogFeaturedImage(post.slug) ? (
                     <BlogFeaturedImage
                       slug={post.slug}
                       alt={shortTitle}
-                      className="border-b border-border/50"
-                      imageClassName={
-                        i === 0
-                          ? "transition-[scale] duration-500 group-hover:[scale:1.03]"
-                          : "dz-media transition-[scale] duration-500 group-hover:[scale:1.03]"
-                      }
+                      className="rounded-3xl"
+                      imageClassName="transition-[scale] duration-500 group-hover:[scale:1.03]"
                       loading={i === 0 ? "eager" : "lazy"}
                       fetchPriority={i === 0 ? "high" : undefined}
-                      sizes="(min-width: 1056px) 992px, 100vw"
+                      sizes={i === 0 ? "(min-width: 1120px) 620px, (min-width: 768px) 58vw, 100vw" : "(min-width: 1120px) 528px, (min-width: 768px) 50vw, 100vw"}
                     />
                   ) : null}
-                  <div className="p-6 md:p-8">
-                    <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-                    <div className="min-w-0 flex-1">
-                      <h2 className="dz-display text-xl md:text-3xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors leading-snug">
+                  <div className={i === 0 ? "" : "pt-5"}>
+                    <div className="flex flex-col gap-4">
+                    <div className="min-w-0">
+                      <h2 className={`dz-display text-foreground mb-3 group-hover:text-primary transition-colors ${i === 0 ? "text-3xl md:text-5xl" : "text-2xl md:text-3xl"}`}>
                         {shortTitle}
                       </h2>
                       <p className="text-muted-foreground m-0 mb-4 text-base md:text-lg leading-[1.6] last:mb-0">
@@ -94,14 +87,13 @@ const BlogIndex = () => {
                         </span>
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-2 text-primary font-semibold shrink-0 md:mt-1">
+                    <span className="inline-flex items-center gap-2 text-primary font-semibold shrink-0">
                       Read article
                       <ArrowRight className="h-4 w-4" />
                     </span>
                     </div>
                   </div>
                 </Link>
-                </Card>
               </li>
             );
           })}

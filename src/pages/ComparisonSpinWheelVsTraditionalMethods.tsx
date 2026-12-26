@@ -72,7 +72,7 @@ const ComparisonSpinWheelVsTraditionalMethods = () => {
 
       <article className="container mx-auto px-4 py-8 md:py-12 max-w-4xl">
         <header className="mb-8">
-          <h1 className="dz-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+          <h1 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-4 text-foreground">
             Spin wheel, hat draw or number generator: which one fits?
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed mb-4">
@@ -97,7 +97,7 @@ const ComparisonSpinWheelVsTraditionalMethods = () => {
           </div>
         </header>
 
-        <Card className="dz-rise rounded-[1.5rem] p-6 md:p-8 mb-8">
+        <Card className="dz-rise rounded-3xl p-6 md:p-8 mb-8">
           <ComparisonFeatureTable
             title="Which method fits which situation"
             caption="Best fit by situation"

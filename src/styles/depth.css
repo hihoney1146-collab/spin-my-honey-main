@@ -1,488 +1,478 @@
 /*
- * Strata: the site's depth and scroll-motion system.
- *
- * A wheel is a stack of layers (rim, slices, hub, pointer). The decorative 3D pieces show
- * that stack pulling apart as you scroll, and content plates rise out of depth and settle flat.
+ * The site's visual system, taken from the wheel itself: flat slices of color, a peg rim, a pointer.
  *
  * Rules this file keeps:
- * - Every element renders in its final, readable state by default. Motion is added only when the
- *   browser supports scroll-driven animations AND the visitor has not asked for reduced motion.
- *   Firefox, older Safari and reduced-motion visitors get the same composition, at rest.
- * - Motion is linked to native scrolling (animation-timeline). No scroll listeners, no scroll
- *   hijacking, no JavaScript, and the animation runs off the main thread where the browser can.
- * - Reveal transforms use `transform`; hover lifts use the separate `translate` property, so a
- *   finished reveal (fill: both) never blocks a hover effect.
- * - Nothing here touches the live wheel tool or ad slots.
+ * - Every element is fully visible and in its final place by default. Motion only moves things
+ *   (never hides text), and only when the browser supports scroll-driven animation AND the visitor
+ *   has not asked for reduced motion.
+ * - Motion is linked to native scrolling. No scroll listeners, no scroll hijacking, no JavaScript.
+ * - Nothing here touches the live wheel (canvas, pointer, spin logic) or ad slots.
+ * - Slice colors are always paired with ink text (--dz-ink), which passes WCAG AA on all eight.
  */
 
-@property --dz-sep {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
+@font-face {
+  font-family: "Gabarito";
+  src: url("../assets/fonts/gabarito-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
 }
 
-@property --dz-drift {
-  syntax: "<number>";
+/* Arial resized to Gabarito's width and height, so the font swap does not move the page. */
+@font-face {
+  font-family: "Gabarito Fallback";
+  src: local("Arial Bold"), local("Arial"), local("Liberation Sans Bold");
+  size-adjust: 94.2%;
+  ascent-override: 99.8%;
+  descent-override: 27.6%;
+  line-gap-override: 0%;
+}
+
+@property --dz-turn {
+  syntax: "<angle>";
   inherits: true;
-  initial-value: 0;
+  initial-value: 0deg;
 }
 
 :root {
   --dz-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --dz-persp: 1400px;
-  --dz-lift: 64px;
-  --dz-tilt: 14deg;
-  --dz-depth: -140px;
-  --dz-fan-k: 1;
+  --dz-font: "Gabarito", "Gabarito Fallback", ui-sans-serif, system-ui, sans-serif;
 
-  /* Slice palette: jewel tones built around the brand violet. */
-  --dz-s1: 280 78% 62%;
-  --dz-s2: 330 78% 63%;
-  --dz-s3: 18 88% 60%;
-  --dz-s4: 43 94% 57%;
-  --dz-s5: 158 58% 45%;
-  --dz-s6: 190 82% 48%;
-  --dz-s7: 222 80% 62%;
-  --dz-s8: 256 68% 66%;
+  --dz-ink: 230 45% 13%;
+  --dz-s1: 8 92% 69%;
+  --dz-s2: 30 97% 63%;
+  --dz-s3: 46 100% 62%;
+  --dz-s4: 150 58% 59%;
+  --dz-s5: 188 72% 58%;
+  --dz-s6: 214 96% 72%;
+  --dz-s7: 262 88% 78%;
+  --dz-s8: 338 90% 76%;
 
-  --dz-shadow: 252 40% 18%;
-  --dz-metal-a: 250 14% 84%;
-  --dz-metal-b: 250 10% 96%;
-  --dz-metal-c: 250 12% 70%;
-  --dz-glow: 280 85% 60%;
-  --dz-plate-hi: 0 0% 100%;
+  /* Kept for the few places that draw a soft shadow under photos. */
+  --dz-shadow: 230 45% 13%;
+  --dz-glow: 46 100% 62%;
 }
 
-.dark {
-  --dz-shadow: 250 60% 2%;
-  --dz-metal-a: 250 16% 20%;
-  --dz-metal-b: 250 14% 34%;
-  --dz-metal-c: 250 18% 13%;
-  --dz-glow: 280 85% 66%;
-}
-
-@media (max-width: 640px), (pointer: coarse) {
-  :root {
-    --dz-lift: 32px;
-    --dz-tilt: 7deg;
-    --dz-depth: -48px;
-    --dz-fan-k: 0;
-  }
-}
-
-/* Decorative depth layers (horizon rings) are wider than the page on purpose. Clip them at the
-   content area. `clip` (unlike `hidden`) does not create a scroll container, so scroll timelines
-   and position: sticky keep working. */
+/* Decorative wheels are wider than the page on purpose. `clip` (unlike `hidden`) does not create a
+   scroll container, so scroll timelines and position: sticky keep working. */
 #main-content {
   overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+.dz-font {
+  font-family: var(--dz-font);
+}
+
+.dz-display {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
 /* ------------------------------------------------------------------------------------------ */
 /* Surfaces                                                                                    */
 /* ------------------------------------------------------------------------------------------ */
 
-/* A content plate: hairline edge, a top highlight from the key light, and two-stage depth shadow. */
 .dz-plate {
   position: relative;
-  border: 1px solid hsl(var(--border) / 0.8);
-  border-radius: 1.75rem;
-  background:
-    linear-gradient(180deg, hsl(var(--dz-plate-hi) / 0.05), transparent 38%),
-    hsl(var(--card) / 0.92);
-  box-shadow:
-    inset 0 1px 0 hsl(var(--dz-plate-hi) / 0.08),
-    0 18px 40px -24px hsl(var(--dz-shadow) / 0.45),
-    0 50px 100px -60px hsl(var(--dz-shadow) / 0.55);
+  border: 1px solid hsl(var(--border));
+  border-radius: 1.5rem;
+  background: hsl(var(--card));
 }
 
-/* Slice-colored icon tile. Set --slice to one of the --dz-sN triplets. */
+/* A solid slice of color. Set --slice to one of the --dz-sN triplets. Text and links are ink. */
+.dz-slice {
+  --slice: var(--dz-s3);
+  position: relative;
+  background: hsl(var(--slice));
+  color: hsl(var(--dz-ink));
+}
+
+.dz-slice :is(h2, h3, p, li, a, span),
+.dz-slice a:hover {
+  color: hsl(var(--dz-ink));
+}
+
+.dz-slice a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: hsl(var(--dz-ink) / 0.45);
+}
+
+.dz-slice a:hover {
+  text-decoration-color: hsl(var(--dz-ink));
+}
+
+.dz-slice :focus-visible {
+  --tw-ring-color: hsl(var(--dz-ink));
+  --tw-ring-offset-color: hsl(var(--slice));
+}
+
 .dz-tile {
   --slice: var(--dz-s1);
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 0.9rem;
-  color: hsl(0 0% 100%);
-  background:
-    radial-gradient(120% 120% at 25% 20%, hsl(0 0% 100% / 0.35), transparent 55%),
-    linear-gradient(145deg, hsl(var(--slice)), hsl(var(--slice) / 0.72));
-  box-shadow:
-    inset 0 1px 0 hsl(0 0% 100% / 0.35),
-    0 10px 22px -10px hsl(var(--slice) / 0.85);
+  border-radius: 999px;
+  color: hsl(var(--dz-ink));
+  background: hsl(var(--slice));
 }
 
-/* Big decorative numeral for ordered steps (aria-hidden in markup). */
-.dz-numeral {
-  font-variant-numeric: tabular-nums;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  background: linear-gradient(180deg, hsl(var(--foreground) / 0.9), hsl(var(--foreground) / 0.15));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Display heading rhythm shared by section titles. */
-.dz-display {
-  letter-spacing: -0.028em;
-  text-wrap: balance;
-}
-
-.dz-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: hsl(var(--primary));
-}
-
-.dz-kicker::before {
-  content: "";
-  width: 1.75rem;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, hsl(var(--dz-s1)), hsl(var(--dz-s2)), hsl(var(--dz-s4)));
-}
-
-/* Hover lift for links and cards. Uses `translate`, never `transform`. */
 .dz-lift {
   transition:
-    translate 0.45s var(--dz-ease),
-    box-shadow 0.45s var(--dz-ease),
-    border-color 0.3s ease;
+    translate 0.35s var(--dz-ease),
+    border-color 0.2s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .dz-lift:hover {
-    translate: 0 -6px;
-    box-shadow:
-      inset 0 1px 0 hsl(var(--dz-plate-hi) / 0.1),
-      0 28px 50px -28px hsl(var(--dz-shadow) / 0.6),
-      0 0 0 1px hsl(var(--primary) / 0.25);
+    translate: 0 -5px;
   }
 }
 
-/* ------------------------------------------------------------------------------------------ */
-/* Horizon: concentric rings laid on a floor in perspective, behind page headings.             */
-/* ------------------------------------------------------------------------------------------ */
-
-.dz-horizon {
-  position: relative;
-  isolation: isolate;
+/* A chunky, pressable edge for primary buttons. */
+.dz-press {
+  box-shadow: 0 4px 0 0 var(--press-edge, hsl(var(--primary-edge)));
+  transition:
+    translate 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.15s ease;
 }
 
-.dz-horizon::before {
+.dz-press:active:not(:disabled) {
+  translate: 0 4px;
+  box-shadow: 0 0 0 0 var(--press-edge, hsl(var(--primary-edge)));
+}
+
+.dz-press:disabled {
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* The decorative wheel. Markup in WheelArt.tsx. The number of slices comes from --face.        */
+/* ------------------------------------------------------------------------------------------ */
+
+.dz-wheel {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.dz-wheel__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--face);
+}
+
+/* Rim: a dark ring with evenly spaced pegs pointing inward. */
+.dz-wheel--rim .dz-wheel__face::after {
   content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from calc(var(--peg, 7.5deg) * -0.025),
+      hsl(var(--dz-rim)) 0 calc(var(--peg, 7.5deg) * 0.05),
+      transparent calc(var(--peg, 7.5deg) * 0.05 + 0.03deg) var(--peg, 7.5deg)
+    );
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 97.2%, #000 97.3%);
+  mask-image: radial-gradient(circle closest-side, transparent 97.2%, #000 97.3%);
+}
+
+.dz-wheel--rim {
+  box-shadow: 0 0 0 calc(var(--rim-w, 10px)) hsl(var(--dz-rim));
+}
+
+.dz-wheel__hub {
+  position: absolute;
+  inset: 40%;
+  border-radius: 50%;
+  background: hsl(0 0% 100%);
+  box-shadow: 0 0 0 calc(var(--rim-w, 10px) * 0.8) hsl(var(--dz-rim));
+}
+
+:root {
+  --dz-rim: 230 45% 13%;
+}
+
+.dark {
+  --dz-rim: 228 34% 22%;
+}
+
+/* The pointer: same plain triangle as the real wheel. */
+.dz-pointer {
+  position: absolute;
+  z-index: 1;
+  width: var(--ptr, 48px);
+  aspect-ratio: 1.05;
+  background: hsl(var(--foreground));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Homepage intro: only the crown of a very large wheel shows above the next section. */
+.dz-crown {
+  --cap: clamp(150px, 25vw, 400px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-bottom: calc(var(--cap) + clamp(48px, 6vw, 88px));
+}
+
+.dz-crown__wheel {
   position: absolute;
   z-index: -1;
   left: 50%;
-  bottom: 0;
-  width: min(1500px, 200%);
-  aspect-ratio: 1;
-  translate: -50% 50%;
-  transform: perspective(2000px) rotateX(68deg);
-  border-radius: 50%;
-  background:
-    repeating-radial-gradient(
-      circle at center,
-      hsl(var(--dz-glow) / 0.5) 0 1.5px,
-      transparent 1.5px 44px
-    ),
-    conic-gradient(
-      from 200deg,
-      hsl(var(--dz-s1) / 0.3),
-      hsl(var(--dz-s6) / 0.22),
-      hsl(var(--dz-s4) / 0.2),
-      hsl(var(--dz-s2) / 0.26),
-      hsl(var(--dz-s1) / 0.3)
-    );
-  -webkit-mask-image: radial-gradient(circle at center, #000 0 22%, transparent 58%);
-  mask-image: radial-gradient(circle at center, #000 0 22%, transparent 58%);
-  pointer-events: none;
+  top: calc(100% - var(--cap));
+  width: clamp(760px, 118vw, 1900px);
+  translate: -50% 0;
+  --rim-w: clamp(8px, 1vw, 16px);
+}
+
+.dz-crown .dz-pointer {
+  --ptr: clamp(34px, 4.4vw, 64px);
+  left: 50%;
+  translate: -50% 0;
+  top: calc(100% - var(--cap) - var(--ptr) * 0.62);
+}
+
+/* Page headings on inner pages: a slim peg-and-slice rim rises behind the bottom edge. */
+.dz-horizon {
+  position: relative;
+  isolation: isolate;
 }
 
 .dz-horizon::after {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -20% 10% auto;
-  height: 70%;
-  background: radial-gradient(50% 50% at 50% 50%, hsl(var(--dz-glow) / 0.16), transparent 70%);
-  pointer-events: none;
-}
-
-/* ------------------------------------------------------------------------------------------ */
-/* The disc: a decorative 3D wheel built from stacked layers. Markup in DepthDisc.tsx.         */
-/* ------------------------------------------------------------------------------------------ */
-
-.dz-disc-stage {
-  position: relative;
-  container-type: inline-size;
-  width: 100%;
-  aspect-ratio: 1;
-  perspective: 1100px;
-  perspective-origin: 50% 30%;
-  pointer-events: none;
-  user-select: none;
-}
-
-.dz-disc {
-  --dz-sep: 0.55;
-  --dz-pose-x: 58deg;
-  --dz-pose-z: -22deg;
-  --dz-gap: 1;
-  position: absolute;
-  inset: 9%;
-  transform-style: preserve-3d;
-  transform: rotateX(calc(var(--dz-pose-x) - var(--dz-sep) * 10deg))
-    rotateZ(calc(var(--dz-pose-z) + var(--dz-sep) * 14deg));
-}
-
-.dz-disc--flat {
-  --dz-sep: 0.18;
-  --dz-pose-x: 34deg;
-  --dz-pose-z: -8deg;
-  --dz-gap: 0.55;
-}
-
-.dz-disc > span {
-  position: absolute;
-  border-radius: 50%;
-  transform-style: preserve-3d;
-}
-
-.dz-disc__shadow {
-  inset: -4%;
-  transform: translateZ(-1px);
-  background: radial-gradient(closest-side, hsl(var(--dz-shadow) / 0.55), hsl(var(--dz-shadow) / 0.18) 60%, transparent);
-}
-
-.dz-disc__rim {
-  inset: 0;
-  transform: translateZ(0);
-  background:
-    radial-gradient(circle at 32% 26%, hsl(0 0% 100% / 0.35), transparent 42%),
-    conic-gradient(
-      from 30deg,
-      hsl(var(--dz-metal-a)),
-      hsl(var(--dz-metal-b)),
-      hsl(var(--dz-metal-c)),
-      hsl(var(--dz-metal-a)),
-      hsl(var(--dz-metal-b)),
-      hsl(var(--dz-metal-c)),
-      hsl(var(--dz-metal-a))
-    );
-  box-shadow:
-    inset 0 0 0 1px hsl(0 0% 100% / 0.18),
-    inset 0 -10px 24px hsl(var(--dz-shadow) / 0.35);
-}
-
-/* Rivets around the rim: a ring of dots drawn with a masked repeating conic gradient. */
-.dz-disc__rim::after {
-  content: "";
-  position: absolute;
-  inset: 2.2%;
-  border-radius: 50%;
-  background: repeating-conic-gradient(from 0deg, hsl(0 0% 100% / 0.75) 0 1.2deg, transparent 1.2deg 22.5deg);
-  -webkit-mask-image: radial-gradient(circle, transparent 0 95%, #000 95.5% 98.5%, transparent 99%);
-  mask-image: radial-gradient(circle, transparent 0 95%, #000 95.5% 98.5%, transparent 99%);
-}
-
-.dz-disc__slices {
-  inset: 6%;
-  transform: translateZ(calc(var(--dz-sep) * var(--dz-gap) * 15cqi + 2px))
-    rotate(calc(var(--dz-sep) * -150deg));
-  background:
-    radial-gradient(circle at 30% 24%, hsl(0 0% 100% / 0.4), transparent 46%),
-    repeating-conic-gradient(from -1deg, hsl(0 0% 100% / 0.7) 0 0.9deg, transparent 0.9deg 45deg),
-    conic-gradient(
-      hsl(var(--dz-s1)) 0 45deg,
-      hsl(var(--dz-s2)) 45deg 90deg,
-      hsl(var(--dz-s3)) 90deg 135deg,
-      hsl(var(--dz-s4)) 135deg 180deg,
-      hsl(var(--dz-s5)) 180deg 225deg,
-      hsl(var(--dz-s6)) 225deg 270deg,
-      hsl(var(--dz-s7)) 270deg 315deg,
-      hsl(var(--dz-s8)) 315deg 360deg
-    );
-  -webkit-mask-image: radial-gradient(circle, transparent 0 21%, #000 21.5%);
-  mask-image: radial-gradient(circle, transparent 0 21%, #000 21.5%);
-  box-shadow: 0 0 0 1px hsl(0 0% 100% / 0.25);
-}
-
-.dz-disc__ring {
-  inset: 6%;
-  transform: translateZ(calc(var(--dz-sep) * var(--dz-gap) * 24cqi + 3px));
-  border: 2px solid hsl(0 0% 100% / 0.55);
-  box-shadow:
-    0 0 24px hsl(var(--dz-glow) / 0.45),
-    inset 0 0 18px hsl(var(--dz-glow) / 0.3);
-}
-
-.dz-disc__hub {
-  inset: 37%;
-  transform: translateZ(calc(var(--dz-sep) * var(--dz-gap) * 32cqi + 4px));
-  background:
-    radial-gradient(circle at 34% 28%, hsl(0 0% 100%), hsl(250 12% 86%) 38%, hsl(250 14% 62%) 100%);
-  box-shadow:
-    0 0 0 3px hsl(0 0% 100% / 0.4),
-    0 12px 26px -6px hsl(var(--dz-shadow) / 0.6);
-}
-
-.dz-disc__hub::after {
-  content: "";
-  position: absolute;
-  inset: 34%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, hsl(var(--dz-s1)), hsl(var(--dz-s8)));
-  box-shadow: inset 0 1px 2px hsl(0 0% 100% / 0.6);
-}
-
-/* The pointer stands upright on the rim (on the right, like the real wheel) and points at the center. */
-.dz-disc__pointer {
-  border-radius: 0 !important;
-  width: 12%;
-  height: 10%;
-  left: 86%;
-  top: calc(50% - 10%);
-  transform-origin: 50% 100%;
-  transform: translateZ(calc(var(--dz-sep) * var(--dz-gap) * 24cqi + 4px)) rotateX(-90deg);
-  background: linear-gradient(180deg, hsl(0 0% 100%), hsl(250 10% 78%));
-  clip-path: polygon(0% 55%, 100% 0%, 100% 100%);
-  filter: drop-shadow(0 4px 6px hsl(var(--dz-shadow) / 0.5));
-}
-
-/* A result chip floating above the stack: the layer the visitor actually cares about. */
-.dz-disc__chip {
   left: 50%;
-  top: 50%;
-  width: 34%;
-  height: 12%;
-  border-radius: 999px !important;
-  translate: -50% -50%;
-  /* Billboard: undo the disc's pose so the chip always faces the viewer. */
-  transform: translateZ(calc(var(--dz-sep) * var(--dz-gap) * 52cqi + 12px))
-    rotateZ(calc(-1 * (var(--dz-pose-z) + var(--dz-sep) * 14deg)))
-    rotateX(calc(-1 * (var(--dz-pose-x) - var(--dz-sep) * 10deg)));
-  opacity: clamp(0, calc(var(--dz-sep) * 2.2 - 0.6), 1);
-  background: linear-gradient(180deg, hsl(0 0% 100%), hsl(250 20% 94%));
-  box-shadow:
-    0 0 0 1px hsl(var(--dz-s1) / 0.4),
-    0 18px 30px -12px hsl(var(--dz-shadow) / 0.6);
+  bottom: 0;
+  width: 100vw;
+  height: calc(3.7vw + 14px);
+  translate: -50% 0;
+  background: conic-gradient(
+    from -8.4deg at 50% 346vw,
+    hsl(var(--dz-s1)) 0deg 2.1deg,
+    hsl(var(--dz-s2)) 2.1deg 4.2deg,
+    hsl(var(--dz-s3)) 4.2deg 6.3deg,
+    hsl(var(--dz-s4)) 6.3deg 8.4deg,
+    hsl(var(--dz-s5)) 8.4deg 10.5deg,
+    hsl(var(--dz-s6)) 10.5deg 12.6deg,
+    hsl(var(--dz-s7)) 12.6deg 14.7deg,
+    hsl(var(--dz-s8)) 14.7deg 16.8deg
+  );
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 346vw,
+    transparent calc(346vw - 13px),
+    #000 calc(346vw - 12px) calc(346vw - 1px),
+    transparent 346vw
+  );
+  mask-image: radial-gradient(
+    circle at 50% 346vw,
+    transparent calc(346vw - 13px),
+    #000 calc(346vw - 12px) calc(346vw - 1px),
+    transparent 346vw
+  );
+  pointer-events: none;
 }
 
-.dz-disc__chip::before {
+/* Footer: the page ends on the top edge of a wheel. Width-relative, so the arc fits any screen. */
+.dz-arc {
+  position: relative;
+  height: calc(14vw + 6px);
+  overflow: clip;
+}
+
+.dz-arc__wheel {
+  position: absolute;
+  left: 50%;
+  top: clamp(4px, 0.6vw, 10px);
+  width: 250vw;
+  translate: -50% 0;
+}
+
+.dz-arc__wheel .dz-wheel__face::before {
   content: "";
   position: absolute;
-  left: 9%;
-  top: 50%;
-  width: 18%;
-  aspect-ratio: 1;
-  translate: 0 -50%;
+  z-index: 1;
+  inset: 2.6vw;
   border-radius: 50%;
-  background: linear-gradient(145deg, hsl(var(--dz-s4)), hsl(var(--dz-s3)));
-}
-
-.dz-disc__chip::after {
-  content: "";
-  position: absolute;
-  left: 34%;
-  right: 12%;
-  top: 50%;
-  height: 22%;
-  translate: 0 -50%;
-  border-radius: 999px;
-  background: hsl(250 14% 30% / 0.35);
+  background: hsl(var(--background));
 }
 
 /* ------------------------------------------------------------------------------------------ */
-/* Reading progress bar (blog posts). Hidden unless the browser can drive it from scroll.      */
+/* Homepage steps: three full slices that stack like cards on large screens                     */
+/* ------------------------------------------------------------------------------------------ */
+
+.dz-step {
+  border-radius: clamp(1.5rem, 3vw, 2.5rem);
+  overflow: clip;
+}
+
+.dz-numeral {
+  font-family: var(--dz-font);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  .dz-stack > .dz-step {
+    position: sticky;
+    top: calc(6rem + var(--i, 0) * 1.25rem);
+  }
+}
+
+/* Equal slices pulled slightly apart, for the fairness section. */
+.dz-apart {
+  -webkit-mask-image: repeating-conic-gradient(from 0deg, transparent 0 1.6deg, #000 1.75deg 43.25deg, transparent 43.4deg 45deg);
+  mask-image: repeating-conic-gradient(from 0deg, transparent 0 1.6deg, #000 1.75deg 43.25deg, transparent 43.4deg 45deg);
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Long-form rows on wheel pages: heading on the left, text on the right                        */
+/* ------------------------------------------------------------------------------------------ */
+
+.dz-row {
+  border-top: 1px solid hsl(var(--border));
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+}
+
+@media (min-width: 900px) {
+  .dz-row {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .dz-row > * {
+    grid-column: 2;
+  }
+
+  .dz-row > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 8;
+    align-self: start;
+    position: sticky;
+    top: 6.5rem;
+  }
+}
+
+.dz-row > h2 {
+  margin-bottom: 1rem;
+}
+
+.dz-steps {
+  list-style: none;
+  counter-reset: s;
+  padding: 0;
+}
+
+.dz-steps > li {
+  counter-increment: s;
+  position: relative;
+  padding-left: 3.5rem;
+  min-height: 2.25rem;
+}
+
+.dz-steps > li::before {
+  content: counter(s);
+  position: absolute;
+  left: 0;
+  top: -0.1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font: 800 1.1rem/1 var(--dz-font);
+  color: hsl(var(--dz-ink));
+  background: hsl(var(--slice, var(--dz-s3)));
+}
+
+.dz-steps > li:nth-child(8n + 1) { --slice: var(--dz-s1); }
+.dz-steps > li:nth-child(8n + 2) { --slice: var(--dz-s2); }
+.dz-steps > li:nth-child(8n + 3) { --slice: var(--dz-s3); }
+.dz-steps > li:nth-child(8n + 4) { --slice: var(--dz-s4); }
+.dz-steps > li:nth-child(8n + 5) { --slice: var(--dz-s5); }
+.dz-steps > li:nth-child(8n + 6) { --slice: var(--dz-s6); }
+.dz-steps > li:nth-child(8n + 7) { --slice: var(--dz-s7); }
+.dz-steps > li:nth-child(8n + 8) { --slice: var(--dz-s8); }
+
+/* Link pills with a slice-colored dot. */
+.dz-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem 0.5rem 0.85rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.dz-pill::before {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: hsl(var(--slice, var(--dz-s3)));
+}
+
+.dz-pill:hover {
+  border-color: hsl(var(--foreground) / 0.5);
+  background: hsl(var(--muted));
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Motion. Everything below is enhancement only, and never hides content.                       */
 /* ------------------------------------------------------------------------------------------ */
 
 .dz-progress {
   display: none;
 }
 
-/* ------------------------------------------------------------------------------------------ */
-/* Motion. Everything below is enhancement only.                                               */
-/* ------------------------------------------------------------------------------------------ */
+@keyframes dz-turn {
+  from {
+    transform: rotate(var(--turn-from, -40deg));
+  }
+  to {
+    transform: rotate(var(--turn-to, 60deg));
+  }
+}
 
 @keyframes dz-rise {
   from {
-    opacity: 0;
-    transform: perspective(var(--dz-persp)) translate3d(0, var(--dz-lift), var(--dz-depth))
-      rotateX(var(--dz-tilt));
+    transform: translateY(36px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
 
-@keyframes dz-fan {
+@keyframes dz-deal {
   from {
-    opacity: 0;
-    transform: perspective(var(--dz-persp))
-      translate3d(calc(var(--fan, 0) * var(--dz-fan-k) * -18%), var(--dz-lift), calc(var(--dz-depth) * 1.4))
-      rotateY(calc(var(--fan, 0) * var(--dz-fan-k) * 34deg)) rotateX(var(--dz-tilt));
+    transform: translateY(48px) rotate(calc(var(--fan, 0) * 3deg));
   }
   to {
-    opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes dz-tilt-in {
-  from {
-    opacity: 0.35;
-    transform: perspective(1200px) rotateX(calc(var(--dz-tilt) * 2.2)) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes dz-media {
-  from {
-    clip-path: inset(10% 8% 10% 8% round 1.25rem);
-    transform: scale(1.12);
-  }
-  to {
-    clip-path: inset(0 0 0 0 round 0);
-    transform: none;
-  }
-}
-
-@keyframes dz-separate {
-  from {
-    --dz-sep: 0;
-  }
-  to {
-    --dz-sep: 1;
-  }
-}
-
-@keyframes dz-settle {
-  from {
-    --dz-sep: 0.85;
-  }
-  to {
-    --dz-sep: 0.12;
-  }
-}
-
-@keyframes dz-drift {
-  from {
-    translate: -50% 32%;
-  }
-  to {
-    translate: -50% 52%;
   }
 }
 
@@ -497,58 +487,39 @@
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .dz-rise {
-      animation: dz-rise linear both;
+    .dz-turn {
+      animation: dz-turn linear both;
       animation-timeline: view();
-      animation-range: entry 0px entry 220px;
     }
 
-    .dz-stagger > * {
-      animation: dz-rise linear both;
-      animation-timeline: view();
-      animation-range: entry calc(var(--i, 0) * 32px) entry calc(220px + var(--i, 0) * 32px);
+    .dz-turn--page {
+      --turn-from: 0deg;
+      --turn-to: 1080deg;
+      animation: dz-turn linear both;
+      animation-timeline: scroll(root block);
     }
 
-    .dz-fan > * {
-      animation: dz-fan linear both;
-      animation-timeline: view();
-      animation-range: entry calc(var(--i, 0) * 32px) entry calc(280px + var(--i, 0) * 32px);
-    }
-
-    .dz-tilt-in {
-      animation: dz-tilt-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0px entry 420px;
-      transform-origin: 50% 100%;
-    }
-
-    .dz-media {
-      animation: dz-media linear both;
-      animation-timeline: view();
-      animation-range: entry 0px entry 360px;
-    }
-
-    /* A section that owns a scroll timeline its decorative disc can follow. */
     .dz-timeline {
       view-timeline-name: --dz-section;
     }
 
-    .dz-timeline .dz-disc--separate {
-      animation: dz-separate linear both;
+    .dz-timeline .dz-turn {
       animation-timeline: --dz-section;
-      animation-range: cover 10% cover 70%;
     }
 
-    .dz-timeline .dz-disc--settle {
-      animation: dz-settle linear both;
-      animation-timeline: --dz-section;
-      animation-range: entry 10% cover 60%;
-    }
-
-    .dz-horizon:not(.dz-horizon--still)::before {
-      animation: dz-drift linear both;
+    .dz-rise,
+    .dz-stagger > * {
+      animation: dz-rise linear both;
       animation-timeline: view();
-      animation-range: cover 0% cover 100%;
+      animation-range: entry 0px entry 200px;
+      animation-timing-function: var(--dz-ease);
+    }
+
+    .dz-fan > * {
+      animation: dz-deal linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 260px;
+      animation-timing-function: var(--dz-ease);
     }
 
     .dz-progress {
@@ -558,12 +529,17 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 3px;
+      height: 4px;
       transform-origin: 0 50%;
-      background: linear-gradient(90deg, hsl(var(--dz-s1)), hsl(var(--dz-s2)), hsl(var(--dz-s4)));
+      background: hsl(var(--primary));
       pointer-events: none;
       animation: dz-progress linear both;
       animation-timeline: scroll(root block);
     }
   }
+}
+
+/* Streamer mode is a flat chroma-key page: no solid button edges there. */
+[data-stream-layout] .dz-press {
+  box-shadow: none;
 }
