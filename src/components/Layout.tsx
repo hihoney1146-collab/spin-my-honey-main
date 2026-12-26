@@ -149,7 +149,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                     key={link.to}
                     to={link.to}
                     aria-current={active ? "page" : undefined}
-                    className={`px-3 xl:px-4 py-2 rounded-full font-semibold text-[0.95rem] whitespace-nowrap transition-colors duration-150 ${
+                    className={`px-2.5 xl:px-4 py-2 rounded-full font-semibold text-[0.95rem] whitespace-nowrap transition-colors duration-150 ${
                       active
                         ? "bg-foreground text-background"
                         : "text-foreground/80 hover:text-foreground hover:bg-muted"
