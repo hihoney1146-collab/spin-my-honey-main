@@ -183,7 +183,7 @@ const WheelOfNamesAlternative = () => {
           </p>
         </Card>
 
-        <Card className="dz-rise rounded-3xl p-4 md:p-6 mb-8 overflow-x-auto">
+        <Card tabIndex={0} className="dz-rise rounded-3xl p-4 md:p-6 mb-8 overflow-x-auto">
           <h2 className="dz-display text-xl md:text-2xl font-bold mb-4">Feature comparison</h2>
           <table className="w-full text-sm md:text-base border-collapse min-w-[520px]">
             <thead>

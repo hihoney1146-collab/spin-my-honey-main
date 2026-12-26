@@ -12,7 +12,7 @@ export function ComparisonFeatureTable({
   caption,
 }: ComparisonFeatureTableProps) {
   return (
-    <div className="overflow-x-auto my-6">
+    <div tabIndex={0} className="overflow-x-auto my-6">
       <h2 className="text-xl md:text-2xl font-bold mb-4">{title}</h2>
       <table className="w-full text-sm md:text-base border-collapse min-w-[520px]">
         {caption ? <caption className="sr-only">{caption}</caption> : null}

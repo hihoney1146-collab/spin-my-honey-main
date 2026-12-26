@@ -58,7 +58,7 @@ export function PokemonRandomizerWheel({
 
   return (
     <div className="space-y-4">
-      <Card className="p-4 md:p-5 space-y-3" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Gamepad2 className="h-5 w-5" />
           <span>Challenge pool</span>
@@ -88,10 +88,10 @@ export function PokemonRandomizerWheel({
             </Button>
           ))}
         </div>
-        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+        <p className="text-sm font-semibold text-foreground">
           On the wheel now ({wheelSync.entryLabels.length})
         </p>
-        <ul className="text-sm text-foreground grid sm:grid-cols-2 gap-1">
+        <ul className="dz-inline-list text-sm text-foreground">
           {wheelSync.entryLabels.map((label) => (
             <li key={label}>{label}</li>
           ))}

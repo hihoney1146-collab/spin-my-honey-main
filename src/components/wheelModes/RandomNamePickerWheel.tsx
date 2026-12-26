@@ -147,7 +147,7 @@ export function RandomNamePickerWheel({
         </div>
       </Card>
 
-      <Card className="p-4 md:p-5 space-y-3" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
         <Label htmlFor="name-list">
           {useWeights
             ? "Names (one per line, optional Name:weight)"

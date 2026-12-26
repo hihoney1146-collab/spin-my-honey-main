@@ -61,7 +61,7 @@ export function ShouldITextHimWheel({
 
   return (
     <div className="space-y-4">
-      <Card className="p-4 md:p-5 space-y-4" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <MessageCircle className="h-5 w-5" />
           <span>Context changes the outcomes</span>
@@ -92,10 +92,10 @@ export function ShouldITextHimWheel({
             Cooldown: {remainingSec}s before the next spin
           </p>
         ) : null}
-        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+        <p className="text-sm font-semibold text-foreground">
           On the wheel now ({labels.length})
         </p>
-        <ul className="text-sm text-foreground grid sm:grid-cols-2 gap-1">
+        <ul className="dz-inline-list text-sm text-foreground">
           {labels.map((label) => (
             <li key={label}>{label}</li>
           ))}

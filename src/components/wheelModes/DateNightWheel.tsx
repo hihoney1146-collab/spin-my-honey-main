@@ -71,13 +71,13 @@ export function DateNightWheel({
 
   return (
     <div className="space-y-4">
-      <Card className="p-4 md:p-5 space-y-4" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Heart className="h-5 w-5" />
           <span>Date-night filters</span>
         </div>
         <div className="space-y-2">
-          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+          <p className="text-sm font-semibold text-foreground">
             Where
           </p>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Location">
@@ -95,7 +95,7 @@ export function DateNightWheel({
           </div>
         </div>
         <div className="space-y-2">
-          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+          <p className="text-sm font-semibold text-foreground">
             Budget
           </p>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Budget">
@@ -121,10 +121,10 @@ export function DateNightWheel({
           {wheelSync.entryLabels.length} plans match). Custom edits stick until you
           switch filters. Then the new chip&apos;s list replaces them.
         </p>
-        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+        <p className="text-sm font-semibold text-foreground">
           On the wheel now ({wheelSync.entryLabels.length})
         </p>
-        <ul className="text-sm text-foreground grid sm:grid-cols-2 gap-1">
+        <ul className="dz-inline-list text-sm text-foreground">
           {wheelSync.entryLabels.map((label) => (
             <li key={label}>{label}</li>
           ))}

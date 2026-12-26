@@ -753,7 +753,9 @@ export const SpinWheel = ({
     // Empty wheel (watermark): spin forever. Single active slice: no idle spin.
     const idleSpinAllowed = active.length === 0 || active.length >= 2;
 
-    if (prefersReducedMotion || isSpinning || !idleSpinAllowed) {
+    // Hold still on the winning slice, so the pointer and the announced winner always agree.
+    // Idle motion resumes once the winner is cleared (next spin, entry edit, or auto-remove).
+    if (prefersReducedMotion || isSpinning || winnerId || !idleSpinAllowed) {
       if (continuousSpinRef.current !== null) {
         cancelAnimationFrame(continuousSpinRef.current);
         continuousSpinRef.current = null;
@@ -777,7 +779,7 @@ export const SpinWheel = ({
         continuousSpinRef.current = null;
       }
     };
-  }, [isSpinning, entries, prefersReducedMotion]);
+  }, [isSpinning, winnerId, entries, prefersReducedMotion]);
 
   // Preload images when entries change
   useEffect(() => {
@@ -1671,7 +1673,7 @@ export const SpinWheel = ({
               onChange={(e) => setBulkPasteText(e.target.value)}
               placeholder={bulkPlaceholder.sample}
               rows={5}
-              className="min-h-[120px] lg:min-h-[160px] text-xs lg:text-sm border-2 border-border focus-visible:border-primary bg-background/80 backdrop-blur-sm resize-y font-medium leading-relaxed placeholder:text-muted-foreground/70"
+              className="min-h-[120px] lg:min-h-[160px] text-base lg:text-sm border-2 border-border focus-visible:border-primary bg-background/80 backdrop-blur-sm resize-y font-medium leading-relaxed placeholder:text-muted-foreground/70"
               aria-label="Paste multiple wheel entries, one per line"
               style={opaqueThemeStyle}
             />
@@ -1681,7 +1683,7 @@ export const SpinWheel = ({
               disabled={isSpinning}
               variant="outline"
               size="sm"
-              className="mt-2 w-full h-9 lg:h-10 text-xs lg:text-sm font-semibold border-2 border-primary/35 bg-background text-foreground shadow-sm hover:bg-primary/10 hover:text-foreground hover:border-primary/55 [&_svg]:text-foreground dark:border-border dark:hover:border-primary/40"
+              className="mt-2 w-full h-11 lg:h-10 text-sm font-semibold border-2 border-primary/35 bg-background text-foreground shadow-sm hover:bg-primary/10 hover:text-foreground hover:border-primary/55 [&_svg]:text-foreground dark:border-border dark:hover:border-primary/40"
               style={opaqueThemeStyle}
             >
               <ListPlus className="h-3.5 w-3.5 lg:h-4 lg:w-4 mr-1.5" />
@@ -1701,7 +1703,7 @@ export const SpinWheel = ({
                 disabled={isSpinning}
                 variant="outline"
                 size="sm"
-                className="h-8 lg:h-9 text-xs font-bold hover:bg-muted transition-colors border disabled:opacity-50 disabled:cursor-not-allowed"
+                className="h-11 lg:h-9 text-sm lg:text-xs font-bold hover:bg-muted transition-colors border disabled:opacity-50 disabled:cursor-not-allowed"
                 style={opaqueThemeStyle}
               >
                 <Shuffle className="h-3 w-3 lg:h-3.5 lg:w-3.5 mr-0.5 lg:mr-1" />
@@ -1712,7 +1714,7 @@ export const SpinWheel = ({
                 disabled={isSpinning}
                 variant="outline"
                 size="sm"
-                className="h-8 lg:h-9 text-xs font-bold hover:bg-muted transition-colors border disabled:opacity-50 disabled:cursor-not-allowed"
+                className="h-11 lg:h-9 text-sm lg:text-xs font-bold hover:bg-muted transition-colors border disabled:opacity-50 disabled:cursor-not-allowed"
                 style={opaqueThemeStyle}
               >
                 <ArrowUpDown className="h-3 w-3 lg:h-3.5 lg:w-3.5 mr-0.5 lg:mr-1" />
@@ -1723,7 +1725,7 @@ export const SpinWheel = ({
                 disabled={isSpinning}
                 variant="outline"
                 size="sm"
-                className="h-8 lg:h-9 text-xs font-bold hover:bg-muted transition-colors border disabled:opacity-50 disabled:cursor-not-allowed"
+                className="h-11 lg:h-9 text-sm lg:text-xs font-bold hover:bg-muted transition-colors border disabled:opacity-50 disabled:cursor-not-allowed"
                 style={opaqueThemeStyle}
               >
                 <RotateCcw className="h-3 w-3 lg:h-3.5 lg:w-3.5 mr-0.5 lg:mr-1" />
@@ -1734,7 +1736,7 @@ export const SpinWheel = ({
                 disabled={isSpinning || entries.length === 0}
                 variant="outline"
                 size="sm"
-                className="h-8 lg:h-9 text-xs font-bold hover:bg-muted transition-colors border disabled:opacity-50 disabled:cursor-not-allowed"
+                className="h-11 lg:h-9 text-sm lg:text-xs font-bold hover:bg-muted transition-colors border disabled:opacity-50 disabled:cursor-not-allowed"
                 style={opaqueThemeStyle}
               >
                 <ListX className="h-3 w-3 lg:h-3.5 lg:w-3.5 mr-0.5 lg:mr-1" />
@@ -1869,7 +1871,7 @@ export const SpinWheel = ({
                       type="button"
                       variant="outline"
                       size="sm"
-                      className="h-8 px-2 lg:px-2.5"
+                      className="h-11 w-11 lg:h-8 lg:w-9 px-0"
                       disabled={entriesPageIndex <= 0}
                       onClick={() => setEntriesPageIndex((p) => Math.max(0, p - 1))}
                       aria-label="Previous page of entries"
@@ -1892,7 +1894,7 @@ export const SpinWheel = ({
                       type="button"
                       variant="outline"
                       size="sm"
-                      className="h-8 px-2 lg:px-2.5"
+                      className="h-11 w-11 lg:h-8 lg:w-9 px-0"
                       disabled={entriesPageIndex >= entriesTotalPages - 1}
                       onClick={() =>
                         setEntriesPageIndex((p) =>
@@ -1918,7 +1920,7 @@ export const SpinWheel = ({
                   style={opaqueThemeStyle}
                 >
                   {/* Entry Number (global index) */}
-                  <div className="flex items-center justify-center min-w-[20px] lg:min-w-[24px] h-5 lg:h-6 rounded-md bg-muted border border-border flex-shrink-0">
+                  <div className="hidden sm:flex items-center justify-center min-w-[20px] lg:min-w-[24px] h-5 lg:h-6 rounded-md bg-muted border border-border flex-shrink-0">
                     <span className="text-xs lg:text-xs font-bold text-foreground">
                       {entriesPageIndex * ENTRIES_PAGE_SIZE + index + 1}
                     </span>
@@ -1929,7 +1931,7 @@ export const SpinWheel = ({
                     onClick={() => toggleEntry(entry.id)}
                     size="icon"
                     variant="ghost"
-                    className={`h-6 w-6 lg:h-7 lg:w-7 flex-shrink-0 transition-all rounded-md ${entry.active
+                    className={`dz-hit h-7 w-7 flex-shrink-0 transition-all rounded-md ${entry.active
                       ? "text-green-600 hover:text-white hover:bg-green-500 border border-green-300"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted border border-border"
                       }`}
@@ -1941,30 +1943,30 @@ export const SpinWheel = ({
                     }
                   >
                     {entry.active ? (
-                      <Check className="h-3 w-3 lg:h-3.5 lg:w-3.5" aria-hidden="true" />
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     ) : (
-                      <Minus className="h-3 w-3 lg:h-3.5 lg:w-3.5" aria-hidden="true" />
+                      <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                     )}
                   </Button>
 
                   {/* Color Picker */}
-                  <div className="relative w-4 h-4 lg:w-5 lg:h-5 flex-shrink-0">
+                  <div className="relative w-5 h-5 flex-shrink-0">
                     <div
-                      className="w-4 h-4 lg:w-5 lg:h-5 rounded-full border-2 border-white dark:border-border shadow-sm ring-1 ring-black/10 transition-transform group-hover:scale-110 cursor-pointer overflow-hidden"
+                      className="w-5 h-5 rounded-full border-2 border-white dark:border-border ring-1 ring-black/10 transition-transform group-hover:scale-110"
                       style={{ backgroundColor: entry.color }}
-                    >
-                      <input
-                        type="color"
-                        value={entry.color}
-                        onChange={(e) =>
-                          updateEntryColor(entry.id, e.target.value)
-                        }
-                        className="w-full h-full opacity-0 cursor-pointer"
-                        title="Change color"
-                        aria-label={`Color for entry ${entry.text || "untitled"}`}
-                        disabled={!entry.active}
-                      />
-                    </div>
+                    />
+                    {/* The invisible input is larger than the dot, so it is easy to hit with a finger. */}
+                    <input
+                      type="color"
+                      value={entry.color}
+                      onChange={(e) =>
+                        updateEntryColor(entry.id, e.target.value)
+                      }
+                      className="absolute -left-2 -top-2.5 h-10 w-9 opacity-0 cursor-pointer"
+                      title="Change color"
+                      aria-label={`Color for entry ${entry.text || "untitled"}`}
+                      disabled={!entry.active}
+                    />
                   </div>
 
                   {/* Image Upload Button */}
@@ -1999,7 +2001,7 @@ export const SpinWheel = ({
                     />
                     <label
                       htmlFor={`image-upload-${entry.id}`}
-                      className={`h-6 w-6 lg:h-7 lg:w-7 flex-shrink-0 transition-all rounded-md flex items-center justify-center cursor-pointer ${entry.imageUrl
+                      className={`dz-hit h-7 w-7 flex-shrink-0 transition-all rounded-md flex items-center justify-center cursor-pointer ${entry.imageUrl
                         ? "text-blue-600 hover:text-white hover:bg-blue-500 border border-blue-300"
                         : "text-muted-foreground hover:text-foreground hover:bg-muted border border-transparent"
                         } ${!entry.active ? "opacity-50 cursor-not-allowed" : ""
@@ -2011,7 +2013,7 @@ export const SpinWheel = ({
                           ? `Change image for ${entry.text || "untitled"}`
                           : `Add image for ${entry.text || "untitled"}`}
                       </span>
-                      <ImageIcon className="h-3 w-3 lg:h-3.5 lg:w-3.5" aria-hidden="true" />
+                      <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                     </label>
                   </div>
 
@@ -2025,7 +2027,7 @@ export const SpinWheel = ({
                       title="Remove image"
                       aria-label={`Remove image from ${entry.text || "untitled"}`}
                     >
-                      <X className="h-3 w-3 lg:h-3.5 lg:w-3.5" aria-hidden="true" />
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
                     </Button>
                   )}
 
@@ -2034,7 +2036,7 @@ export const SpinWheel = ({
                     value={entry.text}
                     onChange={(e) => updateEntry(entry.id, e.target.value)}
                     maxLength={MAX_ENTRY_TEXT_LEN}
-                    className={`flex-1 border-0 bg-transparent focus-visible:ring-1 focus-visible:ring-primary/50 px-1.5 lg:px-2 py-1 h-auto text-xs lg:text-sm font-semibold ${entry.active ? "text-foreground" : "text-muted-foreground"
+                    className={`flex-1 border-0 bg-transparent focus-visible:ring-1 focus-visible:ring-primary/50 min-w-0 px-1 lg:px-2 py-1 h-auto text-base lg:text-sm font-semibold ${entry.active ? "text-foreground" : "text-muted-foreground"
                       }`}
                     disabled={!entry.active}
                     placeholder="Entry name"
@@ -2046,11 +2048,11 @@ export const SpinWheel = ({
                     onClick={() => removeEntry(entry.id)}
                     size="icon"
                     variant="ghost"
-                    className="h-6 w-6 lg:h-7 lg:w-7 text-muted-foreground hover:text-white hover:bg-red-500 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-all flex-shrink-0 border border-transparent hover:border-red-400 rounded-md"
+                    className="dz-hit h-7 w-7 text-muted-foreground hover:text-white hover:bg-red-600 lg:opacity-0 lg:group-hover:opacity-100 lg:focus:opacity-100 transition-all flex-shrink-0 border border-transparent hover:border-red-400 rounded-md"
                     title="Remove"
                     aria-label={`Remove entry ${entry.text || "untitled"}`}
                   >
-                    <Trash2 className="h-3 w-3 lg:h-3.5 lg:w-3.5" aria-hidden="true" />
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </Button>
                 </div>
               ))}

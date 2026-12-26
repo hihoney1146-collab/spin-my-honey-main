@@ -156,7 +156,7 @@ const SpinWheelFairnessStudy = () => {
               {summary.uniformPass ? "uniform (pass)" : "review needed"} · max deviation{" "}
               {summary.maxDeviationPct}%
             </p>
-            <div className="overflow-x-auto">
+            <div tabIndex={0} className="overflow-x-auto">
               <table className="w-full text-sm border-collapse min-w-[480px]">
                 <thead>
                   <tr className="border-b border-border">

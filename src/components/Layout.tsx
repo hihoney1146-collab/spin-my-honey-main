@@ -97,7 +97,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
   }));
 
   const footerLinkClass =
-    "text-[0.95rem] leading-snug text-muted-foreground hover:text-foreground hover:underline underline-offset-4 decoration-primary decoration-2 inline-block py-0.5";
+    "text-[0.95rem] leading-snug text-muted-foreground hover:text-foreground hover:underline underline-offset-4 decoration-primary decoration-2 inline-block py-1.5";
 
   const footerLinks = [
     { to: "/", label: "Home" },
@@ -383,7 +383,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               <h3 className="font-bold text-lg mb-4 text-foreground">
                 Quick Links
               </h3>
-              <ul className="space-y-3">
+              <ul className="space-y-0.5">
                 {footerLinks.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className={footerLinkClass}>
@@ -395,7 +395,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               <h3 className="font-bold text-lg mb-3 mt-6 text-foreground">
                 Team
               </h3>
-              <ul className="space-y-3">
+              <ul className="space-y-0.5">
                 {teamAuthorFooterLinks.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className={footerLinkClass}>
@@ -411,7 +411,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               <h3 className="font-bold text-lg mb-4 text-foreground">
                 Featured Wheels
               </h3>
-              <ul className="space-y-3">
+              <ul className="space-y-0.5">
                 {getFeaturedWheelLinks().map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className={footerLinkClass}>
@@ -427,7 +427,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               <h3 className="font-bold text-lg mb-4 text-foreground">
                 Resources
               </h3>
-              <ul className="space-y-3">
+              <ul className="space-y-0.5">
                 {resourceLinks.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className={footerLinkClass}>
@@ -443,7 +443,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               <h3 className="font-bold text-lg mb-4 text-foreground">
                 Legal
               </h3>
-              <ul className="space-y-3">
+              <ul className="space-y-0.5">
                 {legalLinks.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className={footerLinkClass}>

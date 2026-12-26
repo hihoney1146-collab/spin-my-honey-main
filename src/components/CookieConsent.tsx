@@ -20,7 +20,7 @@ function consentToGtag(value: CookieConsentValue): ConsentState {
 
 export const CookieConsent = () => {
   const titleId = useId();
-  const dialogRef = useRef<HTMLDivElement>(null);
+  const bannerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
   const wasVisible = useRef(false);
@@ -72,46 +72,41 @@ export const CookieConsent = () => {
     return () => clearTimeout(timer);
   }, [isVisible]);
 
+  // The banner never blocks the page: visitors can scroll and spin before they choose, and consent stays
+  // denied until they do. Focus moves here only when the visitor opened it from "Cookie settings".
   useEffect(() => {
-    if (!isVisible) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    dialogRef.current?.focus();
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [isVisible]);
+    if (isVisible && storedChoice) bannerRef.current?.focus();
+  }, [isVisible, storedChoice]);
 
   if (!isVisible && !isLeaving) return null;
 
   return (
         <div
-          className={`fixed inset-0 z-50 flex items-end justify-center p-4 md:p-6 pointer-events-none ${
+          className={`fixed inset-0 z-50 flex items-end justify-center p-3 md:p-6 pointer-events-none ${
             isVisible ? "cookie-banner-in" : "cookie-banner-out"
           }`}
           role="presentation"
         >
           <Card
-            ref={dialogRef}
+            ref={bannerRef}
             tabIndex={-1}
             role="dialog"
-            aria-modal="true"
             aria-labelledby={titleId}
-            className="pointer-events-auto max-w-4xl w-full bg-background backdrop-blur-md border-primary/20 shadow-lg shadow-primary/5 p-4 md:p-6 flex flex-col md:flex-row items-center gap-4 md:gap-8 outline-none relative"
+            className="pointer-events-auto max-w-4xl w-full bg-card border-foreground/25 shadow-2xl shadow-black/40 p-4 md:p-5 flex flex-col md:flex-row items-center gap-3 md:gap-8 outline-none relative"
           >
             <div className="flex items-start gap-4 flex-1 w-full">
               <div className="bg-primary/10 p-2 rounded-full hidden sm:block shrink-0">
                 <Cookie className="h-6 w-6 text-primary" aria-hidden />
               </div>
-              <div className="space-y-2 flex-1">
+              <div className="space-y-1 flex-1">
                 <h2
                   id={titleId}
-                  className="font-semibold text-lg flex items-center gap-2"
+                  className="font-semibold text-base md:text-lg flex items-center gap-2"
                 >
                   <Cookie className="h-5 w-5 text-primary sm:hidden" aria-hidden />
                   Cookie preferences
                 </h2>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <p className="text-[13px] md:text-sm text-muted-foreground leading-snug">
                   We use cookies and similar technologies for essential site
                   function, analytics, and advertising (including Google AdSense).
                   You can accept all cookies or decline non-essential use. Read

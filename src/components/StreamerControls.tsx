@@ -30,10 +30,10 @@ export function StreamerControls({
 
   return (
     <div className="relative z-20 w-full max-w-[660px] mx-auto flex flex-col gap-3 mb-1">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-2">
         <label
           htmlFor="streamer-mode"
-          className="flex items-center gap-2 cursor-pointer rounded-md py-1 pr-2 focus-within:outline-none focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2"
+          className="flex items-center gap-2 cursor-pointer rounded-md py-2 focus-within:outline-none focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2"
           style={streamerMode ? { color: "var(--stream-fg)" } : undefined}
         >
           <Switch
@@ -42,7 +42,7 @@ export function StreamerControls({
             onCheckedChange={onStreamerModeChange}
             aria-label="Streamer mode (chroma key background)"
           />
-          <span className="text-sm font-medium select-none">
+          <span className="text-[13px] sm:text-sm font-medium leading-tight select-none">
             Streamer mode (chroma key)
           </span>
         </label>
@@ -55,7 +55,7 @@ export function StreamerControls({
             className={
               streamerMode
                 ? "gap-2 rounded-full border border-white/80 !bg-black !text-white shadow-none hover:!bg-black hover:!text-white hover:opacity-90 [&_svg]:!text-white"
-                : "gap-2"
+                : "gap-2 shrink-0"
             }
             style={
               streamerMode

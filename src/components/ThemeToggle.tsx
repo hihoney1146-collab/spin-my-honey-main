@@ -16,7 +16,7 @@ export function ThemeToggle() {
       <Button
         variant="ghost"
         size="icon"
-        className="h-9 w-9 rounded-lg"
+        className="h-11 w-11 lg:h-9 lg:w-9 rounded-full"
         disabled
         aria-label="Toggle theme"
       >
@@ -29,7 +29,7 @@ export function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
-      className="h-9 w-9 rounded-lg hover:bg-primary/10 transition-all duration-300"
+      className="h-11 w-11 lg:h-9 lg:w-9 rounded-full transition-all duration-300"
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       aria-label="Toggle theme"
     >

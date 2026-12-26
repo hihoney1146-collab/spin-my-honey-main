@@ -136,7 +136,7 @@ export function RaffleWheel({ presetOptionLabels }: RaffleWheelProps) {
 
   return (
     <div className="space-y-4">
-      <Card className="p-4 md:p-5 space-y-4" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Ticket className="h-5 w-5" />
           <span>Raffle &amp; prize draw controls</span>

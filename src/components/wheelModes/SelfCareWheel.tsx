@@ -46,7 +46,7 @@ export function SelfCareWheel({ presetOptionLabels: _presetOptionLabels }: SelfC
 
   return (
     <div className="space-y-4">
-      <Card className="p-4 md:p-5 space-y-4" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Heart className="h-5 w-5" />
           <span>Choose a wheel</span>
@@ -108,10 +108,10 @@ export function SelfCareWheel({ presetOptionLabels: _presetOptionLabels }: SelfC
           </p>
         )}
 
-        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+        <p className="text-sm font-semibold text-foreground">
           On the wheel now ({wheelSync.entryLabels.length})
         </p>
-        <ul className="text-sm text-foreground grid sm:grid-cols-2 gap-1">
+        <ul className="dz-inline-list text-sm text-foreground">
           {wheelSync.entryLabels.map((label) => (
             <li key={label}>{label}</li>
           ))}
@@ -127,7 +127,7 @@ export function SelfCareWheel({ presetOptionLabels: _presetOptionLabels }: SelfC
       />
 
       {view.mode === "areas" && view.focus === null ? (
-        <Card className="p-4 md:p-5 space-y-3" style={opaqueStyle}>
+        <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
           <h3 className="font-bold">The six areas and ideas for each</h3>
           <p className="text-sm text-muted-foreground" aria-live="polite">
             {landedArea

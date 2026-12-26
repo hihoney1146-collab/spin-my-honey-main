@@ -16,7 +16,7 @@ export function WheelDirectory() {
     <section
       id="browse-indexed-wheels"
       aria-labelledby="wheel-directory-heading"
-      className="w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24 overflow-clip"
+      className="w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24 overflow-clip"
     >
       <div className="max-w-6xl mx-auto">
         <header className="mb-8 sm:mb-12 max-w-3xl">

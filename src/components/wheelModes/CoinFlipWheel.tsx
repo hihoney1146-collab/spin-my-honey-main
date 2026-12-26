@@ -705,7 +705,7 @@ export function CoinFlipWheel({ presetOptionLabels }: CoinFlipWheelProps) {
 
   return (
     <div className="space-y-4">
-      <Card className="p-4 md:p-5 space-y-4" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Coins className="h-5 w-5" />
           <span>Coin flip controls</span>
@@ -1059,7 +1059,7 @@ export function CoinFlipWheel({ presetOptionLabels }: CoinFlipWheelProps) {
       </Card>
 
       {journal.length > 0 ? (
-        <Card className="p-4 md:p-5 space-y-3" data-testid="coin-journal" style={opaqueStyle}>
+        <Card className="dz-tool-panel p-4 space-y-3" data-testid="coin-journal" style={opaqueStyle}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-bold text-lg">
               Session journal ({journal.length} decision
@@ -1112,7 +1112,7 @@ export function CoinFlipWheel({ presetOptionLabels }: CoinFlipWheelProps) {
       ) : null}
 
       {lastSnapshot ? (
-        <Card className="p-4 md:p-5 space-y-4" data-testid="coin-result-card" style={opaqueStyle}>
+        <Card className="dz-tool-panel p-4 space-y-3" data-testid="coin-result-card" style={opaqueStyle}>
           <h3 className="font-bold text-lg">Result card</h3>
           {lastSnapshot.question ? (
             <p className="text-muted-foreground" data-testid="result-card-question">

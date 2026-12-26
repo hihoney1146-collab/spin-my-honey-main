@@ -70,13 +70,13 @@ export function OutfitPickerWheel({
 
   return (
     <div className="space-y-4">
-      <Card className="p-4 md:p-5 space-y-4" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Shirt className="h-5 w-5" />
           <span>Occasion &amp; weather filters</span>
         </div>
         <div className="space-y-2">
-          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+          <p className="text-sm font-semibold text-foreground">
             Occasion
           </p>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Occasion">
@@ -94,7 +94,7 @@ export function OutfitPickerWheel({
           </div>
         </div>
         <div className="space-y-2">
-          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+          <p className="text-sm font-semibold text-foreground">
             Weather
           </p>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Weather">
@@ -116,7 +116,7 @@ export function OutfitPickerWheel({
           {wheelSync.entryLabels.length} looks match). Custom edits stick until you
           switch filters. Then the new combination replaces them.
         </p>
-        <ul className="text-sm text-foreground grid sm:grid-cols-2 gap-1">
+        <ul className="dz-inline-list text-sm text-foreground">
           {wheelSync.entryLabels.map((label) => (
             <li key={label}>{label}</li>
           ))}

@@ -56,6 +56,7 @@
 /* Decorative wheels are wider than the page on purpose. `clip` (unlike `hidden`) does not create a
    scroll container, so scroll timelines and position: sticky keep working. */
 #main-content {
+  overflow-x: hidden;
   overflow-x: clip;
 }
 
@@ -225,6 +226,7 @@ h4,
   --cap: clamp(150px, 25vw, 400px);
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   overflow: clip;
   padding-bottom: calc(var(--cap) + clamp(48px, 6vw, 88px));
 }
@@ -291,6 +293,7 @@ h4,
 .dz-arc {
   position: relative;
   height: calc(14vw + 6px);
+  overflow: hidden;
   overflow: clip;
 }
 
@@ -317,6 +320,7 @@ h4,
 
 .dz-step {
   border-radius: clamp(1.5rem, 3vw, 2.5rem);
+  overflow: hidden;
   overflow: clip;
 }
 
@@ -439,6 +443,53 @@ h4,
 .dz-pill:hover {
   border-color: hsl(var(--foreground) / 0.5);
   background: hsl(var(--muted));
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Tool panels above a wheel: compact, so the wheel itself stays near the top                   */
+/* ------------------------------------------------------------------------------------------ */
+
+/* "On the wheel now": the same list, flowing in a few lines instead of one row per entry. */
+.dz-inline-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0.25rem !important;
+  line-height: 1.5;
+  color: hsl(var(--muted-foreground));
+}
+
+.dz-inline-list > li:not(:last-child)::after {
+  content: "\00b7" / "";
+  margin-inline: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  /* A filter label and its buttons share one line. */
+  .dz-tool-panel .space-y-2:has(> :is(p, span) + [role="group"]:last-child) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+
+  .dz-tool-panel .space-y-2:has(> :is(p, span) + [role="group"]:last-child) > * {
+    margin: 0;
+  }
+
+  .dz-tool-panel .space-y-2:has(> :is(p, span) + [role="group"]:last-child) > :first-child {
+    flex: none;
+    min-width: 5.5rem;
+  }
+}
+
+/* A finger-sized hit area around a small icon button. */
+.dz-hit {
+  position: relative;
+}
+
+.dz-hit::after {
+  content: "";
+  position: absolute;
+  inset: -8px -4px;
 }
 
 /* ------------------------------------------------------------------------------------------ */

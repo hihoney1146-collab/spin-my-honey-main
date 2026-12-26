@@ -75,7 +75,7 @@ const CookiePolicy = () => {
               We classify the cookies used on our site by their purpose and
               lifespan:
             </p>
-            <div className="overflow-x-auto rounded-lg border border-border/60">
+            <div tabIndex={0} className="overflow-x-auto rounded-lg border border-border/60">
               <table className="w-full min-w-[640px] text-sm border-collapse">
                 <thead>
                   <tr className="border-b-2 border-primary/20 bg-primary/5">

@@ -40,7 +40,7 @@
     "classroom-spinner": {
       "src": "/screenshots/classroom-spinner.webp",
       "width": 1200,
-      "height": 1255,
+      "height": 1260,
       "alt": "Classroom spinner on the Student picker tab with eight names after a spin, stopped on Morgan",
       "caption": "The Student picker tab after one spin, with the Teams and Timer tabs beside it. Remove after pick was switched off for this screenshot."
     },
@@ -89,7 +89,7 @@
     "random-hobby-generator-wheel": {
       "src": "/screenshots/random-hobby-generator-wheel.webp",
       "width": 1200,
-      "height": 2000,
+      "height": 1755,
       "alt": "Random hobby generator with the Free to start filter on and 16 hobbies on the wheel, stopped on Yoga, with a first step for yoga below",
       "caption": "The Free to start filter leaves 16 of the 30 hobbies on the wheel. After one spin the pointer stopped on Yoga, and the card below gives a first step for it.",
       "capturedOn": "2026-12-26"
@@ -98,7 +98,7 @@
       "src": "/screenshots/team-generator-wheel.webp",
       "width": 1200,
       "height": 791,
-      "alt": "Team generator settings with eight names, two teams and random team names on, above the result: Cosmic Llamas and Fuzzy Narwhals with four members each",
+      "alt": "Team generator settings with eight names, two teams and random team names on, above the result: Cosmic Hawks and Daring Comets with four members each",
       "caption": "Two parts of the same page after one click on Generate teams: the settings, and the two named teams it made. On the page, the team list appears right below these settings, above the wheel."
     },
     "secret-santa-wheel-generator": {

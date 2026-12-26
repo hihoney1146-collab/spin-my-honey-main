@@ -8,13 +8,13 @@ const ROWS = ["w-3/5", "w-4/5", "w-2/5", "w-3/4", "w-1/2"] as const;
 /** Rays around the winner medal. */
 const CONFETTI = [0, 1, 2, 3, 4, 5, 6, 7] as const;
 
-const frame = "relative min-h-[15rem] md:min-h-0 overflow-clip";
+const frame = "relative h-36 sm:h-60 md:h-auto overflow-clip";
 
 /** One small picture per homepage step: a list, a wheel, a winner. Decorative, so hidden from assistive tech. */
 export const HowToArt = ({ step }: { step: number }) => {
   if (step === 0) {
     return (
-      <div aria-hidden="true" className={`${frame} flex items-end justify-center px-6 md:px-10`}>
+      <div aria-hidden="true" className={`${frame} flex items-start md:items-end justify-center px-6 md:px-10`}>
         <div className="w-full max-w-sm rounded-t-3xl bg-white px-6 pt-7 pb-2 rotate-[-3deg] translate-y-4 origin-bottom">
           {ROWS.map((width, i) => (
             <div key={width} className="flex items-center gap-4 border-b border-[hsl(var(--dz-ink)/0.12)] py-3.5 last:border-0">
@@ -39,8 +39,8 @@ export const HowToArt = ({ step }: { step: number }) => {
   }
 
   return (
-    <div aria-hidden="true" className={`${frame} grid place-items-center py-14 md:py-0`}>
-      <div className="relative grid place-items-center h-52 w-52 lg:h-64 lg:w-64">
+    <div aria-hidden="true" className={`${frame} grid place-items-center`}>
+      <div className="relative grid place-items-center h-52 w-52 lg:h-64 lg:w-64 max-sm:scale-[0.6] max-sm:-translate-y-3">
         {CONFETTI.map((i) => (
           <span
             key={i}

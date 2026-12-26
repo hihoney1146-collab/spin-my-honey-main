@@ -57,7 +57,7 @@ function FilterGroup<K extends string>({
 }) {
   return (
     <div className="space-y-2">
-      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{title}</p>
+      <p className="text-sm font-semibold text-foreground">{title}</p>
       <div className="flex flex-wrap gap-2" role="group" aria-label={title}>
         {options.map((option) => (
           <Button
@@ -93,7 +93,7 @@ export function HobbyGeneratorWheel({ presetOptionLabels: _presetOptionLabels }:
 
   return (
     <div className="space-y-4">
-      <Card className="p-4 md:p-5 space-y-4" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Palette className="h-5 w-5" />
           <span>Narrow the hobbies</span>
@@ -110,7 +110,7 @@ export function HobbyGeneratorWheel({ presetOptionLabels: _presetOptionLabels }:
           {wheelSync.entryLabels.length} hobbies on the wheel. Each filter rebuilds the wheel from a list of 30
           tagged hobbies. Your own edits stay until you change a filter.
         </p>
-        <ul className="text-sm text-foreground grid grid-cols-2 sm:grid-cols-3 gap-1">
+        <ul className="dz-inline-list text-sm text-foreground">
           {wheelSync.entryLabels.map((label) => (
             <li key={label}>{label}</li>
           ))}

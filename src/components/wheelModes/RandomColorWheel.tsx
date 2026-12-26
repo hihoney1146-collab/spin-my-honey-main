@@ -20,7 +20,7 @@ export function RandomColorWheel() {
 
   return (
     <div className="space-y-4">
-      <Card className="p-4 md:p-5 space-y-4" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Palette className="h-5 w-5" />
           <span>Color set</span>
@@ -47,7 +47,7 @@ export function RandomColorWheel() {
           code such as #FF5733 with Bulk Add and that slice shows the exact
           shade. List edits stay until you pick a color set again.
         </p>
-        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+        <p className="text-sm font-semibold text-foreground">
           On the wheel now ({wheelSync.entryLabels.length})
         </p>
         <ul className="flex flex-wrap gap-2 text-sm text-foreground">

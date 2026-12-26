@@ -161,10 +161,10 @@ const WheelProgrammaticPage = () => {
         </script>
       </Helmet>
 
-      <article className={streamerMode ? "w-full" : "container mx-auto px-4 py-8 md:py-12 max-w-5xl"}>
+      <article className={streamerMode ? "w-full" : "container mx-auto px-4 pt-3 pb-8 md:pt-5 md:pb-12 max-w-5xl"}>
         {!streamerMode ? (
           <>
-        <nav aria-label="Breadcrumb" className="mb-6">
+        <nav aria-label="Breadcrumb" className="mb-3 md:mb-4">
           <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
             <li>
               <Link to="/" className="hover:text-primary transition-colors">
@@ -185,17 +185,17 @@ const WheelProgrammaticPage = () => {
         </nav>
 
         {page.category ? (
-          <p className="text-base text-primary font-semibold mb-2">
+          <p className="text-sm text-primary font-semibold mb-1">
             {page.category}
           </p>
         ) : null}
 
-        <h1 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-4 text-foreground">
+        <h1 className="dz-display text-[1.9rem] sm:text-4xl md:text-[2.6rem] mb-2 text-foreground">
           {page.h1}
         </h1>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <AuthorByline className="mb-2" variant="maintained" />
-          <p className="text-sm text-muted-foreground mb-2">
+        <div className="flex flex-wrap items-baseline gap-x-3 mb-3">
+          <AuthorByline className="!mb-0" variant="maintained" />
+          <p className="text-sm text-muted-foreground">
             Last updated:{" "}
             <time dateTime={lastUpdatedIso}>{lastUpdatedLabel}</time>
           </p>

@@ -153,7 +153,7 @@ export function ExercisePickerWheel({ presetOptionLabels, compactEmbed = false }
       />
 
       {compactEmbed ? null : (
-        <Card className="p-4 md:p-5 space-y-4" style={opaqueStyle}>
+        <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
           <div className="flex items-center gap-2 text-primary font-semibold">
             <Dumbbell className="h-5 w-5" />
             <span>Circuit builder and interval timer</span>

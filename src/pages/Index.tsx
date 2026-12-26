@@ -331,7 +331,7 @@ const Index = () => {
         {/* H1 + direct-answer paragraph, above the crown of a giant wheel that turns as you scroll */}
         <section
           id="intro-answer"
-          className="dz-crown w-full px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 md:pt-28"
+          className="dz-crown w-full px-4 sm:px-6 lg:px-8 pt-8 sm:pt-20 md:pt-24"
         >
           <WheelArt slices={16} hub={false} className="dz-crown__wheel" style={{ "--turn-from": "-14deg", "--turn-to": "50deg" } as CSSProperties} />
           <span aria-hidden="true" className="dz-pointer" />
@@ -352,7 +352,7 @@ const Index = () => {
         {/* How to spin the wheel: three slices that stack as you scroll */}
         <section
           id="how-to-spin"
-          className="w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
+          className="w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24"
         >
           <div className="max-w-6xl mx-auto">
             <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-8 sm:mb-12">
@@ -365,8 +365,8 @@ const Index = () => {
                   style={{ ...staggerVars(i), ...sliceVars(HOW_TO_SLICES[i]) }}
                   className="dz-slice dz-step grid md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:min-h-[24rem]"
                 >
-                  <div className="flex flex-col justify-between gap-10 p-6 sm:p-10 lg:p-12">
-                    <span aria-hidden="true" className="dz-numeral text-7xl sm:text-8xl lg:text-9xl">
+                  <div className="flex flex-col justify-between gap-5 sm:gap-10 p-6 sm:p-10 lg:p-12">
+                    <span aria-hidden="true" className="dz-numeral text-6xl sm:text-8xl lg:text-9xl">
                       {`0${i + 1}`}
                     </span>
                     <div>
@@ -383,7 +383,7 @@ const Index = () => {
               ))}
             </ol>
             {HOME_SCREENSHOT ? (
-              <div className="mt-16 sm:mt-24">
+              <div className="mt-10 sm:mt-24">
                 <ToolScreenshotFigure shot={HOME_SCREENSHOT} />
               </div>
             ) : null}
@@ -393,7 +393,7 @@ const Index = () => {
         {/* What is an online spin wheel */}
         <section
           id="what-is-a-spin-wheel"
-          className="w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
+          className="w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24"
         >
           <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
             <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl">
@@ -433,7 +433,7 @@ const Index = () => {
         {/* What people use this wheel for: solid slices of different sizes */}
         <section
           id="use-cases"
-          className="w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24 overflow-clip"
+          className="w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24 overflow-clip"
         >
           <div className="max-w-6xl mx-auto">
             <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-8 sm:mb-12">
@@ -444,13 +444,13 @@ const Index = () => {
                 <div
                   key={uc.title}
                   style={{ ...fanVars(i), ...sliceVars(USE_CASE_SLICES[i]) }}
-                  className={`dz-slice rounded-[1.75rem] flex p-6 sm:p-8 ${
+                  className={`dz-slice rounded-[1.75rem] flex p-5 sm:p-8 ${
                     i === USE_CASES.length - 1
-                      ? "flex-col sm:flex-row sm:items-center gap-8 sm:gap-10"
-                      : "flex-col justify-between gap-10 lg:min-h-[17rem]"
+                      ? "gap-4 sm:items-center sm:gap-10"
+                      : "gap-4 sm:flex-col sm:justify-between sm:gap-10 lg:min-h-[17rem]"
                   } ${USE_CASE_SPANS[i]}`}
                 >
-                  <uc.icon className="h-11 w-11 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  <uc.icon className="h-8 w-8 sm:h-11 sm:w-11 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   <div>
                     <h3 className="dz-display text-2xl sm:text-[1.75rem] mb-2">
                       {uc.title}
@@ -469,7 +469,7 @@ const Index = () => {
         <section
           id="why-fair"
           style={sliceVars(3)}
-          className="dz-slice dz-timeline w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-32 my-8 sm:my-12 overflow-clip"
+          className="dz-slice dz-timeline w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24 lg:py-32 my-8 sm:my-12 overflow-clip"
         >
           <div className="relative max-w-6xl mx-auto">
             <div className="relative z-10 lg:max-w-[56%]">
@@ -513,7 +513,7 @@ const Index = () => {
               rim={false}
               hub={false}
               faceClassName="dz-apart"
-              className="mx-auto mt-12 w-64 sm:w-80 lg:!absolute lg:mt-0 lg:w-[620px] lg:top-1/2 lg:-translate-y-1/2 lg:left-[64%]"
+              className="!hidden lg:!block lg:!absolute lg:w-[620px] lg:top-1/2 lg:-translate-y-1/2 lg:left-[64%]"
             />
           </div>
         </section>
@@ -521,7 +521,7 @@ const Index = () => {
         {/* Is the wheel rigged */}
         <section
           id="is-the-wheel-rigged"
-          className="w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
+          className="w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24"
         >
           <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
             <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl lg:sticky lg:top-28 lg:self-start">
@@ -567,7 +567,7 @@ const Index = () => {
         {featuredPosts.length > 0 && (
           <section
             id="featured-blog-posts"
-            className="w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24 overflow-clip"
+            className="w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24 overflow-clip"
           >
             <div className="max-w-6xl mx-auto">
               <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-4 text-foreground">
@@ -576,27 +576,27 @@ const Index = () => {
               <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-8 sm:mb-10">
                 Guides for fair picks, team icebreakers, and seasonal giveaways.
               </p>
-              <ul className="dz-stagger grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              <ul className="dz-stagger grid gap-x-6 gap-y-6 sm:gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
                 {featuredPosts.map((post, i) => (
                   <li key={post.slug} style={staggerVars(i)}>
                     <Link
                       to={`${BLOG_INDEX_PATH}/${post.slug}`}
-                      className="group flex flex-col h-full rounded-2xl"
+                      className="group grid grid-cols-[7.5rem_minmax(0,1fr)] grid-rows-[auto_auto_1fr] gap-x-4 rounded-2xl sm:flex sm:flex-col sm:h-full"
                     >
                       <BlogFeaturedImage
                         slug={post.slug}
                         alt=""
-                        className="rounded-2xl mb-5 shrink-0"
+                        className="rounded-xl sm:rounded-2xl sm:mb-5 shrink-0 row-span-3 self-start !aspect-square sm:!aspect-[40/21]"
                         imageClassName="transition-[scale] duration-500 group-hover:[scale:1.04]"
                         sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
                       />
-                      <h3 className="text-xl font-bold leading-snug text-foreground group-hover:text-primary transition-colors mb-2 line-clamp-3">
+                      <h3 className="text-base sm:text-xl font-bold leading-snug text-foreground group-hover:text-primary transition-colors mb-2 line-clamp-3">
                         {post.title.replace(/\s*\|\s*Online Spin Wheel\s*$/i, "")}
                       </h3>
-                      <p className="text-sm text-muted-foreground line-clamp-3">
+                      <p className="text-sm text-muted-foreground line-clamp-2 sm:line-clamp-3">
                         {post.excerpt}
                       </p>
-                      <span className="inline-block mt-auto pt-4 text-sm font-medium text-primary group-hover:underline">
+                      <span className="inline-block mt-auto pt-1 sm:pt-4 text-sm font-medium text-primary group-hover:underline">
                         Read article →
                       </span>
                     </Link>
@@ -618,7 +618,7 @@ const Index = () => {
         {/* FAQ */}
         <section
           id="homepage-faq"
-          className="w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
+          className="w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24"
         >
           <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
             <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl lg:sticky lg:top-28 lg:self-start">
