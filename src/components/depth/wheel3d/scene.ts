@@ -108,6 +108,19 @@ const lightMatrix = (): Mat4 => {
   ]);
 };
 
+/** Chrome can hand out a 3D context that the processor draws, far too slowly to scroll with. */
+const isSoftwareDrawn = (gl: WebGL2RenderingContext): boolean => {
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+  return /swiftshader|llvmpipe|softpipe|basic render|software/i.test(name);
+};
+
+/** A frame slower than this, most of the time, means the device is struggling. */
+const SLOW_FRAME_MS = 42;
+const WATCHED_FRAMES = 12;
+/** Set once a device proved too slow, so later pages in the same visit keep the flat pictures. */
+let isTooSlow = false;
+
 export type WheelScene = { destroy: () => void };
 
 /** Returns null when the device cannot draw it well; the flat pictures then simply stay. */
@@ -116,6 +129,7 @@ export const createWheelScene = (
   root: HTMLElement,
   onVisible: (visible: boolean) => void,
 ): WheelScene | null => {
+  if (isTooSlow) return null;
   const gl = canvas.getContext("webgl2", {
     alpha: true,
     antialias: true,
@@ -123,6 +137,11 @@ export const createWheelScene = (
     powerPreference: "low-power",
   });
   if (!gl) return null;
+  if (isSoftwareDrawn(gl)) {
+    isTooSlow = true;
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return null;
+  }
 
   const program = compile(gl, VERTEX, FRAGMENT);
   const shadowProgram = compile(gl, SHADOW_VERTEX, SHADOW_FRAGMENT);
@@ -343,12 +362,16 @@ export const createWheelScene = (
   let width = 0;
   let height = 0;
   let top = 0;
+  /** Fewer pixels, after a first run of slow frames. */
+  let isEased = false;
   const resize = () => {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     top = canvas.offsetTop;
     const cap = window.matchMedia("(pointer: coarse)").matches ? 1.5 : 2;
-    const density = Math.min(window.devicePixelRatio || 1, cap, Math.sqrt(MAX_PIXELS / Math.max(1, width * height)));
+    const density = isEased
+      ? 0.8
+      : Math.min(window.devicePixelRatio || 1, cap, Math.sqrt(MAX_PIXELS / Math.max(1, width * height)));
     canvas.width = Math.round(width * density);
     canvas.height = Math.round(height * density);
   };
@@ -388,8 +411,33 @@ export const createWheelScene = (
   let last = 0;
   let shown = false;
 
+  let watched = 0;
+  let slow = 0;
+  /** Returns false when the scene gave up and handed the page back to the flat pictures. */
+  const keepPace = (elapsed: number): boolean => {
+    watched += 1;
+    if (elapsed > SLOW_FRAME_MS) slow += 1;
+    if (watched < WATCHED_FRAMES) return true;
+    const isStruggling = slow > WATCHED_FRAMES * 0.6;
+    watched = 0;
+    slow = 0;
+    if (!isStruggling) return true;
+    if (!isEased) {
+      isEased = true;
+      resize();
+      return true;
+    }
+    isTooSlow = true;
+    canvas.style.visibility = "hidden";
+    onVisible(false);
+    destroy();
+    return false;
+  };
+
   const tick = (now: number) => {
     frame = 0;
+    // Only frames that follow straight on from another drawn frame say anything about speed.
+    if (last && shown && now - last < 1000 && !keepPace(now - last)) return;
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
     last = now;
     const follow = 1 - Math.exp(-dt * 11);
