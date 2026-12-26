@@ -7,7 +7,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RandomStudentPickerWheel } from "./RandomStudentPickerWheel";
 import { TeamGeneratorWheel } from "./TeamGeneratorWheel";
 import { GraduationCap, Maximize2, Minimize2, Timer } from "lucide-react";
-import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 type ClassroomSpinnerWheelProps = {
   presetOptionLabels?: string[];
@@ -65,11 +64,10 @@ export function ClassroomSpinnerWheel({
   const shellClass = fullscreen
     ? "fixed inset-0 z-50 bg-background p-4 overflow-auto"
     : "space-y-4";
-  const opaqueStyle = useStreamerOpaqueStyle();
 
   return (
     <div className={shellClass}>
-      <Card className="p-4 flex flex-wrap items-center justify-between gap-3" style={opaqueStyle}>
+      <Card className="p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-primary font-semibold">
           <GraduationCap className="h-5 w-5" />
           <span>Teacher mode hub</span>
@@ -94,7 +92,7 @@ export function ClassroomSpinnerWheel({
       </Card>
 
       <Tabs defaultValue="students" className="w-full">
-        <TabsList className="grid w-full grid-cols-3 max-w-lg" style={opaqueStyle}>
+        <TabsList className="grid w-full grid-cols-3 max-w-lg">
           <TabsTrigger value="students">Student picker</TabsTrigger>
           <TabsTrigger value="teams">Teams</TabsTrigger>
           <TabsTrigger value="timer">Timer</TabsTrigger>
@@ -109,7 +107,7 @@ export function ClassroomSpinnerWheel({
         </TabsContent>
 
         <TabsContent value="timer" className="mt-4">
-          <Card className="p-5 md:p-6 space-y-4" style={opaqueStyle}>
+          <Card className="p-5 md:p-6 space-y-4">
             <div className="flex items-center gap-2 text-primary font-semibold">
               <Timer className="h-5 w-5" />
               <span>Classroom countdown</span>

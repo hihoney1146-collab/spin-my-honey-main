@@ -26,7 +26,7 @@ import {
 import { OptimizedImage } from "./OptimizedImage";
 import { SocialShare } from "./SocialShare";
 import { ThemeToggle } from "./ThemeToggle";
-import { WheelArt } from "@/components/depth/WheelArt";
+import { WheelFace } from "@/components/depth/WheelFace";
 import {
   BLOG_INDEX_PATH,
   WHEEL_HUB_PATH,
@@ -39,27 +39,11 @@ import {
 } from "@/lib/siteInternalLinks";
 import { SITE_SOCIAL_LINKS } from "@/lib/teamLinks";
 import { openCookieSettings } from "@/lib/cookieConsentEvents";
-import { contrastForeground, contrastForegroundHslTriplet } from "@/lib/contrastColor";
-import { useStreamerMode } from "@/lib/useStreamerMode";
 import { CONTACT_EMAIL } from "@/lib/schema";
 
 export const Layout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { streamerMode, streamBg } = useStreamerMode();
-  const streamFg = streamerMode ? contrastForeground(streamBg) : undefined;
-  // Every Tailwind text-foreground / text-muted-foreground utility under
-  // the chroma background reads these CSS variables, so overriding them
-  // keeps all of that text readable against whatever color is picked,
-  // instead of patching each label's className individually. Set as an
-  // inline style on the chroma wrapper below (not on document.documentElement)
-  // so the override stays scoped to the wheel page and does not leak into
-  // fixed overlays mounted outside it, like the cookie consent banner, which
-  // keep their own real theme background and must keep reading the real
-  // theme foreground.
-  const streamFgTriplet = streamerMode
-    ? contrastForegroundHslTriplet(streamBg)
-    : undefined;
 
   const isActive = (path: string) => {
     if (path === BLOG_INDEX_PATH) {
@@ -120,41 +104,6 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
     ...comparisonLinks,
     ...caseStudyLinks,
   ];
-
-  if (streamerMode) {
-    return (
-      <div
-        className="min-h-screen flex flex-col"
-        data-stream-layout
-        data-stream-bg={streamBg}
-        data-stream-fg={streamFg}
-        style={{
-          backgroundColor: streamBg,
-          color: streamFg,
-          "--stream-bg": streamBg,
-          "--stream-fg": streamFg,
-          "--foreground": streamFgTriplet,
-          "--card-foreground": streamFgTriplet,
-          "--muted-foreground": streamFgTriplet,
-          "--popover-foreground": streamFgTriplet,
-        } as React.CSSProperties}
-      >
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:ring-2 focus:ring-primary focus:ring-offset-2"
-        >
-          Skip to content
-        </a>
-        <main
-          id="main-content"
-          tabIndex={-1}
-          className="flex-1 flex flex-col items-center justify-center py-4 px-2"
-        >
-          {children}
-        </main>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -304,7 +253,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       {/* The page ends on the top edge of a giant wheel. The footer is always dark, in both themes. */}
       <footer className="dark mt-16 sm:mt-24 text-foreground">
         <div className="dz-arc" aria-hidden="true">
-          <WheelArt slices={48} hub={false} turn="none" className="dz-arc__wheel" />
+          <WheelFace face="home" className="dz-arc__wheel dz-turn--page" />
         </div>
         <div className="bg-background -mt-px">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">

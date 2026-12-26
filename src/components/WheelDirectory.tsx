@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { WheelArt } from "@/components/depth/WheelArt";
+import { WheelThumb } from "@/components/depth/WheelFace";
 import { getWheelsGroupedByCategory } from "@/lib/wheelPages";
 import { hasDedicatedWheelMode } from "@/data/wheelIndexPolicy";
 
@@ -40,9 +40,7 @@ export function WheelDirectory() {
               key={category}
               className="dz-plate break-inside-avoid mb-4 p-6"
             >
-              <h3 className="flex items-center gap-3.5 text-xl font-bold text-foreground mb-3 leading-tight">
-                {/* A tiny wheel with one slice per tool in this category. */}
-                <WheelArt slices={items.length} rim={false} hub={false} turn="none" className="w-9 shrink-0" />
+              <h3 className="text-xl font-bold text-foreground mb-3 leading-tight">
                 {category}
               </h3>
               <nav className="flex-1 min-h-0" aria-label={`${category} spin wheels`}>
@@ -53,8 +51,9 @@ export function WheelDirectory() {
                       <li key={w.slug}>
                         <Link
                           to={`/${w.slug}`}
-                          className="block -mx-3 px-3 py-2 text-base leading-snug text-foreground/90 no-underline rounded-xl transition-colors duration-150 hover:bg-muted hover:text-foreground"
+                          className="flex items-center gap-3 -mx-3 px-3 py-1.5 text-base leading-snug text-foreground/90 no-underline rounded-xl transition-colors duration-150 hover:bg-muted hover:text-foreground"
                         >
+                          <WheelThumb slug={w.slug} className="w-9 h-9" />
                           {label}
                         </Link>
                       </li>

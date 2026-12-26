@@ -3,8 +3,7 @@ import { WheelDirectory } from "@/components/WheelDirectory";
 import { AdSlot } from "@/components/AdSlot";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { BlogFeaturedImage } from "@/components/BlogFeaturedImage";
-import { WheelArt } from "@/components/depth/WheelArt";
-import { HowToArt } from "@/components/depth/HowToArt";
+import { WheelSceneCanvas, WheelStage } from "@/components/depth/WheelStage";
 import { fanVars, sliceVars, staggerVars } from "@/components/depth/depthVars";
 import {
   Trophy,
@@ -16,7 +15,7 @@ import {
 } from "lucide-react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
-import type { CSSProperties, ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import {
   ORGANIZATION_ID,
   faqPageJsonLd,
@@ -29,7 +28,6 @@ import { ToolScreenshotFigure } from "@/components/ToolScreenshotFigure";
 
 const HOME_SCREENSHOT = getToolScreenshot("home");
 import { getAllBlogPosts } from "@/data/blogPosts";
-import { useStreamerMode } from "@/lib/useStreamerMode";
 import { BLOG_INDEX_PATH } from "@/lib/siteInternalLinks";
 
 const FEATURED_BLOG_SLUGS = [
@@ -54,11 +52,6 @@ const HOME_FAQS: { question: string; answer: string }[] = [
     question: "Can I share my wheel or the result?",
     answer:
       "Yes. Use Copy link above the wheel to bookmark your exact entries in the link (no account). After a giveaway spin on the winner picker, raffle, or name picker wheels, tap Get proof link for a verifiable result page you can paste on Instagram or TikTok.",
-  },
-  {
-    question: "What is streamer mode?",
-    answer:
-      "Streamer mode switches the page to a solid chroma-key background (green, blue, or magenta by default, or pick any color) and hides the site header, footer, and marketing sections so OBS or Streamlabs can key out everything except the wheel. Turn it on with the toggle above any wheel, choose a background color, then use Copy link to share that stream-ready setup.",
   },
   {
     question: "Does it work on mobile phones and tablets?",
@@ -222,7 +215,7 @@ const USE_CASES: {
 ];
 
 const Index = () => {
-  const { streamerMode } = useStreamerMode();
+  const sceneRef = useRef<HTMLDivElement>(null);
   const featuredPosts = FEATURED_BLOG_SLUGS.map((slug) =>
     getAllBlogPosts().find((p) => p.slug === slug),
   ).filter((p): p is NonNullable<typeof p> => Boolean(p));
@@ -326,16 +319,14 @@ const Index = () => {
           <SpinWheel />
         </section>
 
-        {!streamerMode ? (
-          <>
-        {/* H1 + direct-answer paragraph, above the crown of a giant wheel that turns as you scroll */}
+          <div ref={sceneRef} className="relative">
+        <WheelSceneCanvas rootRef={sceneRef} />
+        {/* H1 + direct-answer paragraph, above a 3D wheel lying back like a table */}
         <section
           id="intro-answer"
-          className="dz-crown w-full px-4 sm:px-6 lg:px-8 pt-8 sm:pt-20 md:pt-24"
+          className="w-full px-4 sm:px-6 lg:px-8 pt-8 sm:pt-20 md:pt-24 overflow-clip"
         >
-          <WheelArt slices={16} hub={false} className="dz-crown__wheel" style={{ "--turn-from": "-14deg", "--turn-to": "50deg" } as CSSProperties} />
-          <span aria-hidden="true" className="dz-pointer" />
-          <div className="max-w-5xl mx-auto text-center">
+          <div className="relative z-[3] max-w-5xl mx-auto text-center">
             <h1 className="dz-display text-[2.5rem] sm:text-6xl lg:text-7xl xl:text-[5.25rem] mb-6 sm:mb-8">
               Spin the Wheel, Free Online Spin Wheel &amp; Random Picker
             </h1>
@@ -347,29 +338,37 @@ const Index = () => {
               on phones, tablets, and computers.
             </p>
           </div>
+          <WheelStage
+            name="intro"
+            live
+            className="dz-stage--table !aspect-[2/1] mx-auto mt-4 sm:mt-8 w-full max-w-[1080px]"
+          />
         </section>
 
-        {/* How to spin the wheel: three slices that stack as you scroll */}
+        {/* How to spin the wheel: the 3D wheel stays in view and acts out each step as it is read */}
         <section
           id="how-to-spin"
           className="w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24"
         >
           <div className="max-w-6xl mx-auto">
-            <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-8 sm:mb-12">
-              How to spin the wheel
-            </h2>
-            <ol className="dz-stack space-y-4 sm:space-y-6">
-              {HOW_TO_STEPS.map((step, i) => (
-                <li
-                  key={step.title}
-                  style={{ ...staggerVars(i), ...sliceVars(HOW_TO_SLICES[i]) }}
-                  className="dz-slice dz-step grid md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:min-h-[24rem]"
-                >
-                  <div className="flex flex-col justify-between gap-5 sm:gap-10 p-6 sm:p-10 lg:p-12">
-                    <span aria-hidden="true" className="dz-numeral text-6xl sm:text-8xl lg:text-9xl">
-                      {`0${i + 1}`}
-                    </span>
-                    <div>
+            <div className="dz-story">
+              <h2 className="dz-story__title relative z-[3] dz-display text-4xl sm:text-5xl md:text-6xl">
+                How to spin the wheel
+              </h2>
+              <div className="dz-story__stage">
+                <WheelStage name="story" live className="h-full lg:h-auto lg:w-full mx-auto" />
+              </div>
+              <ol className="dz-story__steps">
+                {HOW_TO_STEPS.map((step, i) => (
+                  <li key={step.title} className="dz-story__step">
+                    <div
+                      data-wheel-step={i}
+                      style={sliceVars(HOW_TO_SLICES[i])}
+                      className="dz-slice dz-step w-full p-6 sm:p-10"
+                    >
+                      <span aria-hidden="true" className="dz-numeral block text-6xl sm:text-8xl mb-6 sm:mb-14">
+                        {`0${i + 1}`}
+                      </span>
                       <h3 className="dz-display text-3xl sm:text-4xl lg:text-5xl mb-3">
                         {step.title}
                       </h3>
@@ -377,13 +376,12 @@ const Index = () => {
                         {step.text}
                       </p>
                     </div>
-                  </div>
-                  <HowToArt step={i} />
-                </li>
-              ))}
-            </ol>
+                  </li>
+                ))}
+              </ol>
+            </div>
             {HOME_SCREENSHOT ? (
-              <div className="mt-10 sm:mt-24">
+              <div className="dz-screen mt-10 sm:mt-24">
                 <ToolScreenshotFigure shot={HOME_SCREENSHOT} />
               </div>
             ) : null}
@@ -396,9 +394,16 @@ const Index = () => {
           className="w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24"
         >
           <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-            <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl">
-              What is an online spin wheel?
-            </h2>
+            <div>
+              <h2 className="relative z-[3] dz-display text-4xl sm:text-5xl md:text-6xl">
+                What is an online spin wheel?
+              </h2>
+              <WheelStage
+                name="flip"
+                faces={["zodiac-sign-wheel", "yes-or-no-wheel", "raffle-wheel", "random-country-wheel"]}
+                className="w-56 mx-auto mt-8 lg:w-80 lg:mx-0 lg:mt-12"
+              />
+            </div>
             <div className="space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
               <p className="text-xl md:text-[1.7rem] text-foreground leading-snug md:leading-[1.35] font-medium">
                 An online spin wheel is a browser tool that picks one option at
@@ -469,7 +474,7 @@ const Index = () => {
         <section
           id="why-fair"
           style={sliceVars(3)}
-          className="dz-slice dz-timeline w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24 lg:py-32 my-8 sm:my-12 overflow-clip"
+          className="dz-slice w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24 lg:py-32 my-8 sm:my-12 overflow-clip"
         >
           <div className="relative max-w-6xl mx-auto">
             <div className="relative z-10 lg:max-w-[56%]">
@@ -508,12 +513,10 @@ const Index = () => {
                 </p>
               </div>
             </div>
-            <WheelArt
-              color="hsl(0 0% 100%)"
-              rim={false}
-              hub={false}
-              faceClassName="dz-apart"
-              className="!hidden lg:!block lg:!absolute lg:w-[620px] lg:top-1/2 lg:-translate-y-1/2 lg:left-[64%]"
+            <WheelStage
+              name="equal"
+              live
+              className="w-64 mx-auto mt-10 lg:absolute lg:mt-0 lg:w-[600px] lg:top-1/2 lg:-translate-y-1/2 lg:left-[58%]"
             />
           </div>
         </section>
@@ -633,8 +636,7 @@ const Index = () => {
             />
           </div>
         </section>
-          </>
-        ) : null}
+          </div>
       </article>
     </>
   );

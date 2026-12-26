@@ -45,7 +45,7 @@ export const fairRaffleWithoutPaperTickets: BlogPost = {
       paragraphs: [
         "Sell or assign numbers in your existing system (Square, PayPal, paper rolls, whatever your chapter already uses). On draw night, choose ticket-number mode on the raffle wheel, set the range or paste the sold numbers, and confirm the slice count matches the entries you actually sold.",
         "Set how many winners you need before the first spin. When the count is above one, each winning ticket is removed from the wheel so the same stub cannot win twice in one event. That is the without-replacement rule donors expect when you announce first, second, and third place in one ceremony.",
-        "Project fullscreen on the gym scoreboard or church hall screen so the pointer landing is visible from the back row. Streamer mode adds a green backdrop if you are compositing the browser tab into OBS; there is no built-in recorder, so use your phone or laptop screen capture for the archive video.",
+        "Project fullscreen on the gym scoreboard or church hall screen so the pointer landing is visible from the back row. If you stream the draw, capture the browser tab in OBS; there is no built-in recorder, so use your phone or laptop screen capture for the archive video.",
       ],
     },
     {
@@ -116,7 +116,7 @@ export const fairRaffleWithoutPaperTickets: BlogPost = {
     },
     {
       q: "Should I screen-record the live draw?",
-      a: "There is no in-app recorder. Use your phone camera or OBS. Streamer mode on the wheel adds a green background for compositing if you stream to parents or followers.",
+      a: "There is no in-app recorder. Use your phone camera, or capture the browser window in OBS if you stream to parents or followers.",
     },
     {
       q: "Is this legal for our PTA raffle?",

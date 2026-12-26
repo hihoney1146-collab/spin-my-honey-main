@@ -1184,7 +1184,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       },
       {
         heading: "Weighted livestream shoutouts",
-        body: "Creators can give subscribers extra chances by writing a weight after the name, such as Alex:3. With four other names at weight 1, Alex holds 3 of 7 slices, about a 43% chance. Use Streamer mode for a plain background that is easy to capture in OBS.",
+        body: "Creators can give subscribers extra chances by writing a weight after the name, such as Alex:3. With four other names at weight 1, Alex holds 3 of 7 slices, about a 43% chance. Capture the browser window in OBS to show the draw live.",
       },
       {
         heading: "Giveaway rules everyone can follow",
@@ -1197,7 +1197,7 @@ export const WHEEL_UNIQUE_CONTENT: Record<string, WheelUniqueContent> = {
       "Optional: switch on Weighted entries and add a weight after a name, for example Alex:3. A colon, asterisk, vertical bar or the letter x all work as the separator. Weights run from 1 to 20, and a name without a weight counts as 1.",
       "Look at the duplicate notice under the box. If a name appears twice, the page says so and each copy gets its own slice. With Remove after pick on, a winning name removes every copy of it, so give two people with the same first name different labels, such as Sam K. and Sam R.",
       "Press SPIN THE WHEEL. The spin timer is 7 seconds by default and can be set from 3 seconds to 1 minute. The name under the pointer when the wheel stops is the winner, and it is added to Session history.",
-      "To show the result to others, use Copy link to open the wheel with the same names, Streamer mode for a plain background layout, or Get proof link after a spin. Links you copy contain the names in the address itself, so only share them with people who are allowed to see the list.",
+      "To show the result to others, use Copy link to open the wheel with the same names, or Get proof link after a spin. Links you copy contain the names in the address itself, so only share them with people who are allowed to see the list.",
     ],
     supplementalSections: [
       {

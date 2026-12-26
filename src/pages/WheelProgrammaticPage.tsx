@@ -1,7 +1,10 @@
+import { useRef } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useParams } from "react-router-dom";
 import { Card } from "@/components/ui/card";
-import { sliceVars } from "@/components/depth/depthVars";
+import { WheelThumb } from "@/components/depth/WheelFace";
+import { WheelSceneCanvas, WheelStage } from "@/components/depth/WheelStage";
+import { hasWheelFace } from "@/data/wheelFaces";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PageSources } from "@/components/PageSources";
 import { getPageSources } from "@/lib/pageSources";
@@ -38,7 +41,6 @@ import {
 } from "@/lib/wheelContentEnrichment";
 import { WHEEL_MODE_FEATURES } from "@/data/wheelModeFeatures";
 import { EmbedWidgetSnippet } from "@/components/EmbedWidgetSnippet";
-import { useStreamerMode } from "@/lib/useStreamerMode";
 import { isWheelIndexableSlug, wheelRobotsDirective } from "@/data/wheelIndexPolicy";
 
 function wheelOgUrl(slug: string) {
@@ -47,7 +49,7 @@ function wheelOgUrl(slug: string) {
 
 const WheelProgrammaticPage = () => {
   const { slug } = useParams<{ slug: string }>();
-  const { streamerMode } = useStreamerMode();
+  const sceneRef = useRef<HTMLElement>(null);
   const page = getWheelPageBySlug(slug);
 
   if (!page) {
@@ -101,7 +103,7 @@ const WheelProgrammaticPage = () => {
     : parseHowToSteps(page.howToUse);
   const modeFeatures = WHEEL_MODE_FEATURES[page.slug];
   const screenshot = getToolScreenshot(page.slug);
-  const showStreamerCallout =
+  const showLiveCallout =
     page.slug === "winner-picker-wheel" ||
     page.slug === "random-name-picker-wheel";
   const relatedGuides = [
@@ -161,9 +163,7 @@ const WheelProgrammaticPage = () => {
         </script>
       </Helmet>
 
-      <article className={streamerMode ? "w-full" : "container mx-auto px-4 pt-3 pb-8 md:pt-5 md:pb-12 max-w-5xl"}>
-        {!streamerMode ? (
-          <>
+      <article ref={sceneRef} className="relative container mx-auto px-4 pt-3 pb-8 md:pt-5 md:pb-12 max-w-5xl">
         <nav aria-label="Breadcrumb" className="mb-3 md:mb-4">
           <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
             <li>
@@ -200,10 +200,8 @@ const WheelProgrammaticPage = () => {
             <time dateTime={lastUpdatedIso}>{lastUpdatedLabel}</time>
           </p>
         </div>
-          </>
-        ) : null}
 
-        <div className={streamerMode ? "" : "mb-6"}>
+        <div className="mb-6">
           <WheelBySlug
             slug={page.slug}
             presetOptionLabels={
@@ -212,19 +210,16 @@ const WheelProgrammaticPage = () => {
           />
         </div>
 
-        {!streamerMode ? (
-          <>
         <p className="text-xl md:text-2xl text-foreground leading-snug md:leading-[1.4] mt-12 md:mt-16 mb-10 md:mb-14 max-w-4xl">
           {enriched.directAnswer}
         </p>
 
-        {showStreamerCallout ? (
+        {showLiveCallout ? (
           <Card className="p-5 md:p-7 mb-6">
-            <h2 className="text-lg font-bold mb-2">Streamer mode (OBS / Streamlabs)</h2>
+            <h2 className="text-lg font-bold mb-2">Live giveaways (OBS / Streamlabs)</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Toggle <strong className="text-foreground">Streamer mode</strong> above the wheel
-              for a solid chroma-key background and hidden site chrome, ideal for giveaway
-              streams on Twitch, YouTube, or TikTok Live. Pair with{" "}
+              Capture this browser window in OBS or Streamlabs and crop to the wheel, so viewers
+              on Twitch, YouTube, or TikTok Live watch the same spin you do. Pair with{" "}
               <strong className="text-foreground">Get proof link</strong> after your draw and
               paste the verification URL in chat.
             </p>
@@ -269,13 +264,13 @@ const WheelProgrammaticPage = () => {
           <Card className="p-5 md:p-7 mb-12 md:mb-16">
             <h2 className="text-lg font-bold mb-3">Related Wheels</h2>
             <ul className="flex flex-wrap gap-2.5">
-              {related.map((w, i) => (
+              {related.map((w) => (
                 <li key={w.slug}>
                   <Link
                     to={`/${w.slug}`}
-                    className="dz-pill"
-                    style={sliceVars(i)}
+                    className="dz-pill dz-pill--wheel"
                   >
+                    <WheelThumb slug={w.slug} />
                     {w.anchor}
                   </Link>
                 </li>
@@ -284,6 +279,8 @@ const WheelProgrammaticPage = () => {
           </Card>
         ) : null}
 
+        {/* Outside the rows below: their scroll animation would drag a fixed canvas along. */}
+        {hasWheelFace(page.slug) ? <WheelSceneCanvas key={page.slug} rootRef={sceneRef} /> : null}
         <div className="[&>.dz-row:last-child]:border-b">
           {enriched.useCaseSections.map((section, i) => (
             <section key={i} className="dz-row">
@@ -319,9 +316,15 @@ const WheelProgrammaticPage = () => {
           ) : null}
 
           <section className="dz-row">
-            <h2 className="dz-display text-2xl md:text-[2rem]">
-              How to Use the {page.keywordPrimary || page.h1}
-            </h2>
+            <div className="dz-row__side">
+              <h2 className="dz-display text-2xl md:text-[2rem] mb-4">
+                How to Use the {page.keywordPrimary || page.h1}
+              </h2>
+              {/* This page's own wheel, copied live from the tool above. */}
+              {hasWheelFace(page.slug) ? (
+                <WheelStage name="tilt" live faces={[page.slug]} className="hidden min-[900px]:block w-full max-w-[21rem]" />
+              ) : null}
+            </div>
             {hasWrittenHowTo ? (
               <ol className="dz-steps space-y-5 text-base md:text-lg text-muted-foreground leading-relaxed">
                 {howToSteps.map((step, i) => (
@@ -459,8 +462,6 @@ const WheelProgrammaticPage = () => {
             </div>
           </section>
         </div>
-          </>
-        ) : null}
       </article>
     </>
   );

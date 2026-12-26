@@ -22,7 +22,6 @@ import {
   revealLinksToText,
   uniqueParticipants,
 } from "@/lib/secretSanta";
-import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 function parseNames(raw: string): string[] {
   return parseEntryLines(raw);
@@ -122,11 +121,10 @@ export function SecretSantaWheel() {
     setNamesText(labelsToMultiline(labels));
     setAssignments(null);
   };
-  const opaqueStyle = useStreamerOpaqueStyle();
 
   return (
     <div className="space-y-6">
-      <Card className="p-5 md:p-6 space-y-4" style={opaqueStyle}>
+      <Card className="p-5 md:p-6 space-y-4">
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Gift className="h-5 w-5" />
           <span>Secret Santa assignment mode</span>
@@ -190,7 +188,7 @@ export function SecretSantaWheel() {
       />
 
       {assignments ? (
-        <Card className="p-5 md:p-6" style={opaqueStyle}>
+        <Card className="p-5 md:p-6">
           <h3 className="font-bold mb-4 flex items-center gap-2">
             <Link2 className="h-4 w-4 text-primary" />
             Per-person reveal links
@@ -242,7 +240,6 @@ export function SecretSantaWheel() {
 
 function SecretSantaRevealBanner() {
   const [token, setToken] = useState<string | null>(null);
-  const opaqueStyle = useStreamerOpaqueStyle();
   useEffect(() => {
     setToken(new URLSearchParams(window.location.search).get("reveal"));
   }, []);
@@ -251,7 +248,7 @@ function SecretSantaRevealBanner() {
   const decoded = decodeRevealToken(token);
   if (!decoded) return null;
   return (
-    <Card className="p-5 md:p-6 border-primary bg-primary/5" style={opaqueStyle}>
+    <Card className="p-5 md:p-6 border-primary bg-primary/5">
       <p className="text-lg font-semibold text-center">
         🎁 {decoded.g}, you are buying for:{" "}
         <span className="text-primary">{decoded.r}</span>

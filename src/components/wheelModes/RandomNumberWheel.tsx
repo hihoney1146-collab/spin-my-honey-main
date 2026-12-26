@@ -9,7 +9,6 @@ import { Hash, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
 import { randomInt } from "@/lib/secureShuffle";
-import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 type RandomNumberWheelProps = {
   presetOptionLabels?: string[];
@@ -50,7 +49,6 @@ export function RandomNumberWheel(_props: RandomNumberWheelProps) {
   const wheelSync = useControlledWheelLabels(poolLabels);
   const poolCount = wheelSync.entryLabels.length;
   const useWheelVisual = size > 0 && size <= 30 && poolCount >= 2;
-  const opaqueStyle = useStreamerOpaqueStyle();
 
   const pickRandom = useCallback(() => {
     if (size < 1) {
@@ -88,7 +86,7 @@ export function RandomNumberWheel(_props: RandomNumberWheelProps) {
 
   return (
     <div className="space-y-6">
-      <Card className="p-5 md:p-6 space-y-4" style={opaqueStyle}>
+      <Card className="p-5 md:p-6 space-y-4">
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Hash className="h-5 w-5" />
           <span>Random number range</span>

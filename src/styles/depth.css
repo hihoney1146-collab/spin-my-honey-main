@@ -1,11 +1,13 @@
 /*
- * The site's visual system, taken from the wheel itself: flat slices of color, a peg rim, a pointer.
+ * The site's visual system, taken from the wheel itself: flat slices of color. Whenever a wheel is
+ * shown outside the tool, it is a picture or a 3D copy of one of the site's own wheels.
  *
  * Rules this file keeps:
  * - Every element is fully visible and in its final place by default. Motion only moves things
  *   (never hides text), and only when the browser supports scroll-driven animation AND the visitor
  *   has not asked for reduced motion.
- * - Motion is linked to native scrolling. No scroll listeners, no scroll hijacking, no JavaScript.
+ * - Motion is linked to native scrolling and never takes it over. Text and cards move with CSS scroll
+ *   timelines; only the decorative 3D wheel uses JavaScript, loaded after the first scroll or touch.
  * - Nothing here touches the live wheel (canvas, pointer, spin logic) or ad slots.
  * - Slice colors are always paired with ink text (--dz-ink), which passes WCAG AA on all eight.
  */
@@ -135,6 +137,22 @@ h4,
   .dz-lift:hover {
     translate: 0 -5px;
   }
+
+  /* Tiles tip toward the reader. `rotate` stacks with the scroll animation's transform. */
+  .dz-fan > * {
+    transition: rotate 0.4s var(--dz-ease), translate 0.4s var(--dz-ease);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dz-fan {
+      perspective: 1200px;
+    }
+
+    .dz-fan > :hover {
+      rotate: 1 -0.8 0 7deg;
+      translate: 0 -8px 30px;
+    }
+  }
 }
 
 /* A chunky, pressable edge for primary buttons. */
@@ -156,143 +174,136 @@ h4,
 }
 
 /* ------------------------------------------------------------------------------------------ */
-/* The decorative wheel. Markup in WheelArt.tsx. The number of slices comes from --face.        */
+/* The 3D wheel. One fixed canvas draws into every .dz-stage box; see components/depth/wheel3d. */
+/* Layers inside a scene: page 0, sticky stage 1, canvas 2, headings and text that must win 3.  */
 /* ------------------------------------------------------------------------------------------ */
 
-.dz-wheel {
-  position: relative;
-  display: block;
-  aspect-ratio: 1;
-  border-radius: 50%;
+.dz-scene {
+  position: fixed;
+  z-index: 2;
+  /* Starts right under the sticky header: Chromium crops the far edge of a canvas by as much as an
+     opaque full-width box covers. */
+  --dz-scene-top: calc(4rem + 1px);
+  top: var(--dz-scene-top);
+  left: 0;
+  width: 100%;
+  height: calc(100vh - var(--dz-scene-top));
+  height: calc(100lvh - var(--dz-scene-top));
+  visibility: hidden;
   pointer-events: none;
-  user-select: none;
 }
 
-.dz-wheel__face {
+@media (min-width: 1024px) {
+  .dz-scene {
+    --dz-scene-top: calc(4.75rem + 1px);
+  }
+}
+
+.dz-stage {
+  pointer-events: none;
+}
+
+.dz-stage__flat {
   position: absolute;
-  inset: 0;
+  inset: 5%;
+  width: 90%;
+  height: auto;
   border-radius: 50%;
-  background: var(--face);
 }
 
-/* Rim: a dark ring with evenly spaced pegs pointing inward. */
-.dz-wheel--rim .dz-wheel__face::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background:
-    repeating-conic-gradient(
-      from calc(var(--peg, 7.5deg) * -0.025),
-      hsl(var(--dz-rim)) 0 calc(var(--peg, 7.5deg) * 0.05),
-      transparent calc(var(--peg, 7.5deg) * 0.05 + 0.03deg) var(--peg, 7.5deg)
-    );
-  -webkit-mask-image: radial-gradient(circle closest-side, transparent 97.2%, #000 97.3%);
-  mask-image: radial-gradient(circle closest-side, transparent 97.2%, #000 97.3%);
+/* The flat stand-in lies back too, so the page has depth before (or without) the 3D scene. */
+.dz-stage--table .dz-stage__flat {
+  inset: 50% 5% auto;
+  transform: translateY(-50%) perspective(1500px) rotateX(58deg);
 }
 
-.dz-wheel--rim {
-  box-shadow: 0 0 0 calc(var(--rim-w, 10px)) hsl(var(--dz-rim));
+[data-wheel-live] .dz-stage__flat {
+  visibility: hidden;
 }
 
-.dz-wheel__hub {
-  position: absolute;
-  inset: 40%;
-  border-radius: 50%;
-  background: hsl(0 0% 100%);
-  box-shadow: 0 0 0 calc(var(--rim-w, 10px) * 0.8) hsl(var(--dz-rim));
+/* How-to: the wheel holds still on screen while the steps scroll past it. */
+.dz-story__title {
+  --halo: hsl(var(--background));
+  /* The wheel flies past behind this heading; the halo keeps it readable on any slice color. */
+  text-shadow:
+    0 0 3px var(--halo), 0 0 3px var(--halo), 0 0 6px var(--halo), 0 0 6px var(--halo), 0 0 12px var(--halo),
+    0 0 18px var(--halo);
 }
 
-:root {
-  --dz-rim: 230 45% 13%;
-}
-
-.dark {
-  --dz-rim: 228 34% 22%;
-}
-
-/* The pointer: same plain triangle as the real wheel. */
-.dz-pointer {
-  position: absolute;
+.dz-story__stage {
+  position: sticky;
   z-index: 1;
-  width: var(--ptr, 48px);
-  aspect-ratio: 1.05;
-  background: hsl(var(--foreground));
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  top: 4rem;
+  display: flex;
+  height: 38vh;
+  height: 38svh;
+  margin-inline: -1rem;
+  background: hsl(var(--background));
 }
 
-/* Homepage intro: only the crown of a very large wheel shows above the next section. */
-.dz-crown {
-  --cap: clamp(150px, 25vw, 400px);
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  overflow: clip;
-  padding-bottom: calc(var(--cap) + clamp(48px, 6vw, 88px));
+.dz-story__step {
+  display: flex;
+  align-items: center;
+  min-height: 56vh;
+  min-height: 56svh;
 }
 
-.dz-crown__wheel {
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: calc(100% - var(--cap));
-  width: clamp(760px, 118vw, 1900px);
-  translate: -50% 0;
-  --rim-w: clamp(8px, 1vw, 16px);
+.dz-story__step:first-child {
+  min-height: 0;
+  padding-block: 1.5rem 12svh;
 }
 
-.dz-crown .dz-pointer {
-  --ptr: clamp(34px, 4.4vw, 64px);
-  left: 50%;
-  translate: -50% 0;
-  top: calc(100% - var(--cap) - var(--ptr) * 0.62);
+.dz-story__step:last-child {
+  min-height: 0;
+  padding-block: 12svh 0;
 }
 
-/* Page headings on inner pages: a slim peg-and-slice rim rises behind the bottom edge. */
-.dz-horizon {
-  position: relative;
-  isolation: isolate;
+@media (min-width: 1024px) {
+  .dz-story {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .dz-story__title {
+    grid-column: 1 / -1;
+  }
+
+  .dz-story__steps {
+    /* Over the canvas: a passing slice never covers a step's text. */
+    position: relative;
+    z-index: 3;
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .dz-story__stage {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    top: calc(50vh - min(21vw, 36vh) + 2.4rem);
+    height: auto;
+    margin: 12vh 0;
+    background: none;
+  }
+
+  .dz-story__stage > .dz-stage {
+    max-width: 72vh;
+  }
+
+  .dz-story__step,
+  .dz-story__step:first-child,
+  .dz-story__step:last-child {
+    min-height: 82vh;
+    padding-block: 0;
+  }
 }
 
-.dz-horizon::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  bottom: 0;
-  width: 100vw;
-  height: calc(3.7vw + 14px);
-  translate: -50% 0;
-  background: conic-gradient(
-    from -8.4deg at 50% 346vw,
-    hsl(var(--dz-s1)) 0deg 2.1deg,
-    hsl(var(--dz-s2)) 2.1deg 4.2deg,
-    hsl(var(--dz-s3)) 4.2deg 6.3deg,
-    hsl(var(--dz-s4)) 6.3deg 8.4deg,
-    hsl(var(--dz-s5)) 8.4deg 10.5deg,
-    hsl(var(--dz-s6)) 10.5deg 12.6deg,
-    hsl(var(--dz-s7)) 12.6deg 14.7deg,
-    hsl(var(--dz-s8)) 14.7deg 16.8deg
-  );
-  -webkit-mask-image: radial-gradient(
-    circle at 50% 346vw,
-    transparent calc(346vw - 13px),
-    #000 calc(346vw - 12px) calc(346vw - 1px),
-    transparent 346vw
-  );
-  mask-image: radial-gradient(
-    circle at 50% 346vw,
-    transparent calc(346vw - 13px),
-    #000 calc(346vw - 12px) calc(346vw - 1px),
-    transparent 346vw
-  );
-  pointer-events: none;
-}
-
-/* Footer: the page ends on the top edge of a wheel. Width-relative, so the arc fits any screen. */
+/* Footer: the homepage wheel sits half sunk behind the footer and turns with the page. */
 .dz-arc {
+  --wheel: min(84vw, 38rem);
   position: relative;
-  height: calc(14vw + 6px);
+  height: calc(var(--wheel) * 0.42);
   overflow: hidden;
   overflow: clip;
 }
@@ -300,22 +311,16 @@ h4,
 .dz-arc__wheel {
   position: absolute;
   left: 50%;
-  top: clamp(4px, 0.6vw, 10px);
-  width: 250vw;
-  translate: -50% 0;
-}
-
-.dz-arc__wheel .dz-wheel__face::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 2.6vw;
+  top: 0;
+  width: var(--wheel);
+  max-width: none;
+  height: auto;
+  margin-left: calc(var(--wheel) / -2);
   border-radius: 50%;
-  background: hsl(var(--background));
 }
 
 /* ------------------------------------------------------------------------------------------ */
-/* Homepage steps: three full slices that stack like cards on large screens                     */
+/* Homepage steps                                                                              */
 /* ------------------------------------------------------------------------------------------ */
 
 .dz-step {
@@ -330,19 +335,6 @@ h4,
   line-height: 0.8;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
-}
-
-@media (min-width: 1024px) and (min-height: 700px) {
-  .dz-stack > .dz-step {
-    position: sticky;
-    top: calc(6rem + var(--i, 0) * 1.25rem);
-  }
-}
-
-/* Equal slices pulled slightly apart, for the fairness section. */
-.dz-apart {
-  -webkit-mask-image: repeating-conic-gradient(from 0deg, transparent 0 1.6deg, #000 1.75deg 43.25deg, transparent 43.4deg 45deg);
-  mask-image: repeating-conic-gradient(from 0deg, transparent 0 1.6deg, #000 1.75deg 43.25deg, transparent 43.4deg 45deg);
 }
 
 /* ------------------------------------------------------------------------------------------ */
@@ -365,7 +357,7 @@ h4,
     grid-column: 2;
   }
 
-  .dz-row > h2 {
+  .dz-row > :is(h2, .dz-row__side) {
     grid-column: 1;
     grid-row: 1 / span 8;
     align-self: start;
@@ -440,6 +432,38 @@ h4,
   background: hsl(var(--slice, var(--dz-s3)));
 }
 
+/* A pill that leads to a wheel carries that wheel's picture instead of a dot. */
+.dz-pill--wheel {
+  padding: 0.3rem 1.1rem 0.3rem 0.35rem;
+}
+
+.dz-pill--wheel:not(:has(.dz-thumb)) {
+  padding-left: 1.1rem;
+}
+
+.dz-pill--wheel::before {
+  content: none;
+}
+
+.dz-pill .dz-thumb {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.dz-thumb {
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dz-thumb {
+    transition: rotate 0.7s var(--dz-ease);
+  }
+
+  a:hover > .dz-thumb {
+    rotate: 200deg;
+  }
+}
+
 .dz-pill:hover {
   border-color: hsl(var(--foreground) / 0.5);
   background: hsl(var(--muted));
@@ -509,21 +533,41 @@ h4,
   }
 }
 
+/* Cards and headings swing up from the page like panels on a hinge. */
 @keyframes dz-rise {
   from {
-    transform: translateY(36px);
+    transform: perspective(1100px) translateY(60px) rotateX(-32deg);
   }
   to {
-    transform: none;
+    transform: perspective(1100px);
   }
 }
 
 @keyframes dz-deal {
   from {
-    transform: translateY(48px) rotate(calc(var(--fan, 0) * 3deg));
+    transform: perspective(1200px) translate3d(calc(var(--fan, 0) * -70px), 110px, -260px) rotateX(-48deg)
+      rotateY(calc(var(--fan, 0) * 26deg));
   }
   to {
-    transform: none;
+    transform: perspective(1200px);
+  }
+}
+
+@keyframes dz-turn-page {
+  from {
+    transform: perspective(1200px) translateY(40px) rotateY(calc(-34deg - var(--i, 0) * 6deg));
+  }
+  to {
+    transform: perspective(1200px);
+  }
+}
+
+@keyframes dz-screen {
+  from {
+    transform: perspective(1400px) rotateX(38deg) scale(0.9);
+  }
+  to {
+    transform: perspective(1400px);
   }
 }
 
@@ -538,11 +582,6 @@ h4,
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .dz-turn {
-      animation: dz-turn linear both;
-      animation-timeline: view();
-    }
-
     .dz-turn--page {
       --turn-from: 0deg;
       --turn-to: 1080deg;
@@ -550,26 +589,36 @@ h4,
       animation-timeline: scroll(root block);
     }
 
-    .dz-timeline {
-      view-timeline-name: --dz-section;
-    }
-
-    .dz-timeline .dz-turn {
-      animation-timeline: --dz-section;
-    }
-
     .dz-rise,
-    .dz-stagger > * {
+    .dz-row,
+    .dz-plate:not(.dz-still) {
+      transform-origin: 50% 0;
       animation: dz-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0px entry 200px;
+      animation-range: entry 0px entry 260px;
       animation-timing-function: var(--dz-ease);
     }
 
+    .dz-stagger > * {
+      transform-origin: 0 50%;
+      animation: dz-turn-page linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry calc(280px + var(--i, 0) * 40px);
+      animation-timing-function: var(--dz-ease);
+    }
+
+    .dz-screen {
+      transform-origin: 50% 0;
+      animation: dz-screen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
     .dz-fan > * {
+      transform-origin: 50% 0;
       animation: dz-deal linear both;
       animation-timeline: view();
-      animation-range: entry 0px entry 260px;
+      animation-range: entry 0px entry 380px;
       animation-timing-function: var(--dz-ease);
     }
 
@@ -588,9 +637,4 @@ h4,
       animation-timeline: scroll(root block);
     }
   }
-}
-
-/* Streamer mode is a flat chroma-key page: no solid button edges there. */
-[data-stream-layout] .dz-press {
-  box-shadow: none;
 }

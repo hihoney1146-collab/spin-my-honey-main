@@ -28,16 +28,16 @@ const PAGES = [
   { path: "/random-name-picker-wheel", label: "wheel: random-name-picker" },
   { path: "/yes-or-no-wheel", label: "wheel: yes-or-no" },
   {
-    path: "/dinner-picker-wheel?stream=1",
-    label: "wheel: dinner-picker (streamer mode)",
+    path: "/dinner-picker-wheel",
+    label: "wheel: dinner-picker",
   },
   {
-    path: "/classroom-spinner?stream=1",
-    label: "wheel: classroom-spinner (streamer mode, tabs)",
+    path: "/classroom-spinner",
+    label: "wheel: classroom-spinner (tabs)",
   },
   {
-    path: "/winner-picker-wheel?stream=1",
-    label: "wheel: winner-picker (streamer mode, own toggle)",
+    path: "/winner-picker-wheel",
+    label: "wheel: winner-picker",
   },
   {
     path: "/movie-picker-wheel",

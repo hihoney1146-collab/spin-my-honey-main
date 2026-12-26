@@ -38,7 +38,6 @@ export function WheelBySlug({
       key={slug}
       presetOptionLabels={presetOptionLabels}
       shareEnabled={!compactEmbed}
-      streamerToggle={!compactEmbed}
       compactEmbed={compactEmbed}
     />
   );

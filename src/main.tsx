@@ -8,13 +8,13 @@ import "./styles/depth.css";
 const rootEl = document.getElementById("root")!;
 
 /**
- * Share/streamer links (?e=, ?d=, ?stream=, ?bg=) change what the wheel renders on the very first
+ * Share links (?e=, ?d=) change what the wheel renders on the very first
  * client render, so they can never match the static HTML. Render those fresh instead of hydrating.
  */
 const hasRenderAffectingParams = (() => {
   try {
     const params = new URLSearchParams(window.location.search);
-    return ["e", "d", "stream", "bg"].some((key) => params.has(key));
+    return ["e", "d"].some((key) => params.has(key));
   } catch {
     return false;
   }

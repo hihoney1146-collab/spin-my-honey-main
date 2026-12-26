@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Palette } from "lucide-react";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
-import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 import {
   DEFAULT_HOBBY_FILTERS,
   filterHobbies,
@@ -81,7 +80,6 @@ export function HobbyGeneratorWheel({ presetOptionLabels: _presetOptionLabels }:
   const [winner, setWinner] = useState<string | null>(null);
   const labels = useMemo(() => filterHobbies(filters).map((h) => h.label), [filters]);
   const wheelSync = useControlledWheelLabels(labels);
-  const opaqueStyle = useStreamerOpaqueStyle();
 
   const update = (next: Partial<HobbyFilters>) => {
     setFilters((prev) => ({ ...prev, ...next }));
@@ -93,7 +91,7 @@ export function HobbyGeneratorWheel({ presetOptionLabels: _presetOptionLabels }:
 
   return (
     <div className="space-y-4">
-      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3">
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Palette className="h-5 w-5" />
           <span>Narrow the hobbies</span>
@@ -125,7 +123,7 @@ export function HobbyGeneratorWheel({ presetOptionLabels: _presetOptionLabels }:
         entriesListDefaultExpanded
       />
 
-      <Card className="p-4 md:p-5 space-y-2" style={opaqueStyle} aria-live="polite">
+      <Card className="p-4 md:p-5 space-y-2" aria-live="polite">
         <h3 className="font-bold">Your first step this week</h3>
         {landed ? (
           <>

@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Sparkles } from "lucide-react";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
-import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 import {
   ZODIAC_ANIMALS,
   ZODIAC_MAX_YEAR,
@@ -83,11 +82,10 @@ export function ChineseZodiacWheel({ presetOptionLabels }: ChineseZodiacWheelPro
     return [highlight, ...labels.filter((l) => l !== highlight)];
   }, [highlight, labels]);
   const wheelSync = useControlledWheelLabels(orderedLabels);
-  const opaqueStyle = useStreamerOpaqueStyle();
 
   return (
     <div className="space-y-4">
-      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3">
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Sparkles className="h-5 w-5" />
           <span>Chinese zodiac calculator</span>

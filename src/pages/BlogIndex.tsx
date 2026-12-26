@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet";
+import { HeadingWheels } from "@/components/depth/WheelStage";
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, User } from "lucide-react";
 import { BLOG_INDEX_PATH } from "@/lib/siteInternalLinks";
@@ -31,9 +32,10 @@ const BlogIndex = () => {
       </Helmet>
 
       <article className="container mx-auto px-4 py-8 md:py-12 max-w-6xl">
-        <header className="dz-horizon text-center mb-10 md:mb-14 pt-6 pb-16 md:pt-12 md:pb-28">
+        <header className="relative text-center mb-10 md:mb-14 pt-6 pb-4 md:pt-16 md:pb-20">
+          <HeadingWheels faces={["zodiac-sign-wheel", "dinner-picker-wheel"]} />
           <p className="text-base font-semibold text-primary mb-2">Blog</p>
-          <h1 className="dz-display text-5xl sm:text-6xl md:text-7xl mb-5 text-foreground">
+          <h1 className="relative z-[3] dz-display text-5xl sm:text-6xl md:text-7xl mb-5 text-foreground">
             Guides & ideas
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-[1.6] m-0">

@@ -63,7 +63,6 @@ async function snapshot(page) {
         manage: !!Array.from(document.querySelectorAll("h2")).find((el) =>
           el.textContent?.includes("Manage Entries"),
         ),
-        streamer: !!document.querySelector('[role="switch"]'),
         canvas: !!document.querySelector("canvas"),
         seoInDom: !!document.querySelector('[data-static-seo="true"]'),
         seoVisible: (() => {

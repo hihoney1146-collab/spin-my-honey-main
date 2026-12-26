@@ -1,14 +1,11 @@
 const MAX_SHARE_ENTRIES = 120;
 const MAX_ENCODED_LEN = 1800;
 
-import { parseStreamBgParam, streamBgToUrlParam } from "./streamerMode";
 import { base64UrlToUtf8, utf8ToBase64Url } from "./base64Url";
 
 export type WheelShareState = {
   entries: string[];
   duration?: number;
-  stream?: boolean;
-  streamBg?: string;
 };
 
 // Unicode-safe: names in any script (Urdu, Arabic, Chinese, emoji) must survive the round trip.
@@ -56,12 +53,6 @@ export function buildWheelShareUrl(
   if (state.duration != null && state.duration !== 8) {
     params.set("d", String(state.duration));
   }
-  if (state.stream) {
-    params.set("stream", "1");
-    if (state.streamBg) {
-      params.set("bg", streamBgToUrlParam(state.streamBg));
-    }
-  }
   return `${origin}${pathname}?${params.toString()}`;
 }
 
@@ -75,20 +66,15 @@ export function parseWheelShareParams(
   if (!entries) return null;
   const durationRaw = params.get("d");
   const duration = durationRaw ? Number(durationRaw) : undefined;
-  const stream = params.get("stream") === "1";
-  const streamBg = stream ? parseStreamBgParam(params.get("bg")) : undefined;
   return {
     entries,
     duration: Number.isFinite(duration) ? duration : undefined,
-    stream,
-    streamBg,
   };
 }
 
 /**
  * After hydrating from an inbound ?e= / ?d= link, strip those params from the
- * address bar without a reload. Leaves deliberate streamer params (?stream=, ?bg=)
- * and other non-share params (e.g. ?reveal=) intact.
+ * address bar without a reload. Leaves other params (e.g. ?reveal=) intact.
  */
 export function stripShareEntryParamsFromUrl(): void {
   if (typeof window === "undefined") return;

@@ -35,7 +35,6 @@ const readState = `
   return {
     nav,
     manage,
-    streamer: !!document.querySelector('[role="switch"]'),
     ready: document.getElementById("root")?.getAttribute("data-app-ready") === "true",
     seoVisible: hitTestVisible(seo),
     canvasVisible: hitTestVisible(canvas),

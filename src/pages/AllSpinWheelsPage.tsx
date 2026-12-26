@@ -1,8 +1,9 @@
+import { useRef } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
-import { sliceVars } from "@/components/depth/depthVars";
-import { WheelArt } from "@/components/depth/WheelArt";
+import { WheelThumb } from "@/components/depth/WheelFace";
+import { WheelSceneCanvas, WheelStage } from "@/components/depth/WheelStage";
 import { getAllWheelRecords } from "@/lib/wheelPages";
 import { BLOG_INDEX_PATH } from "@/lib/siteInternalLinks";
 import {
@@ -14,6 +15,15 @@ import {
 import { ArrowLeft } from "lucide-react";
 
 const SITE_ORIGIN = "https://onlinespinwheel.fun";
+
+const HERO_FACES = [
+  "raffle-wheel",
+  "zodiac-sign-wheel",
+  "truth-or-dare-spinner-online",
+  "random-country-wheel",
+  "yes-or-no-wheel",
+  "random-color-wheel",
+] as const;
 
 function groupWheelsByCategory(
   wheels: ReturnType<typeof getAllWheelRecords>,
@@ -50,8 +60,6 @@ function WheelCategoryCards({
           className={`dz-plate rounded-3xl p-6 md:p-8 ${dashed ? "border-dashed" : ""}`}
         >
           <h3 className="flex items-center gap-3.5 text-2xl font-bold mb-5 text-foreground">
-            {/* A tiny wheel with one slice per tool in this category. */}
-            <WheelArt slices={categoryWheels.length} rim={false} hub={false} turn="none" className="w-11 shrink-0" />
             <span>
             {category}
             <span className="text-base font-normal text-muted-foreground ml-2">
@@ -60,13 +68,13 @@ function WheelCategoryCards({
             </span>
           </h3>
           <ul className="flex flex-wrap gap-2.5">
-            {categoryWheels.map((w, i) => (
+            {categoryWheels.map((w) => (
               <li key={w.slug}>
                 <Link
                   to={`/${w.slug}`}
-                  className="dz-pill"
-                  style={sliceVars(i)}
+                  className="dz-pill dz-pill--wheel"
                 >
+                  <WheelThumb slug={w.slug} />
                   {w.title}
                 </Link>
               </li>
@@ -79,6 +87,7 @@ function WheelCategoryCards({
 }
 
 const AllSpinWheelsPage = () => {
+  const sceneRef = useRef<HTMLElement>(null);
   const wheels = getAllWheelRecords();
   const indexed = wheels.filter((w) => isWheelIndexableSlug(w.slug));
   const withMode = indexed.filter((w) => hasDedicatedWheelMode(w.slug));
@@ -107,7 +116,13 @@ const AllSpinWheelsPage = () => {
         <meta property="og:image" content={`${SITE_ORIGIN}/og-image.png`} />
       </Helmet>
 
-      <article className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
+      <article ref={sceneRef} className="relative container mx-auto px-4 py-8 md:py-12 max-w-5xl">
+        <WheelSceneCanvas rootRef={sceneRef} />
+        <WheelStage
+          name="flip"
+          faces={HERO_FACES}
+          className="hidden xl:block !absolute w-[27rem] top-2 left-[calc(100%-13rem)]"
+        />
         <nav className="mb-6">
           <Link
             to="/"
@@ -118,7 +133,7 @@ const AllSpinWheelsPage = () => {
           </Link>
         </nav>
 
-        <div className="dz-horizon pb-14 md:pb-24 mb-8">
+        <div className="relative z-[3] pb-2 md:pb-6 mb-8">
         <h1 className="dz-display text-5xl sm:text-6xl md:text-7xl mb-6 text-foreground">
           All specialty spin wheels
         </h1>

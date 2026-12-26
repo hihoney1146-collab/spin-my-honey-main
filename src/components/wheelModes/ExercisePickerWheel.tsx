@@ -6,7 +6,6 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Dumbbell, Pause, Play, RotateCcw, X } from "lucide-react";
-import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 import {
   ROUNDS_MAX,
   ROUNDS_MIN,
@@ -29,7 +28,6 @@ const CIRCUIT_MAX = 12;
 type Status = "idle" | "running" | "paused" | "done";
 
 export function ExercisePickerWheel({ presetOptionLabels, compactEmbed = false }: ExercisePickerWheelProps) {
-  const opaqueStyle = useStreamerOpaqueStyle();
 
   const [circuit, setCircuit] = useState<string[]>([]);
   const [noRepeats, setNoRepeats] = useState(true);
@@ -147,13 +145,12 @@ export function ExercisePickerWheel({ presetOptionLabels, compactEmbed = false }
         key="exercise-picker-wheel"
         presetOptionLabels={presetOptionLabels}
         shareEnabled={!compactEmbed}
-        streamerToggle={!compactEmbed}
         compactEmbed={compactEmbed}
         onWinnerSelected={handleWinner}
       />
 
       {compactEmbed ? null : (
-        <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
+        <Card className="dz-tool-panel p-4 space-y-3">
           <div className="flex items-center gap-2 text-primary font-semibold">
             <Dumbbell className="h-5 w-5" />
             <span>Circuit builder and interval timer</span>

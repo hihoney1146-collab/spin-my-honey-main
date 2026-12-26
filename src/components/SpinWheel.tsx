@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Slider } from "@/components/ui/slider";
 import {
+  Copy,
   Trash2,
   Play,
   Shuffle,
@@ -38,8 +39,6 @@ import {
   parseWheelShareParams,
   stripShareEntryParamsFromUrl,
 } from "@/lib/wheelShareUrl";
-import { useStreamerMode } from "@/lib/useStreamerMode";
-import { StreamerControls } from "@/components/StreamerControls";
 import { ResultProofActions } from "@/components/ResultProofActions";
 import {
   Dialog,
@@ -48,10 +47,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { getWheelBulkPlaceholder } from "@/data/wheelBulkPlaceholders";
-import { REAL_THEME_FOREGROUND_STYLE } from "@/lib/streamerOpaqueStyle";
 import {
   contrastForeground,
-  contrastForegroundHslTriplet,
   readableOnSurface,
 } from "@/lib/contrastColor";
 import {
@@ -268,8 +265,6 @@ export type SpinWheelProps = {
   resultProofSlug?: string;
   /** Show Copy link control (default true). Does not write share params into the address bar. */
   shareEnabled?: boolean;
-  /** Show streamer mode toggle (default true). */
-  streamerToggle?: boolean;
   /** Hide entries panel (embed iframe). */
   compactEmbed?: boolean;
   /** Start the desktop entries list expanded (filter wheels that rebuild the pool). */
@@ -345,7 +340,6 @@ export const SpinWheel = ({
   className,
   resultProofSlug,
   shareEnabled = true,
-  streamerToggle = true,
   compactEmbed = false,
   entriesListDefaultExpanded = false,
   entryLabels,
@@ -363,8 +357,6 @@ export const SpinWheel = ({
   const { resolvedTheme } = useTheme();
   const location = useLocation();
   const bulkPlaceholder = getWheelBulkPlaceholder(location.pathname);
-  const { streamerMode: streamFromUrl, setStreamerMode: setStreamParam, streamBg, setStreamBg } =
-    useStreamerMode();
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -381,27 +373,6 @@ export const SpinWheel = ({
     (Array.isArray(presetOptionLabels) && presetOptionLabels.length > 0);
 
   const shareFromUrl = shareEnabled ? parseWheelShareParams(location.search) : null;
-  const streamerMode =
-    streamerToggle && (Boolean(shareFromUrl?.stream) || streamFromUrl);
-  // Scoped to controls that keep their own opaque background (textarea,
-  // outline buttons, spin timer box, entry rows) so they stay on the real
-  // theme colors instead of the chroma-adaptive ones. See the constant above.
-  const opaqueThemeStyle = streamerMode
-    ? REAL_THEME_FOREGROUND_STYLE[resolvedTheme === "light" ? "light" : "dark"]
-    : undefined;
-  // Chroma-adaptive foreground for text that sits directly on the
-  // transparent Manage Entries card (labels, headings), scoped to the card
-  // itself rather than inherited as a blanket `color`, so it does not leak
-  // into the opaque controls above that must keep opaqueThemeStyle instead.
-  const chromaCardStyle = streamerMode
-    ? ({
-        borderColor: "var(--stream-fg)",
-        "--foreground": contrastForegroundHslTriplet(streamBg),
-        "--card-foreground": contrastForegroundHslTriplet(streamBg),
-        "--muted-foreground": contrastForegroundHslTriplet(streamBg),
-        "--popover-foreground": contrastForegroundHslTriplet(streamBg),
-      } as React.CSSProperties)
-    : undefined;
 
   const [entries, setEntries] = useState<WheelEntry[]>(() => {
     if (shareFromUrl?.entries?.length) {
@@ -472,7 +443,6 @@ export const SpinWheel = ({
     entriesListDefaultExpanded,
   );
   /** Stream layout: entries panel collapsed by default */
-  const [streamEntriesExpanded, setStreamEntriesExpanded] = useState(false);
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
   const [winner, setWinner] = useState<string | null>(null);
@@ -515,6 +485,7 @@ export const SpinWheel = ({
   }, []);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointerRef = useRef<HTMLDivElement>(null);
+  const faceVersionRef = useRef(0);
   const [loadedImages, setLoadedImages] = useState<
     Map<string, HTMLImageElement>
   >(new Map());
@@ -685,8 +656,6 @@ export const SpinWheel = ({
     const url = buildWheelShareUrl(location.pathname, {
       entries: labels,
       duration: spinDurationSeconds,
-      stream: streamerMode,
-      streamBg: streamerMode ? streamBg : undefined,
     });
     if (!url) {
       toast.error(
@@ -704,20 +673,6 @@ export const SpinWheel = ({
     }
     toast.success("Wheel link copied, bookmark or send to your class.");
     gtagEvent("wheel_share_link_copied", { event_category: "engagement" });
-  };
-
-  useEffect(() => {
-    if (streamerMode) {
-      setStreamEntriesExpanded(false);
-    }
-  }, [streamerMode]);
-
-  const toggleStreamerMode = (on: boolean) => {
-    setStreamParam(on);
-    gtagEvent("streamer_mode_toggle", {
-      event_category: "engagement",
-      event_label: on ? "on" : "off",
-    });
   };
 
   // Update refs whenever state changes
@@ -874,6 +829,7 @@ export const SpinWheel = ({
       ctx.restore();
 
       sliceColorsRef.current = [];
+      canvas.dataset.face = "0";
       return;
     }
 
@@ -1015,6 +971,9 @@ export const SpinWheel = ({
     ctx.fillText("SPIN", 0, 0);
 
     ctx.restore();
+    // Tells the 3D scene further down the page that this picture changed (slice count, version).
+    faceVersionRef.current += 1;
+    canvas.dataset.face = `${entryCount}:${faceVersionRef.current}`;
   };
 
   // Update pointer color based on current rotation (no canvas work)
@@ -1386,7 +1345,6 @@ export const SpinWheel = ({
   };
 
   const activeEntries = entries.filter((entry) => entry.active);
-  const segmentColors = activeEntries.map((e) => e.color);
   const entriesTotalPages = Math.max(1, Math.ceil(entries.length / ENTRIES_PAGE_SIZE));
   const pagedEntries = entries.slice(
     entriesPageIndex * ENTRIES_PAGE_SIZE,
@@ -1410,22 +1368,19 @@ export const SpinWheel = ({
       {/* Grid on lg+: wheel + panel share the row (no extra empty strip next to the scrollbar). */}
       <div
         className={`w-full px-4 sm:px-6 lg:px-6 xl:px-8 grid grid-cols-1 ${
-          streamerMode || compactEmbed
+          compactEmbed
             ? ""
             : "lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_400px] 2xl:grid-cols-[minmax(0,1fr)_420px]"
         } gap-8 lg:gap-5 xl:gap-6 items-start ${className ?? ""}`}
       >
         <div className="flex flex-col items-center justify-center gap-3 sm:gap-4 w-full min-w-0">
-        {streamerToggle && !compactEmbed ? (
-          <StreamerControls
-            streamerMode={streamerMode}
-            onStreamerModeChange={toggleStreamerMode}
-            streamBg={streamBg}
-            onStreamBgChange={setStreamBg}
-            onCopyLink={copyShareLink}
-            shareEnabled={shareEnabled}
-            segmentColors={segmentColors}
-          />
+        {shareEnabled && !compactEmbed ? (
+          <div className="w-full max-w-[660px] mx-auto flex justify-end mb-1">
+            <Button type="button" variant="outline" size="sm" onClick={copyShareLink} className="gap-2 shrink-0">
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              Copy link
+            </Button>
+          </div>
         ) : null}
         {/* Wheel Card */}
         <button
@@ -1477,20 +1432,7 @@ export const SpinWheel = ({
             onPointerDown={warmUpAudio}
             disabled={isSpinning || activeEntries.length < 2}
             size="lg"
-            className={
-              streamerMode
-                ? "text-sm sm:text-base lg:text-lg font-bold px-6 sm:px-8 lg:px-10 py-3 sm:py-4 h-auto w-full rounded-xl border-2 !bg-transparent hover:!bg-transparent hover:!opacity-90 shadow-none touch-manipulation tracking-wide !text-[color:var(--stream-fg)] !border-[color:var(--stream-fg)] hover:!text-[color:var(--stream-fg)] [&_svg]:!text-[color:var(--stream-fg)]"
-                : "text-sm sm:text-base lg:text-lg font-bold px-6 sm:px-8 lg:px-10 py-3 sm:py-4 h-auto dz-font text-primary-foreground w-full disabled:opacity-60 disabled:cursor-not-allowed rounded-2xl relative touch-manipulation tracking-wide"
-            }
-            style={
-              streamerMode
-                ? {
-                    color: "var(--stream-fg)",
-                    borderColor: "var(--stream-fg)",
-                    backgroundColor: "transparent",
-                  }
-                : undefined
-            }
+            className="text-sm sm:text-base lg:text-lg font-bold px-6 sm:px-8 lg:px-10 py-3 sm:py-4 h-auto dz-font text-primary-foreground w-full disabled:opacity-60 disabled:cursor-not-allowed rounded-2xl relative touch-manipulation tracking-wide"
           >
             {isSpinning ? (
               <>
@@ -1506,14 +1448,9 @@ export const SpinWheel = ({
           </Button>
 
           {activeEntries.length < 2 && (
-            <div
-              className="flex items-center justify-center gap-2"
-              style={streamerMode ? { color: "var(--stream-fg)" } : undefined}
-            >
-              {!streamerMode ? (
-                <div className="w-1.5 h-1.5 rounded-full bg-destructive animate-pulse" />
-              ) : null}
-              <p className={`text-xs font-medium ${streamerMode ? "" : "text-destructive"}`}>
+            <div className="flex items-center justify-center gap-2">
+              <div className="w-1.5 h-1.5 rounded-full bg-destructive animate-pulse" />
+              <p className="text-xs font-medium text-destructive">
                 Add at least 2 active entries to spin
               </p>
             </div>
@@ -1521,7 +1458,7 @@ export const SpinWheel = ({
         </div>
 
         {/* Winner Display */}
-        {winner && !streamerMode ? (
+        {winner ? (
           <Card
             className="w-full max-w-[380px] xs:max-w-[420px] sm:max-w-[500px] md:max-w-[560px] lg:max-w-[580px] xl:max-w-[620px] 2xl:max-w-[660px] mx-auto border-2 shadow-2xl animate-in fade-in zoom-in-95 duration-500 relative overflow-hidden backdrop-blur-xl"
             style={{
@@ -1600,40 +1537,10 @@ export const SpinWheel = ({
 
         </div>
 
-        {/* Controls Section, sidebar on desktop; collapsible below wheel in stream mode */}
+        {/* Controls Section, sidebar on desktop */}
         {!compactEmbed ? (
-        <>
-        {streamerMode ? (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="w-full max-w-[660px] mx-auto gap-2 border-2 !bg-transparent hover:!bg-transparent hover:!opacity-90 shadow-none !text-[color:var(--stream-fg)] !border-[color:var(--stream-fg)] hover:!text-[color:var(--stream-fg)] [&_svg]:!text-[color:var(--stream-fg)]"
-            style={{
-              color: "var(--stream-fg)",
-              borderColor: "var(--stream-fg)",
-              backgroundColor: "transparent",
-            }}
-            onClick={() => setStreamEntriesExpanded((v) => !v)}
-            aria-expanded={streamEntriesExpanded}
-          >
-            Manage entries ({activeEntries.length})
-            <ChevronDown
-              className={`h-4 w-4 transition-transform ${streamEntriesExpanded ? "rotate-180" : ""}`}
-            />
-          </Button>
-        ) : null}
-        <div
-          className={`w-full min-w-0 ${streamerMode ? "max-w-[660px] mx-auto mt-2" : "mt-8 lg:mt-0 lg:z-40"} ${streamerMode && !streamEntriesExpanded ? "hidden" : ""}`}
-        >
-        <Card
-          className={`p-4 lg:p-6 border relative overflow-hidden w-full flex flex-col rounded-3xl ${
-            streamerMode
-              ? "bg-transparent"
-              : "bg-card border-border"
-          }`}
-          style={chromaCardStyle}
-        >
+        <div className="w-full min-w-0 mt-8 lg:mt-0 lg:z-40">
+        <Card className="p-4 lg:p-6 border relative overflow-hidden w-full flex flex-col rounded-3xl bg-card border-border">
           {/* Header */}
           <div className="mb-4 relative z-10 flex-shrink-0">
             <div className="flex items-center justify-between mb-2">
@@ -1675,7 +1582,6 @@ export const SpinWheel = ({
               rows={5}
               className="min-h-[120px] lg:min-h-[160px] text-base lg:text-sm border-2 border-border focus-visible:border-primary bg-background/80 backdrop-blur-sm resize-y font-medium leading-relaxed placeholder:text-muted-foreground/70"
               aria-label="Paste multiple wheel entries, one per line"
-              style={opaqueThemeStyle}
             />
             <Button
               type="button"
@@ -1684,7 +1590,6 @@ export const SpinWheel = ({
               variant="outline"
               size="sm"
               className="mt-2 w-full h-11 lg:h-10 text-sm font-semibold border-2 border-primary/35 bg-background text-foreground shadow-sm hover:bg-primary/10 hover:text-foreground hover:border-primary/55 [&_svg]:text-foreground dark:border-border dark:hover:border-primary/40"
-              style={opaqueThemeStyle}
             >
               <ListPlus className="h-3.5 w-3.5 lg:h-4 lg:w-4 mr-1.5" />
               Add all lines to wheel
@@ -1704,7 +1609,6 @@ export const SpinWheel = ({
                 variant="outline"
                 size="sm"
                 className="h-11 lg:h-9 text-sm lg:text-xs font-bold hover:bg-muted transition-colors border disabled:opacity-50 disabled:cursor-not-allowed"
-                style={opaqueThemeStyle}
               >
                 <Shuffle className="h-3 w-3 lg:h-3.5 lg:w-3.5 mr-0.5 lg:mr-1" />
                 Shuffle
@@ -1715,7 +1619,6 @@ export const SpinWheel = ({
                 variant="outline"
                 size="sm"
                 className="h-11 lg:h-9 text-sm lg:text-xs font-bold hover:bg-muted transition-colors border disabled:opacity-50 disabled:cursor-not-allowed"
-                style={opaqueThemeStyle}
               >
                 <ArrowUpDown className="h-3 w-3 lg:h-3.5 lg:w-3.5 mr-0.5 lg:mr-1" />
                 Sort
@@ -1726,7 +1629,6 @@ export const SpinWheel = ({
                 variant="outline"
                 size="sm"
                 className="h-11 lg:h-9 text-sm lg:text-xs font-bold hover:bg-muted transition-colors border disabled:opacity-50 disabled:cursor-not-allowed"
-                style={opaqueThemeStyle}
               >
                 <RotateCcw className="h-3 w-3 lg:h-3.5 lg:w-3.5 mr-0.5 lg:mr-1" />
                 Reset
@@ -1737,7 +1639,6 @@ export const SpinWheel = ({
                 variant="outline"
                 size="sm"
                 className="h-11 lg:h-9 text-sm lg:text-xs font-bold hover:bg-muted transition-colors border disabled:opacity-50 disabled:cursor-not-allowed"
-                style={opaqueThemeStyle}
               >
                 <ListX className="h-3 w-3 lg:h-3.5 lg:w-3.5 mr-0.5 lg:mr-1" />
                 Clear all
@@ -1755,7 +1656,6 @@ export const SpinWheel = ({
             </label>
             <div
               className="rounded-xl border-2 border-border bg-background/80 px-3 py-2.5 shadow-sm"
-              style={opaqueThemeStyle}
             >
               <p
                 className="mb-2 text-center text-xl font-bold tabular-nums text-primary"
@@ -1803,7 +1703,6 @@ export const SpinWheel = ({
               </span>
               <span
                 className="text-muted-foreground font-bold text-xs bg-muted px-1.5 py-0.5 rounded-full"
-                style={opaqueThemeStyle}
               >
                 {entries.length} Total
               </span>
@@ -1830,7 +1729,6 @@ export const SpinWheel = ({
               <span className="flex items-center gap-1.5 flex-shrink-0">
                 <span
                   className="text-muted-foreground font-bold text-xs bg-muted px-2 py-0.5 rounded-full"
-                  style={opaqueThemeStyle}
                 >
                   {entries.length} Total
                 </span>
@@ -1875,7 +1773,6 @@ export const SpinWheel = ({
                       disabled={entriesPageIndex <= 0}
                       onClick={() => setEntriesPageIndex((p) => Math.max(0, p - 1))}
                       aria-label="Previous page of entries"
-                      style={opaqueThemeStyle}
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </Button>
@@ -1902,7 +1799,6 @@ export const SpinWheel = ({
                         )
                       }
                       aria-label="Next page of entries"
-                      style={opaqueThemeStyle}
                     >
                       <ChevronRight className="h-4 w-4" />
                     </Button>
@@ -1917,7 +1813,6 @@ export const SpinWheel = ({
                     ? "bg-card border-border/50 hover:border-primary/30 hover:shadow-sm"
                     : "bg-muted/30 border-transparent opacity-60 hover:opacity-80"
                     }`}
-                  style={opaqueThemeStyle}
                 >
                   {/* Entry Number (global index) */}
                   <div className="hidden sm:flex items-center justify-center min-w-[20px] lg:min-w-[24px] h-5 lg:h-6 rounded-md bg-muted border border-border flex-shrink-0">
@@ -2063,7 +1958,6 @@ export const SpinWheel = ({
           </div>
         </Card>
         </div>
-        </>
         ) : null}
       </div>
 

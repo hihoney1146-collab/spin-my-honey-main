@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Scale } from "lucide-react";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
-import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 type YesOrNoWheelProps = {
   presetOptionLabels?: string[];
@@ -64,11 +63,10 @@ export function YesOrNoWheel({
 
   const series = bestOfThree ? results : results.slice(-1);
   const done = bestOfThree && series.length >= 3;
-  const opaqueStyle = useStreamerOpaqueStyle();
 
   return (
     <div className="space-y-4">
-      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3">
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Scale className="h-5 w-5" />
           <span>Weighted Yes / No / Maybe</span>

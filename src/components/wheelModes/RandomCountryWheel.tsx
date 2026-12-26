@@ -6,7 +6,6 @@ import { Label } from "@/components/ui/label";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Globe2, History, Shuffle } from "lucide-react";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
-import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 import { STARTER_COUNTRIES, UN_REGIONS, drawCountries, findMember, membersIn } from "@/lib/countryWheel";
 import type { UnRegion } from "@/data/unMemberRegions";
 
@@ -26,7 +25,6 @@ export function RandomCountryWheel() {
   const [size, setSize] = useState<Size>(10);
   const [labels, setLabels] = useState<string[]>([...STARTER_COUNTRIES]);
   const wheelSync = useControlledWheelLabels(labels);
-  const opaqueStyle = useStreamerOpaqueStyle();
   const [removeAfterPick, setRemoveAfterPick] = useState(false);
   const [picks, setPicks] = useState<Pick[]>([]);
 
@@ -67,7 +65,7 @@ export function RandomCountryWheel() {
 
   return (
     <div className="space-y-4">
-      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3">
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Globe2 className="h-5 w-5" />
           <span>Country and region quiz</span>
@@ -155,7 +153,7 @@ export function RandomCountryWheel() {
       />
 
       {picks.length > 0 ? (
-        <Card className="p-4 md:p-5" style={opaqueStyle}>
+        <Card className="p-4 md:p-5">
           <div className="flex items-center justify-between gap-2 mb-3">
             <h3 className="font-bold flex items-center gap-2">
               <History className="h-4 w-4 text-primary" />

@@ -10,7 +10,6 @@ import {
   labelsToMultiline,
   parseEntryLines,
 } from "@/lib/wheelEntryLabels";
-import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 type RandomNamePickerWheelProps = {
   presetOptionLabels?: string[];
@@ -111,11 +110,10 @@ export function RandomNamePickerWheel({
       });
     }
   };
-  const opaqueStyle = useStreamerOpaqueStyle();
 
   return (
     <div className="space-y-4">
-      <Card className="p-4 md:p-5 flex flex-wrap items-center justify-between gap-4" style={opaqueStyle}>
+      <Card className="p-4 md:p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Users className="h-5 w-5" />
           <span>Name picker controls</span>
@@ -147,7 +145,7 @@ export function RandomNamePickerWheel({
         </div>
       </Card>
 
-      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3">
         <Label htmlFor="name-list">
           {useWeights
             ? "Names (one per line, optional Name:weight)"
@@ -198,11 +196,10 @@ export function RandomNamePickerWheel({
         onWinnerSelected={handleWinner}
         resultProofSlug="random-name-picker-wheel"
         shareEnabled
-        streamerToggle
       />
 
       {history.length > 0 ? (
-        <Card className="p-4 md:p-5" style={opaqueStyle}>
+        <Card className="p-4 md:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h3 className="font-bold flex items-center gap-2">
               <History className="h-4 w-4 text-primary" />

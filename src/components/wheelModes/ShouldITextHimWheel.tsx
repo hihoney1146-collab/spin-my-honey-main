@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { SpinWheel } from "@/components/SpinWheel";
 import { MessageCircle } from "lucide-react";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
-import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 type ShouldITextHimWheelProps = {
   presetOptionLabels?: string[];
@@ -57,11 +56,10 @@ export function ShouldITextHimWheel({
 
   const remainingSec = Math.max(0, Math.ceil((cooldownUntil - now) / 1000));
   const cooling = remainingSec > 0;
-  const opaqueStyle = useStreamerOpaqueStyle();
 
   return (
     <div className="space-y-4">
-      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3">
         <div className="flex items-center gap-2 text-primary font-semibold">
           <MessageCircle className="h-5 w-5" />
           <span>Context changes the outcomes</span>

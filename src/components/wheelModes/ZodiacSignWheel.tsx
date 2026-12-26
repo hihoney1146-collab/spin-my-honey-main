@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Star } from "lucide-react";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
-import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 type ZodiacSignWheelProps = {
   presetOptionLabels?: string[];
@@ -83,11 +82,10 @@ export function ZodiacSignWheel({
     }
     setHighlight(signForMd(m, d));
   };
-  const opaqueStyle = useStreamerOpaqueStyle();
 
   return (
     <div className="space-y-4">
-      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3">
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Star className="h-5 w-5" />
           <span>Birth date → Western sign</span>

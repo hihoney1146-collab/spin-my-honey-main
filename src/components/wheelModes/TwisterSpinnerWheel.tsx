@@ -7,7 +7,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { SpinWheel } from "@/components/SpinWheel";
 import { Footprints, History, Volume2 } from "lucide-react";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
-import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 const HANDS = ["Left Hand", "Right Hand"] as const;
 const FEET = ["Left Foot", "Right Foot"] as const;
@@ -56,7 +55,6 @@ export function TwisterSpinnerWheel() {
   const [limbSet, setLimbSet] = useState<LimbSet>("all");
   const labels = useMemo(() => movesFor(limbSet), [limbSet]);
   const wheelSync = useControlledWheelLabels(labels);
-  const opaqueStyle = useStreamerOpaqueStyle();
 
   const [playersRaw, setPlayersRaw] = useState("");
   const players = useMemo(() => parsePlayers(playersRaw), [playersRaw]);
@@ -112,7 +110,7 @@ export function TwisterSpinnerWheel() {
 
   return (
     <div className="space-y-4">
-      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3">
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Footprints className="h-5 w-5" />
           <span>Twister referee</span>
@@ -208,7 +206,7 @@ export function TwisterSpinnerWheel() {
       />
 
       {calls.length > 0 ? (
-        <Card className="p-4 md:p-5" style={opaqueStyle}>
+        <Card className="p-4 md:p-5">
           <div className="flex items-center justify-between gap-2 mb-3">
             <h3 className="font-bold flex items-center gap-2">
               <History className="h-4 w-4 text-primary" />

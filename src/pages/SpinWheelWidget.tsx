@@ -233,8 +233,8 @@ const SpinWheelWidget = () => {
                 <Tv className="h-5 w-5 text-primary mb-2" aria-hidden="true" />
                 <h3 className="font-semibold mb-1">Streamers</h3>
                 <p className="text-sm text-muted-foreground">
-                  Add the embed URL as a browser source in OBS or Streamlabs. Streamer
-                  mode gives a solid chroma key background you can key out.
+                  Add the embed URL as a browser source in OBS or Streamlabs, and the
+                  wheel sits in your scene ready to spin live.
                 </p>
               </div>
               <div>

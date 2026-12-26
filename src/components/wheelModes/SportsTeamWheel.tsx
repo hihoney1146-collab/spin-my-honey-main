@@ -7,7 +7,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { SpinWheel } from "@/components/SpinWheel";
 import { History, Trophy } from "lucide-react";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
-import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 import {
   CFB,
   MLB,
@@ -44,7 +43,6 @@ function SportsTeamWheel({ league }: { league: League }) {
   const [scope, setScope] = useState<TeamScope>("all");
   const [labels, setLabels] = useState<string[]>(() => teamsIn(league, "all").map((x) => x.short));
   const wheelSync = useControlledWheelLabels(labels);
-  const opaqueStyle = useStreamerOpaqueStyle();
   const [removeAfterPick, setRemoveAfterPick] = useState(false);
   const [playersText, setPlayersText] = useState("");
   const [picks, setPicks] = useState<Pick[]>([]);
@@ -79,7 +77,7 @@ function SportsTeamWheel({ league }: { league: League }) {
 
   return (
     <div className="space-y-4">
-      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3">
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Trophy className="h-5 w-5" />
           <span>
@@ -160,7 +158,7 @@ function SportsTeamWheel({ league }: { league: League }) {
       />
 
       {picks.length > 0 ? (
-        <Card className="p-4 md:p-5" style={opaqueStyle}>
+        <Card className="p-4 md:p-5">
           <div className="flex items-center justify-between gap-2 mb-3">
             <h3 className="font-bold flex items-center gap-2">
               <History className="h-4 w-4 text-primary" />

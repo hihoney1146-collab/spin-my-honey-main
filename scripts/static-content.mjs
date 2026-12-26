@@ -309,8 +309,6 @@ ${popular}
   <p>Yes. Your entries are stored in your browser's local storage, so the same names are waiting the next time you open the page on that device. Use Reset to bring back the sample names, or Clear all to start fresh.</p>
   <h3>Can I share my wheel or the result?</h3>
   <p>Yes. Use Copy link above the wheel to bookmark your exact entries in the link (no account). After a giveaway spin on the winner picker, raffle, or name picker wheels, tap Get proof link for a verifiable result page you can paste on Instagram or TikTok.</p>
-  <h3>What is streamer mode?</h3>
-  <p>Streamer mode switches the page to a solid chroma-key background (green, blue, or magenta by default, or pick any color) and hides the site header, footer, and marketing sections so OBS or Streamlabs can key out everything except the wheel. Turn it on with the toggle above any wheel, choose a background color, then use Copy link to share that stream-ready setup.</p>
   <h3>Does it work on mobile phones and tablets?</h3>
   <p>Yes. The wheel is fully responsive and touch-friendly, just tap the wheel to spin, with no app to install. It runs in any modern browser on phones, tablets, laptops, and classroom smartboards.</p>
   <h3>How do I remove a winner so they aren't picked again?</h3>
@@ -1189,7 +1187,7 @@ const WHEEL_MODE_FEATURES = {
   "classroom-spinner":
     "Teacher hub with three tabs: student picker (remove-after-pick + history + spin wheel), balanced team generator (same roster pattern + spin wheel), and a countdown timer, all in one fullscreen smartboard layout.",
   "random-name-picker-wheel":
-    "Name picker (digital hat draw) with remove-after-pick, session history, optional Name:weight entries that multiply slices, proof link, and streamer-mode controls.",
+    "Name picker (digital hat draw) with remove-after-pick, session history, optional Name:weight entries that multiply slices, and a proof link.",
   "abcd-spin-wheel":
     "Sets the wheel to AB, ABC, ABCD or ABCDE for multiple-choice call-outs, optional remove-after-pick, projector fullscreen, and a session list of answers already called.",
   "should-i-text-him-wheel":
@@ -1246,7 +1244,7 @@ function wheelGettingStartedSection(wheel) {
     : `<p>The ${esc(label)} runs in your browser with no signup, paste entries, spin once, and reset when you need a fresh pool.</p>`;
   return `<section><h2>Getting started</h2>${lead}<p>Enable remove-after-pick on the ${esc(
     label,
-  )} when each option should win once, and turn on Streamer mode for a chroma-key backdrop on stream recordings.</p><p>Project the ${esc(
+  )} when each option should win once.</p><p>Project the ${esc(
     label,
   )} fullscreen on a smartboard or TV so everyone sees the same spin without crowding one phone.</p></section>`;
 }

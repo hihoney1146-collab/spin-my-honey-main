@@ -40,7 +40,7 @@
     "classroom-spinner": {
       "src": "/screenshots/classroom-spinner.webp",
       "width": 1200,
-      "height": 1260,
+      "height": 1255,
       "alt": "Classroom spinner on the Student picker tab with eight names after a spin, stopped on Morgan",
       "caption": "The Student picker tab after one spin, with the Teams and Timer tabs beside it. Remove after pick was switched off for this screenshot."
     },

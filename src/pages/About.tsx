@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet";
 import { Mail, ArrowRight, Shield, Zap, FlaskConical, Bug, Database, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { staggerVars } from "@/components/depth/depthVars";
+import { HeadingWheels } from "@/components/depth/WheelStage";
 import { CONTACT_EMAIL, siteIdentityJsonLd } from "@/lib/schema";
 import { TEAM_AUTHOR_LINKS } from "@/lib/teamLinks";
 import { OptimizedImage } from "@/components/OptimizedImage";
@@ -40,11 +41,12 @@ const About = () => {
       </Helmet>
 
       <article className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
-        <div className="dz-horizon text-center mb-10 md:mb-16 pt-6 pb-16 md:pt-12 md:pb-28">
-          <h1 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-6 text-foreground">
+        <div className="relative text-center mb-10 md:mb-16 pt-6 pb-6 md:pt-16 md:pb-20">
+          <HeadingWheels faces={["raffle-wheel", "home"]} />
+          <h1 className="relative z-[3] dz-display text-4xl sm:text-5xl md:text-6xl mb-6 text-foreground">
             About Online Spin Wheel
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground">
+          <p className="relative z-[3] text-lg md:text-xl text-muted-foreground">
             A small team making fair random choices accessible to everyone
           </p>
         </div>

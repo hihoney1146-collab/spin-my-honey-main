@@ -7,7 +7,6 @@ import { SpinWheel } from "@/components/SpinWheel";
 import { Clapperboard } from "lucide-react";
 import { labelsToMultiline } from "@/lib/wheelEntryLabels";
 import { useControlledWheelLabels } from "@/lib/useControlledWheelLabels";
-import { useStreamerOpaqueStyle } from "@/lib/streamerOpaqueStyle";
 
 type MoviePickerWheelProps = {
   presetOptionLabels?: string[];
@@ -84,11 +83,10 @@ export function MoviePickerWheel({
     setUseList(true);
     setListPaste(labelsToMultiline(labels));
   };
-  const opaqueStyle = useStreamerOpaqueStyle();
 
   return (
     <div className="space-y-4">
-      <Card className="dz-tool-panel p-4 space-y-3" style={opaqueStyle}>
+      <Card className="dz-tool-panel p-4 space-y-3">
         <div className="flex items-center gap-2 text-primary font-semibold">
           <Clapperboard className="h-5 w-5" />
           <span>Movie night filters</span>
