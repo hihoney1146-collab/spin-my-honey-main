@@ -2,19 +2,10 @@ import { WHEEL_MODE_FEATURES } from "./wheelModeFeatures";
 
 /**
  * Client mirror of scripts/wheel-index-policy.mjs (keep in sync).
- * NOINDEX wheels stay routable; MERGE sources are handled via App/vercel redirects.
+ * MERGE sources (including the Batch 144 retirements, "" = homepage) are handled via App/vercel redirects.
  */
-export const NOINDEX_WHEEL_SLUGS = [
-  "random-word-generator-wheel",
-  "random-animal-picker-wheel",
-  "random-day-picker-wheel",
-  "what-to-draw-wheel",
-  "family-game-night-picker-wheel",
-  "bedtime-story-picker-wheel",
-  "fortnite-drop-location-wheel",
-  "roblox-game-picker-wheel",
-  "random-travel-destination-wheel",
-] as const;
+/** Empty since Batch 144 (all retired, see WHEEL_MERGE_REDIRECTS). */
+export const NOINDEX_WHEEL_SLUGS: readonly string[] = [];
 
 /** Phase C merges (incl. hat). */
 export const WHEEL_MERGE_REDIRECTS: Record<string, string> = {
@@ -26,6 +17,18 @@ export const WHEEL_MERGE_REDIRECTS: Record<string, string> = {
   "horror-movie-picker-wheel": "movie-picker-wheel",
   "daily-horoscope-wheel": "zodiac-sign-wheel",
   "pick-out-of-a-hat-generator": "random-name-picker-wheel",
+  // Batch 144: the last 9 noindex wheels were the plain spinner with a preset
+  // list and no job of their own (Master Mission Phase 2 "retire"). They 301 to
+  // the closest real tool, or to the homepage ("" target) where you type a list.
+  "random-word-generator-wheel": "",
+  "random-animal-picker-wheel": "",
+  "random-day-picker-wheel": "",
+  "what-to-draw-wheel": "",
+  "family-game-night-picker-wheel": "",
+  "bedtime-story-picker-wheel": "",
+  "fortnite-drop-location-wheel": "",
+  "roblox-game-picker-wheel": "",
+  "random-travel-destination-wheel": "random-country-wheel",
 };
 
 export const NOINDEX_WHEEL_SET = new Set<string>(NOINDEX_WHEEL_SLUGS);

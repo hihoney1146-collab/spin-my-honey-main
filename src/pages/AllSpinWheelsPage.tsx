@@ -88,13 +88,13 @@ const AllSpinWheelsPage = () => {
         <title>{`All ${INDEXED_WHEEL_COUNT_PHASE_C} Free Specialty Spin Wheels | Online Spin Wheel`}</title>
         <meta
           name="description"
-          content={`Browse ${INDEXED_WHEEL_COUNT_PHASE_C} free specialty spin wheels: raffles, classrooms, weighted yes/no, dinner and movie filters, and more. Extra bookmark-only tools sit in a separate list.`}
+          content={`Browse ${INDEXED_WHEEL_COUNT_PHASE_C} free specialty spin wheels: raffles, classrooms, weighted yes/no, dinner and movie filters, and more.`}
         />
         <link rel="canonical" href={`${SITE_ORIGIN}/all-spin-wheels`} />
         <meta property="og:title" content={`All ${INDEXED_WHEEL_COUNT_PHASE_C} Free Specialty Spin Wheels | Online Spin Wheel`} />
         <meta
           property="og:description"
-          content={`Browse ${INDEXED_WHEEL_COUNT_PHASE_C} indexed specialty wheels plus bookmark-only extras.`}
+          content={`Browse ${INDEXED_WHEEL_COUNT_PHASE_C} specialty wheels, each with its own controls.`}
         />
         <meta property="og:url" content={`${SITE_ORIGIN}/all-spin-wheels`} />
         <meta property="og:image" content={`${SITE_ORIGIN}/og-image.png`} />
@@ -131,8 +131,10 @@ const AllSpinWheelsPage = () => {
               before you spin.
             </>
           )}{" "}
-          Extra bookmark-only tools sit in a separate list below and are not in
-          search. Prefer a blank slate? Use the{" "}
+          {extras.length > 0
+            ? "Extra bookmark-only tools sit in a separate list below and are not in search. "
+            : null}
+          Prefer a blank slate? Use the{" "}
           <Link to="/" className="text-primary underline underline-offset-2">
             homepage spinner
           </Link>

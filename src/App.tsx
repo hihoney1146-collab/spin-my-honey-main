@@ -349,6 +349,15 @@ export const AppTree = ({ Router, routerProps = {} }: AppRouterProps) => {
                 path="/pick-out-of-a-hat-generator"
                 element={<Navigate to="/random-name-picker-wheel" replace />}
               />
+              <Route path="/random-word-generator-wheel" element={<Navigate to="/" replace />} />
+              <Route path="/random-animal-picker-wheel" element={<Navigate to="/" replace />} />
+              <Route path="/random-day-picker-wheel" element={<Navigate to="/" replace />} />
+              <Route path="/what-to-draw-wheel" element={<Navigate to="/" replace />} />
+              <Route path="/family-game-night-picker-wheel" element={<Navigate to="/" replace />} />
+              <Route path="/bedtime-story-picker-wheel" element={<Navigate to="/" replace />} />
+              <Route path="/fortnite-drop-location-wheel" element={<Navigate to="/" replace />} />
+              <Route path="/roblox-game-picker-wheel" element={<Navigate to="/" replace />} />
+              <Route path="/random-travel-destination-wheel" element={<Navigate to="/random-country-wheel" replace />} />
               <Route
                 path="/result/:id"
                 element={

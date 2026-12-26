@@ -3,17 +3,8 @@
  * MERGE sources 301 away; NOINDEX stay live with robots noindex,follow and
  * are excluded from sitemaps / llms.txt / IndexNow.
  */
-export const NOINDEX_WHEEL_SLUGS = [
-  "random-word-generator-wheel",
-  "random-animal-picker-wheel",
-  "random-day-picker-wheel",
-  "what-to-draw-wheel",
-  "family-game-night-picker-wheel",
-  "bedtime-story-picker-wheel",
-  "fortnite-drop-location-wheel",
-  "roblox-game-picker-wheel",
-  "random-travel-destination-wheel",
-];
+/** Empty since Batch 144 (all retired below). Kept so audits and robots policy still compile. */
+export const NOINDEX_WHEEL_SLUGS = [];
 
 /** All merges (Phase C + deferred hat after name-picker Tier 1). */
 export const WHEEL_MERGE_REDIRECTS = {
@@ -25,6 +16,18 @@ export const WHEEL_MERGE_REDIRECTS = {
   "horror-movie-picker-wheel": "movie-picker-wheel",
   "daily-horoscope-wheel": "zodiac-sign-wheel",
   "pick-out-of-a-hat-generator": "random-name-picker-wheel",
+  // Batch 144: the last 9 noindex wheels were the plain spinner with a preset
+  // list and no job of their own (Master Mission Phase 2 "retire"). They 301 to
+  // the closest real tool, or to the homepage ("" target) where you type a list.
+  "random-word-generator-wheel": "",
+  "random-animal-picker-wheel": "",
+  "random-day-picker-wheel": "",
+  "what-to-draw-wheel": "",
+  "family-game-night-picker-wheel": "",
+  "bedtime-story-picker-wheel": "",
+  "fortnite-drop-location-wheel": "",
+  "roblox-game-picker-wheel": "",
+  "random-travel-destination-wheel": "random-country-wheel",
 };
 
 /**

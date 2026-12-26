@@ -1444,7 +1444,7 @@ ${extrasSections}</section>`
     : "";
 
   return mainWrap(`<h1>All Spin Wheels, Free Specialty Wheel Directory</h1>
-<p>Browse ${INDEXED_WHEEL_COUNT} indexed specialty spin wheels on Online Spin Wheel. Most indexed wheels add their own controls, such as filters, weights or calculators; the rest are topic wheels with a ready-made, editable list. Extra bookmark-only tools are listed separately and are not in search.</p>
+<p>Browse ${INDEXED_WHEEL_COUNT} indexed specialty spin wheels on Online Spin Wheel. Every indexed wheel adds its own controls to the spinner, such as filters, weights or calculators.</p>
 <section><h2>Popular tools</h2><ul>
   <li><a href="/raffle-wheel">Raffle wheel</a>, ticket-number mode, multi-winner draws, proof links</li>
   <li><a href="/classroom-spinner">Classroom spinner</a>, student picker, teams, and timer hub</li>

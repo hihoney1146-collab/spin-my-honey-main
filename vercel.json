@@ -42,6 +42,15 @@
     { "source": "/horror-movie-picker-wheel", "destination": "/movie-picker-wheel", "permanent": true },
     { "source": "/daily-horoscope-wheel", "destination": "/zodiac-sign-wheel", "permanent": true },
     { "source": "/pick-out-of-a-hat-generator", "destination": "/random-name-picker-wheel", "permanent": true },
+    { "source": "/random-word-generator-wheel", "destination": "/", "permanent": true },
+    { "source": "/random-animal-picker-wheel", "destination": "/", "permanent": true },
+    { "source": "/random-day-picker-wheel", "destination": "/", "permanent": true },
+    { "source": "/what-to-draw-wheel", "destination": "/", "permanent": true },
+    { "source": "/family-game-night-picker-wheel", "destination": "/", "permanent": true },
+    { "source": "/bedtime-story-picker-wheel", "destination": "/", "permanent": true },
+    { "source": "/fortnite-drop-location-wheel", "destination": "/", "permanent": true },
+    { "source": "/roblox-game-picker-wheel", "destination": "/", "permanent": true },
+    { "source": "/random-travel-destination-wheel", "destination": "/random-country-wheel", "permanent": true },
     { "source": "/spin-wheel-free", "destination": "/all-spin-wheels", "permanent": true },
     { "source": "/spin-wheel-picker", "destination": "/all-spin-wheels", "permanent": true },
     { "source": "/comparison-online-vs-physical-spin-wheels", "destination": "/comparison-spin-wheel-vs-traditional-methods", "statusCode": 301 },
@@ -263,15 +272,6 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/(random-word-generator-wheel|random-animal-picker-wheel|random-day-picker-wheel|what-to-draw-wheel|family-game-night-picker-wheel|bedtime-story-picker-wheel|fortnite-drop-location-wheel|roblox-game-picker-wheel|random-travel-destination-wheel)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, follow"
         }
       ]
     },

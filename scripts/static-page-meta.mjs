@@ -198,7 +198,7 @@ export const fixedRouteMeta = [
     path: "/all-spin-wheels",
     title: `All ${INDEXED_WHEEL_COUNT} Free Specialty Spin Wheels | Online Spin Wheel`,
     description:
-      `Browse ${INDEXED_WHEEL_COUNT} free specialty spin wheels: raffles, classrooms, weighted yes/no, dinner and movie filters, and more. Extra bookmark-only tools sit in a separate list.`,
+      `Browse ${INDEXED_WHEEL_COUNT} free specialty spin wheels: raffles, classrooms, weighted yes/no, dinner and movie filters, and more.`,
   },
   {
     path: "/blog",
