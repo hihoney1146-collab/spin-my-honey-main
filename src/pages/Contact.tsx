@@ -1,4 +1,3 @@
-import { HeadingWheels } from "@/components/depth/WheelStage";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -156,9 +155,8 @@ const Contact = () => {
       </Helmet>
 
       <section className="container mx-auto px-4 py-12 max-w-4xl">
-        <div className="relative text-center mb-12 md:pt-8 md:pb-14">
-          <HeadingWheels faces={["random-name-picker-wheel", "yes-or-no-wheel"]} />
-          <h1 className="relative z-[3] dz-display dz-h2 mb-6 text-foreground">
+        <div className="relative text-center mb-12 md:pt-6 md:pb-6">
+          <h1 className="dz-display dz-h2 mb-6 text-foreground">
             Get in Touch
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground">

@@ -1,31 +1,9 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { cn } from "@/lib/utils";
-import { WheelFace } from "@/components/depth/WheelFace";
-
-type WheelStageProps = {
-  /** Which of the site's wheels to show. */
-  face: string;
-  className?: string;
-};
-
-/**
- * A square on the page that holds a 3D copy of one of the site's wheels. It shows a flat picture of the
- * same wheel until the 3D scene has drawn, and keeps it where 3D is unavailable or motion is reduced.
- */
-export const WheelStage = ({ face, className }: WheelStageProps) => (
-  <div
-    aria-hidden="true"
-    data-wheel-stage={face}
-    className={cn("dz-stage relative aspect-square", className)}
-  >
-    <WheelFace face={face} className="dz-stage__flat" />
-  </div>
-);
 
 const WAKE_EVENTS = ["scroll", "pointermove", "touchstart", "keydown"] as const;
 
 /**
- * The canvas behind every WheelStage inside `rootRef`. The 3D code downloads only after the visitor's
+ * The canvas behind the WheelGallery inside `rootRef`. The 3D code downloads only after the visitor's
  * first scroll, touch or mouse move, so it costs nothing while the page and the spin tool load.
  */
 export const WheelSceneCanvas = ({ rootRef }: { rootRef: RefObject<HTMLElement> }) => {
@@ -68,16 +46,4 @@ export const WheelSceneCanvas = ({ rootRef }: { rootRef: RefObject<HTMLElement> 
   }, [isLive, rootRef]);
 
   return <canvas ref={canvasRef} aria-hidden="true" className="dz-scene" />;
-};
-
-/** Two of the site's wheels, whole, on either side of a centered page heading when there is room for them. */
-export const HeadingWheels = ({ faces }: { faces: readonly [string, string] }) => {
-  const rootRef = useRef<HTMLDivElement>(null);
-  return (
-    <div ref={rootRef} className="hidden min-[1180px]:block absolute inset-y-0 left-[calc(50%-50vw)] w-screen pointer-events-none">
-      <WheelSceneCanvas rootRef={rootRef} />
-      <WheelStage face={faces[0]} className="!absolute w-[min(19vw,20rem)] top-0 left-[max(1.5vw,calc(50%-46rem))]" />
-      <WheelStage face={faces[1]} className="!absolute w-[min(19vw,20rem)] top-6 right-[max(1.5vw,calc(50%-46rem))]" />
-    </div>
-  );
 };
