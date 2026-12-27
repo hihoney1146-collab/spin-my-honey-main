@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
 import { WheelThumb } from "@/components/depth/WheelFace";
-import { getWheelsGroupedByCategory } from "@/lib/wheelPages";
+import { WheelGallery } from "@/components/depth/WheelGallery";
+import { getWheelsGroupedByCategory, type WheelPageRecord } from "@/lib/wheelPages";
 import { hasDedicatedWheelMode } from "@/data/wheelIndexPolicy";
+
+const labelOf = (w: WheelPageRecord): string => (w.keywordPrimary || w.h1 || w.slug).trim();
 
 /**
  * Homepage wheel directory: indexed specialty wheels grouped by category.
@@ -12,14 +15,16 @@ export function WheelDirectory() {
   const total = allItems.length;
   const withMode = allItems.filter((w) => hasDedicatedWheelMode(w.slug)).length;
 
+  const labels = Object.fromEntries(allItems.map((w) => [w.slug, labelOf(w)]));
+
   return (
     <section
       id="browse-indexed-wheels"
       aria-labelledby="wheel-directory-heading"
-      className="w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24 overflow-clip"
+      className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20 overflow-clip"
     >
       <div className="max-w-6xl mx-auto">
-        <header className="mb-8 sm:mb-12 max-w-3xl">
+        <header className="relative z-[3] max-w-3xl">
           <h2
             id="wheel-directory-heading"
             className="dz-display text-4xl sm:text-5xl md:text-6xl text-foreground"
@@ -33,7 +38,11 @@ export function WheelDirectory() {
               : `${withMode} of them add their own controls, such as filters, weights or calculators. The rest start from a ready-made list you can edit.`}
           </p>
         </header>
+      </div>
 
+      <WheelGallery labels={labels} />
+
+      <div className="max-w-6xl mx-auto">
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-4">
           {groups.map(({ category, items }) => (
             <div
@@ -46,7 +55,6 @@ export function WheelDirectory() {
               <nav className="flex-1 min-h-0" aria-label={`${category} spin wheels`}>
                 <ul className="flex flex-col">
                   {items.map((w) => {
-                    const label = (w.keywordPrimary || w.h1 || w.slug).trim();
                     return (
                       <li key={w.slug}>
                         <Link
@@ -54,7 +62,7 @@ export function WheelDirectory() {
                           className="flex items-center gap-3 -mx-3 px-3 py-1.5 text-base leading-snug text-foreground/90 no-underline rounded-xl transition-colors duration-150 hover:bg-muted hover:text-foreground"
                         >
                           <WheelThumb slug={w.slug} className="w-9 h-9" />
-                          {label}
+                          {labelOf(w)}
                         </Link>
                       </li>
                     );

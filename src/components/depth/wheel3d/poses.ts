@@ -7,8 +7,10 @@ export type Pose = {
   ry: number;
   /** Turn of the disc around its own axis. Negative is clockwise, like the real tool. */
   spin: number;
-  /** 0 assembled, 1 slices flying loose. */
-  scatter: number;
+  /** 0 to 1: how far the names have been added, one slice after the other. */
+  fill: number;
+  /** 0 to 1: how blank a slice looks until its name is added. The wheel itself always stays whole. */
+  blank: number;
   /** Distance every slice moves outward, in wheel radii. */
   apart: number;
   /** 0 to 1: the winning slice slides out toward the viewer. */
@@ -26,13 +28,14 @@ export type Pose = {
 export type StageName = "intro" | "story" | "flip" | "equal" | "tilt";
 
 const DEG = Math.PI / 180;
-const REST: Pose = { rx: 0, ry: 0, spin: 0, scatter: 0, apart: 0, lift: 0, hub: 1, pointer: 0, confetti: 0 };
+const REST: Pose = { rx: 0, ry: 0, spin: 0, fill: 1, blank: 0, apart: 0, lift: 0, hub: 1, pointer: 0, confetti: 0 };
 
 const mixPose = (a: Pose, b: Pose, t: number): Pose => ({
   rx: mix(a.rx, b.rx, t),
   ry: mix(a.ry, b.ry, t),
   spin: mix(a.spin, b.spin, t),
-  scatter: mix(a.scatter, b.scatter, t),
+  fill: mix(a.fill, b.fill, t),
+  blank: mix(a.blank, b.blank, t),
   apart: mix(a.apart, b.apart, t),
   lift: mix(a.lift, b.lift, t),
   hub: mix(a.hub, b.hub, t),
@@ -52,28 +55,45 @@ const introPose = (through: number): Pose => ({
 const FULL_TURNS = Math.PI * 2 * 3;
 
 /**
- * The how-to, told by the wheel itself. `step` is 0, 1, 2 when that step's text is centered:
- * slices fly in and lock together, the wheel spins past the pointer, the winner slides out.
+ * The how-to, told by the wheel itself. `step` is 0, 1, 2 when that step's text is centered: the names
+ * go onto the wheel one by one, it spins past the pointer, the winner slides out.
  */
 const storyPose = (step: number, slices: number): Pose => {
-  const spinning = 1 - (1 - clamp((step - 0.42) / 1.13)) ** 3;
+  const spinning = 1 - (1 - clamp((step - 0.52) / 1.03)) ** 3;
   const won = ramp(step, 1.55, 1.92);
   return {
     rx: mix(-16, -8, won) * DEG,
     ry: (mix(-30, -14, ramp(step, -0.2, 0.7)) + mix(0, -8, won)) * DEG,
     spin: -(FULL_TURNS - Math.PI / slices) * spinning,
-    scatter: 1 - ramp(step, -0.45, 0.36),
+    fill: clamp((step + 0.3) / 0.78),
+    blank: 1,
     apart: 0,
     lift: won,
-    hub: ramp(step, -0.1, 0.4),
-    pointer: ramp(step, 0.3, 0.62),
+    hub: 1,
+    pointer: ramp(step, 0.38, 0.66),
     confetti: clamp((step - 1.62) / 0.5),
   };
 };
 
-/** From the intro into the first step: the finished wheel bursts into its slices. */
-export const travelPose = (introThrough: number, step: number, travel: number, slices: number): Pose =>
-  mixPose(introPose(introThrough), storyPose(step, slices), travel);
+/** From the intro into the first step: the whole wheel stands up while its names clear, ready to be added. */
+export const travelPose = (introThrough: number, step: number, travel: number, slices: number): Pose => {
+  const story = storyPose(step, slices);
+  return { ...mixPose(introPose(introThrough), story, travel), fill: story.fill, blank: ramp(travel, 0.3, 0.95) };
+};
+
+/** How much of the fill each slice takes; the rest is the wait before its turn. */
+const SLICE_SHARE = 0.34;
+
+/** Slice i of `count` while names are added: it rises, takes its color and name, and locks back in. */
+export const sliceFill = (pose: Pose, i: number, count: number): { rise: number; blank: number } => {
+  const start = (1 - SLICE_SHARE) * (i / Math.max(1, count - 1));
+  const t = clamp((pose.fill - start) / SLICE_SHARE);
+  return {
+    rise: Math.sin(ramp(t, 0, 1) * Math.PI),
+    // The first name is on the wheel from the start, so the wheel is never empty.
+    blank: i === 0 ? 0 : pose.blank * (1 - ramp(t, 0.12, 0.5)),
+  };
+};
 
 export const stagePose = (name: StageName, through: number, step: number, slices: number): Pose => {
   switch (name) {

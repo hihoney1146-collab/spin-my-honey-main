@@ -150,6 +150,17 @@ export const hubMesh = (): Mesh => {
   return lathe([[0, -SLICE_DEPTH / 2], [HUB_RADIUS, -SLICE_DEPTH / 2], ...shoulder, [HUB_RADIUS * 0.4, top], [0, top]], false, 72);
 };
 
+/** A whole wheel in one piece, hub included in its picture. For showing many wheels at once. */
+export const discMesh = (): Mesh => {
+  const top = SLICE_DEPTH / 2;
+  const round = 0.035;
+  const shoulder = Array.from({ length: 6 }, (_, i) => {
+    const a = (i / 5) * (Math.PI / 2);
+    return [1 - round * (1 - Math.cos(a)), top - round * (1 - Math.sin(a))] as const;
+  });
+  return lathe([[0, -top], [1, -top], [1, -top], ...shoulder, [0.955, top], [0.5, top], [0, top]], false, 72);
+};
+
 /** The pointer: the same plain triangle as the real tool, given thickness. Tip at the origin, pointing down. */
 export const pointerMesh = (): Mesh => {
   const corners = [

@@ -347,7 +347,7 @@ const Index = () => {
         {/* How to spin the wheel: the 3D wheel stays in view and acts out each step as it is read */}
         <section
           id="how-to-spin"
-          className="w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24"
+          className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20"
         >
           <div className="max-w-6xl mx-auto">
             <div className="dz-story">
@@ -380,7 +380,7 @@ const Index = () => {
               </ol>
             </div>
             {HOME_SCREENSHOT ? (
-              <div className="dz-screen mt-10 sm:mt-24">
+              <div className="dz-screen mt-10 sm:mt-14">
                 <ToolScreenshotFigure shot={HOME_SCREENSHOT} />
               </div>
             ) : null}
@@ -390,7 +390,7 @@ const Index = () => {
         {/* What is an online spin wheel */}
         <section
           id="what-is-a-spin-wheel"
-          className="w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24"
+          className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20"
         >
           <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
             <div>
@@ -436,7 +436,7 @@ const Index = () => {
         {/* What people use this wheel for: solid slices of different sizes */}
         <section
           id="use-cases"
-          className="w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24 overflow-clip"
+          className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20 overflow-clip"
         >
           <div className="max-w-6xl mx-auto">
             <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-8 sm:mb-12">
@@ -446,7 +446,7 @@ const Index = () => {
               {USE_CASES.map((uc, i) => (
                 <div
                   key={uc.title}
-                  style={{ ...fanVars(i), ...sliceVars(USE_CASE_SLICES[i]) }}
+                  style={{ ...(i === USE_CASES.length - 1 ? staggerVars(i) : fanVars(i)), ...sliceVars(USE_CASE_SLICES[i]) }}
                   className={`dz-slice rounded-[1.75rem] flex p-5 sm:p-8 ${
                     i === USE_CASES.length - 1
                       ? "gap-4 sm:items-center sm:gap-10"
@@ -472,7 +472,7 @@ const Index = () => {
         <section
           id="why-fair"
           style={sliceVars(3)}
-          className="dz-slice w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24 lg:py-32 my-8 sm:my-12 overflow-clip"
+          className="dz-slice w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-20 lg:py-28 my-6 sm:my-8 overflow-clip"
         >
           <div className="relative max-w-6xl mx-auto">
             <div className="relative z-10 lg:max-w-[56%]">
@@ -521,7 +521,7 @@ const Index = () => {
         {/* Is the wheel rigged */}
         <section
           id="is-the-wheel-rigged"
-          className="w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24"
+          className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20"
         >
           <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
             <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl lg:sticky lg:top-28 lg:self-start">
@@ -567,7 +567,7 @@ const Index = () => {
         {featuredPosts.length > 0 && (
           <section
             id="featured-blog-posts"
-            className="w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24 overflow-clip"
+            className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20 overflow-clip"
           >
             <div className="max-w-6xl mx-auto">
               <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-4 text-foreground">
@@ -618,7 +618,7 @@ const Index = () => {
         {/* FAQ */}
         <section
           id="homepage-faq"
-          className="w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-24"
+          className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20"
         >
           <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
             <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl lg:sticky lg:top-28 lg:self-start">

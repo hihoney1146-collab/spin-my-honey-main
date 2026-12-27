@@ -47,3 +47,47 @@ export const faceSlices = (slug: string): number => WHEEL_FACES[slug] ?? 8;
 export const smallFaceSrc = (slug: string): string => `/wheels/${slug}.webp`;
 /** 640 px or more, for the 3D scene and its flat stand-in. */
 export const largeFaceSrc = (slug: string): string => `/wheels/${slug}-lg.webp`;
+
+/**
+ * All 33 specialty wheels in one picture (public/wheels/all.webp, and all-sm.webp for phones), in this
+ * order: three rows of eleven square cells, made from the same pictures. Crowded wheels are spread out.
+ * Each cell is cut 4 units tighter than the 480-unit canvas on every side.
+ */
+export const GALLERY_COLUMNS = 11;
+export const GALLERY_ROWS = 3;
+export const GALLERY_CROP = 480 / 472;
+export const GALLERY_WHEELS: readonly string[] = [
+  "yes-or-no-wheel",
+  "college-football-team-picker-wheel",
+  "chinese-zodiac-wheel",
+  "abcd-spin-wheel",
+  "raffle-wheel",
+  "nba-team-picker-wheel",
+  "outfit-picker-wheel",
+  "winner-picker-wheel",
+  "date-night-wheel",
+  "pokemon-randomizer-wheel",
+  "dinner-picker-wheel",
+  "random-name-picker-wheel",
+  "twister-spinner-online",
+  "classroom-spinner",
+  "soccer-team-picker-wheel",
+  "exercise-picker-wheel",
+  "random-country-wheel",
+  "mlb-team-picker-wheel",
+  "secret-santa-wheel-generator",
+  "movie-picker-wheel",
+  "random-number-wheel",
+  "random-hobby-generator-wheel",
+  "nfl-team-picker-wheel",
+  "random-color-wheel",
+  "coin-flip-wheel",
+  "zodiac-sign-wheel",
+  "alphabet-spinner-wheel",
+  "random-student-picker",
+  "truth-or-dare-spinner-online",
+  "should-i-text-him-wheel",
+  "team-generator-wheel",
+  "nhl-team-picker-wheel",
+  "self-care-wheel",
+];

@@ -1,5 +1,6 @@
-import { faceSlices, largeFaceSrc } from "@/data/wheelFaces";
-import { chipMesh, hubMesh, pointerMesh, sliceMesh, type Mesh } from "./geometry";
+import { faceSlices, GALLERY_COLUMNS, GALLERY_CROP, GALLERY_ROWS, GALLERY_WHEELS, largeFaceSrc } from "@/data/wheelFaces";
+import { drumRadius, GALLERY_RADIUS, galleryWheel } from "./gallery";
+import { chipMesh, discMesh, hubMesh, pointerMesh, sliceMesh, type Mesh } from "./geometry";
 import {
   chain,
   clamp,
@@ -13,8 +14,8 @@ import {
   translation,
   type Mat4,
 } from "./math";
-import { flipFace, stagePose, travelPose, type Pose, type StageName } from "./poses";
-import { FRAGMENT, SHADOW_FRAGMENT, SHADOW_VERTEX, VERTEX } from "./shaders";
+import { flipFace, sliceFill, stagePose, travelPose, type Pose, type StageName } from "./poses";
+import { FRAGMENT, HALO_FRAGMENT, HALO_VERTEX, SHADOW_FRAGMENT, SHADOW_VERTEX, VERTEX } from "./shaders";
 
 /**
  * The site's own wheels in 3D: one fixed, click-through canvas that draws a lit wheel into every
@@ -33,6 +34,30 @@ type Picture = { texture: WebGLTexture; slices: number };
 /** cos and sin of a part's turn on the wheel, or a fixed point of the picture (last value 2). */
 type FaceSpot = readonly [number, number, number, number];
 
+/** What the page is told about the wheel under the mouse in the gallery, in pixels inside its box. */
+export type GalleryHover = { slug: string; x: number; y: number; r: number };
+/** Sent on the gallery element: the wheel under the mouse (or null), and a wheel that was tapped. */
+export const GALLERY_HOVER_EVENT = "wheelhover";
+export const GALLERY_OPEN_EVENT = "wheelopen";
+
+type Hit = { index: number; x: number; y: number; r: number; z: number };
+type Gallery = {
+  element: HTMLElement;
+  picture: Picture | null;
+  /** The image being turned into a texture, so it happens once. */
+  pending: HTMLImageElement | null;
+  hits: Hit[];
+  /** How far each wheel has come forward under the mouse, 0 to 1. */
+  pop: number[];
+  mouse: { x: number; y: number } | null;
+  told: string;
+};
+
+const WHOLE_PICTURE = [0, 0, 1, 1] as const;
+/** What an empty slice looks like, in linear light, for dark and light pages. */
+const BLANK_DARK = [0.052, 0.066, 0.13] as const;
+const BLANK_LIGHT = [0.55, 0.6, 0.74] as const;
+
 const SHADOW_SIZE = 1024;
 const MAX_PIXELS = 2_600_000;
 const CONFETTI = 64;
@@ -47,7 +72,7 @@ const piecesFor = (slices: number): number => {
   return MAX_PIECES / 2;
 };
 
-/** Repeatable scatter, so scrolling back and forth replays the same motion. */
+/** Repeatable randomness, so scrolling back and forth replays the same motion. */
 const noise = (i: number, salt: number) => {
   const v = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453;
   return v - Math.floor(v);
@@ -89,7 +114,7 @@ const upload = (gl: WebGL2RenderingContext, mesh: Mesh): Drawable => {
   return { vao, count: mesh.indices.length };
 };
 
-/** Orthographic view from the key light, wide enough for loose slices. */
+/** Orthographic view from the key light, wide enough for an opened wheel. */
 const lightMatrix = (): Mat4 => {
   const forward = [-0.42, 0.72, 0.78].map((v) => v / Math.hypot(0.42, 0.72, 0.78));
   const right = [forward[2], 0, -forward[0]].map((v) => v / Math.hypot(forward[2], forward[0]));
@@ -146,7 +171,22 @@ export const createWheelScene = (
   const program = compile(gl, VERTEX, FRAGMENT);
   const shadowProgram = compile(gl, SHADOW_VERTEX, SHADOW_FRAGMENT);
   const at = (name: string) => gl.getUniformLocation(program, name);
-  const uniforms = { model: at("uModel"), light: at("uLight"), place: at("uPlace"), face: at("uFace"), gloss: at("uGloss") };
+  const uniforms = {
+    model: at("uModel"),
+    light: at("uLight"),
+    place: at("uPlace"),
+    face: at("uFace"),
+    gloss: at("uGloss"),
+    cell: at("uCell"),
+    blank: at("uBlank"),
+    blankColor: at("uBlankColor"),
+    solid: at("uSolid"),
+    shadowed: at("uShadowed"),
+  };
+  const haloProgram = compile(gl, HALO_VERTEX, HALO_FRAGMENT);
+  const haloAt = (name: string) => gl.getUniformLocation(haloProgram, name);
+  const haloUniforms = { model: haloAt("uModel"), place: haloAt("uPlace"), glow: haloAt("uGlow"), amount: haloAt("uAmount") };
+  const haloQuad = gl.createVertexArray();
   const shadowUniforms = {
     model: gl.getUniformLocation(shadowProgram, "uModel"),
     light: gl.getUniformLocation(shadowProgram, "uLight"),
@@ -170,6 +210,7 @@ export const createWheelScene = (
     hub: upload(gl, hubMesh()),
     pointer: upload(gl, pointerMesh()),
     chip: upload(gl, chipMesh()),
+    disc: upload(gl, discMesh()),
   };
   const slices = new Map<number, Drawable>();
   const sliceFor = (count: number) => {
@@ -189,7 +230,9 @@ export const createWheelScene = (
   gl.useProgram(program);
   gl.uniform1i(at("uShadowMap"), 0);
   gl.uniform1i(at("uPicture"), 1);
-
+  gl.useProgram(haloProgram);
+  gl.uniform1i(haloAt("uPicture"), 1);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
   const makePicture = (source: TexImageSource, slices: number, reuse?: Picture): Picture | null => {
     const texture = reuse?.texture ?? gl.createTexture();
@@ -245,12 +288,12 @@ export const createWheelScene = (
   const drawWheel = (
     pose: Pose,
     count: number,
-    draw: (mesh: Drawable, model: Mat4, face: FaceSpot, gloss: number) => void,
+    draw: (mesh: Drawable, model: Mat4, face: FaceSpot, gloss: number, blank: number) => void,
   ) => {
     const body = chain(rotationX(pose.rx), rotationY(pose.ry));
     const disc = multiply(body, rotationZ(pose.spin));
     const step = (Math.PI * 2) / count;
-    /** The first name on the wheel: it wins the how-to spin, and stays in view while the others fly. */
+    /** The first name on the wheel: it is there from the start, and it wins the how-to spin. */
     const winner = 0;
     /** A spot in the middle of slice i, near its outer edge: that slice's plain color. */
     const colorOf = (i: number): FaceSpot => {
@@ -259,31 +302,29 @@ export const createWheelScene = (
     };
 
     for (let i = 0; i < count; i++) {
-      const loose = clamp(pose.scatter * 1.7 - noise(i, 1) * 0.7);
-      const flown = loose * loose * (i === winner ? 0.3 : 1);
+      const { rise, blank } = sliceFill(pose, i, count);
       const lift = i === winner ? pose.lift : 0;
-      const outward = pose.apart + flown * (0.6 + noise(i, 2) * 0.75) + lift * 0.1;
+      const outward = pose.apart + rise * 0.035 + lift * 0.2;
       const mid = 0.58;
       // The mesh points up; on the canvas, slice 0 starts at the right and they run clockwise.
       const turn = -(i + 0.5) * step - Math.PI / 2;
       const model = chain(
         disc,
         rotationZ(turn),
-        translation((noise(i, 3) - 0.5) * 1.0 * flown, outward + mid, flown * (noise(i, 4) * 2.1 - 1.0) + lift * 0.6),
-        rotationX(flown * (noise(i, 5) - 0.5) * 5 - lift * 0.2),
-        rotationY(flown * (noise(i, 6) - 0.5) * 4),
+        translation(0, outward + mid, rise * 0.24 + lift * 0.42),
+        rotationX(rise * -0.14 - lift * 0.12),
         translation(0, -mid, 0),
       );
-      draw(sliceFor(count), model, [Math.cos(turn), Math.sin(turn), 0, 0], 1);
+      draw(sliceFor(count), model, [Math.cos(turn), Math.sin(turn), 0, 0], 1, blank);
     }
 
-    if (pose.hub > 0.01) draw(parts.hub, multiply(disc, scaling(pose.hub)), [1, 0, 0, 0], 1);
+    if (pose.hub > 0.01) draw(parts.hub, multiply(disc, scaling(pose.hub)), [1, 0, 0, 0], 1, 0);
 
     if (pose.pointer > 0.01) {
       // On the right, tip over the wheel's edge, in the color of the slice it points at: like the tool.
       const passed = (((pose.spin / step) % count) + count) % count;
       const flick = pose.lift > 0 ? 0 : Math.sin((passed % 1) * Math.PI) * 0.14 * clamp(pose.pointer);
-      const back = (1 - pose.pointer) * 0.7 + pose.lift * 0.2;
+      const back = (1 - pose.pointer) * 0.7 + pose.lift * 0.3;
       draw(
         parts.pointer,
         chain(
@@ -297,6 +338,7 @@ export const createWheelScene = (
         ),
         colorOf(Math.floor(passed) % count),
         1,
+        0,
       );
     }
 
@@ -317,12 +359,38 @@ export const createWheelScene = (
           rotationY(t * 16 * (noise(i, 11) - 0.5) + i * 2),
           scaling(1.15 * clamp((1 - t) * 5) * clamp(t * 12)),
         );
-        draw(parts.chip, model, colorOf(i % count), 0.5);
+        draw(parts.chip, model, colorOf(i % count), 0.5, 0);
       }
     }
   };
 
-  const render = (box: Box, pose: Pose, picture: Picture) => {
+  const isDark = () => document.documentElement.classList.contains("dark");
+
+  /** The wheel's own light on what is behind it. `glow` 0 makes it a shadow instead. */
+  const drawHalo = (box: Box, pose: Pose, picture: Picture, glow: number, amount: number) => {
+    gl.useProgram(haloProgram);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, picture.texture);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.disable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND);
+    // A shadow falls a little below the wheel; light spreads evenly.
+    const drop = translation(0.05 * (1 - glow), -0.09 * (1 - glow), 0);
+    gl.uniformMatrix4fv(haloUniforms.model, false, chain(drop, rotationX(pose.rx), rotationY(pose.ry), rotationZ(pose.spin)));
+    gl.uniform4f(haloUniforms.place, ...placeOf(box));
+    gl.uniform1f(haloUniforms.glow, glow);
+    gl.uniform1f(haloUniforms.amount, amount);
+    gl.bindVertexArray(haloQuad);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.disable(gl.BLEND);
+    gl.enable(gl.DEPTH_TEST);
+  };
+
+  /** Puts a box's centre and radius into clip space, for the vertex stages. */
+  const placeOf = (box: Box) =>
+    [(box.r * 2) / width, (box.r * 2) / height, (box.x / width) * 2 - 1, 1 - (box.y / height) * 2] as const;
+
+  const render = (box: Box, pose: Pose, picture: Picture, hasGlow: boolean) => {
     const count = picture.slices;
     gl.bindFramebuffer(gl.FRAMEBUFFER, shadowTarget);
     gl.viewport(0, 0, SHADOW_SIZE, SHADOW_SIZE);
@@ -338,13 +406,19 @@ export const createWheelScene = (
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.DEPTH_BUFFER_BIT);
+    drawHalo(box, pose, picture, hasGlow ? 1 : 0, (hasGlow ? 0.42 : 0.34) * (1 - pose.blank * (1 - pose.fill) * 0.6));
     gl.useProgram(program);
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, picture.texture);
     gl.activeTexture(gl.TEXTURE0);
     gl.uniformMatrix4fv(uniforms.light, false, light);
-    gl.uniform4f(uniforms.place, (box.r * 2) / width, (box.r * 2) / height, (box.x / width) * 2 - 1, 1 - (box.y / height) * 2);
-    drawWheel(pose, count, (mesh, model, face, gloss) => {
+    gl.uniform4f(uniforms.place, ...placeOf(box));
+    gl.uniform4f(uniforms.cell, ...WHOLE_PICTURE);
+    gl.uniform3fv(uniforms.blankColor, isDark() ? BLANK_DARK : BLANK_LIGHT);
+    gl.uniform1f(uniforms.solid, 1);
+    gl.uniform1f(uniforms.shadowed, 1);
+    drawWheel(pose, count, (mesh, model, face, gloss, blank) => {
+      gl.uniform1f(uniforms.blank, blank);
       gl.uniformMatrix4fv(uniforms.model, false, model);
       gl.uniform4f(uniforms.face, face[0], face[1], face[2], face[3]);
       gl.uniform1f(uniforms.gloss, gloss);
@@ -352,6 +426,110 @@ export const createWheelScene = (
       gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
     });
   };
+
+  /** Turns the gallery's flat picture into a texture once it has loaded, off the main thread if possible. */
+  const loadGallery = (gallery: Gallery) => {
+    const img = gallery.element.querySelector("img");
+    if (!img || gallery.pending === img) return;
+    gallery.pending = img;
+    const convert = async () => {
+      const source = await createImageBitmap(img, { premultiplyAlpha: "none" }).catch(() => img);
+      if (isGone) return;
+      gallery.picture = makePicture(source, 1);
+      if (source instanceof ImageBitmap) source.close();
+      request();
+    };
+    if (img.complete && img.naturalWidth > 0) void convert();
+    else {
+      // It is lazy; near enough to be drawn is near enough to fetch.
+      img.loading = "eager";
+      img.addEventListener("load", () => void convert(), { once: true });
+    }
+  };
+
+  /** Draws every wheel of the site on one drum. Returns true while a wheel is still easing in or out. */
+  const renderGallery = (gallery: Gallery, picture: Picture, rect: DOMRect, through: number, follow: number): boolean => {
+    const gap = rect.height / (GALLERY_ROWS + 0.12);
+    const box: Box = { x: rect.left + rect.width / 2 + eased.lookX * gap * -0.12, y: rect.top - top + rect.height / 2, r: gap };
+    const radius = drumRadius(rect.width, gap);
+    const size = [1 / GALLERY_COLUMNS, 1 / GALLERY_ROWS] as const;
+    const margin = (GALLERY_CROP - 1) / 2;
+    const mouse = gallery.mouse;
+    // Last frame's positions are close enough to tell which wheel the mouse is on.
+    const hit = mouse
+      ? gallery.hits.filter((h) => Math.hypot(h.x - mouse.x, h.y - mouse.y) < h.r).sort((a, b) => b.z - a.z)[0]
+      : undefined;
+    let isEasing = false;
+
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(program);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, picture.texture);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.uniform4f(uniforms.place, ...placeOf(box));
+    gl.uniform4f(uniforms.face, 1, 0, 0, 0);
+    gl.uniform1f(uniforms.gloss, 1);
+    gl.uniform1f(uniforms.blank, 0);
+    gl.uniform1f(uniforms.shadowed, 0);
+    gl.enable(gl.BLEND);
+    gl.bindVertexArray(parts.disc.vao);
+
+    gallery.hits = [];
+    for (let i = 0; i < GALLERY_WHEELS.length; i++) {
+      const target = hit?.index === i ? 1 : 0;
+      const pop = Math.abs(gallery.pop[i] - target) < 0.004 ? target : mix(gallery.pop[i], target, follow);
+      gallery.pop[i] = pop;
+      if (pop !== target) isEasing = true;
+      const wheel = galleryWheel(i, through, radius);
+      if (wheel.solid <= 0) continue;
+      const z = wheel.z + pop * 0.32;
+      const grown = GALLERY_RADIUS * (1 + pop * 0.08);
+      const model = chain(
+        translation(wheel.x, wheel.y, z),
+        rotationY(wheel.turn * (1 - pop) + eased.lookX * 0.16),
+        rotationX(eased.lookY * 0.12),
+        rotationZ(wheel.roll),
+        scaling(grown),
+      );
+      const [column, row] = [i % GALLERY_COLUMNS, Math.floor(i / GALLERY_COLUMNS)];
+      gl.uniform4f(uniforms.cell, (column - margin) * size[0], (row - margin) * size[1], size[0] * GALLERY_CROP, size[1] * GALLERY_CROP);
+      gl.uniform1f(uniforms.solid, wheel.solid);
+      gl.uniformMatrix4fv(uniforms.model, false, model);
+      gl.drawElements(gl.TRIANGLES, parts.disc.count, gl.UNSIGNED_SHORT, 0);
+      if (wheel.solid > 0.5) {
+        const w = 1 - z / 5;
+        gallery.hits.push({
+          index: i,
+          x: box.x - rect.left + (wheel.x * gap) / w,
+          y: rect.height / 2 - (wheel.y * gap) / w,
+          r: (grown * gap) / w,
+          z,
+        });
+      }
+    }
+    gl.disable(gl.BLEND);
+
+    const now = hit && gallery.hits.find((h) => h.index === hit.index);
+    const told = now ? `${now.index} ${now.x.toFixed(0)} ${now.y.toFixed(0)} ${now.r.toFixed(0)}` : "";
+    if (told !== gallery.told) {
+      gallery.told = told;
+      const detail: GalleryHover | null = now ? { slug: GALLERY_WHEELS[now.index], x: now.x, y: now.y, r: now.r } : null;
+      gallery.element.dispatchEvent(new CustomEvent(GALLERY_HOVER_EVENT, { detail }));
+    }
+    return isEasing;
+  };
+
+  const galleries: Gallery[] = Array.from(root.querySelectorAll<HTMLElement>("[data-wheel-gallery]"), (element) => ({
+    element,
+    picture: null,
+    pending: null,
+    hits: [],
+    pop: GALLERY_WHEELS.map(() => 0),
+    mouse: null,
+    told: "",
+  }));
 
   const stages: Stage[] = Array.from(root.querySelectorAll<HTMLElement>("[data-wheel-stage]"), (element) => ({
     name: element.dataset.wheelStage as StageName,
@@ -466,10 +644,9 @@ export const createWheelScene = (
     let drew = false;
     const pictureFor = (stage: Stage, face = stage.faces[0]): Picture | null =>
       (stage.isLive ? livePicture() : null) ?? pictureOf(face);
-    // On small screens loose slices stay closer together, clear of the text.
-    const reach = width < 1024 ? 0.45 : 1;
-    const paint = (box: Box, pose: Pose, picture: Picture) => {
-      render(box, { ...pose, scatter: pose.scatter * reach, rx: pose.rx + eased.lookY * 0.14, ry: pose.ry + eased.lookX * 0.2 }, picture);
+    const isGlowing = isDark();
+    const paint = (box: Box, pose: Pose, picture: Picture, hasGlow = isGlowing) => {
+      render(box, { ...pose, rx: pose.rx + eased.lookY * 0.14, ry: pose.ry + eased.lookX * 0.2 }, picture, hasGlow);
       drew = true;
     };
 
@@ -503,8 +680,22 @@ export const createWheelScene = (
         if (travel < 1 && intro?.visible) continue;
         paint(box, stagePose("story", through, eased.step, picture.slices), picture);
       } else {
-        paint(box, stagePose(stage.name, through, eased.step, picture.slices), picture);
+        // "equal" sits on a band of color in both themes, so it always throws a shadow.
+        paint(box, stagePose(stage.name, through, eased.step, picture.slices), picture, isGlowing && stage.name !== "equal");
       }
+    }
+
+    let isEasing = false;
+    for (const gallery of galleries) {
+      const rect = gallery.element.getBoundingClientRect();
+      const y = rect.top - top;
+      if (rect.width === 0 || y > height * 2 || y < -rect.height) continue;
+      loadGallery(gallery);
+      if (!gallery.picture || y > height) continue;
+      const through = clamp((height - y) / (height + rect.height) - lag * 0.5);
+      if (renderGallery(gallery, gallery.picture, rect, through, follow)) isEasing = true;
+      gallery.element.toggleAttribute("data-drawn", true);
+      drew = true;
     }
 
     if (drew !== shown) {
@@ -514,6 +705,7 @@ export const createWheelScene = (
     if (drew) onVisible(true);
 
     const settling =
+      isEasing ||
       Math.abs(eased.step - step) > 0.0008 ||
       Math.abs(eased.scroll - scroll) > 0.4 ||
       Math.abs(eased.lookX - look.x) + Math.abs(eased.lookY - look.y) > 0.004;
@@ -534,6 +726,30 @@ export const createWheelScene = (
     look.y = (e.clientY / height) * 2 - 1;
     request();
   };
+  const mouseIn = (gallery: Gallery, e: MouseEvent) => {
+    const rect = gallery.element.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  };
+  const listening = new AbortController();
+  for (const gallery of galleries) {
+    const on = { signal: listening.signal };
+    gallery.element.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      gallery.mouse = mouseIn(gallery, e);
+      request();
+    }, on);
+    gallery.element.addEventListener("pointerleave", () => {
+      gallery.mouse = null;
+      request();
+    }, on);
+    // With a mouse, the page lays a real link over the wheel; this is for taps.
+    gallery.element.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest("a")) return;
+      const spot = mouseIn(gallery, e);
+      const tapped = gallery.hits.filter((h) => Math.hypot(h.x - spot.x, h.y - spot.y) < h.r).sort((a, b) => b.z - a.z)[0];
+      if (tapped) gallery.element.dispatchEvent(new CustomEvent(GALLERY_OPEN_EVENT, { detail: GALLERY_WHEELS[tapped.index] }));
+    }, on);
+  }
   const onLost = (e: Event) => {
     e.preventDefault();
     onVisible(false);
@@ -543,6 +759,8 @@ export const createWheelScene = (
     isGone = true;
     cancelAnimationFrame(frame);
     observer.disconnect();
+    themeObserver.disconnect();
+    listening.abort();
     window.removeEventListener("scroll", request);
     window.removeEventListener("resize", onResize);
     window.removeEventListener("pointermove", onPointer);
@@ -554,6 +772,8 @@ export const createWheelScene = (
   // Content above can change height (entries added, FAQ opened) without a scroll event.
   const observer = new ResizeObserver(request);
   observer.observe(root);
+  const themeObserver = new MutationObserver(request);
+  themeObserver.observe(document.documentElement, { attributeFilter: ["class"] });
   window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", onResize);
   window.addEventListener("pointermove", onPointer, { passive: true });
