@@ -5,7 +5,7 @@ layout(location=1) in vec3 aNormal;
 uniform mat4 uModel;
 uniform mat4 uLight;
 uniform vec4 uPlace; // x scale, y scale, x offset, y offset (clip space)
-uniform vec4 uFace;  // cos, sin of this part's own turn on the wheel; or w = 2 and a fixed point in xy
+uniform vec2 uFace;  // cos, sin of this part's own turn on the wheel
 out vec3 vPos;
 out vec3 vNormal;
 out vec4 vShadow;
@@ -18,7 +18,7 @@ void main() {
   vec2 turned = vec2(aPos.x * uFace.x - aPos.y * uFace.y, aPos.x * uFace.y + aPos.y * uFace.x);
   // Backs are plain: they take the color near the rim, so names never show mirrored.
   if (aNormal.z < -0.5) turned = normalize(turned) * 0.97;
-  vFace = uFace.w > 1.0 ? uFace.xy : turned;
+  vFace = turned;
   float w = 1.0 - p.z / 5.0;
   gl_Position = vec4(p.xy * uPlace.xy + uPlace.zw * w, -0.28 * p.z + 0.68, w);
 }`;
@@ -38,8 +38,6 @@ uniform float uGloss;
 uniform sampler2DShadow uShadowMap;
 uniform sampler2D uPicture;
 uniform vec4 uCell;       // which part of the picture holds this wheel: offset, size
-uniform float uBlank;     // 1 = this slice has no name yet
-uniform vec3 uBlankColor;
 uniform float uSolid;     // below 1 the part fades out
 uniform float uShadowed;  // 0 = no shadow map was drawn for this part
 out vec4 outColor;
@@ -69,11 +67,10 @@ void main() {
   float ndl = max(dot(n, l), 0.0);
   float lit = ndl * (uShadowed > 0.5 ? shadow(1.0 - ndl) : 1.0);
   float sky = 0.5 + 0.5 * n.y;
-  // In the canvas, the wheel's radius is 232 of 480 units. Stop just inside its thin outline.
+  // The bias keeps small names crisp. In the canvas, the wheel's radius is 232 of 480 units. Stop just inside its thin outline.
   float r = length(vFace);
   vec2 at = vFace * min(1.0, 0.986 / max(r, 0.0001));
-  vec3 paint = texture(uPicture, uCell.xy + uCell.zw * (vec2(0.5) + vec2(at.x, -at.y) * (232.0 / 480.0))).rgb;
-  paint = mix(paint, uBlankColor, uBlank);
+  vec3 paint = texture(uPicture, uCell.xy + uCell.zw * (vec2(0.5) + vec2(at.x, -at.y) * (232.0 / 480.0)), -0.5).rgb;
   vec3 diffuse = paint * (mix(vec3(0.30, 0.30, 0.36), vec3(0.52, 0.52, 0.55), sky) + vec3(0.70, 0.68, 0.64) * lit);
   vec3 h = normalize(l + v);
   float fresnel = 0.02 + 0.98 * pow(1.0 - max(dot(n, v), 0.0), 5.0);

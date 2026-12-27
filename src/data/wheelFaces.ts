@@ -43,14 +43,17 @@ export const hasWheelFace = (slug: string): boolean => slug in WHEEL_FACES;
 /** The coin flip tool has a coin instead of a wheel, so it only has the small picture. */
 export const hasThumb = (slug: string): boolean => slug === "coin-flip-wheel" || hasWheelFace(slug);
 export const faceSlices = (slug: string): number => WHEEL_FACES[slug] ?? 8;
-/** 96 px, for links. */
+/** 144 px, for links. */
 export const smallFaceSrc = (slug: string): string => `/wheels/${slug}.webp`;
 /** 640 px or more, for the 3D scene and its flat stand-in. */
 export const largeFaceSrc = (slug: string): string => `/wheels/${slug}-lg.webp`;
+/** The homepage wheel again at 1980 px, for the one place that shows it as wide as the page. */
+export const WIDE_FACE_SRC = "/wheels/home-xl.webp";
 
 /**
- * All 33 specialty wheels in one picture (public/wheels/all.webp, and all-sm.webp for phones), in this
- * order: three rows of eleven square cells, made from the same pictures. Crowded wheels are spread out.
+ * All 33 specialty wheels in one picture (public/wheels/all.webp), in this order: three rows of eleven
+ * square cells, made from the same pictures. Crowded wheels are spread out. In 3D, each wheel's own large
+ * picture takes the place of its cell.
  * Each cell is cut 4 units tighter than the 480-unit canvas on every side.
  */
 export const GALLERY_COLUMNS = 11;

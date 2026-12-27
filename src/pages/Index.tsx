@@ -344,24 +344,19 @@ const Index = () => {
           />
         </section>
 
-        {/* How to spin the wheel: the 3D wheel stays in view and acts out each step as it is read */}
+        {/* How to spin the wheel */}
         <section
           id="how-to-spin"
           className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20"
         >
           <div className="max-w-6xl mx-auto">
-            <div className="dz-story">
-              <h2 className="dz-story__title relative z-[3] dz-display dz-h2">
-                How to spin the wheel
-              </h2>
-              <div className="dz-story__stage">
-                <WheelStage name="story" className="h-full lg:h-auto lg:w-full mx-auto" />
-              </div>
-              <ol className="dz-story__steps">
+            <h2 className="relative z-[3] dz-display dz-h2 mb-8 sm:mb-12">
+              How to spin the wheel
+            </h2>
+              <ol className="grid gap-4 md:grid-cols-3">
                 {HOW_TO_STEPS.map((step, i) => (
-                  <li key={step.title} className="dz-story__step">
+                  <li key={step.title} className="flex">
                     <div
-                      data-wheel-step={i}
                       style={sliceVars(HOW_TO_SLICES[i])}
                       className="dz-slice dz-step w-full"
                     >
@@ -378,7 +373,6 @@ const Index = () => {
                   </li>
                 ))}
               </ol>
-            </div>
             {HOME_SCREENSHOT ? (
               <div className="dz-screen mt-10 sm:mt-14">
                 <ToolScreenshotFigure shot={HOME_SCREENSHOT} />
@@ -393,15 +387,9 @@ const Index = () => {
           className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20"
         >
           <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-            <div>
-              <h2 className="relative z-[3] dz-display dz-h2">
-                What is an online spin wheel?
-              </h2>
-              <WheelStage
-                name="tilt"
-                className="w-56 mx-auto mt-8 lg:w-80 lg:mx-0 lg:mt-12"
-              />
-            </div>
+            <h2 className="dz-display dz-h2">
+              What is an online spin wheel?
+            </h2>
             <div className="space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
               <p className="text-xl md:text-[1.7rem] text-foreground leading-snug md:leading-[1.35] font-medium">
                 An online spin wheel is a browser tool that picks one option at
@@ -473,9 +461,8 @@ const Index = () => {
           id="why-fair"
           className="dz-burst dz-ink-links w-full px-7 sm:px-10 lg:px-16 py-12 sm:py-20 lg:py-24 my-6 sm:my-8"
         >
-          <div className="relative max-w-6xl mx-auto lg:grid lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:gap-14">
-            <div className="relative z-[3]">
-              <h2 className="dz-display dz-h2 mb-8 sm:mb-10">
+          <div className="relative max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+              <h2 className="dz-display dz-h2">
                 Why our results are fair
               </h2>
               <div className="space-y-5 text-base md:text-lg leading-relaxed">
@@ -509,11 +496,6 @@ const Index = () => {
                   .
                 </p>
               </div>
-            </div>
-            <WheelStage
-              name="equal"
-              className="w-[min(82%,20rem,72vh)] mx-auto mt-10 lg:w-full lg:max-w-[min(30rem,66vh)] lg:mt-0 lg:self-start lg:!sticky lg:top-[calc(50vh-min(15rem,33vh)+2rem)]"
-            />
           </div>
         </section>
 

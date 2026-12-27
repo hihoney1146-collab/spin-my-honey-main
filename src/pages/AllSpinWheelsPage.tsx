@@ -1,9 +1,7 @@
-import { useRef } from "react";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { WheelThumb } from "@/components/depth/WheelFace";
-import { WheelSceneCanvas, WheelStage } from "@/components/depth/WheelStage";
 import { getAllWheelRecords } from "@/lib/wheelPages";
 import { BLOG_INDEX_PATH } from "@/lib/siteInternalLinks";
 import {
@@ -15,15 +13,6 @@ import {
 import { ArrowLeft } from "lucide-react";
 
 const SITE_ORIGIN = "https://onlinespinwheel.fun";
-
-const HERO_FACES = [
-  "raffle-wheel",
-  "zodiac-sign-wheel",
-  "truth-or-dare-spinner-online",
-  "random-country-wheel",
-  "yes-or-no-wheel",
-  "random-color-wheel",
-] as const;
 
 function groupWheelsByCategory(
   wheels: ReturnType<typeof getAllWheelRecords>,
@@ -87,7 +76,6 @@ function WheelCategoryCards({
 }
 
 const AllSpinWheelsPage = () => {
-  const sceneRef = useRef<HTMLElement>(null);
   const wheels = getAllWheelRecords();
   const indexed = wheels.filter((w) => isWheelIndexableSlug(w.slug));
   const withMode = indexed.filter((w) => hasDedicatedWheelMode(w.slug));
@@ -116,13 +104,7 @@ const AllSpinWheelsPage = () => {
         <meta property="og:image" content={`${SITE_ORIGIN}/og-image.png`} />
       </Helmet>
 
-      <article ref={sceneRef} className="relative container mx-auto px-4 py-8 md:py-12 max-w-5xl">
-        <WheelSceneCanvas rootRef={sceneRef} />
-        <WheelStage
-          name="flip"
-          faces={HERO_FACES}
-          className="hidden min-[1180px]:block !absolute w-[min(26vw,26rem)] top-4 right-[max(calc(50%-50vw+1.5rem),-12rem)]"
-        />
+      <article className="relative container mx-auto px-4 py-8 md:py-12 max-w-5xl">
         <nav className="mb-6">
           <Link
             to="/"

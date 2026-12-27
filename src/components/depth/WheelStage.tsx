@@ -7,8 +7,6 @@ type WheelStageProps = {
   name: StageName;
   /** Which of the site's wheels to show. "flip" turns through all of them; the others use the first. */
   faces?: readonly [string, ...string[]];
-  /** Show the spin tool's own wheel from this page, with the visitor's entries. */
-  live?: boolean;
   className?: string;
 };
 
@@ -16,15 +14,14 @@ type WheelStageProps = {
  * A square on the page that holds a 3D copy of one of the site's wheels. It shows a flat picture of the
  * same wheel until the 3D scene has drawn, and keeps it where 3D is unavailable or motion is reduced.
  */
-export const WheelStage = ({ name, faces = ["home"], live = false, className }: WheelStageProps) => (
+export const WheelStage = ({ name, faces = ["home"], className }: WheelStageProps) => (
   <div
     aria-hidden="true"
     data-wheel-stage={name}
     data-wheel-faces={faces.join(",")}
-    data-wheel-source={live ? "live" : undefined}
     className={cn("dz-stage relative aspect-square", className)}
   >
-    <WheelFace face={faces[0]} className="dz-stage__flat" />
+    <WheelFace face={faces[0]} isWide={name === "intro"} className="dz-stage__flat" />
   </div>
 );
 

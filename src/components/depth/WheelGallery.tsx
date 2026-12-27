@@ -36,19 +36,16 @@ export const WheelGallery = ({ labels }: WheelGalleryProps) => {
 
   return (
     <div ref={ref} aria-hidden="true" data-wheel-gallery="" className="dz-gallery">
-      <picture>
-        <source media="(max-width: 767px)" srcSet="/wheels/all-sm.webp" width={2200} height={600} />
-        <img
-          src="/wheels/all.webp"
-          alt=""
-          width={3740}
-          height={1020}
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          className="dz-gallery__flat"
-        />
-      </picture>
+      <img
+        src="/wheels/all.webp"
+        alt=""
+        width={3740}
+        height={1020}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        className="dz-gallery__flat"
+      />
       {hover ? (
         <Link
           to={`/${hover.slug}`}

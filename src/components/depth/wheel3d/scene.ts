@@ -1,6 +1,6 @@
-import { faceSlices, GALLERY_COLUMNS, GALLERY_CROP, GALLERY_ROWS, GALLERY_WHEELS, largeFaceSrc } from "@/data/wheelFaces";
+import { faceSlices, GALLERY_COLUMNS, GALLERY_CROP, GALLERY_ROWS, GALLERY_WHEELS, largeFaceSrc, WIDE_FACE_SRC } from "@/data/wheelFaces";
 import { drumRadius, GALLERY_RADIUS, galleryWheel } from "./gallery";
-import { chipMesh, discMesh, hubMesh, pointerMesh, sliceMesh, type Mesh } from "./geometry";
+import { discMesh, hubMesh, sliceMesh, type Mesh } from "./geometry";
 import {
   chain,
   clamp,
@@ -14,14 +14,13 @@ import {
   translation,
   type Mat4,
 } from "./math";
-import { flipFace, sliceFill, stagePose, travelPose, type Pose, type StageName } from "./poses";
+import { flipFace, stagePose, type Pose, type StageName } from "./poses";
 import { FRAGMENT, HALO_FRAGMENT, HALO_VERTEX, SHADOW_FRAGMENT, SHADOW_VERTEX, VERTEX } from "./shaders";
 
 /**
  * The site's own wheels in 3D: one fixed, click-through canvas that draws a lit wheel into every
- * [data-wheel-stage] box on the page. The faces are never invented here. They are copied from the spin
- * tool's canvas on the same page (so a visitor's own entries show up too), or from pictures of the
- * site's other wheels. Decorative only; the tool itself is untouched.
+ * [data-wheel-stage] box on the page. The faces are never invented here: they are pictures of the site's
+ * own wheels. Decorative only; the tool itself is untouched.
  *
  * It draws a frame only when something moved, stops when no box is on screen, and never writes to
  * the layout, so scrolling stays native.
@@ -29,13 +28,15 @@ import { FRAGMENT, HALO_FRAGMENT, HALO_VERTEX, SHADOW_FRAGMENT, SHADOW_VERTEX, V
 
 type Drawable = { vao: WebGLVertexArrayObject; count: number };
 type Box = { x: number; y: number; r: number };
-type Stage = { name: StageName; element: HTMLElement; faces: string[]; isLive: boolean };
+type Stage = { name: StageName; element: HTMLElement; faces: string[] };
 type Picture = { texture: WebGLTexture; slices: number };
-/** cos and sin of a part's turn on the wheel, or a fixed point of the picture (last value 2). */
-type FaceSpot = readonly [number, number, number, number];
+/** cos and sin of a part's turn on the wheel. */
+type FaceSpot = readonly [number, number];
 
 /** What the page is told about the wheel under the mouse in the gallery, in pixels inside its box. */
 export type GalleryHover = { slug: string; x: number; y: number; r: number };
+/** Size of the shared gallery picture on the graphics card. It only fills in until the large ones arrive. */
+const STAND_IN: ImageBitmapOptions = { resizeWidth: 1870, resizeHeight: 510, resizeQuality: "medium" };
 /** Sent on the gallery element: the wheel under the mouse (or null), and a wheel that was tapped. */
 export const GALLERY_HOVER_EVENT = "wheelhover";
 export const GALLERY_OPEN_EVENT = "wheelopen";
@@ -54,13 +55,13 @@ type Gallery = {
 };
 
 const WHOLE_PICTURE = [0, 0, 1, 1] as const;
-/** What an empty slice looks like, in linear light, for dark and light pages. */
-const BLANK_DARK = [0.052, 0.066, 0.13] as const;
-const BLANK_LIGHT = [0.93, 0.74, 0.36] as const;
-
 const SHADOW_SIZE = 1024;
-const MAX_PIXELS = 2_000_000;
-const CONFETTI = 64;
+/** More than this cannot be seen on a moving wheel, and costs frames. */
+const MAX_DENSITY = 2.5;
+/** Enough for that on any phone or tablet, and of a full HD laptop at 150%. */
+const MAX_PIXELS = 5_200_000;
+/** A slow device may lose some sharpness, but never below this many pixels per CSS pixel. */
+const MIN_DENSITY = 1.5;
 const MAX_PIECES = 48;
 
 /** How many pieces to cut a wheel into: one per slice, or equal groups of slices on crowded wheels. */
@@ -72,20 +73,14 @@ const piecesFor = (slices: number): number => {
   return MAX_PIECES / 2;
 };
 
-/** Repeatable randomness, so scrolling back and forth replays the same motion. */
-const noise = (i: number, salt: number) => {
-  const v = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453;
-  return v - Math.floor(v);
-};
-
 /**
  * The picture at `src`, decoded away from the main thread. Handing an <img> to the graphics card instead
  * would decode it on the spot, in the middle of a scroll.
  */
-const decodePicture = async (src: string): Promise<ImageBitmap> => {
+const decodePicture = async (src: string, size: ImageBitmapOptions = {}): Promise<ImageBitmap> => {
   const response = await fetch(src);
   if (!response.ok) throw new Error(`no picture: ${response.status}`);
-  return createImageBitmap(await response.blob(), { premultiplyAlpha: "none", colorSpaceConversion: "none" });
+  return createImageBitmap(await response.blob(), { premultiplyAlpha: "none", colorSpaceConversion: "none", ...size });
 };
 
 /** Starts compiling; the driver works on its own threads until someone asks for the result. */
@@ -169,7 +164,7 @@ const SLOW_FRAME_MS = 27;
 const HOPELESS_FRAME_MS = 45;
 const WATCHED_FRAMES = 12;
 /** Share of the full pixel density at each step. */
-const SHARPNESS = [1, 0.72, 0.5] as const;
+const SHARPNESS = [1, 0.8, 0.65] as const;
 /** Set once a device proved too slow, so later pages in the same visit keep the flat pictures. */
 let isTooSlow = false;
 
@@ -208,8 +203,6 @@ export const createWheelScene = async (
     face: at("uFace"),
     gloss: at("uGloss"),
     cell: at("uCell"),
-    blank: at("uBlank"),
-    blankColor: at("uBlankColor"),
     solid: at("uSolid"),
     shadowed: at("uShadowed"),
   };
@@ -237,8 +230,6 @@ export const createWheelScene = async (
 
   const parts = {
     hub: upload(gl, hubMesh()),
-    pointer: upload(gl, pointerMesh()),
-    chip: upload(gl, chipMesh()),
     disc: upload(gl, discMesh()),
   };
   const slices = new Map<number, Drawable>();
@@ -263,8 +254,8 @@ export const createWheelScene = async (
   gl.uniform1i(haloAt("uPicture"), 1);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-  const makePicture = (source: TexImageSource, slices: number, reuse?: Picture): Picture | null => {
-    const texture = reuse?.texture ?? gl.createTexture();
+  const makePicture = (source: TexImageSource, slices: number): Picture | null => {
+    const texture = gl.createTexture();
     if (!texture) return null;
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -279,10 +270,10 @@ export const createWheelScene = async (
   };
 
   const pictures = new Map<string, Picture | null>();
-  const pictureOf = (face: string): Picture | null => {
+  const pictureOf = (face: string, src = largeFaceSrc(face)): Picture | null => {
     if (!pictures.has(face)) {
       pictures.set(face, null);
-      decodePicture(largeFaceSrc(face))
+      decodePicture(src)
         .then((source) => {
           if (!isGone) {
             pictures.set(face, makePicture(source, piecesFor(faceSlices(face))));
@@ -296,104 +287,16 @@ export const createWheelScene = async (
     return pictures.get(face) ?? null;
   };
 
-  let live: Picture | null = null;
-  let liveStamp = "";
-  /** The tool's own canvas, copied again only after the tool has redrawn it (it stamps data-face). */
-  const livePicture = (): Picture | null => {
-    const tool = document.querySelector<HTMLCanvasElement>("canvas[data-face]");
-    const stamp = tool?.dataset.face ?? "";
-    if (stamp !== liveStamp) {
-      liveStamp = stamp;
-      const count = Number.parseInt(stamp, 10);
-      const isUsable = tool !== null && count >= 2;
-      try {
-        live = isUsable ? makePicture(tool, piecesFor(count), live ?? undefined) : null;
-      } catch {
-        // An entry picture from another site locks the canvas against copying.
-        live = null;
-      }
-    }
-    return live;
-  };
-
   /** Draw the whole wheel once; called for the shadow pass and again for the visible pass. */
-  const drawWheel = (
-    pose: Pose,
-    count: number,
-    draw: (mesh: Drawable, model: Mat4, face: FaceSpot, gloss: number, blank: number) => void,
-  ) => {
-    const body = chain(rotationX(pose.rx), rotationY(pose.ry));
-    const disc = multiply(body, rotationZ(pose.spin));
+  const drawWheel = (pose: Pose, count: number, draw: (mesh: Drawable, model: Mat4, face: FaceSpot) => void) => {
+    const disc = chain(rotationX(pose.rx), rotationY(pose.ry), rotationZ(pose.spin));
     const step = (Math.PI * 2) / count;
-    /** The first name on the wheel: it is there from the start, and it wins the how-to spin. */
-    const winner = 0;
-    /** A spot in the middle of slice i, near its outer edge: that slice's plain color. */
-    const colorOf = (i: number): FaceSpot => {
-      const a = -(i + 0.5) * step;
-      return [Math.cos(a) * 0.95, Math.sin(a) * 0.95, 0, 2];
-    };
-
     for (let i = 0; i < count; i++) {
-      const { rise, blank } = sliceFill(pose, i, count);
-      const lift = i === winner ? pose.lift : 0;
-      const outward = pose.apart + rise * 0.035 + lift * 0.2;
-      const mid = 0.58;
       // The mesh points up; on the canvas, slice 0 starts at the right and they run clockwise.
       const turn = -(i + 0.5) * step - Math.PI / 2;
-      const model = chain(
-        disc,
-        rotationZ(turn),
-        translation(0, outward + mid, rise * 0.24 + lift * 0.42),
-        rotationX(rise * -0.14 - lift * 0.12),
-        translation(0, -mid, 0),
-      );
-      draw(sliceFor(count), model, [Math.cos(turn), Math.sin(turn), 0, 0], 1, blank);
+      draw(sliceFor(count), multiply(disc, rotationZ(turn)), [Math.cos(turn), Math.sin(turn)]);
     }
-
-    if (pose.hub > 0.01) draw(parts.hub, multiply(disc, scaling(pose.hub)), [1, 0, 0, 0], 1, 0);
-
-    if (pose.pointer > 0.01) {
-      // On the right, tip over the wheel's edge, in the color of the slice it points at: like the tool.
-      const passed = (((pose.spin / step) % count) + count) % count;
-      const flick = pose.lift > 0 ? 0 : Math.sin((passed % 1) * Math.PI) * 0.14 * clamp(pose.pointer);
-      const back = (1 - pose.pointer) * 0.7 + pose.lift * 0.3;
-      draw(
-        parts.pointer,
-        chain(
-          body,
-          translation(0.95 + back, 0, 0.17),
-          rotationZ(-Math.PI / 2),
-          translation(0, 0.2, 0),
-          rotationZ(flick),
-          translation(0, -0.2, 0),
-          scaling(1.05 * clamp(pose.pointer * 1.6)),
-        ),
-        colorOf(Math.floor(passed) % count),
-        1,
-        0,
-      );
-    }
-
-    if (pose.confetti > 0 && pose.confetti < 1) {
-      const t = pose.confetti;
-      for (let i = 0; i < CONFETTI; i++) {
-        const angle = noise(i, 7) * Math.PI * 2;
-        const speed = 0.6 + noise(i, 8) * 1.4;
-        // Starts as a loose ring, so the burst never hides the winning name.
-        const out = 0.42 + 0.58 * (1 - (1 - t) ** 2.4);
-        const model = chain(
-          translation(
-            0.6 + Math.cos(angle) * speed * out,
-            0.15 + Math.sin(angle) * speed * out * 0.9 - t * t * 1.4,
-            0.5 + (noise(i, 9) - 0.2) * 1.3 * out,
-          ),
-          rotationX(t * 14 * (noise(i, 10) - 0.5) + i),
-          rotationY(t * 16 * (noise(i, 11) - 0.5) + i * 2),
-          scaling(1.15 * clamp((1 - t) * 5) * clamp(t * 12)),
-        );
-        draw(parts.chip, model, colorOf(i % count), 0.5, 0);
-      }
-    }
+    draw(parts.hub, disc, [1, 0]);
   };
 
   const isDark = () => document.documentElement.classList.contains("dark");
@@ -438,7 +341,7 @@ export const createWheelScene = async (
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.DEPTH_BUFFER_BIT);
-    drawHalo(box, pose, picture, hasGlow ? 1 : 0, (hasGlow ? 0.42 : 0.34) * (1 - pose.blank * (1 - pose.fill) * 0.6));
+    drawHalo(box, pose, picture, hasGlow ? 1 : 0, hasGlow ? 0.42 : 0.34);
     gl.useProgram(program);
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, picture.texture);
@@ -446,17 +349,38 @@ export const createWheelScene = async (
     gl.uniformMatrix4fv(uniforms.light, false, light);
     gl.uniform4f(uniforms.place, ...placeOf(box));
     gl.uniform4f(uniforms.cell, ...WHOLE_PICTURE);
-    gl.uniform3fv(uniforms.blankColor, isDark() ? BLANK_DARK : BLANK_LIGHT);
+    gl.uniform1f(uniforms.gloss, 1);
     gl.uniform1f(uniforms.solid, 1);
     gl.uniform1f(uniforms.shadowed, 1);
-    drawWheel(pose, count, (mesh, model, face, gloss, blank) => {
-      gl.uniform1f(uniforms.blank, blank);
+    drawWheel(pose, count, (mesh, model, face) => {
       gl.uniformMatrix4fv(uniforms.model, false, model);
-      gl.uniform4f(uniforms.face, face[0], face[1], face[2], face[3]);
-      gl.uniform1f(uniforms.gloss, gloss);
+      gl.uniform2f(uniforms.face, face[0], face[1]);
       gl.bindVertexArray(mesh.vao);
       gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
     });
+  };
+
+  /** Each gallery wheel's own large picture, fetched once that wheel comes into view. */
+  const sharp = new Map<string, Picture | null>();
+  let queue: Promise<void> = Promise.resolve();
+  const sharpPictureOf = (slug: string): Picture | null => {
+    if (!sharp.has(slug)) {
+      sharp.set(slug, null);
+      const download = decodePicture(largeFaceSrc(slug)).catch(() => null);
+      // One every few frames onto the graphics card, so a dozen arriving together never stall a scroll.
+      queue = queue.then(async () => {
+        const source = await download;
+        // Without it, the wheel keeps its cell of the shared picture.
+        if (!source) return;
+        await new Promise((resolve) => setTimeout(resolve, 60));
+        if (!isGone) {
+          sharp.set(slug, makePicture(source, 1));
+          request();
+        }
+        source.close();
+      });
+    }
+    return sharp.get(slug) ?? null;
   };
 
   /** Turns the gallery's flat picture into a texture once it has loaded, off the main thread if possible. */
@@ -465,7 +389,7 @@ export const createWheelScene = async (
     if (!img || gallery.pending === img) return;
     gallery.pending = img;
     const convert = async () => {
-      const source = await decodePicture(img.currentSrc || img.src).catch(() => null);
+      const source = await decodePicture(img.currentSrc || img.src, STAND_IN).catch(() => null);
       if (!source) return;
       if (!isGone) {
         gallery.picture = makePicture(source, 1);
@@ -499,13 +423,9 @@ export const createWheelScene = async (
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.useProgram(program);
-    gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, picture.texture);
-    gl.activeTexture(gl.TEXTURE0);
     gl.uniform4f(uniforms.place, ...placeOf(box));
-    gl.uniform4f(uniforms.face, 1, 0, 0, 0);
+    gl.uniform2f(uniforms.face, 1, 0);
     gl.uniform1f(uniforms.gloss, 1);
-    gl.uniform1f(uniforms.blank, 0);
     gl.uniform1f(uniforms.shadowed, 0);
     gl.enable(gl.BLEND);
     gl.bindVertexArray(parts.disc.vao);
@@ -527,8 +447,13 @@ export const createWheelScene = async (
         rotationZ(wheel.roll),
         scaling(grown),
       );
+      const own = sharpPictureOf(GALLERY_WHEELS[i]);
       const [column, row] = [i % GALLERY_COLUMNS, Math.floor(i / GALLERY_COLUMNS)];
-      gl.uniform4f(uniforms.cell, (column - margin) * size[0], (row - margin) * size[1], size[0] * GALLERY_CROP, size[1] * GALLERY_CROP);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, (own ?? picture).texture);
+      gl.activeTexture(gl.TEXTURE0);
+      if (own) gl.uniform4f(uniforms.cell, ...WHOLE_PICTURE);
+      else gl.uniform4f(uniforms.cell, (column - margin) * size[0], (row - margin) * size[1], size[0] * GALLERY_CROP, size[1] * GALLERY_CROP);
       gl.uniform1f(uniforms.solid, wheel.solid);
       gl.uniformMatrix4fv(uniforms.model, false, model);
       gl.drawElements(gl.TRIANGLES, parts.disc.count, gl.UNSIGNED_SHORT, 0);
@@ -569,9 +494,7 @@ export const createWheelScene = async (
     name: element.dataset.wheelStage as StageName,
     element,
     faces: (element.dataset.wheelFaces ?? "home").split(","),
-    isLive: element.dataset.wheelSource === "live",
   }));
-  const steps = Array.from(root.querySelectorAll<HTMLElement>("[data-wheel-step]"));
 
   let width = 0;
   let height = 0;
@@ -582,9 +505,8 @@ export const createWheelScene = async (
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     top = canvas.offsetTop;
-    const cap = window.matchMedia("(pointer: coarse)").matches ? 1.5 : 2;
-    const density =
-      Math.min(window.devicePixelRatio || 1, cap, Math.sqrt(MAX_PIXELS / Math.max(1, width * height))) * SHARPNESS[ease];
+    const full = Math.min(window.devicePixelRatio || 1, MAX_DENSITY, Math.sqrt(MAX_PIXELS / Math.max(1, width * height)));
+    const density = Math.max(Math.min(full, MIN_DENSITY), full * SHARPNESS[ease]);
     canvas.width = Math.round(width * density);
     canvas.height = Math.round(height * density);
   };
@@ -602,23 +524,8 @@ export const createWheelScene = async (
     };
   };
 
-  /** 0, 1, 2 as each how-to step crosses the reading line; fractions in between. */
-  const readStep = (): number => {
-    if (steps.length === 0) return 0;
-    const line = top + height * 0.55;
-    const centres = steps.map((el) => {
-      const rect = el.getBoundingClientRect();
-      return rect.top + rect.height / 2;
-    });
-    for (let i = 0; i < centres.length - 1; i++) {
-      if (line < centres[i + 1]) return i + (line - centres[i]) / (centres[i + 1] - centres[i]);
-    }
-    const last = centres.length - 1;
-    return last + (line - centres[last]) / Math.max(1, centres[last] - centres[last - 1]);
-  };
-
   // Eased copies of the inputs, so wheel-notch scrolling and mouse moves feel weighted.
-  const eased = { step: Number.NaN, lookX: 0, lookY: 0, scroll: Number.NaN };
+  const eased = { lookX: 0, lookY: 0, scroll: Number.NaN };
   const look = { x: 0, y: 0 };
   let frame = 0;
   let last = 0;
@@ -660,31 +567,22 @@ export const createWheelScene = async (
     last = now;
     const follow = 1 - Math.exp(-dt * 11);
 
-    const step = readStep();
     const scroll = window.scrollY;
-    if (Number.isNaN(eased.step) || Math.abs(scroll - eased.scroll) > height * 2) {
-      eased.step = step;
+    if (Number.isNaN(eased.scroll) || Math.abs(scroll - eased.scroll) > height * 2) {
       eased.scroll = scroll;
     }
-    eased.step = mix(eased.step, step, follow);
     eased.scroll = mix(eased.scroll, scroll, follow);
     eased.lookX = mix(eased.lookX, look.x, follow * 0.5);
     eased.lookY = mix(eased.lookY, look.y, follow * 0.5);
     const lag = (scroll - eased.scroll) / Math.max(1, height);
 
     const boxes = stages.map((stage) => ({ stage, box: boxOf(stage.element) }));
-    const intro = boxes.find((b) => b.stage.name === "intro")?.box;
-    const story = boxes.find((b) => b.stage.name === "story")?.box;
-    const travel = ramp(eased.step, -1.35, -0.4);
-
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     let drew = false;
-    const pictureFor = (stage: Stage, face = stage.faces[0]): Picture | null =>
-      (stage.isLive ? livePicture() : null) ?? pictureOf(face);
     const isGlowing = isDark();
-    const paint = (box: Box, pose: Pose, picture: Picture, hasGlow = isGlowing) => {
-      render(box, { ...pose, rx: pose.rx + eased.lookY * 0.14, ry: pose.ry + eased.lookX * 0.2 }, picture, hasGlow);
+    const paint = (box: Box, pose: Pose, picture: Picture) => {
+      render(box, { ...pose, rx: pose.rx + eased.lookY * 0.14, ry: pose.ry + eased.lookX * 0.2 }, picture, isGlowing);
       drew = true;
     };
 
@@ -697,30 +595,13 @@ export const createWheelScene = async (
         // Fetch the next picture early, so it is there when the coin turns.
         const next = stage.faces[flip.index + 1];
         if (next) pictureOf(next);
-        if (picture) paint(box, { ...stagePose("flip", through, 0, picture.slices), ry: flip.ry }, picture);
+        if (picture) paint(box, { ...stagePose("flip", through), ry: flip.ry }, picture);
         continue;
       }
-      const picture = pictureFor(stage);
-      if (!picture) continue;
-      if (stage.name === "intro" && story) {
-        // Intro and how-to share one wheel, which flies from the first box to the second.
-        if (travel >= 1) continue;
-        paint(
-          {
-            x: mix(box.x, story.x, travel),
-            y: mix(box.y, Math.min(story.y, height * 0.95), travel),
-            r: mix(box.r, story.r, travel),
-          },
-          travelPose(through, eased.step, travel, picture.slices),
-          picture,
-        );
-      } else if (stage.name === "story") {
-        if (travel < 1 && intro?.visible) continue;
-        paint(box, stagePose("story", through, eased.step, picture.slices), picture);
-      } else {
-        // "equal" sits on a band of color in both themes, so it always throws a shadow.
-        paint(box, stagePose(stage.name, through, eased.step, picture.slices), picture, isGlowing && stage.name !== "equal");
-      }
+      // The wheel across the page is larger than its usual picture on sharp screens.
+      const isWide = stage.name === "intro" && (box.r * 2 * canvas.width) / width > 1100;
+      const picture = pictureOf(stage.faces[0], isWide ? WIDE_FACE_SRC : undefined);
+      if (picture) paint(box, stagePose(stage.name, through), picture);
     }
 
     let isEasing = false;
@@ -729,7 +610,13 @@ export const createWheelScene = async (
       const y = rect.top - top;
       if (rect.width === 0 || y > height * 2 || y < -rect.height) continue;
       loadGallery(gallery);
-      if (!gallery.picture || y > height) continue;
+      if (y > height) {
+        // Almost there: have the wheels it opens with ready.
+        const radius = drumRadius(rect.width, rect.height / (GALLERY_ROWS + 0.12));
+        GALLERY_WHEELS.forEach((slug, i) => galleryWheel(i, 0, radius).solid > 0 && sharpPictureOf(slug));
+        continue;
+      }
+      if (!gallery.picture) continue;
       const through = clamp((height - y) / (height + rect.height) - lag * 0.5);
       if (renderGallery(gallery, gallery.picture, rect, through, follow)) isEasing = true;
       gallery.element.toggleAttribute("data-drawn", true);
@@ -744,7 +631,6 @@ export const createWheelScene = async (
 
     const settling =
       isEasing ||
-      Math.abs(eased.step - step) > 0.0008 ||
       Math.abs(eased.scroll - scroll) > 0.4 ||
       Math.abs(eased.lookX - look.x) + Math.abs(eased.lookY - look.y) > 0.004;
     if (settling && drew) request();

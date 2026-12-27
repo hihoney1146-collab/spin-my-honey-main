@@ -1,11 +1,8 @@
 import logo from "@/assets/logo.svg";
-import { useRef } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useParams } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { WheelThumb } from "@/components/depth/WheelFace";
-import { WheelSceneCanvas, WheelStage } from "@/components/depth/WheelStage";
-import { hasWheelFace } from "@/data/wheelFaces";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PageSources } from "@/components/PageSources";
 import { getPageSources } from "@/lib/pageSources";
@@ -50,7 +47,6 @@ function wheelOgUrl(slug: string) {
 
 const WheelProgrammaticPage = () => {
   const { slug } = useParams<{ slug: string }>();
-  const sceneRef = useRef<HTMLElement>(null);
   const page = getWheelPageBySlug(slug);
 
   if (!page) {
@@ -165,7 +161,7 @@ const WheelProgrammaticPage = () => {
         </script>
       </Helmet>
 
-      <article ref={sceneRef} className="relative container mx-auto px-4 pt-3 pb-8 md:pt-5 md:pb-12 max-w-5xl">
+      <article className="relative container mx-auto px-4 pt-3 pb-8 md:pt-5 md:pb-12 max-w-5xl">
         <nav aria-label="Breadcrumb" className="mb-3 md:mb-4">
           <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
             <li>
@@ -281,8 +277,6 @@ const WheelProgrammaticPage = () => {
           </Card>
         ) : null}
 
-        {/* Outside the rows below: their scroll animation would drag a fixed canvas along. */}
-        {hasWheelFace(page.slug) ? <WheelSceneCanvas key={page.slug} rootRef={sceneRef} /> : null}
         <div className="[&>.dz-row:last-child]:border-b">
           {enriched.useCaseSections.map((section, i) => (
             <section key={i} className="dz-row">
@@ -322,10 +316,6 @@ const WheelProgrammaticPage = () => {
               <h2 className="dz-display text-2xl md:text-[2rem] mb-4">
                 How to Use the {page.keywordPrimary || page.h1}
               </h2>
-              {/* This page's own wheel, copied live from the tool above. */}
-              {hasWheelFace(page.slug) ? (
-                <WheelStage name="tilt" live faces={[page.slug]} className="hidden min-[900px]:block w-full max-w-[min(21rem,56vh)]" />
-              ) : null}
             </div>
             {hasWrittenHowTo ? (
               <ol className="dz-steps space-y-5 text-base md:text-lg text-muted-foreground leading-relaxed">
@@ -400,7 +390,6 @@ const WheelProgrammaticPage = () => {
                 <h2 className="dz-display text-2xl md:text-[2rem] mb-4">
                   Frequently Asked Questions
                 </h2>
-                <WheelStage name="equal" live faces={[page.slug]} className="hidden min-[900px]:block w-full max-w-[min(19rem,44vh)] mt-10" />
               </div>
               <FaqAccordion
                 items={displayFaqs}
