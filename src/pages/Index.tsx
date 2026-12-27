@@ -3,7 +3,7 @@ import { WheelDirectory } from "@/components/WheelDirectory";
 import { AdSlot } from "@/components/AdSlot";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { BlogFeaturedImage } from "@/components/BlogFeaturedImage";
-import { WheelSceneCanvas, WheelStage } from "@/components/depth/WheelStage";
+import { WheelSceneCanvas } from "@/components/depth/WheelStage";
 import { fanVars, sliceVars, staggerVars } from "@/components/depth/depthVars";
 import {
   Trophy,
@@ -502,15 +502,9 @@ const Index = () => {
         >
           <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
             <div className="lg:sticky lg:top-24 lg:self-start">
-              <h2 className="relative z-[3] dz-display dz-h2">
+              <h2 className="dz-display dz-h2">
                 Is the wheel rigged, and why does it repeat names?
               </h2>
-              {/* The three wheels this section links to, turning over like a coin */}
-              <WheelStage
-                name="flip"
-                faces={["yes-or-no-wheel", "random-name-picker-wheel", "coin-flip-wheel"]}
-                className="hidden lg:block mt-6 w-full max-w-[min(20rem,38vh)]"
-              />
             </div>
             <div className="space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
               <p className="text-xl md:text-[1.7rem] text-foreground leading-snug md:leading-[1.35] font-medium">

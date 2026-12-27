@@ -14,7 +14,7 @@ import {
   translation,
   type Mat4,
 } from "./math";
-import { flipFace, stagePose, type Pose, type StageName } from "./poses";
+import { stagePose, type Pose } from "./poses";
 import { FRAGMENT, HALO_FRAGMENT, HALO_VERTEX, SHADOW_FRAGMENT, SHADOW_VERTEX, VERTEX } from "./shaders";
 
 /**
@@ -28,7 +28,7 @@ import { FRAGMENT, HALO_FRAGMENT, HALO_VERTEX, SHADOW_FRAGMENT, SHADOW_VERTEX, V
 
 type Drawable = { vao: WebGLVertexArrayObject; count: number };
 type Box = { x: number; y: number; r: number };
-type Stage = { name: StageName; element: HTMLElement; faces: string[] };
+type Stage = { element: HTMLElement; face: string };
 type Picture = { texture: WebGLTexture; slices: number };
 /** cos and sin of a part's turn on the wheel. */
 type FaceSpot = readonly [number, number];
@@ -491,9 +491,8 @@ export const createWheelScene = async (
   }));
 
   const stages: Stage[] = Array.from(root.querySelectorAll<HTMLElement>("[data-wheel-stage]"), (element) => ({
-    name: element.dataset.wheelStage as StageName,
     element,
-    faces: (element.dataset.wheelFaces ?? "home").split(","),
+    face: element.dataset.wheelStage || "home",
   }));
 
   let width = 0;
@@ -589,17 +588,8 @@ export const createWheelScene = async (
     for (const { stage, box } of boxes) {
       if (!box?.visible) continue;
       const through = clamp(box.through - lag * 0.5);
-      if (stage.name === "flip") {
-        const flip = flipFace(through, stage.faces.length);
-        const picture = pictureOf(stage.faces[flip.index]);
-        // Fetch the next picture early, so it is there when the coin turns.
-        const next = stage.faces[flip.index + 1];
-        if (next) pictureOf(next);
-        if (picture) paint(box, { ...stagePose("flip", through), ry: flip.ry }, picture);
-        continue;
-      }
-      const picture = pictureOf(stage.faces[0]);
-      if (picture) paint(box, stagePose(stage.name, through), picture);
+      const picture = pictureOf(stage.face);
+      if (picture) paint(box, stagePose(through), picture);
     }
 
     let isEasing = false;
