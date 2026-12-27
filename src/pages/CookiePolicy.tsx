@@ -157,7 +157,7 @@ const CookiePolicy = () => {
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
               We also save data in your browser&apos;s local storage for wheel entries,
-              your cookie consent choice, theme preference, and basic referral
+              your cookie consent choice, theme preference, notices you closed, and basic referral
               attribution. This stays on your device unless you clear site data.
             </p>
           </section>

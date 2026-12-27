@@ -4,7 +4,7 @@ import { Helmet } from "react-helmet";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Home, Mail, ArrowLeft, Sparkles } from "lucide-react";
-import { WheelFace } from "@/components/depth/WheelFace";
+import logo from "@/assets/logo.svg";
 
 const NotFound = () => {
   const location = useLocation();
@@ -31,7 +31,7 @@ const NotFound = () => {
         <Card className="dz-plate max-w-2xl w-full p-8 md:p-12 text-center rounded-3xl">
           <div className="mb-8">
             <div className="mx-auto mb-8 w-36 sm:w-44">
-              <WheelFace face="home" />
+              <img src={logo} alt="" width={176} height={176} className="w-full h-auto -rotate-12" />
             </div>
             <h1 className="dz-display text-7xl md:text-8xl mb-4 text-foreground">
               404

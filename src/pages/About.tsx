@@ -9,6 +9,8 @@ import { TEAM_AUTHOR_LINKS } from "@/lib/teamLinks";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import armghanaZeeshan from "@/assets/armghana-zeeshan.jpg";
 import zohaZeeshan from "@/assets/zoha-zeeshan.jpg";
+import logo from "@/assets/logo.svg";
+import oldLogo from "@/assets/logo-2026-pinwheel.png";
 import jahangirSeo from "@/assets/Jahangir-SEO.jpeg";
 import faisalZahir from "@/assets/faisal-zahir.jpg";
 
@@ -247,6 +249,35 @@ const About = () => {
               </Link>{" "}
               page has the embed widget, printable, and logo in one place.
             </p>
+          </div>
+        </Card>
+
+        <Card id="logo" className="dz-rise scroll-mt-28 rounded-3xl p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
+          <div className="grid gap-6 md:grid-cols-[auto_minmax(0,1fr)] md:gap-10 md:items-center">
+            <img
+              src={logo}
+              alt="The Online Spin Wheel logo: a coral and yellow wheel with a winking face"
+              width={208}
+              height={208}
+              loading="lazy"
+              className="w-36 h-36 md:w-52 md:h-52"
+            />
+            <div>
+              <h2 className="dz-display text-2xl md:text-4xl font-bold mb-4">Our new logo</h2>
+              <div className="space-y-4 text-base md:text-lg text-muted-foreground leading-relaxed">
+                <p>
+                  In December 2026 we redrew our logo. Look at the closed eye: it is the pointer,
+                  the small triangle that picks the winner on every wheel here. The slices behind
+                  the face are the wheel itself.
+                </p>
+                <p>
+                  Our old mark, the rainbow pinwheel{" "}
+                  <img src={oldLogo} alt="" width={28} height={28} loading="lazy" className="inline-block h-7 w-7 align-middle" />
+                  , looked much like other spinner sites. We wanted one you can recognize in a
+                  crowded row of browser tabs. The wheels, and how they pick, did not change.
+                </p>
+              </div>
+            </div>
           </div>
         </Card>
 

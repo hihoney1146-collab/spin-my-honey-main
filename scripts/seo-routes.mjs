@@ -242,12 +242,12 @@ export function buildImagesSitemapXml(root = getProjectRoot()) {
           loc: `${SITE}/og-image.png`,
           title: "Online Spin Wheel, free random picker",
           caption:
-            "Colorful online spin wheel for names, numbers, prizes, and fair random decisions",
+            "The Online Spin Wheel logo, a coral and yellow wheel that winks, beside the site name",
         },
         {
           loc: `${SITE}/logo.png`,
           title: "Online Spin Wheel logo",
-          caption: "Online Spin Wheel brand logo",
+          caption: "Online Spin Wheel logo: a coral and yellow wheel whose closed eye is the pointer",
         },
       ],
     },

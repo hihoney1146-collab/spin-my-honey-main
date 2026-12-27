@@ -1,3 +1,4 @@
+import logo from "@/assets/logo.svg";
 import { useRef } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useParams } from "react-router-dom";
@@ -60,6 +61,7 @@ const WheelProgrammaticPage = () => {
           <meta name="robots" content="noindex, follow" />
         </Helmet>
         <article className="container mx-auto px-4 py-8 md:py-12 max-w-5xl text-center">
+          <img src={logo} alt="" width={144} height={144} className="mx-auto mb-6 h-36 w-36 -rotate-12" />
           <h1 className="text-2xl md:text-3xl font-bold mb-4">Page not found</h1>
           <p className="text-muted-foreground mb-6">
             This wheel page does not exist or the link may be incorrect.

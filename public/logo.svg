@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Online Spin Wheel</title>
+  <circle cx="256" cy="256" r="256" fill="#fa7563"/>
+  <path fill="#ffcf3d" d="M256 256L475.4 387.8A256 256 0 0 1 317.9 504.4ZM256 256L124.2 475.4A256 256 0 0 1 7.6 317.9ZM256 256L36.6 124.2A256 256 0 0 1 194.1 7.6ZM256 256L387.8 36.6A256 256 0 0 1 504.4 194.1Z"/>
+  <g transform="rotate(-10 256 256)" fill="#121a30" stroke="#121a30" stroke-linejoin="round">
+    <ellipse cx="172" cy="200" rx="33" ry="43" stroke="none"/>
+    <path d="M296 200 382 156V244Z" stroke-width="22"/>
+    <path d="M134 292Q256 330 378 292 366 408 256 408 146 408 134 292Z" stroke-width="16"/>
+    <path d="M196 384Q256 336 316 384 290 402 256 402 222 402 196 384Z" fill="#fff" stroke="none"/>
+  </g>
+</svg>

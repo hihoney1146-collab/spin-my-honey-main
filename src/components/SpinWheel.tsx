@@ -1,3 +1,4 @@
+import logo from "@/assets/logo.svg";
 import { useState, useRef, useEffect, useCallback, useId } from "react";
 import { useTheme } from "@/components/ThemeProvider";
 import { useLocation } from "react-router-dom";
@@ -2058,12 +2059,12 @@ export const SpinWheel = ({
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-center text-xl lg:text-2xl font-bold">
-              🎉 We Have a Winner! 🎉
+              We Have a Winner!
             </DialogTitle>
           </DialogHeader>
           <div className="flex flex-col items-center gap-4 lg:gap-6 py-4 lg:py-6">
-            <div className="flex items-center gap-3 lg:gap-4">
-              <PartyPopper className="h-10 w-10 lg:h-12 lg:w-12 text-yellow-500 animate-bounce" />
+            <div className="flex flex-col items-center gap-4">
+              <img src={logo} alt="" width={96} height={96} className="dz-logo-cheer h-20 w-20 lg:h-24 lg:w-24" />
               <div
                 className="px-6 py-4 lg:px-8 lg:py-6 rounded-xl shadow-2xl border-4 border-white transform hover:scale-105 transition-transform"
                 style={{ backgroundColor: winnerColor }}
@@ -2075,13 +2076,9 @@ export const SpinWheel = ({
                   {winner}
                 </p>
               </div>
-              <PartyPopper
-                className="h-10 w-10 lg:h-12 lg:w-12 text-yellow-500 animate-bounce"
-                style={{ animationDelay: "0.2s" }}
-              />
             </div>
             <p className="text-base lg:text-lg text-muted-foreground text-center">
-              Congratulations! 🎊
+              Congratulations!
             </p>
             {resultProofSlug && winner ? (
               <ResultProofActions

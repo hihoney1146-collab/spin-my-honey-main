@@ -14,7 +14,7 @@ import {
   Twitter,
   Pin,
 } from "lucide-react";
-import logo from "@/assets/logo-small.png";
+import logo from "@/assets/logo.svg";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -23,6 +23,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { LogoNews } from "./LogoNews";
 import { OptimizedImage } from "./OptimizedImage";
 import { SocialShare } from "./SocialShare";
 import { ThemeToggle } from "./ThemeToggle";
@@ -121,17 +122,15 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               className="flex items-center gap-2 sm:gap-2.5 group relative shrink min-w-0"
             >
               <div className="relative flex items-center justify-center flex-shrink-0">
-                <div className="dz-turn--page">
-                  <OptimizedImage
-                    src={logo}
-                    alt="Online Spin Wheel Logo - Spin Wheel Decision Maker"
-                    width={56}
-                    height={56}
-                    className="h-11 w-11 lg:h-12 lg:w-12 object-contain transition-[rotate] duration-700 ease-out group-hover:[rotate:180deg]"
-                    loading="eager"
-                    fetchPriority="high"
-                  />
-                </div>
+                <OptimizedImage
+                  src={logo}
+                  alt="Online Spin Wheel Logo - Spin Wheel Decision Maker"
+                  width={56}
+                  height={56}
+                  className="dz-logo h-11 w-11 lg:h-[3.25rem] lg:w-[3.25rem]"
+                  loading="eager"
+                  fetchPriority="high"
+                />
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="dz-font text-[1.35rem] lg:text-2xl font-extrabold tracking-tight leading-none text-foreground whitespace-nowrap">
@@ -186,16 +185,14 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                 >
                   <SheetHeader>
                     <SheetTitle className="flex items-center gap-2">
-                      <div className="dz-turn--page">
-                        <OptimizedImage
-                          src={logo}
-                          alt="Online Spin Wheel Logo"
-                          width={40}
-                          height={40}
-                          className="h-10 w-10"
-                          loading="eager"
-                        />
-                      </div>
+                      <OptimizedImage
+                        src={logo}
+                        alt="Online Spin Wheel Logo"
+                        width={40}
+                        height={40}
+                        className="h-10 w-10"
+                        loading="eager"
+                      />
                       <span className="dz-font font-extrabold text-xl tracking-tight">Online Spin Wheel</span>
                     </SheetTitle>
                   </SheetHeader>
@@ -251,22 +248,21 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
 
       {/* The footer is always dark, in both themes. */}
       <footer className="dark mt-6 sm:mt-10 text-foreground">
-        <div className="bg-background border-t">
+        <div className="dz-stripe" aria-hidden="true" />
+        <div className="bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Main Footer Content */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 sm:gap-10 lg:gap-8 pt-12 md:pt-16 pb-12 md:pb-16">
             {/* Column 1: Brand + contact */}
             <div className="sm:col-span-2 lg:col-span-1">
               <Link to="/" className="inline-flex items-center gap-2 mb-4 group">
-                <div className="dz-turn--page">
-                  <OptimizedImage
-                    src={logo}
-                    alt="Online Spin Wheel - Free Spin Wheel Tool"
-                    width={40}
-                    height={40}
-                    className="h-12 w-12 transition-[rotate] duration-700 ease-out group-hover:[rotate:180deg]"
-                  />
-                </div>
+                <OptimizedImage
+                  src={logo}
+                  alt="Online Spin Wheel - Free Spin Wheel Tool"
+                  width={56}
+                  height={56}
+                  className="dz-logo h-14 w-14"
+                />
                 <span className="dz-font font-extrabold text-xl tracking-tight text-foreground">Online Spin Wheel</span>
               </Link>
               <p className="text-sm text-muted-foreground leading-relaxed mb-4">
@@ -424,6 +420,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
 
         </div>
       </footer>
+      <LogoNews />
     </div>
   );
 };

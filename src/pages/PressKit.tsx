@@ -1,3 +1,4 @@
+import logo from "@/assets/logo.svg";
 import { Card } from "@/components/ui/card";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
@@ -159,16 +160,30 @@ const PressKit = () => {
               <h2 className="dz-display text-xl md:text-2xl font-bold">Logo and media contact</h2>
             </div>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              The Online Spin Wheel logo is free to use in articles or roundups that
-              reference the tool.{" "}
-              <a
-                href="/logo.png"
-                download
-                className="text-primary underline underline-offset-2"
-              >
-                Download the logo (PNG)
-              </a>
-              . For interview requests, corrections, or anything else, write to{" "}
+              Our logo is a wheel that winks: the closed eye is the pointer that picks the
+              winner. It replaced the earlier rainbow pinwheel on December 27, 2026, so please
+              use this version. It is free to use in articles or roundups that reference the
+              tool.
+            </p>
+            <div className="flex flex-wrap items-center gap-5 mb-5">
+              <img src={logo} alt="Online Spin Wheel logo, a coral and yellow wheel with a winking face" width={112} height={112} className="w-24 h-24 sm:w-28 sm:h-28" />
+              <div className="flex flex-wrap gap-3">
+                <Button asChild className="gap-2" variant="outline">
+                  <a href="/logo.png" download>
+                    <Download className="h-4 w-4" />
+                    Download the logo (PNG)
+                  </a>
+                </Button>
+                <Button asChild className="gap-2" variant="outline">
+                  <a href="/logo.svg" download>
+                    <Download className="h-4 w-4" />
+                    Vector file (SVG)
+                  </a>
+                </Button>
+              </div>
+            </div>
+            <p className="text-muted-foreground leading-relaxed">
+              For interview requests, corrections, or anything else, write to{" "}
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="text-primary underline underline-offset-2"
