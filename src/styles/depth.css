@@ -695,12 +695,6 @@ svg.text-primary {
   border-radius: 50%;
 }
 
-/* The flat stand-in lies back too, so the page has depth before (or without) the 3D scene. */
-.dz-stage--table .dz-stage__flat {
-  inset: 50% 5% auto;
-  transform: translateY(-50%) perspective(1500px) rotateX(58deg);
-}
-
 [data-wheel-live] .dz-stage__flat {
   visibility: hidden;
 }

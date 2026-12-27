@@ -1,4 +1,4 @@
-import { faceSlices, GALLERY_COLUMNS, GALLERY_CROP, GALLERY_ROWS, GALLERY_WHEELS, largeFaceSrc, WIDE_FACE_SRC } from "@/data/wheelFaces";
+import { faceSlices, GALLERY_COLUMNS, GALLERY_CROP, GALLERY_ROWS, GALLERY_WHEELS, largeFaceSrc } from "@/data/wheelFaces";
 import { drumRadius, GALLERY_RADIUS, galleryWheel } from "./gallery";
 import { discMesh, hubMesh, sliceMesh, type Mesh } from "./geometry";
 import {
@@ -270,10 +270,10 @@ export const createWheelScene = async (
   };
 
   const pictures = new Map<string, Picture | null>();
-  const pictureOf = (face: string, src = largeFaceSrc(face)): Picture | null => {
+  const pictureOf = (face: string): Picture | null => {
     if (!pictures.has(face)) {
       pictures.set(face, null);
-      decodePicture(src)
+      decodePicture(largeFaceSrc(face))
         .then((source) => {
           if (!isGone) {
             pictures.set(face, makePicture(source, piecesFor(faceSlices(face))));
@@ -598,9 +598,7 @@ export const createWheelScene = async (
         if (picture) paint(box, { ...stagePose("flip", through), ry: flip.ry }, picture);
         continue;
       }
-      // The wheel across the page is larger than its usual picture on sharp screens.
-      const isWide = stage.name === "intro" && (box.r * 2 * canvas.width) / width > 1100;
-      const picture = pictureOf(stage.faces[0], isWide ? WIDE_FACE_SRC : undefined);
+      const picture = pictureOf(stage.faces[0]);
       if (picture) paint(box, stagePose(stage.name, through), picture);
     }
 

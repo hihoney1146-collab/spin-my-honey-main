@@ -21,7 +21,7 @@ export const WheelStage = ({ name, faces = ["home"], className }: WheelStageProp
     data-wheel-faces={faces.join(",")}
     className={cn("dz-stage relative aspect-square", className)}
   >
-    <WheelFace face={faces[0]} isWide={name === "intro"} className="dz-stage__flat" />
+    <WheelFace face={faces[0]} className="dz-stage__flat" />
   </div>
 );
 

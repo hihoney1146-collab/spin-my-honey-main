@@ -9,16 +9,14 @@ export type Pose = {
   spin: number;
 };
 
-/** intro lies back like a table; flip turns like a coin through several wheels; tilt is a slow turn. */
-export type StageName = "intro" | "flip" | "tilt";
+/** flip turns like a coin through several wheels; tilt is a slow turn. */
+export type StageName = "flip" | "tilt";
 
 const DEG = Math.PI / 180;
 
 /** `through` runs 0 to 1 while the stage crosses the screen. */
 export const stagePose = (name: StageName, through: number): Pose => {
   switch (name) {
-    case "intro":
-      return { rx: mix(-74, -58, through) * DEG, ry: mix(10, -10, through) * DEG, spin: (0.5 - through) * 1.1 };
     case "flip":
       return { rx: -12 * DEG, ry: 0, spin: (0.5 - through) * 0.9 };
     case "tilt":

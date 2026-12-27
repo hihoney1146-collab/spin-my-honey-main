@@ -321,7 +321,7 @@ const Index = () => {
 
           <div ref={sceneRef} className="relative">
         <WheelSceneCanvas rootRef={sceneRef} />
-        {/* H1 + direct-answer paragraph, above a 3D wheel lying back like a table */}
+        {/* H1 + direct-answer paragraph */}
         <section
           id="intro-answer"
           className="w-full px-4 sm:px-6 lg:px-8 pt-8 sm:pt-20 md:pt-24 overflow-clip"
@@ -338,10 +338,6 @@ const Index = () => {
               on phones, tablets, and computers.
             </p>
           </div>
-          <WheelStage
-            name="intro"
-            className="dz-stage--table !aspect-[2/1] mx-auto mt-4 sm:mt-6 w-full max-w-[min(1080px,140vh)]"
-          />
         </section>
 
         {/* How to spin the wheel */}
@@ -350,7 +346,7 @@ const Index = () => {
           className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20"
         >
           <div className="max-w-6xl mx-auto">
-            <h2 className="relative z-[3] dz-display dz-h2 mb-8 sm:mb-12">
+            <h2 className="dz-display dz-h2 mb-8 sm:mb-12">
               How to spin the wheel
             </h2>
               <ol className="grid gap-4 md:grid-cols-3">

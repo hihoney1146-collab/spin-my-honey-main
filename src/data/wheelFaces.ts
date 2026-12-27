@@ -47,8 +47,6 @@ export const faceSlices = (slug: string): number => WHEEL_FACES[slug] ?? 8;
 export const smallFaceSrc = (slug: string): string => `/wheels/${slug}.webp`;
 /** 640 px or more, for the 3D scene and its flat stand-in. */
 export const largeFaceSrc = (slug: string): string => `/wheels/${slug}-lg.webp`;
-/** The homepage wheel again at 1980 px, for the one place that shows it as wide as the page. */
-export const WIDE_FACE_SRC = "/wheels/home-xl.webp";
 
 /**
  * All 33 specialty wheels in one picture (public/wheels/all.webp), in this order: three rows of eleven

@@ -1,21 +1,17 @@
 import type { CSSProperties } from "react";
-import { hasThumb, largeFaceSrc, smallFaceSrc, WIDE_FACE_SRC } from "@/data/wheelFaces";
+import { hasThumb, largeFaceSrc, smallFaceSrc } from "@/data/wheelFaces";
 import { cn } from "@/lib/utils";
 
 type WheelFaceProps = {
   face: string;
-  /** The homepage wheel across the whole page; the browser then picks a picture sharp enough for the screen. */
-  isWide?: boolean;
   className?: string;
   style?: CSSProperties;
 };
 
 /** A large picture of one of the site's own wheels. Decorative: the live tool carries the content. */
-export const WheelFace = ({ face, isWide = false, className, style }: WheelFaceProps) => (
+export const WheelFace = ({ face, className, style }: WheelFaceProps) => (
   <img
     src={largeFaceSrc(face)}
-    srcSet={isWide ? `${largeFaceSrc(face)} 1024w, ${WIDE_FACE_SRC} 1980w` : undefined}
-    sizes={isWide ? "(min-width: 1140px) 1000px, 88vw" : undefined}
     alt=""
     aria-hidden="true"
     width={640}
