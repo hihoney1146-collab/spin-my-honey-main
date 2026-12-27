@@ -191,12 +191,12 @@ h4,
 }
 
 /* ------------------------------------------------------------------------------------------ */
-/* The logo: a wheel that winks. Coral and yellow slices, --dz-s1 and --dz-s3, repeat as a stripe. */
+/* The logo: a wheel that winks. Its yellow and the blue of its rim repeat as a stripe. */
 /* ------------------------------------------------------------------------------------------ */
 
 .dz-stripe {
   height: 0.6rem;
-  background: repeating-linear-gradient(115deg, #fa7563 0 2.25rem, #ffcf3d 2.25rem 4.5rem);
+  background: repeating-linear-gradient(115deg, #ffcf3d 0 2.25rem, #2c49c8 2.25rem 4.5rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -836,7 +836,7 @@ h4,
       right: 0;
       height: 4px;
       transform-origin: 0 50%;
-      background: repeating-linear-gradient(115deg, #fa7563 0 2.25rem, #ffcf3d 2.25rem 4.5rem);
+      background: repeating-linear-gradient(115deg, #ffcf3d 0 2.25rem, #2c49c8 2.25rem 4.5rem);
       pointer-events: none;
       animation: dz-progress linear both;
       animation-timeline: scroll(root block);

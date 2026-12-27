@@ -166,7 +166,7 @@ const PressKit = () => {
               tool.
             </p>
             <div className="flex flex-wrap items-center gap-5 mb-5">
-              <img src={logo} alt="Online Spin Wheel logo, a coral and yellow wheel with a winking face" width={112} height={112} className="w-24 h-24 sm:w-28 sm:h-28" />
+              <img src={logo} alt="Online Spin Wheel logo, a yellow prize wheel with a blue rim and a winking face" width={112} height={112} className="w-24 h-24 sm:w-28 sm:h-28" />
               <div className="flex flex-wrap gap-3">
                 <Button asChild className="gap-2" variant="outline">
                   <a href="/logo.png" download>

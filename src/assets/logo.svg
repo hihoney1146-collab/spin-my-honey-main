@@ -1,11 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <title>Online Spin Wheel</title>
-  <circle cx="256" cy="256" r="256" fill="#fa7563"/>
-  <path fill="#ffcf3d" d="M256 256L475.4 387.8A256 256 0 0 1 317.9 504.4ZM256 256L124.2 475.4A256 256 0 0 1 7.6 317.9ZM256 256L36.6 124.2A256 256 0 0 1 194.1 7.6ZM256 256L387.8 36.6A256 256 0 0 1 504.4 194.1Z"/>
-  <g transform="rotate(-10 256 256)" fill="#121a30" stroke="#121a30" stroke-linejoin="round">
+  <circle cx="256" cy="256" r="256" fill="#2c49c8"/>
+  <circle cx="256" cy="256" r="208" fill="#ffcf3d"/>
+  <path fill="#ffb014" d="M256 256L434.3 363.1A208 208 0 0 1 306.3 457.8ZM256 256L148.9 434.3A208 208 0 0 1 54.2 306.3ZM256 256L77.7 148.9A208 208 0 0 1 205.7 54.2ZM256 256L363.1 77.7A208 208 0 0 1 457.8 205.7Z"/>
+  <g fill="#fff"><circle cx="481.1" cy="199.9" r="11"/><circle cx="454.9" cy="375.5" r="11"/><circle cx="312.1" cy="481.1" r="11"/><circle cx="136.5" cy="454.9" r="11"/><circle cx="30.9" cy="312.1" r="11"/><circle cx="57.1" cy="136.5" r="11"/><circle cx="199.9" cy="30.9" r="11"/><circle cx="375.5" cy="57.1" r="11"/></g>
+  <g transform="translate(256 256) rotate(-10) scale(.88) translate(-256 -262)" fill="#121a30" stroke="#121a30" stroke-linejoin="round">
     <ellipse cx="172" cy="200" rx="33" ry="43" stroke="none"/>
     <path d="M296 200 382 156V244Z" stroke-width="22"/>
     <path d="M134 292Q256 330 378 292 366 408 256 408 146 408 134 292Z" stroke-width="16"/>
-    <path d="M196 384Q256 336 316 384 290 402 256 402 222 402 196 384Z" fill="#fff" stroke="none"/>
+    <path d="M196 384Q256 336 316 384 290 402 256 402 222 402 196 384Z" fill="#fa7563" stroke="none"/>
   </g>
 </svg>
