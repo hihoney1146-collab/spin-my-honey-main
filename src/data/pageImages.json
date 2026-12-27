@@ -6,8 +6,9 @@
       "src": "/screenshots/home.webp",
       "width": 1200,
       "height": 876,
-      "alt": "Online Spin Wheel homepage wheel with seven names after a spin, stopped on Huda, with Huda in the Winner selected card",
-      "caption": "The homepage wheel after one spin with its default list of seven names. The pointer on the right stopped on Huda, and the Winner selected card shows the same name."
+      "alt": "Online Spin Wheel homepage wheel with seven names after a spin, stopped on Jahangir, with Jahangir in the Winner selected card",
+      "caption": "The homepage wheel after one spin with its default list of seven names. The pointer on the right stopped on Jahangir, and the Winner selected card shows the same name.",
+      "capturedOn": "2026-12-27"
     },
     "raffle-wheel": {
       "src": "/screenshots/raffle-wheel.webp",
