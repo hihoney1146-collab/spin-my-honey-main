@@ -90,9 +90,13 @@ export const LogoNews = () => {
     setIsDone(Date.now() > LAST_DAY || readViews() >= MAX_VIEWS);
   }, []);
 
+  // The About page tells the whole story next to a large logo, so the card would only cover it.
+  const isStoryPage = pathname.startsWith("/about-us");
+
   useEffect(() => {
-    if (isDone) return;
+    if (isDone || isStoryPage) return;
     let settle = 0;
+    let afterCookies = 0;
 
     const place = () => {
       const card = cardRef.current;
@@ -122,12 +126,18 @@ export const LogoNews = () => {
       settle = window.setTimeout(place, 180);
     };
 
+    // The cookie window takes a moment to close, and closing it is not a scroll.
+    const placeAfterCookies = () => {
+      window.clearTimeout(afterCookies);
+      afterCookies = window.setTimeout(place, 1200);
+    };
+
     const first = window.setTimeout(() => {
       place();
       window.addEventListener("scroll", placeSoon, { passive: true });
       window.addEventListener("resize", placeSoon);
-      window.addEventListener("cookie-consent-changed", placeSoon);
     }, FIRST_WAIT_MS);
+    window.addEventListener("cookie-consent-changed", placeAfterCookies);
     // The winner window opens without a scroll.
     const dialogs = new MutationObserver(placeSoon);
     dialogs.observe(document.body, { childList: true });
@@ -135,14 +145,15 @@ export const LogoNews = () => {
     return () => {
       window.clearTimeout(first);
       window.clearTimeout(settle);
+      window.clearTimeout(afterCookies);
       dialogs.disconnect();
       window.removeEventListener("scroll", placeSoon);
       window.removeEventListener("resize", placeSoon);
-      window.removeEventListener("cookie-consent-changed", placeSoon);
+      window.removeEventListener("cookie-consent-changed", placeAfterCookies);
     };
-  }, [isDone, pathname]);
+  }, [isDone, isStoryPage, pathname]);
 
-  if (isDone) return null;
+  if (isDone || isStoryPage) return null;
 
   const close = () => {
     writeViews(MAX_VIEWS);
