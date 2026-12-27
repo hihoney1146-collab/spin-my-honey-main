@@ -256,7 +256,7 @@ const About = () => {
           <div className="grid gap-6 md:grid-cols-[auto_minmax(0,1fr)] md:gap-10 md:items-center">
             <img
               src={logo}
-              alt="The Online Spin Wheel logo: a yellow prize wheel with a blue rim and a winking face"
+              alt="The Online Spin Wheel logo: a yellow prize wheel with a winking face"
               width={208}
               height={208}
               loading="lazy"
@@ -267,8 +267,9 @@ const About = () => {
               <div className="space-y-4 text-base md:text-lg text-muted-foreground leading-relaxed">
                 <p>
                   In December 2026 we redrew our logo. Look at the closed eye: it is the pointer,
-                  the small triangle that picks the winner on every wheel here. The slices behind
-                  the face and the pegs around the rim are the wheel itself.
+                  the small triangle that picks the winner on every wheel here. The open eye is the
+                  white hub in the middle, the mouth is a slice, and the dots are the pegs around
+                  the edge.
                 </p>
                 <p>
                   Our old mark, the rainbow pinwheel{" "}
