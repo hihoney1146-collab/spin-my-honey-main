@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <title>Online Spin Wheel</title>
   <circle cx="256" cy="256" r="256" fill="#ffcf3d"/>
-  <path fill="#ffb014" d="M256 256L475.4 387.8A256 256 0 0 1 317.9 504.4ZM256 256L124.2 475.4A256 256 0 0 1 7.6 317.9ZM256 256L36.6 124.2A256 256 0 0 1 194.1 7.6ZM256 256L387.8 36.6A256 256 0 0 1 504.4 194.1Z"/>
-  <g fill="#121a30"><circle cx="482.1" cy="199.6" r="11"/><circle cx="455.7" cy="376.0" r="11"/><circle cx="312.4" cy="482.1" r="11"/><circle cx="136.0" cy="455.7" r="11"/><circle cx="29.9" cy="312.4" r="11"/><circle cx="56.3" cy="136.0" r="11"/><circle cx="199.6" cy="29.9" r="11"/><circle cx="376.0" cy="56.3" r="11"/></g>
-  <g transform="translate(256 256) rotate(-10) scale(.92) translate(-256 -270)" fill="#121a30" stroke="#121a30" stroke-linejoin="round">
-    <circle cx="170" cy="200" r="53" stroke="none"/>
-    <circle cx="170" cy="200" r="23" fill="#fff" stroke="none"/>
-    <path d="M296 200 386 153V247Z" stroke-width="22"/>
-    <path d="M132 300Q256 338 380 300L270 412Q256 424 242 412Z" stroke-width="22"/>
-    <path d="M212 382Q256 344 300 382L270 410Q256 422 242 410Z" fill="#fa7563" stroke="none"/>
+  <path fill="#ffb81f" d="M256 256L504.4 194.1A256 256 0 0 1 475.4 387.8ZM256 256L317.9 504.4A256 256 0 0 1 124.2 475.4ZM256 256L7.6 317.9A256 256 0 0 1 36.6 124.2ZM256 256L194.1 7.6A256 256 0 0 1 387.8 36.6Z"/>
+  <g transform="rotate(-10 256 256)" fill="#121a30" stroke="#121a30" stroke-linejoin="round">
+    <ellipse cx="172" cy="200" rx="33" ry="43" stroke="none"/>
+    <path d="M296 200 382 156V244Z" stroke-width="22"/>
+    <path d="M134 292Q256 330 378 292 366 408 256 408 146 408 134 292Z" stroke-width="16"/>
+    <path d="M196 384Q256 336 316 384 290 402 256 402 222 402 196 384Z" fill="#fa7563" stroke="none"/>
   </g>
 </svg>

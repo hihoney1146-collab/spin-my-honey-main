@@ -267,9 +267,8 @@ const About = () => {
               <div className="space-y-4 text-base md:text-lg text-muted-foreground leading-relaxed">
                 <p>
                   In December 2026 we redrew our logo. Look at the closed eye: it is the pointer,
-                  the small triangle that picks the winner on every wheel here. The open eye is the
-                  white hub in the middle, the mouth is a slice, and the dots are the pegs around
-                  the edge.
+                  the small triangle that picks the winner on every wheel here. The slices behind
+                  the face are the wheel itself.
                 </p>
                 <p>
                   Our old mark, the rainbow pinwheel{" "}
