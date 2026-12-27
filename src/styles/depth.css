@@ -47,9 +47,10 @@
   --dz-s7: 33 100% 60%;
   --dz-s8: 46 100% 69%;
 
-  --dz-sun-a: #ffcf3d;
-  --dz-sun-b: #ffc428;
-  --dz-header: 4rem;
+  --fx-sun: #ffcf3d;
+  --fx-sun-2: #ffc428;
+  --fx-pale: #ffebad;
+  --dz-header: 4.25rem;
 
   /* Kept for the few places that draw a soft shadow under photos. */
   --dz-shadow: 230 45% 13%;
@@ -57,13 +58,14 @@
 }
 
 .dark {
-  --dz-sun-a: #171f3f;
-  --dz-sun-b: #1c2549;
+  --fx-sun: #171f3f;
+  --fx-sun-2: #1c2549;
+  --fx-pale: #141b38;
 }
 
 @media (min-width: 1024px) {
   :root {
-    --dz-header: 4.75rem;
+    --dz-header: 4.9rem;
   }
 }
 
@@ -104,19 +106,23 @@ h4,
 /* ------------------------------------------------------------------------------------------ */
 
 .dz-header {
-  background: hsl(var(--background));
-  border-bottom: 1px solid hsl(var(--border));
+  padding: 0.5rem 0.75rem 0;
+  pointer-events: none;
 }
 
-:root:not(.dark) .dz-header {
-  background: var(--dz-sun-a);
-  border-color: hsl(var(--dz-ink) / 0.12);
+/* The bar floats: an ink pill in both themes, so the page runs on around it. */
+.dz-header nav {
+  max-width: 82rem;
+  margin-inline: auto;
+  border: 1px solid hsl(0 0% 100% / 0.08);
+  border-radius: 999px;
+  background: hsl(230 45% 13%);
+  box-shadow: 0 6px 0 hsl(230 50% 7%), 0 18px 34px -16px hsl(230 45% 13% / 0.55);
+  pointer-events: auto;
 }
 
-/* Yellow on yellow: a white rim, like a sticker, keeps the logo round. */
 .dz-header .dz-logo {
   border-radius: 50%;
-  box-shadow: 0 0 0 3px #fff, 0 3px 10px hsl(var(--dz-ink) / 0.25);
 }
 
 /* Cards tinted yellow stay solid where they lie over the rays. */
@@ -125,17 +131,8 @@ h4,
 }
 
 .dz-nav--on {
-  background: hsl(var(--dz-ink));
-  color: hsl(45 100% 62%);
-}
-
-.dark .dz-nav--on {
-  background: hsl(var(--primary));
+  background: hsl(45 100% 62%);
   color: hsl(var(--dz-ink));
-}
-
-:root:not(.dark) .dz-header .dz-nav:not(.dz-nav--on):hover {
-  background: hsl(0 0% 100% / 0.5);
 }
 
 /* On paper, a word that is a link is ink with a yellow line under it. */
@@ -153,78 +150,6 @@ h4,
 
 svg.text-primary {
   color: hsl(var(--primary-icon));
-}
-
-/* The logo's face, as large as the screen: every page opens on it. The rays turn as the page scrolls. */
-.dz-sun {
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: min(100vh, 40rem);
-  height: min(100svh, 40rem);
-  overflow: hidden;
-  background: var(--dz-sun-a);
-  clip-path: ellipse(max(88vw, 34rem) 100% at 50% 0);
-  pointer-events: none;
-  --sun-x: 50%;
-  --sun-y: 32%;
-}
-
-.dz-sun--tool {
-  height: calc(100vh - var(--dz-header));
-  height: calc(100svh - var(--dz-header));
-  --sun-y: 44%;
-}
-
-.dz-sun__rays {
-  position: absolute;
-  left: var(--sun-x);
-  top: var(--sun-y);
-  width: 150vmax;
-  height: 150vmax;
-  margin: -75vmax 0 0 -75vmax;
-  background: repeating-conic-gradient(var(--dz-sun-b) 0 15deg, transparent 15deg 30deg);
-}
-
-.dark .dz-sun::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(38rem 30rem at var(--sun-x) var(--sun-y), hsl(45 100% 62% / 0.2), transparent 70%);
-}
-
-@media (min-width: 1024px) {
-  /* Behind the wheel, which shares its row with the entries panel. */
-  .dz-sun--tool {
-    --sun-x: calc((100% - 21.25rem) / 2);
-    --sun-y: 46%;
-  }
-}
-
-@media (min-width: 1280px) {
-  .dz-sun--tool {
-    --sun-x: calc((100% - 25rem) / 2);
-  }
-}
-
-/* A yellow card that carries a whole section. */
-.dz-burst {
-  --slice: var(--dz-s1);
-  position: relative;
-  color: hsl(var(--dz-ink));
-}
-
-.dz-burst::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 clamp(0.5rem, 1.2vw, 1.25rem);
-  border-radius: clamp(1.75rem, 4vw, 3.5rem);
-  background:
-    repeating-conic-gradient(from 7deg at 76% 50%, rgb(255 184 31 / 0.55) 0 15deg, transparent 15deg 30deg),
-    #ffcf3d;
 }
 
 /* The logo looks over the edge of the footer. */
@@ -353,8 +278,12 @@ svg.text-primary {
     --dz-header: 3.25rem;
   }
 
+  .dz-header {
+    padding-top: 0.25rem;
+  }
+
   .dz-header nav > div {
-    height: 3.25rem;
+    height: 2.75rem;
   }
 
   .dz-header .dz-logo {
@@ -458,6 +387,17 @@ svg.text-primary {
 }
 
 .dz-press:disabled {
+  box-shadow: none;
+}
+
+/* Lighter keys: a thin edge, enough to press. */
+.dz-key {
+  box-shadow: 0 3px 0 0 hsl(var(--input));
+  transition: translate 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.dz-key:active:not(:disabled) {
+  translate: 0 3px;
   box-shadow: none;
 }
 
@@ -664,203 +604,13 @@ svg.text-primary {
 }
 
 /* ------------------------------------------------------------------------------------------ */
-/* The 3D wheel. One fixed canvas draws into every .dz-stage box; see components/depth/wheel3d. */
-/* Layers inside a scene: page 0, sticky stage 1, canvas 2, headings and text that must win 3.  */
+/* The screenshot                                                                              */
 /* ------------------------------------------------------------------------------------------ */
-
-.dz-scene {
-  position: fixed;
-  z-index: 2;
-  /* Starts right under the sticky header: Chromium crops the far edge of a canvas by as much as an
-     opaque full-width box covers. */
-  --dz-scene-top: calc(var(--dz-header) + 1px);
-  top: var(--dz-scene-top);
-  left: 0;
-  width: 100%;
-  height: calc(100vh - var(--dz-scene-top));
-  height: calc(100lvh - var(--dz-scene-top));
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.dz-stage {
-  pointer-events: none;
-}
-
-.dz-stage__flat {
-  position: absolute;
-  inset: 5%;
-  width: 90%;
-  height: auto;
-  border-radius: 50%;
-}
-
-/* The flat stand-in lies back too, so the page has depth before (or without) the 3D scene. */
-.dz-stage--table .dz-stage__flat {
-  inset: 50% 5% auto;
-  transform: translateY(-50%) perspective(1500px) rotateX(58deg);
-}
-
-[data-wheel-live] .dz-stage__flat {
-  visibility: hidden;
-}
-
-/* Every wheel of the site on one drum, edge to edge. The box keeps its height, so nothing shifts. */
-.dz-gallery {
-  position: relative;
-  height: clamp(20rem, min(108vw, 82vh), 33rem);
-  margin: 1.5rem -1rem 2.5rem;
-  -webkit-tap-highlight-color: transparent;
-}
-
-@media (min-width: 768px) {
-  .dz-gallery {
-    height: clamp(22rem, min(80vh, 56vw), 60rem);
-    margin: 2.5rem -2rem 3.5rem;
-  }
-}
-
-.dz-gallery__flat {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-[data-wheel-live] .dz-gallery[data-drawn] .dz-gallery__flat {
-  visibility: hidden;
-}
-
-.dz-gallery__link {
-  position: absolute;
-  z-index: 3;
-  translate: -50% -50%;
-  border-radius: 50%;
-}
-
-.dz-gallery__label {
-  position: absolute;
-  left: 50%;
-  bottom: 9%;
-  translate: -50% 0;
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
-  font: 700 1rem/1.2 var(--dz-font);
-  white-space: nowrap;
-  color: hsl(var(--background));
-  background: hsl(var(--foreground));
-}
-
-/* How-to: the wheel holds still on screen while the steps scroll past it. */
-.dz-story__title {
-  --halo: hsl(var(--background));
-  /* The wheel flies past behind this heading; the halo keeps it readable on any slice color. */
-  text-shadow: 0 0 3px var(--halo), 0 0 3px var(--halo), 0 0 8px var(--halo), 0 0 8px var(--halo);
-}
-
-.dz-story__stage {
-  position: sticky;
-  z-index: 1;
-  top: var(--dz-header);
-  display: flex;
-  height: 38vh;
-  height: 38svh;
-  margin-inline: -1rem;
-  background: hsl(var(--background));
-}
-
-.dz-story__step {
-  display: flex;
-  align-items: center;
-  min-height: 56vh;
-  min-height: 56svh;
-}
-
-.dz-story__step:first-child {
-  min-height: 0;
-  padding-block: 1.5rem 12svh;
-}
-
-.dz-story__step:last-child {
-  min-height: 0;
-  padding-block: 12svh 0;
-}
-
-@media (min-width: 1024px) {
-  .dz-story {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    column-gap: clamp(2rem, 5vw, 5rem);
-  }
-
-  .dz-story__title {
-    grid-column: 1 / -1;
-  }
-
-  .dz-story__steps {
-    /* Over the canvas: a passing slice never covers a step's text. */
-    position: relative;
-    z-index: 3;
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .dz-story__stage {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: start;
-    top: calc(50vh - min(21vw, 36vh) + 2.4rem);
-    height: auto;
-    margin: 12vh 0;
-    background: none;
-  }
-
-  .dz-story__stage > .dz-stage {
-    max-width: 68vh;
-  }
-
-  .dz-story__step,
-  .dz-story__step:first-child,
-  .dz-story__step:last-child {
-    min-height: 82vh;
-    padding-block: 0;
-  }
-}
-
-/* ------------------------------------------------------------------------------------------ */
-/* Homepage steps                                                                              */
-/* ------------------------------------------------------------------------------------------ */
-
-.dz-step {
-  border-radius: clamp(1.5rem, 3vw, 2.5rem);
-  overflow: hidden;
-  overflow: clip;
-}
-
-.dz-step {
-  padding: clamp(1.5rem, min(3.2vw, 5.5vh), 2.5rem);
-}
-
-.dz-step .dz-numeral {
-  font-size: clamp(3.5rem, min(9vw, 13vh), 6rem);
-  margin-bottom: clamp(1rem, 5.5vh, 3.5rem);
-}
-
-.dz-step h3 {
-  font-size: clamp(1.75rem, min(4vw, 7.5vh), 3rem);
-}
 
 /* Never taller than the screen it is shown on. */
 .dz-screen {
   max-width: 125vh;
   margin-inline: auto;
-}
-
-.dz-numeral {
-  font-family: var(--dz-font);
-  font-weight: 800;
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
 }
 
 /* ------------------------------------------------------------------------------------------ */
@@ -1088,21 +838,6 @@ svg.text-primary {
   }
 }
 
-@keyframes dz-sun-turn {
-  to {
-    transform: rotate(60deg);
-  }
-}
-
-@keyframes dz-band-in {
-  from {
-    transform: perspective(1400px) rotateX(14deg) scale(0.86);
-  }
-  to {
-    transform: perspective(1400px);
-  }
-}
-
 @keyframes dz-dawn {
   from {
     transform: translateY(55%) rotate(-70deg);
@@ -1120,9 +855,7 @@ svg.text-primary {
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .dz-rise,
-    .dz-row,
-    .dz-plate:not(.dz-still) {
+    .dz-rise {
       transform-origin: 50% 0;
       animation: dz-rise linear both;
       animation-timeline: view();
@@ -1145,35 +878,11 @@ svg.text-primary {
       animation-range: entry 0% cover 45%;
     }
 
-    .dz-fan > * {
-      transform-origin: 50% 0;
-      animation: dz-deal linear both;
-      animation-timeline: view();
-      animation-range: entry 0px entry 380px;
-      animation-timing-function: var(--dz-ease);
-    }
-
-    .dz-burst::before {
-      transform-origin: 50% 0;
-      animation: dz-band-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-      animation-timing-function: var(--dz-ease);
-    }
-
     .dz-dawn img {
       animation: dz-dawn linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 100%;
       animation-timing-function: var(--dz-ease);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .dz-sun__rays {
-        animation: dz-sun-turn linear both;
-        animation-timeline: scroll(root block);
-        animation-range: 0 110vh;
-      }
     }
 
     .dz-progress {

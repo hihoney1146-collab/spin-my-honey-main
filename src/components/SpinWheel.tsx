@@ -1644,7 +1644,7 @@ export const SpinWheel = ({
         {/* Controls Section, sidebar on desktop */}
         {!compactEmbed ? (
         <div className="w-full min-w-0 mt-8 lg:mt-0 lg:z-40">
-        <Card className="p-4 lg:p-6 border relative overflow-hidden w-full flex flex-col rounded-3xl bg-card border-border">
+        <Card className="fx-slab fx-slab--paper p-4 lg:p-6 border relative w-full flex flex-col bg-card">
           {/* Header */}
           <div className="mb-4 relative z-10 flex-shrink-0">
             <div className="flex items-center justify-between mb-2">

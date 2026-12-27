@@ -66,7 +66,7 @@ const extrude = (
   return b.build();
 };
 
-const SLICE_DEPTH = 0.17;
+export const SLICE_DEPTH = 0.17;
 /** The white SPIN hub: 30 of 232 units on the real canvas. */
 const HUB_RADIUS = 30 / 232;
 
@@ -158,7 +158,47 @@ export const discMesh = (): Mesh => {
     const a = (i / 5) * (Math.PI / 2);
     return [1 - round * (1 - Math.cos(a)), top - round * (1 - Math.sin(a))] as const;
   });
-  return lathe([[0, -top], [1, -top], [1, -top], ...shoulder, [0.955, top], [0.5, top], [0, top]], false, 72);
+  return lathe([[0, -top], [1, -top], [1, -top], ...shoulder, [0.955, top], [0.5, top], [0, top]], false, 56);
+};
+
+/** A thin ring of radius 1, for the rims of the big wheel that carries the small ones. */
+export const rimMesh = (): Mesh => {
+  const tube = 0.017;
+  const profile = Array.from({ length: 8 }, (_, i) => {
+    const a = (i / 8) * Math.PI * 2;
+    return [1 + Math.cos(a) * tube, -Math.sin(a) * tube] as const;
+  });
+  return lathe(profile, true, 120);
+};
+
+/** A block from 0 to 1 along z, 1 wide, with softened sides. Scaled into spokes and bars. */
+export const blockMesh = (): Mesh => {
+  const b = createBuilder();
+  const cut = 0.1;
+  const outline = [
+    [0.5, -0.5 + cut],
+    [0.5, 0.5 - cut],
+    [0.5 - cut, 0.5],
+    [-0.5 + cut, 0.5],
+    [-0.5, 0.5 - cut],
+    [-0.5, -0.5 + cut],
+    [-0.5 + cut, -0.5],
+    [0.5 - cut, -0.5],
+  ] as const;
+  outline.forEach(([x0, y0], i) => {
+    const [x1, y1] = outline[(i + 1) % outline.length];
+    const [nx, ny] = [y1 - y0, x0 - x1];
+    const [p, q, r, s] = [b.vertex(x0, y0, 0, nx, ny, 0), b.vertex(x1, y1, 0, nx, ny, 0), b.vertex(x1, y1, 1, nx, ny, 0), b.vertex(x0, y0, 1, nx, ny, 0)];
+    b.quad(p, q, r, s);
+  });
+  for (const [z, facing] of [
+    [0, -1],
+    [1, 1],
+  ] as const) {
+    const row = outline.map(([x, y]) => b.vertex(x, y, z, 0, 0, facing));
+    for (let i = 1; i < row.length - 1; i++) b.triangle(row[0], row[i], row[i + 1]);
+  }
+  return b.build();
 };
 
 /** The pointer: the same plain triangle as the real tool, given thickness. Tip at the origin, pointing down. */

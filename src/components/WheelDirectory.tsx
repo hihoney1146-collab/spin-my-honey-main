@@ -21,28 +21,26 @@ export function WheelDirectory() {
     <section
       id="browse-indexed-wheels"
       aria-labelledby="wheel-directory-heading"
-      className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20 overflow-clip"
+      className="dark fx-night text-foreground"
     >
-      <div className="max-w-6xl mx-auto">
-        <header className="relative z-[3] max-w-3xl">
-          <h2
-            id="wheel-directory-heading"
-            className="dz-display text-4xl sm:text-5xl md:text-6xl text-foreground"
-          >
-            Indexed specialty wheels
-          </h2>
-          <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed">
-            Explore {total} indexed specialty spin wheels, organized by category.{" "}
-            {withMode === total
-              ? "Each one adds its own controls, such as filters, weights or calculators."
-              : `${withMode} of them add their own controls, such as filters, weights or calculators. The rest start from a ready-made list you can edit.`}
-          </p>
-        </header>
+      <div data-scene="tunnel" className="fx-tunnel">
+        <div className="fx-tunnel__pin">
+          <WheelGallery labels={labels} />
+          <header className="fx-tunnel__words">
+            <h2 id="wheel-directory-heading" className="fx-title text-foreground">
+              Indexed specialty wheels
+            </h2>
+            <p className="mt-4 text-base md:text-lg text-foreground/85 leading-relaxed">
+              Explore {total} indexed specialty spin wheels, organized by category.{" "}
+              {withMode === total
+                ? "Each one adds its own controls, such as filters, weights or calculators."
+                : `${withMode} of them add their own controls, such as filters, weights or calculators. The rest start from a ready-made list you can edit.`}
+            </p>
+          </header>
+        </div>
       </div>
 
-      <WheelGallery labels={labels} />
-
-      <div className="max-w-6xl mx-auto">
+      <div className="relative z-[3] max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-4">
           {groups.map(({ category, items }) => (
             <div

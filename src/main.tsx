@@ -4,6 +4,7 @@ import App from "./App.tsx";
 import { preloadRouteForPath } from "./lazyPages";
 import "./index.css";
 import "./styles/depth.css";
+import "./styles/film.css";
 
 const rootEl = document.getElementById("root")!;
 

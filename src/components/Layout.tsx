@@ -114,8 +114,8 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
         Skip to content
       </a>
       <header className="dz-header sticky top-0 z-50">
-        <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-[4.75rem]">
+        <nav className="dark text-foreground pl-2.5 pr-2 sm:pr-3 lg:pl-3 lg:pr-3.5">
+          <div className="flex items-center justify-between h-14 lg:h-16">
             {/* Logo. Larger on small screens for readability */}
             <Link
               to="/"
@@ -127,7 +127,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                   alt="Online Spin Wheel Logo - Spin Wheel Decision Maker"
                   width={56}
                   height={56}
-                  className="dz-logo h-11 w-11 lg:h-[3.25rem] lg:w-[3.25rem]"
+                  className="dz-logo h-10 w-10 lg:h-12 lg:w-12"
                   loading="eager"
                   fetchPriority="high"
                 />
@@ -241,15 +241,16 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       </header>
 
       <main id="main-content" tabIndex={-1} className="flex-1">
-        <div aria-hidden="true" className={`dz-sun ${location.pathname === "/" ? "dz-sun--tool" : ""}`}>
-          <div className="dz-sun__rays" />
-        </div>
+        {location.pathname === "/" ? null : <div aria-hidden="true" className="fx-dawn" />}
         {children}
       </main>
 
-      <div aria-hidden="true" className="dz-dawn">
-        <img src={logo} alt="" width={352} height={352} loading="lazy" decoding="async" />
-      </div>
+      {/* The homepage ends on the logo itself. */}
+      {location.pathname === "/" ? null : (
+        <div aria-hidden="true" className="dz-dawn">
+          <img src={logo} alt="" width={352} height={352} loading="lazy" decoding="async" />
+        </div>
+      )}
 
       {/* The footer is always dark, in both themes. */}
       <footer className="dark text-foreground">

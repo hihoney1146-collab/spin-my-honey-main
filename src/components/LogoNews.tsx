@@ -17,7 +17,7 @@ const WHEEL_GAP = 4;
 const WHEEL_SHARE = 232 / 240;
 
 /** The card may never cover these: the wheel, its button and ads. */
-const KEEP_CLEAR = "main canvas:not(.dz-scene), button.dz-spin, .adsbygoogle";
+const KEEP_CLEAR = "main canvas:not(.fx-canvas), button.dz-spin, .adsbygoogle, .fx-back[data-away]";
 /** While one of these is open (the winner, cookies, the menu) the card stays out of the way entirely. */
 const WINDOWS = "[role=dialog], [role=alertdialog]";
 /** It also waits for a spot free of these before it first appears. */

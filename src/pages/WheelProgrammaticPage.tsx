@@ -4,7 +4,8 @@ import { Helmet } from "react-helmet";
 import { Link, useParams } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { WheelThumb } from "@/components/depth/WheelFace";
-import { WheelSceneCanvas, WheelStage } from "@/components/depth/WheelStage";
+import { BackToWheel } from "@/components/depth/BackToWheel";
+import { FilmCanvas, FilmStill } from "@/components/depth/WheelStage";
 import { hasWheelFace } from "@/data/wheelFaces";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PageSources } from "@/components/PageSources";
@@ -165,7 +166,11 @@ const WheelProgrammaticPage = () => {
         </script>
       </Helmet>
 
-      <article ref={sceneRef} className="relative container mx-auto px-4 pt-3 pb-8 md:pt-5 md:pb-12 max-w-5xl">
+      <article ref={sceneRef} data-film="wheel" data-film-face={page.slug} className="fx-film">
+        {hasWheelFace(page.slug) ? <FilmCanvas key={page.slug} rootRef={sceneRef} /> : null}
+        <div className="fx-hall">
+        <div className="fx-rays" aria-hidden="true" />
+        <div className="relative z-[3] container mx-auto px-4 pt-3 pb-10 md:pt-5 md:pb-16 max-w-5xl">
         <nav aria-label="Breadcrumb" className="mb-3 md:mb-4">
           <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
             <li>
@@ -203,7 +208,7 @@ const WheelProgrammaticPage = () => {
           </p>
         </div>
 
-        <div className="mb-6">
+        <div data-scene="tool" className="mb-6 scroll-mt-24">
           <WheelBySlug
             slug={page.slug}
             presetOptionLabels={
@@ -212,9 +217,15 @@ const WheelProgrammaticPage = () => {
           />
         </div>
 
-        <p className="text-xl md:text-2xl text-foreground leading-snug md:leading-[1.4] mt-12 md:mt-16 mb-10 md:mb-14 max-w-4xl">
+        </div>
+        </div>
+
+        <p className="relative z-[3] container mx-auto px-4 max-w-5xl text-xl md:text-3xl font-medium text-foreground leading-snug md:leading-[1.35] pt-12 md:pt-20">
           {enriched.directAnswer}
         </p>
+        {hasWheelFace(page.slug) ? <FilmStill name="horizon" faces={[page.slug]} className="fx-land" /> : null}
+
+        <div className="relative z-[3] container mx-auto px-4 pt-10 pb-8 md:pb-12 max-w-5xl">
 
         {showLiveCallout ? (
           <Card className="p-5 md:p-7 mb-6">
@@ -282,7 +293,6 @@ const WheelProgrammaticPage = () => {
         ) : null}
 
         {/* Outside the rows below: their scroll animation would drag a fixed canvas along. */}
-        {hasWheelFace(page.slug) ? <WheelSceneCanvas key={page.slug} rootRef={sceneRef} /> : null}
         <div className="[&>.dz-row:last-child]:border-b">
           {enriched.useCaseSections.map((section, i) => (
             <section key={i} className="dz-row">
@@ -322,10 +332,6 @@ const WheelProgrammaticPage = () => {
               <h2 className="dz-display text-2xl md:text-[2rem] mb-4">
                 How to Use the {page.keywordPrimary || page.h1}
               </h2>
-              {/* This page's own wheel, copied live from the tool above. */}
-              {hasWheelFace(page.slug) ? (
-                <WheelStage name="tilt" live faces={[page.slug]} className="hidden min-[900px]:block w-full max-w-[min(21rem,56vh)]" />
-              ) : null}
             </div>
             {hasWrittenHowTo ? (
               <ol className="dz-steps space-y-5 text-base md:text-lg text-muted-foreground leading-relaxed">
@@ -400,7 +406,6 @@ const WheelProgrammaticPage = () => {
                 <h2 className="dz-display text-2xl md:text-[2rem] mb-4">
                   Frequently Asked Questions
                 </h2>
-                <WheelStage name="equal" live faces={[page.slug]} className="hidden min-[900px]:block w-full max-w-[min(19rem,44vh)] mt-10" />
               </div>
               <FaqAccordion
                 items={displayFaqs}
@@ -467,6 +472,8 @@ const WheelProgrammaticPage = () => {
             </div>
           </section>
         </div>
+        </div>
+        <BackToWheel slug={page.slug} />
       </article>
     </>
   );

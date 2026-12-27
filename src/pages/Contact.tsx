@@ -161,7 +161,7 @@ const Contact = () => {
           <h1 className="relative z-[3] dz-display dz-h2 mb-6 text-foreground">
             Get in Touch
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto">
             We'd love to hear from you! Send us a message and we'll respond as
             soon as possible.
           </p>

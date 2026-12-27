@@ -1,0 +1,677 @@
+/*
+ * The 3D film: pages whose sections are scenes. One canvas is pinned to the screen between the page's
+ * colors and its words; components/depth/film draws on it.
+ *
+ * Layers: section backgrounds 0, canvas 2, words and controls 3. On phones, cards that a scene acts out
+ * slide behind the wheel, so they stay at 1.
+ * Every box a wheel stands in (.fx-still) keeps its size and holds a flat picture until the film runs.
+ */
+
+.fx-canvas {
+  position: fixed;
+  z-index: 2;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+:root {
+  --fx-round: clamp(2rem, 5vw, 5rem);
+}
+
+.fx-film {
+  position: relative;
+}
+
+.fx-still {
+  position: relative;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.fx-still__flat {
+  position: absolute;
+  inset: 4%;
+  width: 92%;
+  height: 92%;
+  border-radius: 50%;
+}
+
+[data-film-live] .fx-still__flat,
+[data-film-live] .fx-tunnel__flat,
+[data-film-live] .fx-rays {
+  visibility: hidden;
+}
+
+/* ---------------------------------------------------------------------------------- type */
+
+.fx-hero {
+  font-size: clamp(2.6rem, min(7.4vw, 13vh), 6.5rem);
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.fx-title {
+  font-size: clamp(2.5rem, min(6.4vw, 11.5vh), 5.5rem);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.fx-act__words .fx-title,
+.fx-faq .fx-title {
+  font-size: clamp(2.5rem, min(4.7vw, 9.5vh), 4.5rem);
+}
+
+/* ------------------------------------------------------------------------------ surfaces */
+
+/* A thick, soft block: a face, and an edge in a deeper shade of the same color. */
+.fx-slab {
+  --edge: color-mix(in srgb, hsl(var(--slice)) 72%, #7a3d00);
+  border-radius: clamp(1.5rem, 2.6vw, 2.25rem);
+  box-shadow: 0 10px 0 var(--edge), 0 34px 44px -22px hsl(28 90% 18% / 0.45);
+}
+
+.fx-slab--paper {
+  --edge: hsl(41 88% 74%);
+  border-color: transparent;
+}
+
+.dark .fx-slab--paper {
+  --edge: hsl(228 42% 7%);
+  border-color: hsl(var(--border));
+}
+
+/* ------------------------------------------------------------------------------- the tool */
+
+/* Color runs on behind the floating header. */
+.fx-hall {
+  position: relative;
+  margin-top: calc(-1 * var(--dz-header));
+  padding-top: calc(var(--dz-header) + clamp(0.5rem, 1.6vh, 1.25rem));
+  background: var(--fx-sun);
+  overflow: hidden;
+  overflow: clip;
+  scroll-margin-top: 6rem;
+}
+
+.fx-rays {
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(from 0deg at 50% 40%, var(--fx-sun-2) 0 15deg, transparent 15deg 30deg);
+}
+
+@media (min-width: 1024px) {
+  #spin-wheel .fx-rays {
+    background: repeating-conic-gradient(
+      from 0deg at calc((100% - 25rem) / 2) 19rem,
+      var(--fx-sun-2) 0 15deg,
+      transparent 15deg 30deg
+    );
+  }
+}
+
+/* The same yellow behind the heading of every other page. */
+.fx-dawn {
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--dz-header)) 0 auto;
+  height: clamp(22rem, 64vh, 37rem);
+  border-radius: 0 0 var(--fx-round) var(--fx-round);
+  background: repeating-conic-gradient(from 0deg at 50% 120%, var(--fx-sun-2) 0 7.5deg, var(--fx-sun) 7.5deg 15deg);
+}
+
+/* --------------------------------------------------------------------------- the headline */
+
+.fx-intro {
+  --still: min(50vw - 1rem, 30rem);
+  position: relative;
+  min-height: 215vh;
+  min-height: 215svh;
+  padding: 0 1rem;
+  background: linear-gradient(var(--fx-sun), var(--fx-pale) 55%, hsl(var(--background)));
+}
+
+.fx-intro__words {
+  position: sticky;
+  z-index: 3;
+  top: calc(var(--dz-header) + clamp(0.75rem, 4vh, 3.5rem));
+  max-width: 72rem;
+  /* The space below lets the words leave before the wheel does, and never across it. */
+  margin: 0 auto var(--still);
+  padding-top: clamp(0.25rem, 6vh - 1.25rem, 4rem);
+  text-align: center;
+}
+
+.fx-intro__still {
+  position: sticky;
+  top: calc(100vh - 11rem);
+  width: min(100%, 60rem);
+  margin: calc(1rem - var(--still)) auto 0;
+  aspect-ratio: 2;
+}
+
+.fx-intro__still .fx-still__flat {
+  inset: 50% 8% auto;
+  width: 84%;
+  height: auto;
+  transform: translateY(-50%) perspective(1500px) rotateX(62deg);
+}
+
+/* ----------------------------------------------------------------------------------- acts */
+
+.fx-act {
+  --gutter: max(1.25rem, 2.5vw, calc(50vw - 39rem));
+  position: relative;
+  display: grid;
+  padding: clamp(3rem, 9vh, 7rem) var(--gutter);
+}
+
+.fx-act__title,
+.fx-act__words {
+  position: relative;
+  z-index: 3;
+}
+
+.fx-act__still {
+  width: min(84vw, 52vh);
+  margin: 0 auto 1.5rem;
+}
+
+.fx-act__beats {
+  position: relative;
+  z-index: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fx-act--beats > .fx-act__still {
+  position: sticky;
+  z-index: 1;
+  top: calc(var(--dz-header) + 0.5rem);
+  width: min(78vw, 40vh);
+}
+
+/* Cards that have been read slip under this sheet, so the pinned wheel always stands clear. */
+.fx-act--beats > .fx-act__still::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--dz-header) - 0.5rem) -50vw -1rem;
+  background: linear-gradient(var(--fx-sheet, hsl(var(--background))) calc(100% - 1rem), transparent);
+}
+
+.fx-act--uses {
+  --fx-sheet: var(--fx-pale);
+}
+
+.fx-act__beats > * {
+  scroll-margin-top: 6rem;
+}
+
+.fx-act__beats > li {
+  display: flex;
+  align-items: flex-end;
+  min-height: 88vh;
+  min-height: 88svh;
+}
+
+.fx-act__beats > li:first-child {
+  min-height: 46svh;
+}
+
+.fx-step {
+  width: 100%;
+  padding: clamp(1.5rem, min(3.2vw, 5.5vh), 2.75rem);
+}
+
+.fx-step__number {
+  display: block;
+  margin-bottom: clamp(0.75rem, 4.5vh, 3rem);
+  font: 900 clamp(4rem, min(11vw, 16vh), 8rem) / 0.75 var(--dz-font);
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fx-step__title {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.9rem, min(4vw, 8vh), 3.25rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.fx-act--uses {
+  padding-bottom: calc(clamp(3rem, 9vh, 7rem) + var(--fx-round));
+  background: var(--fx-pale);
+}
+
+.fx-act--uses .fx-act__beats {
+  display: grid;
+  gap: 26svh;
+  padding-top: 6svh;
+}
+
+.fx-use {
+  display: flex;
+  gap: 1.1rem;
+  padding: clamp(1.4rem, 2.6vw, 2.25rem);
+}
+
+.fx-use__title {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.6rem, min(2.9vw, 6vh), 2.4rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.fx-fair {
+  color: hsl(var(--dz-ink));
+  background: #ffcf3d;
+  border-radius: var(--fx-round);
+  margin-top: calc(var(--fx-round) * -1);
+}
+
+.fx-fair > .fx-act__still {
+  order: -1;
+}
+
+.fx-counts {
+  margin-top: 2rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.fx-counts figcaption {
+  font-weight: 600;
+}
+
+.fx-counts ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.9rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fx-counts li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.55rem 0.8rem 0.6rem;
+  border-radius: 1rem;
+  background: hsl(0 0% 100% / 0.5);
+}
+
+.fx-counts li span {
+  font-size: 0.8rem;
+}
+
+.fx-counts li strong {
+  font: 800 1.35rem / 1 var(--dz-font);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 1024px), (min-width: 640px) and (max-height: 560px) and (orientation: landscape) {
+  .fx-act {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .fx-act__title {
+    grid-column: 1 / -1;
+    max-width: 60rem;
+  }
+
+  .fx-act__still,
+  .fx-act--beats > .fx-act__still {
+    position: sticky;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    justify-self: center;
+    top: calc(54vh - min(20vw, 38vh));
+    width: min(100%, 76vh);
+    margin: 0;
+  }
+
+  .fx-act--beats > .fx-act__still {
+    grid-row: 2;
+  }
+
+  .fx-act--beats > .fx-act__still::before {
+    content: none;
+  }
+
+  .fx-act--right > .fx-act__still {
+    grid-column: 1;
+  }
+
+  .fx-fair > .fx-act__still {
+    order: 0;
+  }
+
+  .fx-act__beats {
+    z-index: 3;
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .fx-act__beats > li,
+  .fx-act__beats > li:first-child {
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .fx-act--uses .fx-act__beats {
+    gap: 30vh;
+    padding-block: 22vh 26vh;
+  }
+
+  .fx-act--long {
+    min-height: 235vh;
+  }
+
+  .fx-act__words {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--dz-header) + clamp(1rem, 5vh, 4rem));
+  }
+
+  /* The figures at its end have to scroll into view beside the standing wheel. */
+  .fx-fair {
+    min-height: 0;
+    padding-bottom: 46vh;
+  }
+
+  .fx-fair > .fx-act__words {
+    position: relative;
+    top: auto;
+  }
+
+  .fx-act--right > .fx-act__words {
+    grid-column: 2;
+  }
+}
+
+/* --------------------------------------------------------------------------------- tunnel */
+
+.fx-night {
+  position: relative;
+  background: radial-gradient(120vw 90vh at 50% 50vh, hsl(230 48% 20%), transparent 70%), hsl(var(--background));
+  border-radius: var(--fx-round) var(--fx-round) 0 0;
+}
+
+.fx-tunnel {
+  height: 360vh;
+  height: 360svh;
+}
+
+.fx-tunnel__pin {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.fx-tunnel__view {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fx-tunnel__flat {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+
+.fx-tunnel__words {
+  position: relative;
+  z-index: 3;
+  max-width: 44rem;
+  padding: 3rem 1.25rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.fx-tunnel__words::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12% -8%;
+  background: radial-gradient(closest-side, hsl(230 48% 12% / 0.92) 35%, hsl(230 48% 12% / 0.6) 65%, transparent);
+}
+
+.fx-tunnel__link {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px hsl(45 100% 62%);
+}
+
+.fx-tunnel__link span {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  translate: -50% 0;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  font: 800 1rem/1.2 var(--dz-font);
+  white-space: nowrap;
+  color: hsl(var(--dz-ink));
+  background: hsl(45 100% 62%);
+}
+
+/* ------------------------------------------------------------------------ questions, end */
+
+.fx-faq {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  padding: clamp(4rem, 12vh, 9rem) max(1.25rem, 2.5vw, calc(50vw - 39rem));
+}
+
+.fx-faq > * {
+  position: relative;
+  z-index: 3;
+}
+
+.fx-faq__still {
+  display: none;
+}
+
+@media (min-width: 1024px), (min-width: 640px) and (max-height: 560px) and (orientation: landscape) {
+  .fx-faq {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 4rem;
+    min-height: 150vh;
+  }
+
+  .fx-faq__side {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+
+  .fx-faq__still {
+    display: block;
+    width: min(74%, 50vh);
+    margin: 2rem auto 0;
+  }
+}
+
+.fx-finale {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(1.5rem, 5vh, 3rem);
+  min-height: 112vh;
+  min-height: 112svh;
+  padding: 14vh 1rem 12vh;
+  background: repeating-conic-gradient(#ffc428 0 15deg, #ffcf3d 15deg 30deg);
+  border-radius: var(--fx-round) var(--fx-round) 0 0;
+}
+
+.fx-finale__still {
+  width: min(74vw, 54vh);
+}
+
+.fx-cta {
+  position: relative;
+  z-index: 3;
+  padding: 1.05rem 2.4rem 1.15rem;
+  border-radius: 999px;
+  font: 900 clamp(1.25rem, 2vw, 1.6rem) / 1 var(--dz-font);
+  color: hsl(45 100% 62%);
+  background: hsl(var(--dz-ink));
+  box-shadow: 0 7px 0 hsl(230 60% 5%), 0 22px 30px -14px hsl(28 90% 18% / 0.6);
+  transition: translate 0.12s ease, box-shadow 0.12s ease;
+}
+
+.fx-cta:hover {
+  translate: 0 -2px;
+  box-shadow: 0 9px 0 hsl(230 60% 5%), 0 26px 34px -14px hsl(28 90% 18% / 0.6);
+}
+
+.fx-cta:active {
+  translate: 0 6px;
+  box-shadow: 0 1px 0 hsl(230 60% 5%);
+}
+
+/* ----------------------------------------------------------------------- specialty wheels */
+
+/* The page's own wheel lies across the whole screen between the answer and the details. */
+.fx-land {
+  width: 100%;
+  height: 78vh;
+  height: 78svh;
+  aspect-ratio: auto;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.fx-land .fx-still__flat {
+  inset: auto 50% -60vw auto;
+  width: min(120vw, 90rem);
+  height: auto;
+  transform: translateX(50%) perspective(1200px) rotateX(64deg);
+}
+
+/* The page's wheel stands in the column of headings. A heading that passes over it brings its own paper. */
+[data-film="wheel"][data-film-live] .dz-row h2 {
+  position: relative;
+  z-index: 3;
+  width: fit-content;
+  margin-left: -0.75rem;
+  padding: 0.35rem 0.75rem 0.45rem;
+  border-radius: 1rem;
+  background: hsl(var(--background));
+}
+
+/* --------------------------------------------------------------------------- way back up */
+
+.fx-back {
+  position: fixed;
+  z-index: 45;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 1.1rem 0.35rem 0.35rem;
+  border-radius: 999px;
+  font: 800 0.95rem / 1 var(--dz-font);
+  color: hsl(var(--dz-ink));
+  background: hsl(45 100% 62%);
+  box-shadow: 0 5px 0 hsl(33 96% 42%), 0 16px 26px -12px hsl(28 90% 18% / 0.6);
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition: opacity 0.25s ease, translate 0.35s var(--dz-ease), visibility 0.35s;
+}
+
+.fx-back[data-away] {
+  visibility: visible;
+  opacity: 1;
+  translate: none;
+}
+
+.fx-back__wheel {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+@media (max-width: 1599px) {
+  .fx-back {
+    padding: 0.35rem;
+  }
+
+  .fx-back span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* --------------------------------------------------------------------------- calm version */
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-intro,
+  .fx-act--long,
+  .fx-finale,
+  .fx-faq {
+    min-height: 0;
+  }
+
+  .fx-tunnel,
+  .fx-tunnel__pin {
+    height: auto;
+    min-height: 60vh;
+  }
+
+  .fx-act__beats > li,
+  .fx-act__beats > li:first-child {
+    min-height: 0;
+    padding-block: 1.5rem;
+  }
+
+  .fx-act--uses .fx-act__beats {
+    gap: 2.5rem;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fx-back__wheel {
+      animation: fx-turn linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes fx-turn {
+  to {
+    transform: rotate(6turn);
+  }
+}

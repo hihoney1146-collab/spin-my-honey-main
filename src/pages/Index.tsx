@@ -3,8 +3,10 @@ import { WheelDirectory } from "@/components/WheelDirectory";
 import { AdSlot } from "@/components/AdSlot";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { BlogFeaturedImage } from "@/components/BlogFeaturedImage";
-import { WheelSceneCanvas, WheelStage } from "@/components/depth/WheelStage";
-import { fanVars, sliceVars, staggerVars } from "@/components/depth/depthVars";
+import { BackToWheel } from "@/components/depth/BackToWheel";
+import { FilmCanvas, FilmStill } from "@/components/depth/WheelStage";
+import { sliceVars, staggerVars } from "@/components/depth/depthVars";
+import { EIGHT_SLICE_RUN } from "@/data/fairnessHighlight";
 import {
   Trophy,
   GraduationCap,
@@ -101,17 +103,12 @@ const HOW_TO_STEPS: {
 /** Slice color per step. */
 const HOW_TO_SLICES = [0, 1, 3] as const;
 
-/** Column span (of 6) for each use-case tile, so the grid reads 2 + 3 + 1 instead of six equal boxes. */
-const USE_CASE_SPANS = [
-  "lg:col-span-3",
-  "lg:col-span-3",
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "sm:col-span-2 lg:col-span-2",
-  "sm:col-span-2 lg:col-span-6",
-] as const;
-
 const USE_CASE_SLICES = [0, 2, 1, 7, 6, 5] as const;
+
+/** The study's counts as shares of the largest, for the bars in the film. */
+const EIGHT_SLICE_SHARES = EIGHT_SLICE_RUN.wins
+  .map((wins) => (wins / Math.max(...EIGHT_SLICE_RUN.wins)).toFixed(3))
+  .join(",");
 
 const USE_CASES: {
   icon: typeof GraduationCap;
@@ -215,7 +212,7 @@ const USE_CASES: {
 ];
 
 const Index = () => {
-  const sceneRef = useRef<HTMLDivElement>(null);
+  const filmRef = useRef<HTMLElement>(null);
   const featuredPosts = FEATURED_BLOG_SLUGS.map((slug) =>
     getBlogSummaries().find((p) => p.slug === slug),
   ).filter((p): p is NonNullable<typeof p> => Boolean(p));
@@ -308,29 +305,28 @@ const Index = () => {
         </script>
       </Helmet>
 
-      <article>
-        {/* Hero Section, interactive wheel (unchanged) */}
+      <article ref={filmRef} data-film="home" data-film-bars={EIGHT_SLICE_SHARES} className="fx-film">
+        <FilmCanvas rootRef={filmRef} />
+
+        {/* The tool itself. The site's other wheels circle behind it. */}
         <section
           id="spin-wheel"
-          className="w-full pt-2 sm:pt-3 md:pt-4 lg:pt-5 pb-4 sm:pb-6 md:pb-8 lg:pb-10 relative"
+          data-scene="tool"
+          className="fx-hall w-full pb-8 lg:pb-12"
           itemScope
           itemType="https://schema.org/WebPageElement"
         >
-          <SpinWheel />
+          <div className="fx-rays" aria-hidden="true" />
+          <div className="relative z-[3]">
+            <SpinWheel />
+          </div>
         </section>
 
-          <div ref={sceneRef} className="relative">
-        <WheelSceneCanvas rootRef={sceneRef} />
-        {/* H1 + direct-answer paragraph, above a 3D wheel lying back like a table */}
-        <section
-          id="intro-answer"
-          className="w-full px-4 sm:px-6 lg:px-8 pt-8 sm:pt-20 md:pt-24 overflow-clip"
-        >
-          <div className="relative z-[3] max-w-5xl mx-auto text-center">
-            <h1 className="dz-display dz-h1 mb-6 sm:mb-8">
-              Spin the Wheel, Free Online Spin Wheel &amp; Random Picker
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
+        {/* H1 + direct answer. The wheel lies down and becomes the land under the words. */}
+        <section id="intro-answer" data-scene="intro" className="fx-intro">
+          <div className="fx-intro__words">
+            <h1 className="fx-hero">Spin the Wheel, Free Online Spin Wheel &amp; Random Picker</h1>
+            <p className="mt-4 sm:mt-5 text-lg md:text-xl font-medium text-foreground/85 leading-relaxed max-w-4xl mx-auto">
               Online Spin Wheel is a free random picker: add names, numbers, or
               choices, then spin to get one fair result. It chooses winners with
               the same secure randomness browsers use for encryption, so every
@@ -338,71 +334,44 @@ const Index = () => {
               on phones, tablets, and computers.
             </p>
           </div>
-          <WheelStage
-            name="intro"
-            className="dz-stage--table !aspect-[2/1] mx-auto mt-4 sm:mt-6 w-full max-w-[min(1080px,140vh)]"
-          />
+          <FilmStill name="intro" className="fx-intro__still" />
         </section>
 
-        {/* How to spin the wheel: the 3D wheel stays in view and acts out each step as it is read */}
-        <section
-          id="how-to-spin"
-          className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20"
-        >
-          <div className="max-w-6xl mx-auto">
-            <div className="dz-story">
-              <h2 className="dz-story__title relative z-[3] dz-display dz-h2">
-                How to spin the wheel
-              </h2>
-              <div className="dz-story__stage">
-                <WheelStage name="story" className="h-full lg:h-auto lg:w-full mx-auto" />
-              </div>
-              <ol className="dz-story__steps">
-                {HOW_TO_STEPS.map((step, i) => (
-                  <li key={step.title} className="dz-story__step">
-                    <div
-                      data-wheel-step={i}
-                      style={sliceVars(HOW_TO_SLICES[i])}
-                      className="dz-slice dz-step w-full"
-                    >
-                      <span aria-hidden="true" className="dz-numeral block">
-                        {`0${i + 1}`}
-                      </span>
-                      <h3 className="dz-display mb-3">
-                        {step.title}
-                      </h3>
-                      <p className="text-base sm:text-lg leading-relaxed max-w-md">
-                        {step.text}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+        {/* How to spin the wheel: the wheel acts out each step as it is read */}
+        <section id="how-to-spin" data-scene="steps" className="fx-act fx-act--beats">
+          <h2 className="fx-title fx-act__title">How to spin the wheel</h2>
+          <FilmStill name="steps" className="fx-act__still" />
+          <ol className="fx-act__beats">
+            {HOW_TO_STEPS.map((step, i) => (
+              <li key={step.title}>
+                <div data-beat={i} style={sliceVars(HOW_TO_SLICES[i])} className="dz-slice fx-slab fx-step">
+                  <span aria-hidden="true" className="fx-step__number">{`0${i + 1}`}</span>
+                  <h3 className="fx-step__title">{step.title}</h3>
+                  <p className="text-base sm:text-lg leading-relaxed max-w-md">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {HOME_SCREENSHOT ? (
+          <div data-scene="shot" className="relative z-[3] w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+            <div className="dz-screen fx-tilt">
+              <ToolScreenshotFigure shot={HOME_SCREENSHOT} />
             </div>
-            {HOME_SCREENSHOT ? (
-              <div className="dz-screen mt-10 sm:mt-14">
-                <ToolScreenshotFigure shot={HOME_SCREENSHOT} />
-              </div>
-            ) : null}
           </div>
-        </section>
+        ) : null}
 
-        {/* What is an online spin wheel */}
-        <section
-          id="what-is-a-spin-wheel"
-          className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20"
-        >
-          <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-            <div>
-              <h2 className="relative z-[3] dz-display dz-h2">
-                What is an online spin wheel?
-              </h2>
-              <WheelStage
-                name="tilt"
-                className="w-56 mx-auto mt-8 lg:w-80 lg:mx-0 lg:mt-12"
-              />
-            </div>
-            <div className="space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
+        {/* What is an online spin wheel: one wheel turns over into three kinds of picker */}
+        <section id="what-is-a-spin-wheel" data-scene="what" className="fx-act fx-act--right fx-act--long">
+          <FilmStill
+            name="what"
+            faces={["home", "random-name-picker-wheel", "yes-or-no-wheel", "raffle-wheel"]}
+            className="fx-act__still"
+          />
+          <div className="fx-act__words">
+            <h2 className="fx-title">What is an online spin wheel?</h2>
+            <div className="mt-8 space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
               <p className="text-xl md:text-[1.7rem] text-foreground leading-snug md:leading-[1.35] font-medium">
                 An online spin wheel is a browser tool that picks one option at
                 random from a list you type in. You add your entries, press spin,
@@ -425,7 +394,7 @@ const Index = () => {
         {/* Reserved ad region: below interactive wheel + how-to, away from Spin CTA (accidental-click policy). */}
         <section
           id="home-ad-mid"
-          className="w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8"
+          className="relative z-[3] w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8"
           aria-hidden="true"
         >
           <div className="max-w-3xl mx-auto">
@@ -433,52 +402,28 @@ const Index = () => {
           </div>
         </section>
 
-        {/* What people use this wheel for: solid slices of different sizes */}
-        <section
-          id="use-cases"
-          className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20 overflow-clip"
-        >
-          <div className="max-w-6xl mx-auto">
-            <h2 className="dz-display dz-h2 mb-8 sm:mb-12">
-              What people use this wheel for
-            </h2>
-            <div className="dz-fan grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-              {USE_CASES.map((uc, i) => (
-                <div
-                  key={uc.title}
-                  style={{ ...(i === USE_CASES.length - 1 ? staggerVars(i) : fanVars(i)), ...sliceVars(USE_CASE_SLICES[i]) }}
-                  className={`dz-slice rounded-[1.75rem] flex p-5 sm:p-8 ${
-                    i === USE_CASES.length - 1
-                      ? "gap-4 sm:items-center sm:gap-10"
-                      : "gap-4 sm:flex-col sm:justify-between sm:gap-10 lg:min-h-[17rem]"
-                  } ${USE_CASE_SPANS[i]}`}
-                >
-                  <uc.icon className="h-8 w-8 sm:h-11 sm:w-11 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                  <div>
-                    <h3 className="dz-display text-2xl sm:text-[1.75rem] mb-2">
-                      {uc.title}
-                    </h3>
-                    <p className="text-base leading-relaxed max-w-xl">
-                      {uc.body}
-                    </p>
-                  </div>
+        {/* What people use this wheel for: a wheel of wheels brings round the one each card is about */}
+        <section id="use-cases" data-scene="uses" className="fx-act fx-act--beats fx-act--uses">
+          <h2 className="fx-title fx-act__title">What people use this wheel for</h2>
+          <FilmStill name="uses" faces={["raffle-wheel"]} className="fx-act__still" />
+          <div className="fx-act__beats">
+            {USE_CASES.map((uc, i) => (
+              <div key={uc.title} data-beat={i} style={sliceVars(USE_CASE_SLICES[i])} className="dz-slice fx-slab fx-use">
+                <uc.icon className="h-8 w-8 sm:h-10 sm:w-10 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <div>
+                  <h3 className="fx-use__title">{uc.title}</h3>
+                  <p className="text-base sm:text-lg leading-relaxed">{uc.body}</p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* Why our results are fair: eight equal slices, one full band of color */}
-        <section
-          id="why-fair"
-          className="dz-burst dz-ink-links w-full px-7 sm:px-10 lg:px-16 py-12 sm:py-20 lg:py-24 my-6 sm:my-8"
-        >
-          <div className="relative max-w-6xl mx-auto lg:grid lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:gap-14">
-            <div className="relative z-[3]">
-              <h2 className="dz-display dz-h2 mb-8 sm:mb-10">
-                Why our results are fair
-              </h2>
-              <div className="space-y-5 text-base md:text-lg leading-relaxed">
+        {/* Why our results are fair: the study's own counts stand on the slices they belong to */}
+        <section id="why-fair" data-scene="fair" className="fx-act fx-act--long fx-fair dz-ink-links">
+          <div className="fx-act__words">
+            <h2 className="fx-title">Why our results are fair</h2>
+            <div className="mt-8 space-y-5 text-base md:text-lg leading-relaxed">
                 <p>
                   Every spin starts with a fresh random value from the browser&apos;s
                   secure generator, the same kind of randomness used for encryption
@@ -508,33 +453,35 @@ const Index = () => {
                   </Link>
                   .
                 </p>
-              </div>
             </div>
-            <WheelStage
-              name="equal"
-              className="w-[min(82%,20rem,72vh)] mx-auto mt-10 lg:w-full lg:max-w-[min(30rem,66vh)] lg:mt-0 lg:self-start lg:!sticky lg:top-[calc(50vh-min(15rem,33vh)+2rem)]"
-            />
+            <figure className="fx-counts">
+              <figcaption>
+                One wheel from that study: {EIGHT_SLICE_RUN.spins.toLocaleString("en-US")} spins on 8 equal
+                slices. A perfectly even split is {EIGHT_SLICE_RUN.expected.toLocaleString("en-US")} wins each.
+              </figcaption>
+              <ol>
+                {EIGHT_SLICE_RUN.wins.map((wins, i) => (
+                  <li key={i}>
+                    <span>Slice {i + 1}</span>
+                    <strong>{wins.toLocaleString("en-US")}</strong>
+                  </li>
+                ))}
+              </ol>
+              <p>
+                {EIGHT_SLICE_RUN.sizesPassed} of the {EIGHT_SLICE_RUN.sizesTested} wheel sizes passed the test. The
+                6-slice run fell outside its 5% limit, and we publish that one too.
+              </p>
+            </figure>
           </div>
+          <FilmStill name="fair" faces={["random-name-picker-wheel"]} className="fx-act__still" />
         </section>
 
-        {/* Is the wheel rigged */}
-        <section
-          id="is-the-wheel-rigged"
-          className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20"
-        >
-          <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-            <div className="lg:sticky lg:top-24 lg:self-start">
-              <h2 className="relative z-[3] dz-display dz-h2">
-                Is the wheel rigged, and why does it repeat names?
-              </h2>
-              {/* The three wheels this section links to, turning over like a coin */}
-              <WheelStage
-                name="flip"
-                faces={["yes-or-no-wheel", "random-name-picker-wheel", "coin-flip-wheel"]}
-                className="hidden lg:block mt-6 w-full max-w-[min(20rem,38vh)]"
-              />
-            </div>
-            <div className="space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
+        {/* Is the wheel rigged: three spins in a row, and one name wins twice */}
+        <section id="is-the-wheel-rigged" data-scene="rigged" className="fx-act fx-act--right fx-act--long">
+          <FilmStill name="rigged" className="fx-act__still" />
+          <div className="fx-act__words">
+            <h2 className="fx-title">Is the wheel rigged, and why does it repeat names?</h2>
+            <div className="mt-8 space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
               <p className="text-xl md:text-[1.7rem] text-foreground leading-snug md:leading-[1.35] font-medium">
                 The wheel is not rigged, and a repeat winner is what a fair wheel
                 genuinely looks like. Every spin is an independent event, so a name
@@ -577,7 +524,7 @@ const Index = () => {
             className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20 overflow-clip"
           >
             <div className="max-w-6xl mx-auto">
-              <h2 className="dz-display dz-h2 mb-4 text-foreground">
+              <h2 className="fx-title mb-4 text-foreground">
                 From our blog
               </h2>
               <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-8 sm:mb-10">
@@ -619,28 +566,32 @@ const Index = () => {
           </section>
         )}
 
-        {/* Popular spin wheels, curated grid */}
+        {/* Every specialty wheel: a flight past all of them, then the plain list */}
         <WheelDirectory />
 
         {/* FAQ */}
-        <section
-          id="homepage-faq"
-          className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20"
-        >
-          <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
-            <h2 className="dz-display dz-h2 lg:sticky lg:top-28 lg:self-start">
-              Frequently asked questions
-            </h2>
-            <FaqAccordion
-              items={HOME_FAQS}
-              includeSchema
-              itemClassName="border-b border-border first:border-t"
-              triggerClassName="dz-font text-lg sm:text-xl font-bold py-5"
-              answerClassName="text-base md:text-lg max-w-2xl pb-3"
-            />
+        <section id="homepage-faq" data-scene="faq" className="fx-faq">
+          <div className="fx-faq__side">
+            <h2 className="fx-title">Frequently asked questions</h2>
+            <FilmStill name="faq" className="fx-faq__still" />
           </div>
+          <FaqAccordion
+            items={HOME_FAQS}
+            includeSchema
+            itemClassName="border-b border-border first:border-t"
+            triggerClassName="dz-font text-lg sm:text-xl font-bold py-5"
+            answerClassName="text-base md:text-lg max-w-2xl pb-3"
+          />
         </section>
-          </div>
+
+        {/* The wheel turns over one last time and is the logo */}
+        <section data-scene="finale" className="fx-finale">
+          <FilmStill name="finale" faces={["logo"]} className="fx-finale__still" />
+          <a href="#spin-wheel" className="fx-cta">
+            Spin the wheel
+          </a>
+        </section>
+        <BackToWheel />
       </article>
     </>
   );

@@ -1,41 +1,57 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import type { GalleryHover } from "@/components/depth/wheel3d/scene";
+import { tunnelHits, type TunnelHit } from "@/components/depth/film/hits";
 
 type WheelGalleryProps = {
   /** The name shown over a wheel, by slug. */
   labels: Record<string, string>;
 };
 
-/** Same names as in wheel3d/scene, which is only downloaded later. */
-const HOVER_EVENT = "wheelhover";
-const OPEN_EVENT = "wheelopen";
-
 /**
- * Every specialty wheel of the site, rolling past on a 3D drum as the page scrolls. It needs a
- * WheelSceneCanvas around it; until that draws (or without 3D) it is one flat picture of the wheels.
- * A shortcut for mouse and touch only: the plain list of links beside it carries the same wheels.
+ * The window through which the reader flies past every specialty wheel. The film draws them; until it runs
+ * (or without 3D) this is one flat picture of the wheels. A shortcut for mouse and touch only: the plain
+ * list of links below it carries the same wheels.
  */
 export const WheelGallery = ({ labels }: WheelGalleryProps) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [hover, setHover] = useState<GalleryHover | null>(null);
+  const [hover, setHover] = useState<TunnelHit | null>(null);
   const navigate = useNavigate();
 
+  /** The canvas is pinned to the screen, so a wheel's place on it is a place on the screen. */
+  const hitAt = (e: { clientX: number; clientY: number }) => tunnelHits.find((h) => Math.hypot(h.x - e.clientX, h.y - e.clientY) < h.r);
+
   useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const onHover = (e: Event) => setHover((e as CustomEvent<GalleryHover | null>).detail);
-    const onOpen = (e: Event) => navigate(`/${(e as CustomEvent<string>).detail}`);
-    element.addEventListener(HOVER_EVENT, onHover);
-    element.addEventListener(OPEN_EVENT, onOpen);
-    return () => {
-      element.removeEventListener(HOVER_EVENT, onHover);
-      element.removeEventListener(OPEN_EVENT, onOpen);
-    };
-  }, [navigate]);
+    if (!hover) return;
+    const clear = () => setHover(null);
+    window.addEventListener("scroll", clear, { passive: true, once: true });
+    return () => window.removeEventListener("scroll", clear);
+  }, [hover]);
+
+  const onMove = (e: ReactPointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    const hit = hitAt(e);
+    const box = ref.current?.getBoundingClientRect();
+    if (!hit || !box) {
+      if (hover) setHover(null);
+      return;
+    }
+    if (hover?.slug !== hit.slug) setHover({ ...hit, x: hit.x - box.left, y: hit.y - box.top });
+  };
 
   return (
-    <div ref={ref} aria-hidden="true" data-wheel-gallery="" className="dz-gallery">
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className="fx-tunnel__view"
+      onPointerMove={onMove}
+      onPointerLeave={() => setHover(null)}
+      onClick={(e) => {
+        // With a mouse there is a real link over the wheel; this is for taps.
+        if (e.target instanceof Element && e.target.closest("a")) return;
+        const hit = hitAt(e);
+        if (hit) navigate(`/${hit.slug}`);
+      }}
+    >
       <picture>
         <source media="(max-width: 767px)" srcSet="/wheels/all-sm.webp" width={2200} height={600} />
         <img
@@ -46,7 +62,7 @@ export const WheelGallery = ({ labels }: WheelGalleryProps) => {
           loading="lazy"
           decoding="async"
           draggable={false}
-          className="dz-gallery__flat"
+          className="fx-tunnel__flat"
         />
       </picture>
       {hover ? (
@@ -54,10 +70,10 @@ export const WheelGallery = ({ labels }: WheelGalleryProps) => {
           to={`/${hover.slug}`}
           tabIndex={-1}
           draggable={false}
-          className="dz-gallery__link"
+          className="fx-tunnel__link"
           style={{ left: hover.x, top: hover.y, width: hover.r * 2, height: hover.r * 2 }}
         >
-          <span className="dz-gallery__label">{labels[hover.slug] ?? hover.slug}</span>
+          <span>{labels[hover.slug] ?? hover.slug}</span>
         </Link>
       ) : null}
     </div>
