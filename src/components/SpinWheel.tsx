@@ -30,7 +30,6 @@ import {
   Trophy,
   Clock3,
 } from "lucide-react";
-import confetti from "canvas-confetti";
 import { toast } from "sonner";
 import { gtagEvent } from "@/lib/analytics";
 import { cryptoRandom } from "@/lib/cryptoRandom";
@@ -61,6 +60,8 @@ import {
   stopAllSpinWheelSounds,
   warmUpSpinWheelAudio,
 } from "@/lib/spinWheelSound";
+
+const loadConfetti = () => import("canvas-confetti");
 
 interface WheelEntry {
   id: string;
@@ -769,7 +770,11 @@ export const SpinWheel = ({
     }
 
     let deg = rotationRef.current;
+    let isOnScreen = true;
     const tick = () => {
+      continuousSpinRef.current = null;
+      // Nobody sees the drift once the wheel is scrolled away, and it would cost every frame of scrolling.
+      if (!isOnScreen) return;
       deg = (deg + 0.15) % 360;
       rotationRef.current = deg;
       setCanvasRotation(deg);
@@ -778,7 +783,15 @@ export const SpinWheel = ({
     };
     continuousSpinRef.current = requestAnimationFrame(tick);
 
+    const canvas = canvasRef.current;
+    const watcher = new IntersectionObserver(([seen]) => {
+      isOnScreen = seen.isIntersecting;
+      if (isOnScreen && continuousSpinRef.current === null) continuousSpinRef.current = requestAnimationFrame(tick);
+    });
+    if (canvas) watcher.observe(canvas);
+
     return () => {
+      watcher.disconnect();
       if (continuousSpinRef.current !== null) {
         cancelAnimationFrame(continuousSpinRef.current);
         continuousSpinRef.current = null;
@@ -1284,6 +1297,7 @@ export const SpinWheel = ({
     if (activeEntries.length < 2) return;
 
     warmUpAudio();
+    if (!prefersReducedMotion) loadConfetti().catch(() => undefined);
     spinAbortRef.current = false;
     stopAllSpinWheelSounds();
     clearSpinTimeouts();
@@ -1388,35 +1402,40 @@ export const SpinWheel = ({
           playSoundEffect("win");
           setShowWinnerDialog(true);
 
-          // Confetti respects prefers-reduced-motion
+          // Confetti respects prefers-reduced-motion. Its code is fetched when a spin starts.
           if (!prefersReducedMotion) {
-            // Left side party popper
-            confetti({
-              particleCount: 100,
-              spread: 60,
-              origin: { x: 0.2, y: 0.6 },
-              angle: 60,
-              colors: ["#ff6b6b", "#feca57", "#48dbfb", "#ff9ff3", "#54a0ff"],
-            });
+            loadConfetti()
+              .then(({ default: confetti }) => {
+                if (spinAbortRef.current) return;
+                // Left side party popper
+                confetti({
+                  particleCount: 100,
+                  spread: 60,
+                  origin: { x: 0.2, y: 0.6 },
+                  angle: 60,
+                  colors: ["#ff6b6b", "#feca57", "#48dbfb", "#ff9ff3", "#54a0ff"],
+                });
 
-            // Right side party popper
-            confetti({
-              particleCount: 100,
-              spread: 60,
-              origin: { x: 0.8, y: 0.6 },
-              angle: 120,
-              colors: ["#ff6b6b", "#feca57", "#48dbfb", "#ff9ff3", "#54a0ff"],
-            });
+                // Right side party popper
+                confetti({
+                  particleCount: 100,
+                  spread: 60,
+                  origin: { x: 0.8, y: 0.6 },
+                  angle: 120,
+                  colors: ["#ff6b6b", "#feca57", "#48dbfb", "#ff9ff3", "#54a0ff"],
+                });
 
-            // Center burst
-            scheduleSpinTimeout(() => {
-              confetti({
-                particleCount: 150,
-                spread: 100,
-                origin: { y: 0.5 },
-                colors: ["#ff6b6b", "#feca57", "#48dbfb", "#ff9ff3", "#54a0ff"],
-              });
-            }, 200);
+                // Center burst
+                scheduleSpinTimeout(() => {
+                  confetti({
+                    particleCount: 150,
+                    spread: 100,
+                    origin: { y: 0.5 },
+                    colors: ["#ff6b6b", "#feca57", "#48dbfb", "#ff9ff3", "#54a0ff"],
+                  });
+                }, 200);
+              })
+              .catch(() => undefined);
           }
         }, 300);
       }
@@ -1453,12 +1472,12 @@ export const SpinWheel = ({
         className={`w-full px-4 sm:px-6 lg:px-6 xl:px-8 grid grid-cols-1 ${
           compactEmbed
             ? ""
-            : "lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_400px] 2xl:grid-cols-[minmax(0,1fr)_420px]"
+            : "dz-tool lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_400px] 2xl:grid-cols-[minmax(0,1fr)_420px]"
         } gap-8 lg:gap-5 xl:gap-6 items-start ${className ?? ""}`}
       >
-        <div className="flex flex-col items-center justify-center gap-3 sm:gap-4 w-full min-w-0">
+        <div className={`flex flex-col items-center justify-center gap-3 sm:gap-4 w-full min-w-0 ${compactEmbed ? "" : "dz-tool__wheel"}`}>
         {shareEnabled && !compactEmbed ? (
-          <div className="w-full max-w-[660px] mx-auto flex justify-end mb-1">
+          <div className="dz-tool__share w-full max-w-[660px] mx-auto flex justify-end mb-1">
             <Button type="button" variant="outline" size="sm" onClick={copyShareLink} className="gap-2 shrink-0">
               <Copy className="h-3.5 w-3.5" aria-hidden="true" />
               Copy link
@@ -1468,7 +1487,7 @@ export const SpinWheel = ({
         {/* Wheel Card */}
         <button
           type="button"
-          className="w-full max-w-[380px] xs:max-w-[420px] sm:max-w-[500px] md:max-w-[560px] lg:max-w-[580px] xl:max-w-[620px] 2xl:max-w-[660px] mx-auto relative block rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed"
+          className="dz-wheel-size w-full mx-auto relative block rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed"
           onClick={spinWheel}
           onTouchStart={warmUpAudio}
           onPointerDown={warmUpAudio}
@@ -1508,7 +1527,7 @@ export const SpinWheel = ({
         </button>
 
         {/* Spin Button */}
-        <div className="w-full max-w-[380px] xs:max-w-[420px] sm:max-w-[500px] md:max-w-[560px] lg:max-w-[580px] xl:max-w-[620px] 2xl:max-w-[660px] mx-auto space-y-2">
+        <div className="dz-wheel-size w-full mx-auto space-y-2">
           <Button
             ref={spinButtonRef}
             onClick={spinWheel}
@@ -1545,7 +1564,7 @@ export const SpinWheel = ({
         {/* Winner Display */}
         {winner ? (
           <Card
-            className="w-full max-w-[380px] xs:max-w-[420px] sm:max-w-[500px] md:max-w-[560px] lg:max-w-[580px] xl:max-w-[620px] 2xl:max-w-[660px] mx-auto border-2 shadow-2xl animate-in fade-in zoom-in-95 duration-500 relative overflow-hidden backdrop-blur-xl"
+            className="dz-wheel-size w-full mx-auto border-2 shadow-2xl animate-in fade-in zoom-in-95 duration-500 relative overflow-hidden backdrop-blur-xl"
             style={{
               background: `linear-gradient(135deg, ${winnerColor}24 0%, hsl(var(--card) / 0.96) 44%, ${winnerColor}18 100%)`,
               borderColor: winnerColor,
@@ -1674,7 +1693,7 @@ export const SpinWheel = ({
               // Up to eight names show without scrolling, plus an empty line for the next one.
               rows={Math.min(9, Math.max(5, activeEntries.length + 1))}
               spellCheck={false}
-              className="min-h-[120px] lg:min-h-[160px] max-h-[60vh] text-base lg:text-sm border-2 border-border focus-visible:border-primary bg-background/80 backdrop-blur-sm resize-y font-medium leading-relaxed placeholder:text-muted-foreground/70"
+              className="dz-names-box max-h-[60vh] text-base lg:text-sm border-2 border-border focus-visible:border-primary bg-background/80 backdrop-blur-sm resize-y font-medium leading-relaxed placeholder:text-muted-foreground/70"
               aria-label="Names on the wheel, one per line"
             />
             <Button
@@ -2056,7 +2075,7 @@ export const SpinWheel = ({
 
       {/* Winner Dialog */}
       <Dialog open={showWinnerDialog} onOpenChange={setShowWinnerDialog}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="dz-winner sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-center text-xl lg:text-2xl font-bold">
               We Have a Winner!

@@ -56,10 +56,10 @@ type Gallery = {
 const WHOLE_PICTURE = [0, 0, 1, 1] as const;
 /** What an empty slice looks like, in linear light, for dark and light pages. */
 const BLANK_DARK = [0.052, 0.066, 0.13] as const;
-const BLANK_LIGHT = [0.55, 0.6, 0.74] as const;
+const BLANK_LIGHT = [0.93, 0.74, 0.36] as const;
 
 const SHADOW_SIZE = 1024;
-const MAX_PIXELS = 2_600_000;
+const MAX_PIXELS = 2_000_000;
 const CONFETTI = 64;
 const MAX_PIECES = 48;
 
@@ -78,7 +78,18 @@ const noise = (i: number, salt: number) => {
   return v - Math.floor(v);
 };
 
-const compile = (gl: WebGL2RenderingContext, vertex: string, fragment: string): WebGLProgram => {
+/**
+ * The picture at `src`, decoded away from the main thread. Handing an <img> to the graphics card instead
+ * would decode it on the spot, in the middle of a scroll.
+ */
+const decodePicture = async (src: string): Promise<ImageBitmap> => {
+  const response = await fetch(src);
+  if (!response.ok) throw new Error(`no picture: ${response.status}`);
+  return createImageBitmap(await response.blob(), { premultiplyAlpha: "none", colorSpaceConversion: "none" });
+};
+
+/** Starts compiling; the driver works on its own threads until someone asks for the result. */
+const startProgram = (gl: WebGL2RenderingContext, vertex: string, fragment: string): WebGLProgram => {
   const program = gl.createProgram();
   if (!program) throw new Error("no program");
   for (const [type, source] of [
@@ -92,10 +103,22 @@ const compile = (gl: WebGL2RenderingContext, vertex: string, fragment: string): 
     gl.attachShader(program, shader);
   }
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    throw new Error(gl.getProgramInfoLog(program) ?? "link failed");
-  }
   return program;
+};
+
+/** Waits for the programs without stopping the page: asking too early would freeze a scroll for half a second. */
+const finishPrograms = async (gl: WebGL2RenderingContext, programs: readonly WebGLProgram[]): Promise<void> => {
+  const parallel = gl.getExtension("KHR_parallel_shader_compile");
+  const isReady = () =>
+    !parallel || programs.every((program) => gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR));
+  for (let tries = 0; tries < 300 && !isReady(); tries++) {
+    await new Promise((resolve) => setTimeout(resolve, 16));
+  }
+  for (const program of programs) {
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      throw new Error(gl.getProgramInfoLog(program) ?? "link failed");
+    }
+  }
 };
 
 const upload = (gl: WebGL2RenderingContext, mesh: Mesh): Drawable => {
@@ -140,20 +163,24 @@ const isSoftwareDrawn = (gl: WebGL2RenderingContext): boolean => {
   return /swiftshader|llvmpipe|softpipe|basic render|software/i.test(name);
 };
 
-/** A frame slower than this, most of the time, means the device is struggling. */
-const SLOW_FRAME_MS = 42;
+/** Frames slower than this, most of the time, drop the picture one step in sharpness, so scrolling stays smooth. */
+const SLOW_FRAME_MS = 27;
+/** Still this slow at the lowest step: the device is better off with the flat pictures. */
+const HOPELESS_FRAME_MS = 45;
 const WATCHED_FRAMES = 12;
+/** Share of the full pixel density at each step. */
+const SHARPNESS = [1, 0.72, 0.5] as const;
 /** Set once a device proved too slow, so later pages in the same visit keep the flat pictures. */
 let isTooSlow = false;
 
 export type WheelScene = { destroy: () => void };
 
 /** Returns null when the device cannot draw it well; the flat pictures then simply stay. */
-export const createWheelScene = (
+export const createWheelScene = async (
   canvas: HTMLCanvasElement,
   root: HTMLElement,
   onVisible: (visible: boolean) => void,
-): WheelScene | null => {
+): Promise<WheelScene | null> => {
   if (isTooSlow) return null;
   const gl = canvas.getContext("webgl2", {
     alpha: true,
@@ -168,8 +195,11 @@ export const createWheelScene = (
     return null;
   }
 
-  const program = compile(gl, VERTEX, FRAGMENT);
-  const shadowProgram = compile(gl, SHADOW_VERTEX, SHADOW_FRAGMENT);
+  const program = startProgram(gl, VERTEX, FRAGMENT);
+  const shadowProgram = startProgram(gl, SHADOW_VERTEX, SHADOW_FRAGMENT);
+  const haloProgram = startProgram(gl, HALO_VERTEX, HALO_FRAGMENT);
+  await finishPrograms(gl, [program, shadowProgram, haloProgram]);
+
   const at = (name: string) => gl.getUniformLocation(program, name);
   const uniforms = {
     model: at("uModel"),
@@ -183,7 +213,6 @@ export const createWheelScene = (
     solid: at("uSolid"),
     shadowed: at("uShadowed"),
   };
-  const haloProgram = compile(gl, HALO_VERTEX, HALO_FRAGMENT);
   const haloAt = (name: string) => gl.getUniformLocation(haloProgram, name);
   const haloUniforms = { model: haloAt("uModel"), place: haloAt("uPlace"), glow: haloAt("uGlow"), amount: haloAt("uAmount") };
   const haloQuad = gl.createVertexArray();
@@ -253,13 +282,16 @@ export const createWheelScene = (
   const pictureOf = (face: string): Picture | null => {
     if (!pictures.has(face)) {
       pictures.set(face, null);
-      const img = new Image();
-      img.onload = () => {
-        if (isGone) return;
-        pictures.set(face, makePicture(img, piecesFor(faceSlices(face))));
-        request();
-      };
-      img.src = largeFaceSrc(face);
+      decodePicture(largeFaceSrc(face))
+        .then((source) => {
+          if (!isGone) {
+            pictures.set(face, makePicture(source, piecesFor(faceSlices(face))));
+            request();
+          }
+          source.close();
+        })
+        // A picture that cannot load leaves its stage flat.
+        .catch(() => undefined);
     }
     return pictures.get(face) ?? null;
   };
@@ -433,11 +465,13 @@ export const createWheelScene = (
     if (!img || gallery.pending === img) return;
     gallery.pending = img;
     const convert = async () => {
-      const source = await createImageBitmap(img, { premultiplyAlpha: "none" }).catch(() => img);
-      if (isGone) return;
-      gallery.picture = makePicture(source, 1);
-      if (source instanceof ImageBitmap) source.close();
-      request();
+      const source = await decodePicture(img.currentSrc || img.src).catch(() => null);
+      if (!source) return;
+      if (!isGone) {
+        gallery.picture = makePicture(source, 1);
+        request();
+      }
+      source.close();
     };
     if (img.complete && img.naturalWidth > 0) void convert();
     else {
@@ -542,16 +576,15 @@ export const createWheelScene = (
   let width = 0;
   let height = 0;
   let top = 0;
-  /** Fewer pixels, after a first run of slow frames. */
-  let isEased = false;
+  /** Index into SHARPNESS; goes up after a run of slow frames. */
+  let ease = 0;
   const resize = () => {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     top = canvas.offsetTop;
     const cap = window.matchMedia("(pointer: coarse)").matches ? 1.5 : 2;
-    const density = isEased
-      ? 0.8
-      : Math.min(window.devicePixelRatio || 1, cap, Math.sqrt(MAX_PIXELS / Math.max(1, width * height)));
+    const density =
+      Math.min(window.devicePixelRatio || 1, cap, Math.sqrt(MAX_PIXELS / Math.max(1, width * height))) * SHARPNESS[ease];
     canvas.width = Math.round(width * density);
     canvas.height = Math.round(height * density);
   };
@@ -593,20 +626,25 @@ export const createWheelScene = (
 
   let watched = 0;
   let slow = 0;
+  let hopeless = 0;
   /** Returns false when the scene gave up and handed the page back to the flat pictures. */
   const keepPace = (elapsed: number): boolean => {
     watched += 1;
     if (elapsed > SLOW_FRAME_MS) slow += 1;
+    if (elapsed > HOPELESS_FRAME_MS) hopeless += 1;
     if (watched < WATCHED_FRAMES) return true;
     const isStruggling = slow > WATCHED_FRAMES * 0.6;
+    const isHopeless = hopeless > WATCHED_FRAMES * 0.6;
     watched = 0;
     slow = 0;
+    hopeless = 0;
     if (!isStruggling) return true;
-    if (!isEased) {
-      isEased = true;
+    if (ease < SHARPNESS.length - 1) {
+      ease += 1;
       resize();
       return true;
     }
+    if (!isHopeless) return true;
     isTooSlow = true;
     canvas.style.visibility = "hidden";
     onVisible(false);

@@ -4,8 +4,8 @@
   "description": "Free browser spin wheels for fair random picks.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0d1121",
-  "theme_color": "#0d1121",
+  "background_color": "#fff9eb",
+  "theme_color": "#ffcf3d",
   "icons": [
     {
       "src": "/icon-192.png",

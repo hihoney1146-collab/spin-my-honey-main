@@ -1,4 +1,4 @@
-import { getAllBlogPosts } from "@/data/blogPosts";
+import { getBlogSummaries } from "@/data/blogIndex";
 import { getWheelPageBySlug } from "@/lib/wheelPages";
 import { isWheelIndexableSlug } from "@/data/wheelIndexPolicy";
 import { ARMGHANA_AUTHOR, RAJA_AUTHOR, ZOHA_AUTHOR, FAISAL_AUTHOR } from "@/lib/teamAuthors";
@@ -14,7 +14,7 @@ export const BLOG_INDEX_PATH = "/blog";
 
 /** Footer / manifest links for published blog posts (derived from data). */
 export function getBlogPostLinks(): SiteLinkItem[] {
-  return getAllBlogPosts().map((p) => {
+  return getBlogSummaries().map((p) => {
     const short = p.title.split("|")[0].trim();
     return {
       to: `${BLOG_INDEX_PATH}/${p.slug}`,

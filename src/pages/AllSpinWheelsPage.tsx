@@ -121,7 +121,7 @@ const AllSpinWheelsPage = () => {
         <WheelStage
           name="flip"
           faces={HERO_FACES}
-          className="hidden xl:block !absolute w-[27rem] top-2 left-[calc(100%-13rem)]"
+          className="hidden min-[1180px]:block !absolute w-[min(26vw,26rem)] top-4 right-[max(calc(50%-50vw+1.5rem),-12rem)]"
         />
         <nav className="mb-6">
           <Link
@@ -134,10 +134,10 @@ const AllSpinWheelsPage = () => {
         </nav>
 
         <div className="relative z-[3] pb-2 md:pb-6 mb-8">
-        <h1 className="dz-display text-5xl sm:text-6xl md:text-7xl mb-6 text-foreground">
+        <h1 className="dz-display dz-h1 max-w-[13ch] mb-6 text-foreground">
           All specialty spin wheels
         </h1>
-        <p className="text-lg text-muted-foreground mb-6 max-w-3xl">
+        <p className="text-lg text-muted-foreground mb-6 max-w-2xl">
           Browse {indexed.length} indexed specialty wheels.{" "}
           {topicWheels.length === 0 ? (
             <>

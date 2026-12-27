@@ -51,8 +51,10 @@ export const WheelSceneCanvas = ({ rootRef }: { rootRef: RefObject<HTMLElement> 
     const wake = () => {
       sleep();
       import("@/components/depth/wheel3d/scene")
-        .then(({ createWheelScene }) => {
-          if (isActive) destroy = createWheelScene(canvas, root, setIsLive)?.destroy;
+        .then(({ createWheelScene }) => (isActive ? createWheelScene(canvas, root, setIsLive) : null))
+        .then((scene) => {
+          if (isActive) destroy = scene?.destroy;
+          else scene?.destroy();
         })
         // Decoration only: if it cannot load or compile, the flat pictures stay in place.
         .catch(() => setIsLive(false));
@@ -74,14 +76,14 @@ export const WheelSceneCanvas = ({ rootRef }: { rootRef: RefObject<HTMLElement> 
   return <canvas ref={canvasRef} aria-hidden="true" className="dz-scene" />;
 };
 
-/** Two of the site's wheels beside a centered page heading, partly off the page edges on wide screens. */
+/** Two of the site's wheels, whole, on either side of a centered page heading when there is room for them. */
 export const HeadingWheels = ({ faces }: { faces: readonly [string, string] }) => {
   const rootRef = useRef<HTMLDivElement>(null);
   return (
-    <div ref={rootRef} className="hidden xl:block absolute inset-0 pointer-events-none">
+    <div ref={rootRef} className="hidden min-[1180px]:block absolute inset-y-0 left-[calc(50%-50vw)] w-screen pointer-events-none">
       <WheelSceneCanvas rootRef={rootRef} />
-      <WheelStage name="tilt" faces={[faces[0]]} className="!absolute w-[21rem] -top-10 right-[calc(100%-6rem)]" />
-      <WheelStage name="tilt" faces={[faces[1]]} className="!absolute w-[21rem] top-2 left-[calc(100%-6rem)]" />
+      <WheelStage name="tilt" faces={[faces[0]]} className="!absolute w-[min(19vw,20rem)] top-0 left-[max(1.5vw,calc(50%-46rem))]" />
+      <WheelStage name="tilt" faces={[faces[1]]} className="!absolute w-[min(19vw,20rem)] top-6 right-[max(1.5vw,calc(50%-46rem))]" />
     </div>
   );
 };

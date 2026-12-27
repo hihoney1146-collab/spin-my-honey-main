@@ -8,7 +8,8 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 225 60% 98%;
+    /* The logo's own colors: its two yellows, its ink, and paper warmed by them. */
+    --background: 46 100% 96%;
     --foreground: 230 45% 13%;
 
     --card: 0 0% 100%;
@@ -17,15 +18,19 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 230 45% 13%;
 
-    --primary: 232 78% 52%;
-    --primary-foreground: 0 0% 100%;
-    --primary-edge: 232 80% 36%;
+    /* Yellow fills carry ink text. Yellow text would vanish on paper, so words use --primary-text. */
+    --primary: 45 100% 62%;
+    --primary-foreground: 230 45% 13%;
+    --primary-edge: 35 96% 45%;
+    --primary-text: 230 45% 13%;
+    --primary-line: 38 96% 46%;
+    --primary-icon: 31 96% 38%;
 
     --secondary: 230 45% 13%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 225 42% 94%;
-    --muted-foreground: 228 16% 38%;
+    --muted: 46 92% 90%;
+    --muted-foreground: 230 18% 29%;
 
     --accent: 46 100% 62%;
     --accent-foreground: 230 45% 13%;
@@ -33,9 +38,9 @@ All colors MUST be HSL.
     --destructive: 0 74% 48%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 226 28% 86%;
-    --input: 226 24% 78%;
-    --ring: 232 78% 52%;
+    --border: 44 62% 80%;
+    --input: 40 34% 58%;
+    --ring: 230 45% 13%;
 
     --radius: 1rem;
 
@@ -86,6 +91,9 @@ All colors MUST be HSL.
     --primary: 46 100% 62%;
     --primary-foreground: 230 45% 13%;
     --primary-edge: 36 92% 42%;
+    --primary-text: 46 100% 62%;
+    --primary-line: 46 100% 62%;
+    --primary-icon: 46 100% 62%;
 
     --secondary: 225 45% 97%;
     --secondary-foreground: 230 45% 13%;
@@ -155,7 +163,7 @@ All colors MUST be HSL.
 
   /* Professional focus styles */
   *:focus-visible {
-    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
 
   /* Slim scroll indicator (WebKit): transparent track reads as edge UI, not layout padding */
@@ -178,7 +186,7 @@ All colors MUST be HSL.
 
   /* Selection styles */
   ::selection {
-    @apply bg-primary/20 text-foreground;
+    @apply bg-primary/60 text-foreground;
   }
 }
 

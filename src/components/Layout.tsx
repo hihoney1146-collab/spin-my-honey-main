@@ -113,7 +113,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       >
         Skip to content
       </a>
-      <header className="bg-background border-b sticky top-0 z-50">
+      <header className="dz-header sticky top-0 z-50">
         <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-[4.75rem]">
             {/* Logo. Larger on small screens for readability */}
@@ -148,10 +148,8 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                     key={link.to}
                     to={link.to}
                     aria-current={active ? "page" : undefined}
-                    className={`px-2.5 xl:px-4 py-2 rounded-full font-semibold text-[0.95rem] whitespace-nowrap transition-colors duration-150 ${
-                      active
-                        ? "bg-foreground text-background"
-                        : "text-foreground/80 hover:text-foreground hover:bg-muted"
+                    className={`dz-nav px-2.5 xl:px-4 py-2 rounded-full font-semibold text-[0.95rem] whitespace-nowrap transition-colors duration-150 ${
+                      active ? "dz-nav--on" : "text-foreground/85 hover:text-foreground hover:bg-muted"
                     }`}
                   >
                     <span>{link.label}</span>
@@ -181,7 +179,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                 </SheetTrigger>
                 <SheetContent
                   side="right"
-                  className="w-[85vw] max-w-[340px] sm:w-[340px] flex flex-col"
+                  className="w-[85vw] max-w-[340px] sm:w-[340px] flex flex-col overflow-y-auto"
                 >
                   <SheetHeader>
                     <SheetTitle className="flex items-center gap-2">
@@ -210,7 +208,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                           aria-current={active ? "page" : undefined}
                           className={`dz-font flex items-center gap-4 px-4 py-3 rounded-2xl text-xl font-bold transition-colors duration-150 ${
                             active
-                              ? "bg-foreground text-background"
+                              ? "dz-nav--on"
                               : "text-foreground hover:bg-muted"
                           }`}
                         >
@@ -222,7 +220,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                   </div>
 
                   {/* Contact Info - Bottom */}
-                  <div className="absolute bottom-6 left-6 right-6">
+                  <div className="mt-auto pt-6">
                     <div className="p-4 rounded-2xl border">
                       <p className="text-xs text-center text-muted-foreground mb-1">
                         Need help? Contact us
@@ -243,11 +241,18 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       </header>
 
       <main id="main-content" tabIndex={-1} className="flex-1">
+        <div aria-hidden="true" className={`dz-sun ${location.pathname === "/" ? "dz-sun--tool" : ""}`}>
+          <div className="dz-sun__rays" />
+        </div>
         {children}
       </main>
 
+      <div aria-hidden="true" className="dz-dawn">
+        <img src={logo} alt="" width={352} height={352} loading="lazy" decoding="async" />
+      </div>
+
       {/* The footer is always dark, in both themes. */}
-      <footer className="dark mt-6 sm:mt-10 text-foreground">
+      <footer className="dark text-foreground">
         <div className="dz-stripe" aria-hidden="true" />
         <div className="bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">

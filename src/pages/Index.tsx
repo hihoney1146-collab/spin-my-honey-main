@@ -27,7 +27,7 @@ import { getToolScreenshot } from "@/lib/pageImages";
 import { ToolScreenshotFigure } from "@/components/ToolScreenshotFigure";
 
 const HOME_SCREENSHOT = getToolScreenshot("home");
-import { getAllBlogPosts } from "@/data/blogPosts";
+import { getBlogSummaries } from "@/data/blogIndex";
 import { BLOG_INDEX_PATH } from "@/lib/siteInternalLinks";
 
 const FEATURED_BLOG_SLUGS = [
@@ -99,7 +99,7 @@ const HOW_TO_STEPS: {
 ];
 
 /** Slice color per step. */
-const HOW_TO_SLICES = [2, 4, 0] as const;
+const HOW_TO_SLICES = [0, 1, 3] as const;
 
 /** Column span (of 6) for each use-case tile, so the grid reads 2 + 3 + 1 instead of six equal boxes. */
 const USE_CASE_SPANS = [
@@ -107,11 +107,11 @@ const USE_CASE_SPANS = [
   "lg:col-span-3",
   "lg:col-span-2",
   "lg:col-span-2",
-  "lg:col-span-2",
+  "sm:col-span-2 lg:col-span-2",
   "sm:col-span-2 lg:col-span-6",
 ] as const;
 
-const USE_CASE_SLICES = [7, 5, 1, 3, 6, 4] as const;
+const USE_CASE_SLICES = [0, 2, 1, 7, 6, 5] as const;
 
 const USE_CASES: {
   icon: typeof GraduationCap;
@@ -217,7 +217,7 @@ const USE_CASES: {
 const Index = () => {
   const sceneRef = useRef<HTMLDivElement>(null);
   const featuredPosts = FEATURED_BLOG_SLUGS.map((slug) =>
-    getAllBlogPosts().find((p) => p.slug === slug),
+    getBlogSummaries().find((p) => p.slug === slug),
   ).filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   return (
@@ -327,7 +327,7 @@ const Index = () => {
           className="w-full px-4 sm:px-6 lg:px-8 pt-8 sm:pt-20 md:pt-24 overflow-clip"
         >
           <div className="relative z-[3] max-w-5xl mx-auto text-center">
-            <h1 className="dz-display text-[2.5rem] sm:text-6xl lg:text-7xl xl:text-[5.25rem] mb-6 sm:mb-8">
+            <h1 className="dz-display dz-h1 mb-6 sm:mb-8">
               Spin the Wheel, Free Online Spin Wheel &amp; Random Picker
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
@@ -340,7 +340,7 @@ const Index = () => {
           </div>
           <WheelStage
             name="intro"
-            className="dz-stage--table !aspect-[2/1] mx-auto mt-4 sm:mt-8 w-full max-w-[1080px]"
+            className="dz-stage--table !aspect-[2/1] mx-auto mt-4 sm:mt-6 w-full max-w-[min(1080px,140vh)]"
           />
         </section>
 
@@ -351,7 +351,7 @@ const Index = () => {
         >
           <div className="max-w-6xl mx-auto">
             <div className="dz-story">
-              <h2 className="dz-story__title relative z-[3] dz-display text-4xl sm:text-5xl md:text-6xl">
+              <h2 className="dz-story__title relative z-[3] dz-display dz-h2">
                 How to spin the wheel
               </h2>
               <div className="dz-story__stage">
@@ -363,12 +363,12 @@ const Index = () => {
                     <div
                       data-wheel-step={i}
                       style={sliceVars(HOW_TO_SLICES[i])}
-                      className="dz-slice dz-step w-full p-6 sm:p-10"
+                      className="dz-slice dz-step w-full"
                     >
-                      <span aria-hidden="true" className="dz-numeral block text-6xl sm:text-8xl mb-6 sm:mb-14">
+                      <span aria-hidden="true" className="dz-numeral block">
                         {`0${i + 1}`}
                       </span>
-                      <h3 className="dz-display text-3xl sm:text-4xl lg:text-5xl mb-3">
+                      <h3 className="dz-display mb-3">
                         {step.title}
                       </h3>
                       <p className="text-base sm:text-lg leading-relaxed max-w-md">
@@ -394,7 +394,7 @@ const Index = () => {
         >
           <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
             <div>
-              <h2 className="relative z-[3] dz-display text-4xl sm:text-5xl md:text-6xl">
+              <h2 className="relative z-[3] dz-display dz-h2">
                 What is an online spin wheel?
               </h2>
               <WheelStage
@@ -439,7 +439,7 @@ const Index = () => {
           className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20 overflow-clip"
         >
           <div className="max-w-6xl mx-auto">
-            <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-8 sm:mb-12">
+            <h2 className="dz-display dz-h2 mb-8 sm:mb-12">
               What people use this wheel for
             </h2>
             <div className="dz-fan grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
@@ -471,12 +471,11 @@ const Index = () => {
         {/* Why our results are fair: eight equal slices, one full band of color */}
         <section
           id="why-fair"
-          style={sliceVars(3)}
-          className="dz-slice w-full px-4 sm:px-6 lg:px-8 py-11 sm:py-20 lg:py-28 my-6 sm:my-8 overflow-clip"
+          className="dz-burst dz-ink-links w-full px-7 sm:px-10 lg:px-16 py-12 sm:py-20 lg:py-24 my-6 sm:my-8"
         >
-          <div className="relative max-w-6xl mx-auto">
-            <div className="relative z-10 lg:max-w-[56%]">
-              <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-8 sm:mb-10">
+          <div className="relative max-w-6xl mx-auto lg:grid lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:gap-14">
+            <div className="relative z-[3]">
+              <h2 className="dz-display dz-h2 mb-8 sm:mb-10">
                 Why our results are fair
               </h2>
               <div className="space-y-5 text-base md:text-lg leading-relaxed">
@@ -513,7 +512,7 @@ const Index = () => {
             </div>
             <WheelStage
               name="equal"
-              className="w-64 mx-auto mt-10 lg:absolute lg:mt-0 lg:w-[600px] lg:top-1/2 lg:-translate-y-1/2 lg:left-[58%]"
+              className="w-[min(82%,20rem,72vh)] mx-auto mt-10 lg:w-full lg:max-w-[min(30rem,66vh)] lg:mt-0 lg:self-start lg:!sticky lg:top-[calc(50vh-min(15rem,33vh)+2rem)]"
             />
           </div>
         </section>
@@ -524,9 +523,17 @@ const Index = () => {
           className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20"
         >
           <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-            <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl lg:sticky lg:top-28 lg:self-start">
-              Is the wheel rigged, and why does it repeat names?
-            </h2>
+            <div className="lg:sticky lg:top-24 lg:self-start">
+              <h2 className="relative z-[3] dz-display dz-h2">
+                Is the wheel rigged, and why does it repeat names?
+              </h2>
+              {/* The three wheels this section links to, turning over like a coin */}
+              <WheelStage
+                name="flip"
+                faces={["yes-or-no-wheel", "random-name-picker-wheel", "coin-flip-wheel"]}
+                className="hidden lg:block mt-6 w-full max-w-[min(20rem,38vh)]"
+              />
+            </div>
             <div className="space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
               <p className="text-xl md:text-[1.7rem] text-foreground leading-snug md:leading-[1.35] font-medium">
                 The wheel is not rigged, and a repeat winner is what a fair wheel
@@ -570,7 +577,7 @@ const Index = () => {
             className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20 overflow-clip"
           >
             <div className="max-w-6xl mx-auto">
-              <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl mb-4 text-foreground">
+              <h2 className="dz-display dz-h2 mb-4 text-foreground">
                 From our blog
               </h2>
               <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-8 sm:mb-10">
@@ -621,7 +628,7 @@ const Index = () => {
           className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20"
         >
           <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
-            <h2 className="dz-display text-4xl sm:text-5xl md:text-6xl lg:sticky lg:top-28 lg:self-start">
+            <h2 className="dz-display dz-h2 lg:sticky lg:top-28 lg:self-start">
               Frequently asked questions
             </h2>
             <FaqAccordion

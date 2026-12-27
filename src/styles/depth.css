@@ -10,6 +10,8 @@
  *   timelines; only the decorative 3D wheel uses JavaScript, loaded after the first scroll or touch.
  * - Nothing here touches the live wheel (canvas, pointer, spin logic) or ad slots.
  * - Slice colors are always paired with ink text (--dz-ink), which passes WCAG AA on all eight.
+ * - Everything large is sized by the height of the screen as well as its width. Laptops with display
+ *   scaling show as little as 560px of page height, and a wheel has to fit in that with its button.
  */
 
 @font-face {
@@ -35,23 +37,41 @@
   --dz-font: "Gabarito", "Gabarito Fallback", ui-sans-serif, system-ui, sans-serif;
 
   --dz-ink: 230 45% 13%;
-  --dz-s1: 8 92% 69%;
-  --dz-s2: 30 97% 63%;
-  --dz-s3: 46 100% 62%;
-  --dz-s4: 150 58% 59%;
-  --dz-s5: 188 72% 58%;
-  --dz-s6: 214 96% 72%;
-  --dz-s7: 262 88% 78%;
-  --dz-s8: 338 90% 76%;
+  /* Slices of the logo: its yellows from pale to deep, and the coral of its tongue. */
+  --dz-s1: 45 100% 62%;
+  --dz-s2: 37 100% 57%;
+  --dz-s3: 47 100% 76%;
+  --dz-s4: 7 94% 69%;
+  --dz-s5: 41 100% 56%;
+  --dz-s6: 48 100% 85%;
+  --dz-s7: 33 100% 60%;
+  --dz-s8: 46 100% 69%;
+
+  --dz-sun-a: #ffcf3d;
+  --dz-sun-b: #ffc428;
+  --dz-header: 4rem;
 
   /* Kept for the few places that draw a soft shadow under photos. */
   --dz-shadow: 230 45% 13%;
   --dz-glow: 46 100% 62%;
 }
 
+.dark {
+  --dz-sun-a: #171f3f;
+  --dz-sun-b: #1c2549;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --dz-header: 4.75rem;
+  }
+}
+
 /* Decorative wheels are wider than the page on purpose. `clip` (unlike `hidden`) does not create a
    scroll container, so scroll timelines and position: sticky keep working. */
 #main-content {
+  position: relative;
+  isolation: isolate;
   overflow-x: hidden;
   overflow-x: clip;
 }
@@ -69,6 +89,278 @@ h4,
   letter-spacing: -0.02em;
   line-height: 1.04;
   text-wrap: balance;
+}
+
+.dz-h1 {
+  font-size: clamp(2.35rem, min(6.6vw, 10.5vh), 5.25rem);
+}
+
+.dz-h2 {
+  font-size: clamp(2.25rem, min(5.4vw, 9vh), 3.75rem);
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* Yellow                                                                                      */
+/* ------------------------------------------------------------------------------------------ */
+
+.dz-header {
+  background: hsl(var(--background));
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+:root:not(.dark) .dz-header {
+  background: var(--dz-sun-a);
+  border-color: hsl(var(--dz-ink) / 0.12);
+}
+
+/* Yellow on yellow: a white rim, like a sticker, keeps the logo round. */
+.dz-header .dz-logo {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #fff, 0 3px 10px hsl(var(--dz-ink) / 0.25);
+}
+
+/* Cards tinted yellow stay solid where they lie over the rays. */
+:root:not(.dark) .dz-rise.bg-primary\/5 {
+  background-color: hsl(47 100% 94%);
+}
+
+.dz-nav--on {
+  background: hsl(var(--dz-ink));
+  color: hsl(45 100% 62%);
+}
+
+.dark .dz-nav--on {
+  background: hsl(var(--primary));
+  color: hsl(var(--dz-ink));
+}
+
+:root:not(.dark) .dz-header .dz-nav:not(.dz-nav--on):hover {
+  background: hsl(0 0% 100% / 0.5);
+}
+
+/* On paper, a word that is a link is ink with a yellow line under it. */
+:root:not(.dark) a.text-primary,
+:root:not(.dark) .group .group-hover\:underline.text-primary {
+  text-decoration-line: underline;
+  text-decoration-color: hsl(var(--primary-line));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+:root:not(.dark) a.text-primary:hover {
+  text-decoration-thickness: 3px;
+}
+
+svg.text-primary {
+  color: hsl(var(--primary-icon));
+}
+
+/* The logo's face, as large as the screen: every page opens on it. The rays turn as the page scrolls. */
+.dz-sun {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(100vh, 40rem);
+  height: min(100svh, 40rem);
+  overflow: hidden;
+  background: var(--dz-sun-a);
+  clip-path: ellipse(max(88vw, 34rem) 100% at 50% 0);
+  pointer-events: none;
+  --sun-x: 50%;
+  --sun-y: 32%;
+}
+
+.dz-sun--tool {
+  height: calc(100vh - var(--dz-header));
+  height: calc(100svh - var(--dz-header));
+  --sun-y: 44%;
+}
+
+.dz-sun__rays {
+  position: absolute;
+  left: var(--sun-x);
+  top: var(--sun-y);
+  width: 150vmax;
+  height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  background: repeating-conic-gradient(var(--dz-sun-b) 0 15deg, transparent 15deg 30deg);
+}
+
+.dark .dz-sun::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(38rem 30rem at var(--sun-x) var(--sun-y), hsl(45 100% 62% / 0.2), transparent 70%);
+}
+
+@media (min-width: 1024px) {
+  /* Behind the wheel, which shares its row with the entries panel. */
+  .dz-sun--tool {
+    --sun-x: calc((100% - 21.25rem) / 2);
+    --sun-y: 46%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .dz-sun--tool {
+    --sun-x: calc((100% - 25rem) / 2);
+  }
+}
+
+/* A yellow card that carries a whole section. */
+.dz-burst {
+  --slice: var(--dz-s1);
+  position: relative;
+  color: hsl(var(--dz-ink));
+}
+
+.dz-burst::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 clamp(0.5rem, 1.2vw, 1.25rem);
+  border-radius: clamp(1.75rem, 4vw, 3.5rem);
+  background:
+    repeating-conic-gradient(from 7deg at 76% 50%, rgb(255 184 31 / 0.55) 0 15deg, transparent 15deg 30deg),
+    #ffcf3d;
+}
+
+/* The logo looks over the edge of the footer. */
+.dz-dawn {
+  position: relative;
+  height: clamp(5.5rem, 13vw, 11rem);
+  margin-top: 2rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dz-dawn img {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: clamp(11rem, 26vw, 22rem);
+  height: auto;
+  translate: -50% 0;
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* The spin tool: wheel and button always fit on one screen, together                           */
+/* ------------------------------------------------------------------------------------------ */
+
+.dz-wheel-size {
+  /* Everything on the first screen that is not the wheel. */
+  --around: 13.5rem;
+  max-width: 41.25rem;
+}
+
+.dz-tool .dz-wheel-size {
+  max-width: max(15rem, min(41.25rem, calc(100vh - var(--dz-header) - var(--around))));
+  max-width: max(15rem, min(41.25rem, calc(100svh - var(--dz-header) - var(--around))));
+}
+
+.dz-names-box {
+  min-height: clamp(6rem, 19vh, 10rem);
+}
+
+@media (min-width: 1024px), (min-width: 640px) and (max-height: 540px) {
+  .dz-tool .dz-wheel-size {
+    --around: 7.6rem;
+  }
+
+  /* The panel is taller than most laptop screens; the wheel stays beside it while it scrolls. */
+  .dz-tool__wheel {
+    position: sticky;
+    top: calc(var(--dz-header) + 0.75rem);
+  }
+
+  .dz-tool__share {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: auto;
+    margin: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .dz-winner.dz-winner {
+    width: calc(100% - 1.5rem);
+    border-radius: 1.5rem;
+  }
+}
+
+/* The winner and both buttons on one screen, however short it is. */
+@media (max-height: 460px) {
+  .dz-winner.dz-winner {
+    gap: 0.25rem;
+    padding: 0.9rem 1.25rem;
+  }
+
+  .dz-winner .dz-logo-cheer {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .dz-winner > div,
+  .dz-winner > div > div {
+    gap: 0.6rem;
+    padding-block: 0;
+  }
+}
+
+/* A phone on its side: wheel and panel share the row, like on a laptop. */
+@media (min-width: 640px) and (max-width: 1023px) and (max-height: 540px) {
+  .dz-tool.dz-tool {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+    gap: 1rem;
+  }
+
+  .dz-tool > :last-child {
+    margin-top: 0;
+  }
+
+  .dz-tool .dz-wheel-size {
+    --around: 5rem;
+    max-width: max(11rem, calc(100vh - var(--dz-header) - var(--around)));
+    max-width: max(11rem, calc(100svh - var(--dz-header) - var(--around)));
+  }
+
+  .dz-tool .dz-spin {
+    padding-block: 0.6rem;
+    min-height: 2.75rem;
+  }
+
+  .dz-tool__wheel {
+    gap: 0.6rem;
+  }
+
+  .dz-tool__share button {
+    padding-inline: 0.7rem;
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 767px) {
+    /* The icon alone; screen readers still get the words. */
+    .dz-tool__share button {
+      gap: 0;
+      font-size: 0;
+    }
+  }
+
+  :root {
+    --dz-header: 3.25rem;
+  }
+
+  .dz-header nav > div {
+    height: 3.25rem;
+  }
+
+  .dz-header .dz-logo {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
 }
 
 /* ------------------------------------------------------------------------------------------ */
@@ -91,11 +383,13 @@ h4,
 }
 
 .dz-slice :is(h2, h3, p, li, a, span),
-.dz-slice a:hover {
+.dz-slice a:hover,
+.dz-ink-links a {
   color: hsl(var(--dz-ink));
 }
 
-.dz-slice a {
+.dz-slice a,
+.dz-ink-links a {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
@@ -257,7 +551,7 @@ h4,
 
 /* Under the logo, with a small tip that points up at it: a pointer, like the wheel's. */
 .dz-news[data-spot="logo"] {
-  top: calc(4.75rem + 1px + 12px);
+  top: calc(var(--dz-header) + 1px + 12px);
   bottom: auto;
 }
 
@@ -379,7 +673,7 @@ h4,
   z-index: 2;
   /* Starts right under the sticky header: Chromium crops the far edge of a canvas by as much as an
      opaque full-width box covers. */
-  --dz-scene-top: calc(4rem + 1px);
+  --dz-scene-top: calc(var(--dz-header) + 1px);
   top: var(--dz-scene-top);
   left: 0;
   width: 100%;
@@ -387,12 +681,6 @@ h4,
   height: calc(100lvh - var(--dz-scene-top));
   visibility: hidden;
   pointer-events: none;
-}
-
-@media (min-width: 1024px) {
-  .dz-scene {
-    --dz-scene-top: calc(4.75rem + 1px);
-  }
 }
 
 .dz-stage {
@@ -420,14 +708,14 @@ h4,
 /* Every wheel of the site on one drum, edge to edge. The box keeps its height, so nothing shifts. */
 .dz-gallery {
   position: relative;
-  height: clamp(23rem, 108vw, 33rem);
+  height: clamp(20rem, min(108vw, 82vh), 33rem);
   margin: 1.5rem -1rem 2.5rem;
   -webkit-tap-highlight-color: transparent;
 }
 
 @media (min-width: 768px) {
   .dz-gallery {
-    height: clamp(30rem, min(86vh, 56vw), 60rem);
+    height: clamp(22rem, min(80vh, 56vw), 60rem);
     margin: 2.5rem -2rem 3.5rem;
   }
 }
@@ -466,15 +754,13 @@ h4,
 .dz-story__title {
   --halo: hsl(var(--background));
   /* The wheel flies past behind this heading; the halo keeps it readable on any slice color. */
-  text-shadow:
-    0 0 3px var(--halo), 0 0 3px var(--halo), 0 0 6px var(--halo), 0 0 6px var(--halo), 0 0 12px var(--halo),
-    0 0 18px var(--halo);
+  text-shadow: 0 0 3px var(--halo), 0 0 3px var(--halo), 0 0 8px var(--halo), 0 0 8px var(--halo);
 }
 
 .dz-story__stage {
   position: sticky;
   z-index: 1;
-  top: 4rem;
+  top: var(--dz-header);
   display: flex;
   height: 38vh;
   height: 38svh;
@@ -529,7 +815,7 @@ h4,
   }
 
   .dz-story__stage > .dz-stage {
-    max-width: 72vh;
+    max-width: 68vh;
   }
 
   .dz-story__step,
@@ -548,6 +834,25 @@ h4,
   border-radius: clamp(1.5rem, 3vw, 2.5rem);
   overflow: hidden;
   overflow: clip;
+}
+
+.dz-step {
+  padding: clamp(1.5rem, min(3.2vw, 5.5vh), 2.5rem);
+}
+
+.dz-step .dz-numeral {
+  font-size: clamp(3.5rem, min(9vw, 13vh), 6rem);
+  margin-bottom: clamp(1rem, 5.5vh, 3.5rem);
+}
+
+.dz-step h3 {
+  font-size: clamp(1.75rem, min(4vw, 7.5vh), 3rem);
+}
+
+/* Never taller than the screen it is shown on. */
+.dz-screen {
+  max-width: 125vh;
+  margin-inline: auto;
 }
 
 .dz-numeral {
@@ -783,6 +1088,27 @@ h4,
   }
 }
 
+@keyframes dz-sun-turn {
+  to {
+    transform: rotate(60deg);
+  }
+}
+
+@keyframes dz-band-in {
+  from {
+    transform: perspective(1400px) rotateX(14deg) scale(0.86);
+  }
+  to {
+    transform: perspective(1400px);
+  }
+}
+
+@keyframes dz-dawn {
+  from {
+    transform: translateY(55%) rotate(-70deg);
+  }
+}
+
 @keyframes dz-progress {
   from {
     transform: scaleX(0);
@@ -827,6 +1153,29 @@ h4,
       animation-timing-function: var(--dz-ease);
     }
 
+    .dz-burst::before {
+      transform-origin: 50% 0;
+      animation: dz-band-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+      animation-timing-function: var(--dz-ease);
+    }
+
+    .dz-dawn img {
+      animation: dz-dawn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+      animation-timing-function: var(--dz-ease);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .dz-sun__rays {
+        animation: dz-sun-turn linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 110vh;
+      }
+    }
+
     .dz-progress {
       display: block;
       position: fixed;
@@ -836,10 +1185,14 @@ h4,
       right: 0;
       height: 4px;
       transform-origin: 0 50%;
-      background: repeating-linear-gradient(115deg, #ffcf3d 0 2.25rem, #ff9f0a 2.25rem 4.5rem);
+      background: hsl(var(--dz-ink));
       pointer-events: none;
       animation: dz-progress linear both;
       animation-timeline: scroll(root block);
+    }
+
+    .dark .dz-progress {
+      background: hsl(var(--primary));
     }
   }
 }

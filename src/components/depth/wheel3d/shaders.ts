@@ -74,9 +74,9 @@ void main() {
   vec2 at = vFace * min(1.0, 0.986 / max(r, 0.0001));
   vec3 paint = texture(uPicture, uCell.xy + uCell.zw * (vec2(0.5) + vec2(at.x, -at.y) * (232.0 / 480.0))).rgb;
   paint = mix(paint, uBlankColor, uBlank);
-  vec3 diffuse = paint * (mix(vec3(0.34, 0.34, 0.42), vec3(0.62, 0.62, 0.66), sky) + vec3(0.80, 0.78, 0.74) * lit);
+  vec3 diffuse = paint * (mix(vec3(0.30, 0.30, 0.36), vec3(0.52, 0.52, 0.55), sky) + vec3(0.70, 0.68, 0.64) * lit);
   vec3 h = normalize(l + v);
-  float fresnel = 0.035 + 0.965 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
+  float fresnel = 0.02 + 0.98 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
   float facing = max(dot(n, h), 0.0);
   // A tight highlight on the edges, and a wide soft one that sweeps across the face as it tilts.
   float glint = (pow(facing, 420.0) * 0.16 + pow(facing, 60.0) * 0.03) * lit;

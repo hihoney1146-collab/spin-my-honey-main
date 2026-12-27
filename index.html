@@ -9,10 +9,8 @@
     (function () {
       try {
         var theme = localStorage.getItem("onlinespinwheel-theme");
-        if (theme !== "light") document.documentElement.classList.add("dark");
-      } catch (e) {
-        document.documentElement.classList.add("dark");
-      }
+        if (theme === "dark") document.documentElement.classList.add("dark");
+      } catch (e) {}
     })();
   </script>
   <style>
@@ -21,7 +19,7 @@
       color-scheme: dark;
     }
     html:not(.dark) {
-      background: hsl(225 60% 98%);
+      background: hsl(46 100% 96%);
       color-scheme: light;
     }
     /* Clip crawler SEO shell until React commits (see App useLayoutEffect). */
@@ -97,7 +95,7 @@
   <meta name="twitter:description" content="Make random decisions fun with our interactive spin wheel." />
   <meta name="twitter:image" content="https://onlinespinwheel.fun/og-image.png" />
 
-  <meta name="theme-color" content="#0d1121" />
+  <meta name="theme-color" content="#ffcf3d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="format-detection" content="telephone=no" />
 

@@ -33,6 +33,10 @@ export const Terms = lazyWithPreload(() => import("./pages/Terms"));
 export const Disclaimer = lazyWithPreload(() => import("./pages/Disclaimer"));
 export const AllSpinWheelsPage = lazyWithPreload(() => import("./pages/AllSpinWheelsPage"));
 export const BlogIndex = lazyWithPreload(() => import("./pages/BlogIndex"));
+export const AuthorRajaJahangir = lazyWithPreload(() => import("./pages/AuthorRajaJahangir"));
+export const AuthorArmghanaZeeshan = lazyWithPreload(() => import("./pages/AuthorArmghanaZeeshan"));
+export const AuthorZohaZeeshan = lazyWithPreload(() => import("./pages/AuthorZohaZeeshan"));
+export const AuthorFaisalZahir = lazyWithPreload(() => import("./pages/AuthorFaisalZahir"));
 export const NotFound = lazyWithPreload(() => import("./pages/NotFound"));
 export const Embed = lazyWithPreload(() => import("./pages/Embed"));
 export const ResultPage = lazyWithPreload(() => import("./pages/ResultPage"));
@@ -63,6 +67,10 @@ const LAZY_PAGE_BY_PATH: Record<string, PreloadableComponent> = {
   "/disclaimer": Disclaimer,
   "/all-spin-wheels": AllSpinWheelsPage,
   "/blog": BlogIndex,
+  "/author/raja-jahangir": AuthorRajaJahangir,
+  "/author/armghana-zeeshan": AuthorArmghanaZeeshan,
+  "/author/zoha-zeeshan": AuthorZohaZeeshan,
+  "/author/faisal-zahir": AuthorFaisalZahir,
 };
 
 /** Preload the lazy page for a path, if it has one. Never rejects, so hydration always proceeds. */

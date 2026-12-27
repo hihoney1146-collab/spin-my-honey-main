@@ -45,7 +45,7 @@ const About = () => {
       <article className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
         <div className="relative text-center mb-10 md:mb-16 pt-6 pb-6 md:pt-16 md:pb-20">
           <HeadingWheels faces={["raffle-wheel", "home"]} />
-          <h1 className="relative z-[3] dz-display text-4xl sm:text-5xl md:text-6xl mb-6 text-foreground">
+          <h1 className="relative z-[3] dz-display dz-h2 mb-6 text-foreground">
             About Online Spin Wheel
           </h1>
           <p className="relative z-[3] text-lg md:text-xl text-muted-foreground">

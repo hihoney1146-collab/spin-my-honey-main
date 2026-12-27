@@ -1,5 +1,5 @@
 import type { WheelPageRecord } from "./wheelPages";
-import { getAllBlogPosts } from "@/data/blogPosts";
+import { getBlogSummaries } from "@/data/blogIndex";
 // Type-only: the copy itself arrives per wheel through src/lib/wheelContent.ts.
 import type { WheelUniqueContent, WheelUseCase } from "@/data/wheelUniqueContent";
 
@@ -831,7 +831,7 @@ export function getEnrichedContent(
 }
 
 export function getRelatedBlogPosts(slugs: string[]) {
-  const all = getAllBlogPosts();
+  const all = getBlogSummaries();
   return slugs
     .map((s) => all.find((b) => b.slug === s))
     .filter(Boolean) as Array<{

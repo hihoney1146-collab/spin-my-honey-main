@@ -73,6 +73,19 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
       },
+      // Yellow works as a fill; as words, lines and focus rings it takes a shade that can be seen on paper.
+      textColor: {
+        primary: {
+          DEFAULT: "hsl(var(--primary-text))",
+          foreground: "hsl(var(--primary-foreground))",
+        },
+      },
+      borderColor: {
+        primary: "hsl(var(--primary-line))",
+      },
+      ringColor: {
+        primary: "hsl(var(--ring))",
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",

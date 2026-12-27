@@ -9,10 +9,6 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { StaticJsonLdHandoff } from "@/components/StaticJsonLdHandoff";
 import { Suspense, useLayoutEffect, type ElementType } from "react";
 import Index from "./pages/Index";
-import AuthorRajaJahangir from "./pages/AuthorRajaJahangir";
-import AuthorFaisalZahir from "./pages/AuthorFaisalZahir";
-import AuthorArmghanaZeeshan from "./pages/AuthorArmghanaZeeshan";
-import AuthorZohaZeeshan from "./pages/AuthorZohaZeeshan";
 // Lazy pages live in lazyPages.ts so main.tsx can preload the current one before hydrating (see lazyWithPreload).
 import {
   About,
@@ -33,6 +29,10 @@ import {
   Terms,
   Disclaimer,
   AllSpinWheelsPage,
+  AuthorRajaJahangir,
+  AuthorArmghanaZeeshan,
+  AuthorZohaZeeshan,
+  AuthorFaisalZahir,
   BlogIndex,
   NotFound,
   Embed,
@@ -54,7 +54,7 @@ type AppRouterProps = {
 export const AppTree = ({ Router, routerProps = {} }: AppRouterProps) => {
   return (
   <QueryClientProvider client={queryClient}>
-    <ThemeProvider defaultTheme="dark" storageKey="onlinespinwheel-theme">
+    <ThemeProvider defaultTheme="light" storageKey="onlinespinwheel-theme">
       <TooltipProvider>
         <Toaster />
         <Sonner />
@@ -274,10 +274,38 @@ export const AppTree = ({ Router, routerProps = {} }: AppRouterProps) => {
                   </Suspense>
                 }
               />
-              <Route path="/author/raja-jahangir" element={<AuthorRajaJahangir />} />
-              <Route path="/author/armghana-zeeshan" element={<AuthorArmghanaZeeshan />} />
-              <Route path="/author/zoha-zeeshan" element={<AuthorZohaZeeshan />} />
-              <Route path="/author/faisal-zahir" element={<AuthorFaisalZahir />} />
+              <Route
+                path="/author/raja-jahangir"
+                element={
+                  <Suspense fallback={<PageLoadingFallback />}>
+                    <AuthorRajaJahangir />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/author/armghana-zeeshan"
+                element={
+                  <Suspense fallback={<PageLoadingFallback />}>
+                    <AuthorArmghanaZeeshan />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/author/zoha-zeeshan"
+                element={
+                  <Suspense fallback={<PageLoadingFallback />}>
+                    <AuthorZohaZeeshan />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/author/faisal-zahir"
+                element={
+                  <Suspense fallback={<PageLoadingFallback />}>
+                    <AuthorFaisalZahir />
+                  </Suspense>
+                }
+              />
               <Route path="/team/content" element={<Navigate to="/author/raja-jahangir" replace />} />
               <Route path="/team/ceo" element={<Navigate to="/author/armghana-zeeshan" replace />} />
               <Route path="/team/co-founder" element={<Navigate to="/author/zoha-zeeshan" replace />} />

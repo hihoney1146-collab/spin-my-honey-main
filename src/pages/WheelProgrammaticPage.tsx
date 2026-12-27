@@ -324,7 +324,7 @@ const WheelProgrammaticPage = () => {
               </h2>
               {/* This page's own wheel, copied live from the tool above. */}
               {hasWheelFace(page.slug) ? (
-                <WheelStage name="tilt" live faces={[page.slug]} className="hidden min-[900px]:block w-full max-w-[21rem]" />
+                <WheelStage name="tilt" live faces={[page.slug]} className="hidden min-[900px]:block w-full max-w-[min(21rem,56vh)]" />
               ) : null}
             </div>
             {hasWrittenHowTo ? (
@@ -396,9 +396,12 @@ const WheelProgrammaticPage = () => {
 
           {displayFaqs.length > 0 ? (
             <section className="dz-row" id="faq">
-              <h2 className="dz-display text-2xl md:text-[2rem]">
-                Frequently Asked Questions
-              </h2>
+              <div className="dz-row__side">
+                <h2 className="dz-display text-2xl md:text-[2rem] mb-4">
+                  Frequently Asked Questions
+                </h2>
+                <WheelStage name="equal" live faces={[page.slug]} className="hidden min-[900px]:block w-full max-w-[min(19rem,44vh)] mt-10" />
+              </div>
               <FaqAccordion
                 items={displayFaqs}
                 includeSchema
