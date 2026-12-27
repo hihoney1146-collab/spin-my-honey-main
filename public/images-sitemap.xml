@@ -2,21 +2,21 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://onlinespinwheel.fun/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/og-image.png</image:loc>
       <image:title>Online Spin Wheel, free random picker</image:title>
-      <image:caption>Colorful online spin wheel for names, numbers, prizes, and fair random decisions</image:caption>
+      <image:caption>The Online Spin Wheel logo, a coral and yellow wheel that winks, beside the site name</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/logo.png</image:loc>
       <image:title>Online Spin Wheel logo</image:title>
-      <image:caption>Online Spin Wheel brand logo</image:caption>
+      <image:caption>Online Spin Wheel logo: a coral and yellow wheel whose closed eye is the pointer</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/screenshots/home.webp</image:loc>
-      <image:title>Online Spin Wheel homepage wheel with seven names after a spin, stopped on Huda, with Huda in the Winner selected card</image:title>
-      <image:caption>The homepage wheel after one spin with its default list of seven names. The pointer on the right stopped on Huda, and the Winner selected card shows the same name.</image:caption>
+      <image:title>Online Spin Wheel homepage wheel with seven names after a spin, stopped on Jahangir, with Jahangir in the Winner selected card</image:title>
+      <image:caption>The homepage wheel after one spin with its default list of seven names. The pointer on the right stopped on Jahangir, and the Winner selected card shows the same name.</image:caption>
     </image:image>
   </url>
   <url>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://onlinespinwheel.fun/raffle-wheel</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/screenshots/raffle-wheel.webp</image:loc>
       <image:title>Raffle wheel in ticket numbers mode with tickets #001 to #020, stopped on ticket #014</image:title>
@@ -39,7 +39,7 @@
   </url>
   <url>
     <loc>https://onlinespinwheel.fun/random-name-picker-wheel</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/screenshots/random-name-picker-wheel.webp</image:loc>
       <image:title>Random name picker wheel with eight sample names after a spin, stopped on Emma</image:title>
@@ -48,7 +48,7 @@
   </url>
   <url>
     <loc>https://onlinespinwheel.fun/winner-picker-wheel</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/screenshots/winner-picker-wheel.webp</image:loc>
       <image:title>Winner picker wheel with six sample @handles after a spin, stopped on @alex</image:title>
@@ -57,7 +57,7 @@
   </url>
   <url>
     <loc>https://onlinespinwheel.fun/random-student-picker</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/screenshots/random-student-picker.webp</image:loc>
       <image:title>Random student picker with eight placeholder students after a spin, stopped on Student 1</image:title>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://onlinespinwheel.fun/classroom-spinner</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/screenshots/classroom-spinner.webp</image:loc>
       <image:title>Classroom spinner on the Student picker tab with eight names after a spin, stopped on Morgan</image:title>
@@ -75,7 +75,7 @@
   </url>
   <url>
     <loc>https://onlinespinwheel.fun/alphabet-spinner-wheel</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/screenshots/alphabet-spinner-wheel.webp</image:loc>
       <image:title>A to Z alphabet wheel with all 26 capital letters after a spin, stopped on T</image:title>
@@ -84,7 +84,7 @@
   </url>
   <url>
     <loc>https://onlinespinwheel.fun/abcd-spin-wheel</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/screenshots/abcd-spin-wheel.webp</image:loc>
       <image:title>ABCD wheel with four answer letters after a spin, stopped on D</image:title>
@@ -93,7 +93,7 @@
   </url>
   <url>
     <loc>https://onlinespinwheel.fun/random-number-wheel</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/screenshots/random-number-wheel.webp</image:loc>
       <image:title>Random number wheel with the numbers 1 to 10 after a spin, stopped on 1</image:title>
@@ -102,7 +102,7 @@
   </url>
   <url>
     <loc>https://onlinespinwheel.fun/zodiac-sign-wheel</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/screenshots/zodiac-sign-wheel.webp</image:loc>
       <image:title>Zodiac sign wheel with all 12 signs on equal slices after a spin, stopped on Cancer</image:title>
@@ -111,7 +111,7 @@
   </url>
   <url>
     <loc>https://onlinespinwheel.fun/random-color-wheel</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/screenshots/random-color-wheel.webp</image:loc>
       <image:title>Color wheel spinner with 12 slices, each painted in its own color, stopped on Green</image:title>
@@ -120,7 +120,7 @@
   </url>
   <url>
     <loc>https://onlinespinwheel.fun/outfit-picker-wheel</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/screenshots/outfit-picker-wheel.webp</image:loc>
       <image:title>Outfit picker wheel with 14 outfit ideas after a spin, stopped on Knit sweater + chinos</image:title>
@@ -129,7 +129,7 @@
   </url>
   <url>
     <loc>https://onlinespinwheel.fun/random-hobby-generator-wheel</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/screenshots/random-hobby-generator-wheel.webp</image:loc>
       <image:title>Random hobby generator with the Free to start filter on and 16 hobbies on the wheel, stopped on Yoga, with a first step for yoga below</image:title>
@@ -138,7 +138,7 @@
   </url>
   <url>
     <loc>https://onlinespinwheel.fun/team-generator-wheel</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/screenshots/team-generator-wheel.webp</image:loc>
       <image:title>Team generator settings with eight names, two teams and random team names on, above the result: Cosmic Hawks and Daring Comets with four members each</image:title>
@@ -147,7 +147,7 @@
   </url>
   <url>
     <loc>https://onlinespinwheel.fun/secret-santa-wheel-generator</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/screenshots/secret-santa-wheel-generator.webp</image:loc>
       <image:title>Secret Santa assignment mode with six names and one exclusion, Alex → Jordan, above six private reveal links</image:title>
@@ -192,7 +192,7 @@
   </url>
   <url>
     <loc>https://onlinespinwheel.fun/blog/fair-raffle-without-paper-tickets</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://onlinespinwheel.fun/blog-featured/fair-raffle-without-paper-tickets.jpg</image:loc>
       <image:title>Blog: fair raffle without paper tickets</image:title>

@@ -1,8 +1,8 @@
 {
   "routes": {
     "/": {
-      "hash": "330c2e7b7aafdbcc",
-      "lastmod": "2026-12-23"
+      "hash": "d605c9a9ed90a9cc",
+      "lastmod": "2026-12-27"
     },
     "/all-spin-wheels": {
       "hash": "1982f11c6f70e9e2",
@@ -14,7 +14,7 @@
     },
     "/about-us": {
       "hash": "e4ffe8645df17daf",
-      "lastmod": "2026-12-23"
+      "lastmod": "2026-12-27"
     },
     "/author/raja-jahangir": {
       "hash": "563a2b5f07cfcb34",
@@ -46,7 +46,7 @@
     },
     "/cookie-policy": {
       "hash": "23b2db46139c3b61",
-      "lastmod": "2026-09-21"
+      "lastmod": "2026-12-27"
     },
     "/disclaimer": {
       "hash": "fc5708df0d16455f",
@@ -73,8 +73,8 @@
       "lastmod": "2026-10-09"
     },
     "/wheel-of-names-alternative": {
-      "hash": "57b20ae5b0343d0b",
-      "lastmod": "2026-12-23"
+      "hash": "ce925ec7a3e70592",
+      "lastmod": "2026-12-26"
     },
     "/spin-wheel-fairness-study": {
       "hash": "30992caf21b174de",
@@ -82,7 +82,7 @@
     },
     "/press-kit": {
       "hash": "e3b0c44298fc1c14",
-      "lastmod": "2026-10-13"
+      "lastmod": "2026-12-27"
     },
     "/spin-wheel-widget": {
       "hash": "e3b0c44298fc1c14",
@@ -113,8 +113,8 @@
       "lastmod": "2026-12-03"
     },
     "/blog/fair-raffle-without-paper-tickets": {
-      "hash": "4c3336164c52fc9e",
-      "lastmod": "2026-09-03"
+      "hash": "ffc46169a5d60510",
+      "lastmod": "2026-12-26"
     },
     "/blog/kris-kringle-vs-secret-santa-guide": {
       "hash": "731d4c901b9e0b6c",
@@ -129,204 +129,204 @@
       "lastmod": "2026-12-22"
     },
     "/yes-or-no-wheel": {
-      "hash": "2026ca4083a99116",
-      "lastmod": "2026-10-11"
+      "hash": "18850cb55e862fc9",
+      "lastmod": "2026-12-26"
     },
     "/dinner-picker-wheel": {
-      "hash": "03809e87eaad382c",
-      "lastmod": "2026-12-23"
+      "hash": "6cde061bad9204f6",
+      "lastmod": "2026-12-26"
     },
     "/movie-picker-wheel": {
-      "hash": "4efd1957b0185c75",
-      "lastmod": "2026-12-21"
+      "hash": "c8ea17497959c25d",
+      "lastmod": "2026-12-26"
     },
     "/should-i-text-him-wheel": {
-      "hash": "ebf8916efc6e814e",
-      "lastmod": "2026-10-11"
+      "hash": "f4a6cfae04beca36",
+      "lastmod": "2026-12-26"
     },
     "/outfit-picker-wheel": {
-      "hash": "05bdba990e66b912",
-      "lastmod": "2026-12-22"
+      "hash": "2be16fa243d1b469",
+      "lastmod": "2026-12-26"
     },
     "/date-night-wheel": {
-      "hash": "1aac9522b6c6f802",
-      "lastmod": "2026-12-01"
+      "hash": "86575dd4a85a4c7b",
+      "lastmod": "2026-12-26"
     },
     "/coin-flip-wheel": {
-      "hash": "147a8a2356be9c09",
-      "lastmod": "2026-12-22"
+      "hash": "575e048ce3514d38",
+      "lastmod": "2026-12-26"
     },
     "/exercise-picker-wheel": {
-      "hash": "58f230b1070d7326",
-      "lastmod": "2026-12-20"
+      "hash": "0a0c4fbf45824033",
+      "lastmod": "2026-12-26"
     },
     "/zodiac-sign-wheel": {
-      "hash": "51173b75b7ea3607",
-      "lastmod": "2026-12-07"
+      "hash": "e46d010ee52a2606",
+      "lastmod": "2026-12-26"
     },
     "/daily-horoscope-wheel": {
-      "hash": "0ddbc911480af43a",
-      "lastmod": "2026-12-01"
+      "hash": "7d4a1551be961725",
+      "lastmod": "2026-12-26"
     },
     "/chinese-zodiac-wheel": {
-      "hash": "662f3c6d9d1c8c5d",
-      "lastmod": "2026-12-23"
+      "hash": "2fe07b6dc37ff978",
+      "lastmod": "2026-12-26"
     },
     "/random-name-picker-wheel": {
-      "hash": "705885b37bbd9af4",
-      "lastmod": "2026-12-23"
+      "hash": "9fa223f616c1dfda",
+      "lastmod": "2026-12-26"
     },
     "/random-number-wheel": {
-      "hash": "1fd266168bcb88ef",
-      "lastmod": "2026-12-22"
+      "hash": "09b9940289431e80",
+      "lastmod": "2026-12-26"
     },
     "/team-generator-wheel": {
-      "hash": "3a457755a382afa9",
-      "lastmod": "2026-12-22"
+      "hash": "0732dd21e2755f75",
+      "lastmod": "2026-12-26"
     },
     "/winner-picker-wheel": {
-      "hash": "11b744a829e36a14",
-      "lastmod": "2026-12-23"
+      "hash": "eb7cbafc2eb02163",
+      "lastmod": "2026-12-26"
     },
     "/pick-out-of-a-hat-generator": {
-      "hash": "ae0b6734f11b64c6",
-      "lastmod": "2026-09-03"
+      "hash": "1cae4bf7cbf8c560",
+      "lastmod": "2026-12-26"
     },
     "/nfl-team-picker-wheel": {
-      "hash": "b38770eabb3d4c6a",
-      "lastmod": "2026-12-23"
+      "hash": "54d55e8e6c6c2624",
+      "lastmod": "2026-12-26"
     },
     "/nba-team-picker-wheel": {
-      "hash": "9bbad38120ffb4da",
-      "lastmod": "2026-12-23"
+      "hash": "22256eb73f867292",
+      "lastmod": "2026-12-26"
     },
     "/mlb-team-picker-wheel": {
-      "hash": "3a38af3a13f83a04",
-      "lastmod": "2026-12-23"
+      "hash": "208825fbe20d198a",
+      "lastmod": "2026-12-26"
     },
     "/nhl-team-picker-wheel": {
-      "hash": "50e53f099dc9c71f",
-      "lastmod": "2026-12-23"
+      "hash": "555a6a5d55151868",
+      "lastmod": "2026-12-26"
     },
     "/college-football-team-picker-wheel": {
-      "hash": "d59f5f8c0ba185fd",
-      "lastmod": "2026-12-23"
+      "hash": "b19f55706163354f",
+      "lastmod": "2026-12-26"
     },
     "/soccer-team-picker-wheel": {
-      "hash": "0b2f2671d78ac969",
-      "lastmod": "2026-12-23"
+      "hash": "1137f98a4dcb04eb",
+      "lastmod": "2026-12-26"
     },
     "/alphabet-spinner-wheel": {
-      "hash": "b2239cf497aba777",
-      "lastmod": "2026-12-21"
+      "hash": "c0b1b79c03e1abfc",
+      "lastmod": "2026-12-26"
     },
     "/random-word-generator-wheel": {
-      "hash": "4e7e147db298c805",
-      "lastmod": "2026-12-07"
+      "hash": "9a6a38e95cb386db",
+      "lastmod": "2026-12-26"
     },
     "/random-country-wheel": {
-      "hash": "934e396942999092",
-      "lastmod": "2026-12-23"
+      "hash": "c57be70acb56573b",
+      "lastmod": "2026-12-26"
     },
     "/random-animal-picker-wheel": {
-      "hash": "a16e56ea78a77f58",
-      "lastmod": "2026-12-03"
+      "hash": "64e46a7e19df7f49",
+      "lastmod": "2026-12-26"
     },
     "/random-day-picker-wheel": {
-      "hash": "498355d2c52b133e",
-      "lastmod": "2026-12-07"
+      "hash": "284aad0be77d0fc1",
+      "lastmod": "2026-12-26"
     },
     "/random-student-picker": {
-      "hash": "dda1ddb74b422dd3",
-      "lastmod": "2026-12-23"
+      "hash": "c297da09e4fbfc2e",
+      "lastmod": "2026-12-26"
     },
     "/what-to-draw-wheel": {
-      "hash": "09ee75bf1bfed04d",
-      "lastmod": "2026-12-07"
+      "hash": "08c7043e04f644f6",
+      "lastmod": "2026-12-26"
     },
     "/abcd-spin-wheel": {
-      "hash": "22dd96b42d12128f",
-      "lastmod": "2026-10-23"
+      "hash": "fa53013518d7596a",
+      "lastmod": "2026-12-26"
     },
     "/twister-spinner-online": {
-      "hash": "5844ecc6a2770fff",
-      "lastmod": "2026-12-22"
+      "hash": "1b186492fcfb153a",
+      "lastmod": "2026-12-26"
     },
     "/fast-food-wheel": {
-      "hash": "b87f0fac22287ca1",
-      "lastmod": "2026-12-01"
+      "hash": "79fed590b2e52783",
+      "lastmod": "2026-12-26"
     },
     "/random-color-wheel": {
-      "hash": "195ffb593e740dc4",
-      "lastmod": "2026-12-23"
+      "hash": "40bbacba34ca9272",
+      "lastmod": "2026-12-26"
     },
     "/self-care-wheel": {
-      "hash": "47b79593bf6f1e5a",
-      "lastmod": "2026-12-23"
+      "hash": "92b9a94593e4c6df",
+      "lastmod": "2026-12-26"
     },
     "/pokemon-randomizer-wheel": {
-      "hash": "f5ade771c9a04ced",
-      "lastmod": "2026-12-23"
+      "hash": "eab72531d63c385f",
+      "lastmod": "2026-12-26"
     },
     "/secret-santa-wheel-generator": {
-      "hash": "8ee163c9a136ea01",
-      "lastmod": "2026-12-01"
+      "hash": "30ace1394eb311b4",
+      "lastmod": "2026-12-26"
     },
     "/horror-movie-picker-wheel": {
-      "hash": "ffb574d156d9a416",
-      "lastmod": "2026-12-01"
+      "hash": "30312d59840c531d",
+      "lastmod": "2026-12-26"
     },
     "/family-game-night-picker-wheel": {
-      "hash": "f3d61de00dce84fc",
-      "lastmod": "2026-12-07"
+      "hash": "5c3c83f8b8f1e603",
+      "lastmod": "2026-12-26"
     },
     "/bedtime-story-picker-wheel": {
-      "hash": "dae6f704812bfdcc",
-      "lastmod": "2026-12-07"
+      "hash": "e35e89a9e6bb8bb8",
+      "lastmod": "2026-12-26"
     },
     "/instagram-wheel-picker": {
-      "hash": "1e1decc3985a2f3c",
-      "lastmod": "2026-09-03"
+      "hash": "9de5327e9f7b7f3f",
+      "lastmod": "2026-12-26"
     },
     "/fortnite-drop-location-wheel": {
-      "hash": "e874fb42e88fbc6d",
-      "lastmod": "2026-12-22"
+      "hash": "27b336368baca54c",
+      "lastmod": "2026-12-26"
     },
     "/roblox-game-picker-wheel": {
-      "hash": "c29ed3b8fb805dca",
-      "lastmod": "2026-12-07"
+      "hash": "cb0c179d7aff5ad3",
+      "lastmod": "2026-12-26"
     },
     "/truth-or-dare-spinner-online": {
-      "hash": "e873cbe5b78ed3cb",
-      "lastmod": "2026-12-22"
+      "hash": "8a8f455db56ae65f",
+      "lastmod": "2026-12-26"
     },
     "/random-travel-destination-wheel": {
-      "hash": "cb07f10cfab57bb0",
-      "lastmod": "2026-12-07"
+      "hash": "5d8811b43170a7b5",
+      "lastmod": "2026-12-26"
     },
     "/random-hobby-generator-wheel": {
-      "hash": "831517c1a7c6be69",
-      "lastmod": "2026-12-23"
+      "hash": "ce9b2ad4b8fd27f5",
+      "lastmod": "2026-12-26"
     },
     "/raffle-wheel": {
-      "hash": "d1bdbabb798492ff",
-      "lastmod": "2026-12-04"
+      "hash": "b0bf9695d7c57d4d",
+      "lastmod": "2026-12-26"
     },
     "/prize-wheel": {
-      "hash": "87b066caad95ca5c",
-      "lastmod": "2026-12-01"
+      "hash": "efd639d171060480",
+      "lastmod": "2026-12-26"
     },
     "/classroom-spinner": {
-      "hash": "4fbbdaf6f2aae864",
-      "lastmod": "2026-12-23"
+      "hash": "8f251a173af6f5c4",
+      "lastmod": "2026-12-26"
     },
     "/breakfast-picker-wheel": {
-      "hash": "776ba60195d3ee00",
-      "lastmod": "2026-12-20"
+      "hash": "3773242318eb3f34",
+      "lastmod": "2026-12-26"
     },
     "/lunch-picker-wheel": {
-      "hash": "c6e646fa0a875e4b",
-      "lastmod": "2026-12-20"
+      "hash": "3a28f837e59a16a1",
+      "lastmod": "2026-12-26"
     }
   }
 }
