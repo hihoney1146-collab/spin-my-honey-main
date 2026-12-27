@@ -21,24 +21,55 @@ if (!fs.existsSync(logoSrc)) {
 fs.mkdirSync(publicDir, { recursive: true });
 // Palette PNG: about 37 KB instead of 171 KB, same 460x485 size and transparency
 // (mean color difference under 3 of 255 on visible pixels, checked 2026-12-22).
-// src/assets/logo.png stays the full-quality master for the favicons and og-image below.
+// src/assets/logo.png stays the full-quality master for the header logo and og-image below.
 await sharp(logoSrc)
   .png({ palette: true, quality: 90, effort: 10, compressionLevel: 9 })
   .toFile(logoDest);
 
-// Properly sized icons so browsers do not download the full logo as a favicon
-const iconTargets = [
-  ["favicon-32x32.png", 32],
-  ["favicon.ico", 48],
+// Icons come from icon.svg, the logo redrawn so its petals reach every edge. Google Search, iOS and
+// Android crop the square to their own shape, so it has no transparent or white margin. Google shows
+// icon-192.png; keep that URL stable.
+const iconSrc = path.join(root, "src", "assets", "icon.svg");
+const renderIcon = (size) => sharp(iconSrc, { density: 288 }).resize(size, size, { kernel: "lanczos3" });
+for (const [name, size] of [
   ["apple-touch-icon.png", 180],
   ["icon-192.png", 192],
-];
-for (const [name, size] of iconTargets) {
-  await sharp(logoSrc)
-    .resize(size, size, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .png({ compressionLevel: 9 })
-    .toFile(path.join(publicDir, name));
+  ["icon-512.png", 512],
+]) {
+  await renderIcon(size).flatten().png({ compressionLevel: 9 }).toFile(path.join(publicDir, name));
 }
+
+// Browser tabs do not crop, so these two are round already.
+const roundIcon = async (size) => {
+  const mask = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><circle cx="50%" cy="50%" r="50%"/></svg>`,
+  );
+  return renderIcon(size)
+    .ensureAlpha()
+    .composite([{ input: mask, blend: "dest-in" }])
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+};
+fs.writeFileSync(path.join(publicDir, "favicon-32x32.png"), await roundIcon(32));
+
+// A real .ico: a small directory followed by one PNG per size.
+const icoSizes = [16, 32, 48];
+const icoImages = await Promise.all(icoSizes.map(roundIcon));
+const icoHeader = Buffer.alloc(6 + 16 * icoSizes.length);
+icoHeader.writeUInt16LE(1, 2);
+icoHeader.writeUInt16LE(icoSizes.length, 4);
+let icoOffset = icoHeader.length;
+icoSizes.forEach((size, i) => {
+  const at = 6 + 16 * i;
+  icoHeader.writeUInt8(size, at);
+  icoHeader.writeUInt8(size, at + 1);
+  icoHeader.writeUInt16LE(1, at + 4);
+  icoHeader.writeUInt16LE(32, at + 6);
+  icoHeader.writeUInt32LE(icoImages[i].length, at + 8);
+  icoHeader.writeUInt32LE(icoOffset, at + 12);
+  icoOffset += icoImages[i].length;
+});
+fs.writeFileSync(path.join(publicDir, "favicon.ico"), Buffer.concat([icoHeader, ...icoImages]));
 
 // Header logo: shown at 40 to 56 CSS px, so 112 px covers 2x screens. Palette PNG,
 // 5.5 KB instead of the old 168 px file at 32 KB (no visible difference, 2026-12-23).
