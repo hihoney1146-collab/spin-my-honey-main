@@ -268,7 +268,7 @@ const WheelProgrammaticPage = () => {
                     to={`/${w.slug}`}
                     className="dz-pill dz-pill--wheel"
                   >
-                    <WheelThumb slug={w.slug} />
+                    <WheelThumb slug={w.slug} name={w.anchor} />
                     {w.anchor}
                   </Link>
                 </li>

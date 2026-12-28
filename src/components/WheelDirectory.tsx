@@ -61,7 +61,7 @@ export function WheelDirectory() {
                           to={`/${w.slug}`}
                           className="flex items-center gap-3 -mx-3 px-3 py-1.5 text-base leading-snug text-foreground/90 no-underline rounded-xl transition-colors duration-150 hover:bg-muted hover:text-foreground"
                         >
-                          <WheelThumb slug={w.slug} className="w-9 h-9" />
+                          <WheelThumb slug={w.slug} name={labelOf(w)} className="w-9 h-9" />
                           {labelOf(w)}
                         </Link>
                       </li>

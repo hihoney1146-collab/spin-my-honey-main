@@ -38,7 +38,7 @@ export const WheelGallery = ({ labels }: WheelGalleryProps) => {
     <div ref={ref} aria-hidden="true" data-wheel-gallery="" className="dz-gallery">
       <img
         src="/wheels/all.webp"
-        alt=""
+        alt="Every specialty spin wheel on Online Spin Wheel, side by side"
         width={3740}
         height={1020}
         loading="lazy"

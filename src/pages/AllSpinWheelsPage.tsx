@@ -63,7 +63,7 @@ function WheelCategoryCards({
                   to={`/${w.slug}`}
                   className="dz-pill dz-pill--wheel"
                 >
-                  <WheelThumb slug={w.slug} />
+                  <WheelThumb slug={w.slug} name={w.title} />
                   {w.title}
                 </Link>
               </li>

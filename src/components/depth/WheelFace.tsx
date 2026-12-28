@@ -1,12 +1,16 @@
 import { hasThumb, smallFaceSrc } from "@/data/wheelFaces";
 import { cn } from "@/lib/utils";
 
-/** The small picture shown beside a link to that wheel. Renders nothing for tools without one. */
-export const WheelThumb = ({ slug, className }: { slug: string; className?: string }) =>
+/**
+ * The small picture shown beside a link to that wheel. Renders nothing for tools without one.
+ * The alt text is for image search and site checkers; screen readers skip the picture, since the
+ * link beside it already says the name.
+ */
+export const WheelThumb = ({ slug, name, className }: { slug: string; name: string; className?: string }) =>
   hasThumb(slug) ? (
     <img
       src={smallFaceSrc(slug)}
-      alt=""
+      alt={`${name} preview`}
       aria-hidden="true"
       width={144}
       height={144}

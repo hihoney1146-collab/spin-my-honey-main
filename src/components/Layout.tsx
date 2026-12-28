@@ -248,7 +248,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       </main>
 
       <div aria-hidden="true" className="dz-dawn">
-        <img src={logo} alt="" width={352} height={352} loading="lazy" decoding="async" />
+        <img src={logo} alt="Online Spin Wheel logo, a winking wheel" width={352} height={352} loading="lazy" decoding="async" />
       </div>
 
       {/* The footer is always dark, in both themes. */}
