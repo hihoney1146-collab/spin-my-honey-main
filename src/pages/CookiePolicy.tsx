@@ -76,7 +76,7 @@ const CookiePolicy = () => {
               lifespan:
             </p>
             <div tabIndex={0} className="overflow-x-auto rounded-lg border border-border/60">
-              <table className="w-full min-w-[640px] text-sm border-collapse">
+              <table className="dz-table dz-table--stack w-full sm:min-w-[640px] text-sm border-collapse">
                 <thead>
                   <tr className="border-b-2 border-primary/20 bg-primary/5">
                     <th className="text-left p-3 font-semibold text-foreground">
@@ -98,15 +98,15 @@ const CookiePolicy = () => {
                     <td className="p-3 font-semibold text-foreground">
                       Strictly Necessary
                     </td>
-                    <td className="p-3">
+                    <td data-label="Purpose" className="p-3">
                       Essential for the core operation of the site (e.g., ensuring the
                       wheel spins properly without lagging). No user consent is
                       required for these.
                     </td>
-                    <td className="p-3">
+                    <td data-label="Examples" className="p-3">
                       Session IDs, security tokens.
                     </td>
-                    <td className="p-3">
+                    <td data-label="Duration" className="p-3">
                       Session (deleted when you close your browser) or up to 1 year.
                     </td>
                   </tr>
@@ -114,37 +114,37 @@ const CookiePolicy = () => {
                     <td className="p-3 font-semibold text-foreground">
                       Performance &amp; Analytics
                     </td>
-                    <td className="p-3">
+                    <td data-label="Purpose" className="p-3">
                       Used to analyze site usage so we can improve speed, features and
                       user experience (e.g., tracking page load times).
                     </td>
-                    <td className="p-3">
+                    <td data-label="Examples" className="p-3">
                       Google Analytics (_ga, _gid). Data is aggregated and anonymized.
                     </td>
-                    <td className="p-3">Up to 2 years.</td>
+                    <td data-label="Duration" className="p-3">Up to 2 years.</td>
                   </tr>
                   <tr className="border-b border-border/50 align-top">
                     <td className="p-3 font-semibold text-foreground">Functional</td>
-                    <td className="p-3">
+                    <td data-label="Purpose" className="p-3">
                       Remember your previous choices and settings (e.g., saved wheel
                       entries, color preferences or language).
                     </td>
-                    <td className="p-3">
+                    <td data-label="Examples" className="p-3">
                       Preference and local storage cookies.
                     </td>
-                    <td className="p-3">Up to 1 year.</td>
+                    <td data-label="Duration" className="p-3">Up to 1 year.</td>
                   </tr>
                   <tr className="align-top">
                     <td className="p-3 font-semibold text-foreground">
                       Targeting &amp; advertising (only if advertising is enabled)
                     </td>
-                    <td className="p-3">
+                    <td data-label="Purpose" className="p-3">
                       Google AdSense/DoubleClick DART for ads and measurement.
                     </td>
-                    <td className="p-3">
+                    <td data-label="Examples" className="p-3">
                       Google DoubleClick DART, Ad IDs based on browsing habits.
                     </td>
-                    <td className="p-3">Up to 13 months.</td>
+                    <td data-label="Duration" className="p-3">Up to 13 months.</td>
                   </tr>
                 </tbody>
               </table>

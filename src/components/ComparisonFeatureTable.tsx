@@ -14,7 +14,7 @@ export function ComparisonFeatureTable({
   return (
     <div tabIndex={0} className="overflow-x-auto my-6">
       <h2 className="text-xl md:text-2xl font-bold mb-4">{title}</h2>
-      <table className="w-full text-sm md:text-base border-collapse min-w-[520px]">
+      <table className="dz-table w-full text-sm md:text-base border-collapse sm:min-w-[520px]">
         {caption ? <caption className="sr-only">{caption}</caption> : null}
         <thead>
           <tr className="border-b border-border">

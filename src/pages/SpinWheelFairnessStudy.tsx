@@ -157,7 +157,7 @@ const SpinWheelFairnessStudy = () => {
               {summary.maxDeviationPct}%
             </p>
             <div tabIndex={0} className="overflow-x-auto">
-              <table className="w-full text-sm border-collapse min-w-[480px]">
+              <table className="dz-table w-full text-sm border-collapse sm:min-w-[480px]">
                 <thead>
                   <tr className="border-b border-border">
                     <th scope="col" className="text-left py-2 pr-4 font-semibold">

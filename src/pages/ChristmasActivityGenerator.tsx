@@ -324,7 +324,7 @@ const ChristmasActivityGenerator = () => {
                 <h2 className="text-xl md:text-2xl font-bold">
                   Your {activeModeInfo?.label.toLowerCase()} plan
                 </h2>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <Button variant="outline" size="sm" onClick={handleCopyLink} className="gap-2">
                     <Link2 className="h-4 w-4" aria-hidden="true" />
                     Copy link

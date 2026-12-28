@@ -901,7 +901,7 @@ export function CoinFlipWheel({ presetOptionLabels }: CoinFlipWheelProps) {
         ) : null}
       </Card>
 
-      <Card className="p-6 md:p-8">
+      <Card className="dz-first p-6 md:p-8">
         <div
           className="flex flex-col items-center gap-5"
           style={{ perspective: "1000px" }}

@@ -145,19 +145,19 @@ export const CookieConsent = () => {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 w-full md:w-auto shrink-0">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full md:w-auto shrink-0">
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => applyChoice("declined")}
-                className="flex-1 md:flex-none"
+                className="flex-1 md:flex-none px-3 sm:px-4"
               >
                 Decline non-essential
               </Button>
               <Button
                 type="button"
                 onClick={() => applyChoice("accepted")}
-                className="flex-1 md:flex-none bg-primary text-primary-foreground hover:bg-primary/90"
+                className="flex-1 md:flex-none px-3 sm:px-4 bg-primary text-primary-foreground hover:bg-primary/90"
               >
                 Accept all
               </Button>

@@ -133,7 +133,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                 />
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="dz-font text-[1.35rem] lg:text-2xl font-extrabold tracking-tight leading-none text-foreground whitespace-nowrap">
+                <span className="dz-font text-[clamp(1.05rem,5.6vw,1.35rem)] lg:text-2xl font-extrabold tracking-tight leading-none text-foreground whitespace-nowrap">
                   Online Spin Wheel
                 </span>
               </div>
@@ -182,7 +182,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                   className="w-[85vw] max-w-[340px] sm:w-[340px] flex flex-col overflow-y-auto"
                 >
                   <SheetHeader>
-                    <SheetTitle className="flex items-center gap-2">
+                    <SheetTitle className="flex items-center gap-2 pr-6">
                       <OptimizedImage
                         src={logo}
                         alt="Online Spin Wheel Logo"
@@ -257,9 +257,9 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
         <div className="bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Main Footer Content */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 sm:gap-10 lg:gap-8 pt-12 md:pt-16 pb-12 md:pb-16">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-5 gap-y-9 sm:gap-10 lg:gap-8 pt-12 md:pt-16 pb-12 md:pb-16">
             {/* Column 1: Brand + contact */}
-            <div className="sm:col-span-2 lg:col-span-1">
+            <div className="col-span-2 lg:col-span-1">
               <Link to="/" className="inline-flex items-center gap-2 mb-4 group">
                 <OptimizedImage
                   src={logo}

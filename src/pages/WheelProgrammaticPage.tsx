@@ -161,8 +161,8 @@ const WheelProgrammaticPage = () => {
         </script>
       </Helmet>
 
-      <article className="relative container mx-auto px-4 pt-3 pb-8 md:pt-5 md:pb-12 max-w-5xl">
-        <nav aria-label="Breadcrumb" className="mb-3 md:mb-4">
+      <article className="dz-wheel-page relative container mx-auto px-4 pt-3 pb-8 md:pt-5 md:pb-12 max-w-5xl">
+        <nav aria-label="Breadcrumb" className="dz-crumbs mb-3 md:mb-4">
           <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
             <li>
               <Link to="/" className="hover:text-primary transition-colors">
@@ -188,7 +188,7 @@ const WheelProgrammaticPage = () => {
           </p>
         ) : null}
 
-        <h1 className="dz-display text-[1.9rem] sm:text-4xl md:text-[2.6rem] mb-2 text-foreground">
+        <h1 className="dz-display text-[clamp(1.5rem,6.6vw,1.9rem)] sm:text-4xl md:text-[2.6rem] mb-2 text-foreground">
           {page.h1}
         </h1>
         <div className="flex flex-wrap items-baseline gap-x-3 mb-3">
@@ -199,7 +199,7 @@ const WheelProgrammaticPage = () => {
           </p>
         </div>
 
-        <div className="mb-6">
+        <div className="dz-wheel-page__tool mb-6">
           <WheelBySlug
             slug={page.slug}
             presetOptionLabels={
@@ -354,7 +354,7 @@ const WheelProgrammaticPage = () => {
               ) : null}
               {section.table ? (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm md:text-base border-collapse">
+                  <table className="dz-table w-full text-left text-sm md:text-base border-collapse">
                     <thead>
                       <tr className="border-b border-border">
                         <th className="py-2 pr-4 font-semibold text-foreground">

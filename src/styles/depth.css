@@ -165,6 +165,8 @@ svg.text-primary {
   height: min(100vh, 40rem);
   height: min(100svh, 40rem);
   overflow: hidden;
+  /* Never past the end of a short page, onto the footer. */
+  max-height: 100%;
   background: var(--dz-sun-a);
   clip-path: ellipse(max(88vw, 34rem) 100% at 50% 0);
   pointer-events: none;
@@ -291,6 +293,159 @@ svg.text-primary {
   }
 }
 
+/* ------------------------------------------------------------------------------------------ */
+/* Phones and tablets                                                                          */
+/* ------------------------------------------------------------------------------------------ */
+
+/* iPhones zoom the whole page when a field with smaller text is tapped, and stay zoomed. */
+@media (pointer: coarse), (max-width: 1023px) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
+  textarea,
+  select {
+    font-size: max(16px, 1rem) !important;
+  }
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+  .dz-reveal:not(:focus-visible) {
+    opacity: 0;
+  }
+
+  .group:hover > .dz-reveal {
+    opacity: 1;
+  }
+}
+
+/* Wheel pages open on the title and the wheel. Its settings follow, then the entries. */
+@media (max-width: 1023px) {
+  .dz-wheel-page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dz-wheel-page > * {
+    order: 3;
+    max-width: 100%;
+  }
+
+  .dz-wheel-page > :is(.dz-crumbs, h1) {
+    order: 1;
+  }
+
+  .dz-wheel-page > .dz-wheel-page__tool {
+    order: 2;
+  }
+
+  .dz-crumbs ol {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .dz-crumbs li:last-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dz-wheel-page__tool .dz-tool {
+    padding-inline: 0;
+  }
+
+  .dz-wheel-page__tool .dz-wheel-size {
+    --around: 17rem;
+  }
+
+  .dz-wheel-page__tool div:has(> :is(.dz-tool, .dz-first)) {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .dz-wheel-page__tool div:has(> :is(.dz-tool, .dz-first)) > * {
+    order: 2;
+    min-width: 0;
+    margin-block: 0;
+  }
+
+  .dz-wheel-page__tool div:has(> :is(.dz-tool, .dz-first)) > :is(.dz-tool, .dz-first) {
+    order: 1;
+  }
+
+  .dz-wheel-page__tool .dz-first ~ * {
+    order: 1;
+  }
+}
+
+/* Where the wheel and the entries are stacked, the settings go between the two. */
+@media (max-width: 639px), (max-width: 1023px) and (min-height: 541px) {
+  .dz-wheel-page__tool div:has(> .dz-tool) > .dz-tool {
+    display: contents;
+  }
+
+  .dz-wheel-page__tool div:has(> .dz-tool) > .dz-tool > * {
+    order: 1;
+  }
+
+  .dz-wheel-page__tool div:has(> .dz-tool) > .dz-tool > :last-child:not(.dz-tool__wheel) {
+    order: 3;
+    margin-top: 0;
+  }
+
+  .dz-wheel-page__tool div:has(> .dz-tool) > .dz-tool ~ * {
+    order: 4;
+  }
+}
+
+/* A long address or button breaks onto a second line before it leaves the screen. */
+@media (max-width: 639px) {
+  #main-content a {
+    overflow-wrap: anywhere;
+  }
+
+  .dz-tool-panel button,
+  .dz-wheel-page__tool .bg-card button[class*="whitespace-nowrap"] {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+/* Tables fit the screen instead of running off its right side. */
+@media (max-width: 639px) {
+  .dz-table :is(th, td) {
+    padding-right: 0.6rem;
+    overflow-wrap: break-word;
+  }
+
+  .dz-table :is(th, td):last-child {
+    padding-right: 0;
+  }
+
+  .dz-table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .dz-table--stack :is(tbody, tr, td) {
+    display: block;
+  }
+
+  .dz-table--stack tr {
+    padding: 0.9rem 1rem;
+  }
+
+  .dz-table--stack td {
+    padding: 0.2rem 0;
+  }
+
+  .dz-table--stack td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: hsl(var(--foreground));
+  }
+}
+
 /* The winner and both buttons on one screen, however short it is. */
 @media (max-height: 460px) {
   .dz-winner.dz-winner {
@@ -325,6 +480,14 @@ svg.text-primary {
     --around: 5rem;
     max-width: max(11rem, calc(100vh - var(--dz-header) - var(--around)));
     max-width: max(11rem, calc(100svh - var(--dz-header) - var(--around)));
+  }
+
+  .dz-wheel-page h1.dz-display {
+    font-size: 1.5rem;
+  }
+
+  .dz-tool .dz-result {
+    max-width: 100%;
   }
 
   .dz-tool .dz-spin {
@@ -702,7 +865,8 @@ svg.text-primary {
 /* Every wheel of the site on one drum, edge to edge. The box keeps its height, so nothing shifts. */
 .dz-gallery {
   position: relative;
-  height: clamp(20rem, min(108vw, 82vh), 33rem);
+  /* As tall as wide: three whole wheels a row, also in the flat picture. */
+  height: min(100vw, 33rem);
   margin: 1.5rem -1rem 2.5rem;
   -webkit-tap-highlight-color: transparent;
 }
@@ -978,6 +1142,13 @@ svg.text-primary {
   }
 }
 
+/* On a phone a card fills the screen, so a tilt half-way reads as a crooked page: it only slides up. */
+@keyframes dz-slide {
+  from {
+    transform: translateY(36px);
+  }
+}
+
 @keyframes dz-deal {
   from {
     transform: perspective(1200px) translate3d(calc(var(--fan, 0) * -70px), 110px, -260px) rotateX(-48deg)
@@ -1077,6 +1248,22 @@ svg.text-primary {
       animation-timeline: view();
       animation-range: entry 0% cover 40%;
       animation-timing-function: var(--dz-ease);
+    }
+
+    @media (max-width: 1023px), (hover: none) {
+      .dz-rise,
+      .dz-row,
+      .dz-plate:not(.dz-still),
+      .dz-stagger > *,
+      .dz-fan > * {
+        animation-name: dz-slide;
+        animation-range: entry 0px entry 160px;
+      }
+
+      .dz-screen,
+      .dz-burst::before {
+        animation: none;
+      }
     }
 
     .dz-dawn img {

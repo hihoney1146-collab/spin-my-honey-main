@@ -19,8 +19,18 @@ export const GALLERY_RADIUS = 0.45;
 const ROLL = 5.6;
 const EDGE = 1.22;
 
-/** Drum radius in gaps, for a stage this wide. Wide enough to fill it, small enough to curve away. */
-export const drumRadius = (width: number, gap: number): number => clamp((width * 0.8) / gap, 1.7, 4.8);
+/** Below this stage width the whole drum stays inside the screen. */
+const NARROW = 768;
+
+/**
+ * Drum radius in gaps, for a stage this wide. On a phone every wheel turns out of view before the
+ * edge of the screen, so none is cut; on wider stages the rows run past both edges.
+ */
+export const drumRadius = (width: number, gap: number): number => {
+  if (width >= NARROW) return clamp((width * 0.8) / gap, 1.7, 4.8);
+  const half = width / gap / 2 - 0.04;
+  return clamp(Math.sqrt(Math.max(0, half * half - GALLERY_RADIUS * GALLERY_RADIUS)), 0.9, 4.8);
+};
 
 /**
  * All wheels sit on a wide drum, in rows that roll in turn to the left and to the right as the page

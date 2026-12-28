@@ -1564,7 +1564,7 @@ export const SpinWheel = ({
         {/* Winner Display */}
         {winner ? (
           <Card
-            className="dz-wheel-size w-full mx-auto border-2 shadow-2xl animate-in fade-in zoom-in-95 duration-500 relative overflow-hidden backdrop-blur-xl"
+            className="dz-wheel-size dz-result w-full mx-auto border-2 shadow-2xl animate-in fade-in zoom-in-95 duration-500 relative overflow-hidden backdrop-blur-xl"
             style={{
               background: `linear-gradient(135deg, ${winnerColor}24 0%, hsl(var(--card) / 0.96) 44%, ${winnerColor}18 100%)`,
               borderColor: winnerColor,
@@ -1606,7 +1606,7 @@ export const SpinWheel = ({
 
                 <div className="min-w-0 text-center">
                   <p
-                    className="text-2xl font-black leading-tight tracking-normal sm:text-3xl lg:text-4xl"
+                    className="break-words text-2xl font-black leading-tight tracking-normal sm:text-3xl lg:text-4xl"
                     style={{
                       color: winnerTextOnCard,
                       textShadow: `0 0 22px ${winnerColor}33`,
@@ -2055,7 +2055,7 @@ export const SpinWheel = ({
                     onClick={() => removeEntry(entry.id)}
                     size="icon"
                     variant="ghost"
-                    className="dz-hit h-7 w-7 text-muted-foreground hover:text-white hover:bg-red-600 lg:opacity-0 lg:group-hover:opacity-100 lg:focus:opacity-100 transition-all flex-shrink-0 border border-transparent hover:border-red-400 rounded-md"
+                    className="dz-hit h-7 w-7 text-muted-foreground hover:text-white hover:bg-red-600 dz-reveal transition-all flex-shrink-0 border border-transparent hover:border-red-400 rounded-md"
                     title="Remove"
                     aria-label={`Remove entry ${entry.text || "untitled"}`}
                   >
@@ -2085,11 +2085,11 @@ export const SpinWheel = ({
             <div className="flex flex-col items-center gap-4">
               <img src={logo} alt="" width={96} height={96} className="dz-logo-cheer h-20 w-20 lg:h-24 lg:w-24" />
               <div
-                className="px-6 py-4 lg:px-8 lg:py-6 rounded-xl shadow-2xl border-4 border-white transform hover:scale-105 transition-transform"
+                className="max-w-full px-6 py-4 lg:px-8 lg:py-6 rounded-xl shadow-2xl border-4 border-white transform hover:scale-105 transition-transform"
                 style={{ backgroundColor: winnerColor }}
               >
                 <p
-                  className="text-2xl lg:text-3xl font-bold text-center drop-shadow-lg"
+                  className="text-2xl lg:text-3xl font-bold text-center break-words drop-shadow-lg"
                   style={{ color: winnerTextOnColor }}
                 >
                   {winner}
@@ -2106,12 +2106,12 @@ export const SpinWheel = ({
                 sourceSlug={resultProofSlug}
               />
             ) : null}
-            <div className="flex gap-2 lg:gap-3 w-full">
+            <div className="flex flex-wrap gap-2 lg:gap-3 w-full">
               <Button
                 onClick={() => setShowWinnerDialog(false)}
                 size="lg"
                 variant="outline"
-                className="flex-1 text-sm lg:text-base"
+                className="flex-1 px-3 sm:px-8 text-sm lg:text-base"
               >
                 Close
               </Button>
@@ -2120,7 +2120,7 @@ export const SpinWheel = ({
                   onClick={removeWinner}
                   size="lg"
                   variant="destructive"
-                  className="flex-1 text-sm lg:text-base"
+                  className="flex-1 px-3 sm:px-8 text-sm lg:text-base"
                 >
                   <Trash2 className="mr-2 h-3.5 w-3.5 lg:h-4 lg:w-4" />
                   Remove Winner
