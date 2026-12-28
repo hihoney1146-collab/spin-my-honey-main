@@ -270,7 +270,7 @@ const About = () => {
                 </p>
                 <p>
                   Our old mark, the rainbow pinwheel{" "}
-                  <img src={oldLogo} alt="" width={28} height={28} loading="lazy" className="inline-block h-7 w-7 align-middle" />
+                  <img src={oldLogo} alt="our earlier rainbow pinwheel logo" width={28} height={28} loading="lazy" className="inline-block h-7 w-7 align-middle" />
                   , looked much like other spinner sites. We wanted one you can recognize in a
                   crowded row of browser tabs. The wheels, and how they pick, did not change.
                 </p>
