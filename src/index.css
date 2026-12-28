@@ -126,18 +126,16 @@ All colors MUST be HSL.
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 
-  /* Smooth scrolling + slim scroll indicator (Firefox) so the gutter feels smaller */
+  /* No smooth scrolling here: it made every new page slide up from the old scroll position. */
   html {
-    scroll-behavior: smooth;
+    /* A section a link jumps to stops below the sticky header, not behind it. */
+    scroll-padding-top: calc(var(--dz-header, 4rem) + 1rem);
+    /* Slim scroll indicator (Firefox) so the gutter feels smaller */
     scrollbar-width: thin;
     scrollbar-color: hsl(var(--muted-foreground) / 0.4) transparent;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
     *,
     *::before,
     *::after {

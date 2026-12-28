@@ -2,10 +2,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Route, Navigate } from "react-router-dom";
 import { LayoutWrapper } from "@/components/LayoutWrapper";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { ScrollToTop } from "@/components/ScrollToTop";
+import { PageSwitch } from "@/components/PageSwitch";
 import { StaticJsonLdHandoff } from "@/components/StaticJsonLdHandoff";
 import { Suspense, useLayoutEffect, type ElementType } from "react";
 import Index from "./pages/Index";
@@ -60,10 +60,9 @@ export const AppTree = ({ Router, routerProps = {} }: AppRouterProps) => {
         <Sonner />
         <ReferralTracker />
         <Router {...routerProps}>
-          <ScrollToTop />
           <StaticJsonLdHandoff />
           <CookieConsent />
-          <Routes>
+          <PageSwitch>
             <Route element={<LayoutWrapper />}>
               <Route path="/" element={<Index />} />
               <Route
@@ -427,7 +426,7 @@ export const AppTree = ({ Router, routerProps = {} }: AppRouterProps) => {
                 </Suspense>
               }
             />
-          </Routes>
+          </PageSwitch>
         </Router>
       </TooltipProvider>
     </ThemeProvider>

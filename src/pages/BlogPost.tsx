@@ -374,10 +374,10 @@ const BlogPost = () => {
             const HeadingTag: "h2" | "h3" = numbered ? "h2" : "h3";
             const h2Class =
               i === 0 && numbered
-                ? "mt-0 mb-4 scroll-mt-28 text-[1.65rem] font-bold leading-snug text-foreground sm:text-[1.75rem]"
-                : "mt-10 mb-4 scroll-mt-28 text-[1.65rem] font-bold leading-snug text-foreground sm:text-[1.75rem]";
+                ? "mt-0 mb-4 text-[1.65rem] font-bold leading-snug text-foreground sm:text-[1.75rem]"
+                : "mt-10 mb-4 text-[1.65rem] font-bold leading-snug text-foreground sm:text-[1.75rem]";
             const h3Class =
-              "mt-8 mb-3 scroll-mt-28 text-xl font-bold leading-snug text-foreground";
+              "mt-8 mb-3 text-xl font-bold leading-snug text-foreground";
 
             return (
               <div key={i}>
@@ -509,7 +509,7 @@ const BlogPost = () => {
         {post.faqs && post.faqs.length > 0 ? (
           <section
             id="frequently-asked-questions"
-            className="scroll-mt-28 mt-10 sm:mt-12 md:mt-14"
+            className="mt-10 sm:mt-12 md:mt-14"
           >
             <h2 className="mb-6 text-[1.65rem] font-bold leading-snug text-foreground sm:text-[1.75rem]">
               {faqSectionNumber > 0

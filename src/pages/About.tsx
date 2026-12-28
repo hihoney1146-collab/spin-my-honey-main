@@ -250,7 +250,7 @@ const About = () => {
           </div>
         </Card>
 
-        <Card id="logo" className="dz-rise scroll-mt-28 rounded-3xl p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
+        <Card id="logo" className="dz-rise rounded-3xl p-6 md:p-8 lg:p-10 mb-6 md:mb-10">
           <div className="grid gap-6 md:grid-cols-[auto_minmax(0,1fr)] md:gap-10 md:items-center">
             <img
               src={logo}

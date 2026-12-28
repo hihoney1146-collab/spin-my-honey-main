@@ -30,9 +30,15 @@ export function lazyWithPreload(
 
   return Object.assign(Preloadable, {
     preload: () => {
-      pending ??= factory().then((module) => {
-        Loaded = module.default;
-      });
+      pending ??= factory().then(
+        (module) => {
+          Loaded = module.default;
+        },
+        (error) => {
+          pending = null; // A later try may succeed.
+          throw error;
+        },
+      );
       return pending;
     },
   });

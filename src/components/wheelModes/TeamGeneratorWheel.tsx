@@ -235,7 +235,7 @@ export function TeamGeneratorWheel() {
       </Card>
 
       {teams ? (
-        <div ref={resultsRef} className="space-y-3 scroll-mt-24" aria-live="polite">
+        <div ref={resultsRef} className="space-y-3" aria-live="polite">
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" onClick={copyTeams}>
               <Copy className="mr-2 h-4 w-4" />

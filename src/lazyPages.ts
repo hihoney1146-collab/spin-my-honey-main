@@ -75,16 +75,25 @@ const LAZY_PAGE_BY_PATH: Record<string, PreloadableComponent> = {
 
 /** Preload the lazy page for a path, if it has one. Never rejects, so hydration always proceeds. */
 export function preloadRouteForPath(pathname: string): Promise<void> {
+  return loadRouteForPath(pathname).then(() => undefined);
+}
+
+/** The same, telling whether the page's code arrived. */
+export function loadRouteForPath(pathname: string): Promise<boolean> {
   const path = pathname.replace(/\/+$/, "") || "/";
   const page = LAZY_PAGE_BY_PATH[path] ?? dynamicPageForPath(path);
-  if (!page) return Promise.resolve();
-  const loads = [page.preload().catch(() => undefined)];
+  if (!page) return Promise.resolve(true);
+  const loaded = page.preload().then(
+    () => true,
+    () => false,
+  );
+  const loads: Promise<unknown>[] = [];
   // A wheel page also needs its own copy and its mode's code before it can hydrate.
   if (page === WheelProgrammaticPage) {
     const slug = path.slice(1);
     loads.push(preloadWheelContent(slug), preloadWheelMode(slug));
   }
-  return Promise.all(loads).then(() => undefined);
+  return Promise.all(loads).then(() => loaded);
 }
 
 /** /blog/<slug> is a blog post; /<slug> is a wheel page when the slug is a known wheel. */

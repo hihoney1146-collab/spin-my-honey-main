@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Every page opens at its top, also after a refresh -->
+  <script>if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
   <!-- Prevent theme + static SEO shell flash before React mounts -->
   <script>
     (function () {
