@@ -24,6 +24,8 @@ import {
   siteIdentityJsonLd,
 } from "@/lib/schema";
 import { getToolScreenshot } from "@/lib/pageImages";
+import { SiteFilm } from "@/components/SiteFilm";
+import { siteFilmJsonLd } from "@/lib/siteFilm";
 import { ToolScreenshotFigure } from "@/components/ToolScreenshotFigure";
 
 const HOME_SCREENSHOT = getToolScreenshot("home");
@@ -298,6 +300,8 @@ const Index = () => {
         </script>
 
 
+        <script type="application/ld+json">{JSON.stringify(siteFilmJsonLd())}</script>
+
         <script type="application/ld+json">
           {JSON.stringify(
             faqPageJsonLd(
@@ -338,6 +342,15 @@ const Index = () => {
               on phones, tablets, and computers.
             </p>
           </div>
+        </section>
+
+        {/* The site film, loaded only on play */}
+        <section
+          id="film"
+          aria-label="A short film about this spin wheel"
+          className="w-full px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16"
+        >
+          <SiteFilm />
         </section>
 
         {/* How to spin the wheel */}

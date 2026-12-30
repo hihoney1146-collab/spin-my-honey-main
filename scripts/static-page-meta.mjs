@@ -92,6 +92,20 @@ export const fixedRouteMeta = [
         provider: { "@id": ORG_ID },
         ...(HOME_SCREENSHOT ? { screenshot: screenshotImageObject(HOME_SCREENSHOT) } : {}),
       },
+      // Same object as siteFilmJsonLd() in src/lib/siteFilm.ts.
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: "The half second before a spin wheel stops",
+        description:
+          "A 39-second film about Online Spin Wheel: type your names, spin, and see who it lands on. Free, no sign-up, on any screen.",
+        thumbnailUrl: [`${SITE}/film/poster.webp`],
+        uploadDate: "2026-12-31T00:00:00+05:00",
+        duration: "PT39S",
+        contentUrl: `${SITE}/film/spin-wheel-film-1080.mp4`,
+        inLanguage: "en",
+        isFamilyFriendly: true,
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",

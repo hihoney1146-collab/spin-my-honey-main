@@ -1324,3 +1324,127 @@ svg.text-primary {
     }
   }
 }
+
+/* ------------------------------------------------------------------------------------------ */
+/* The site film: a picture until someone presses play                                         */
+/* ------------------------------------------------------------------------------------------ */
+
+.dz-film {
+  max-width: 72rem;
+}
+
+.dz-film__frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 1.5rem;
+  background: #0b1024;
+  box-shadow: 0 0 0 6px hsl(var(--card)), 0 30px 60px -24px rgb(90 50 0 / 0.45);
+}
+
+.dz-film__play,
+.dz-film__media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dz-film__play {
+  cursor: pointer;
+}
+
+.dz-film__media {
+  object-fit: cover;
+}
+
+.dz-film__play .dz-film__media {
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.dz-film__play:focus-visible {
+  outline: 4px solid hsl(46 100% 62%);
+  outline-offset: -8px;
+  border-radius: 1.5rem;
+}
+
+.dz-film__badge {
+  position: absolute;
+  left: 87%;
+  top: 43%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+  color: #fffaeb;
+  font-family: Gabarito, "Gabarito Fallback", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(0.95rem, 1.7vw, 1.4rem);
+  font-weight: 700;
+  transform: translate(-50%, -50%);
+}
+
+.dz-film__disc {
+  display: grid;
+  place-items: center;
+  width: clamp(3.5rem, 9vw, 6.75rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #121a30;
+  background: #ffcf3d;
+  box-shadow: 0 0 0 0.4rem rgb(255 255 255 / 0.16), 0 14px 34px -8px rgb(0 0 0 / 0.7);
+  transition: transform 250ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.dz-film__disc svg {
+  width: 44%;
+}
+
+.dz-film__time {
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+@media (hover: hover) {
+  .dz-film__play:hover .dz-film__media {
+    transform: scale(1.03);
+  }
+
+  .dz-film__play:hover .dz-film__disc {
+    transform: scale(1.08);
+  }
+}
+
+.dz-film__play:active .dz-film__disc {
+  transform: scale(0.94);
+}
+
+@media (max-width: 639px) {
+  .dz-film__frame {
+    max-width: 22.5rem;
+    margin-inline: auto;
+    aspect-ratio: 9 / 16;
+  }
+
+  .dz-film__badge {
+    left: 50%;
+    top: auto;
+    bottom: 2.25%;
+    flex-direction: row;
+    gap: 0.85rem;
+    font-size: 1.2rem;
+    transform: translateX(-50%);
+  }
+
+  .dz-film__disc {
+    width: clamp(2.4rem, 13vw, 3.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dz-film__play .dz-film__media,
+  .dz-film__disc {
+    transition: none;
+  }
+}
