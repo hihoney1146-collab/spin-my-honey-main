@@ -3,18 +3,17 @@ const SITE = "https://onlinespinwheel.fun";
 
 export type FilmShape = "landscape" | "vertical";
 
-type FilmFile = { width: number; src: string; type?: string };
+type FilmFile = { width: number; src: string };
 
-/** Smallest first. The 4K file is AV1, so it stays small; the others play everywhere. */
+/** Light copy (30 fps) first, then the 60 fps one. All H.264, which phones and laptops decode in hardware. */
 const FILES: Record<FilmShape, FilmFile[]> = {
   landscape: [
-    { width: 1280, src: `${BASE}/spin-wheel-film-720.mp4` },
-    { width: 1920, src: `${BASE}/spin-wheel-film-1080.mp4` },
-    { width: 3840, src: `${BASE}/spin-wheel-film-2160.mp4`, type: 'video/mp4; codecs="av01.0.12M.08"' },
+    { width: 1280, src: `${BASE}/spin-wheel-film-720p30.mp4` },
+    { width: 1920, src: `${BASE}/spin-wheel-film-1080p60.mp4` },
   ],
   vertical: [
-    { width: 720, src: `${BASE}/spin-wheel-film-vertical-720.mp4` },
-    { width: 1080, src: `${BASE}/spin-wheel-film-vertical-1080.mp4` },
+    { width: 720, src: `${BASE}/spin-wheel-film-vertical-720p30.mp4` },
+    { width: 1080, src: `${BASE}/spin-wheel-film-vertical-1080p60.mp4` },
   ],
 };
 
@@ -22,33 +21,80 @@ export const SITE_FILM = {
   name: "The half second before a spin wheel stops",
   description:
     "A 39-second film about Online Spin Wheel: type your names, spin, and see who it lands on. Free, no sign-up, on any screen.",
-  poster: { landscape: `${BASE}/poster.webp`, vertical: `${BASE}/poster-vertical.webp` } as Record<FilmShape, string>,
+  poster: { landscape: `${BASE}/poster-2.webp`, vertical: `${BASE}/poster-vertical-2.webp` } as Record<FilmShape, string>,
   captions: `${BASE}/captions-en.vtt`,
 };
 
-type Connection = { saveData?: boolean; effectiveType?: string; downlink?: number };
+type Connection = { saveData?: boolean; effectiveType?: string };
+
+export const lightFilmFile = (shape: FilmShape): string => FILES[shape][0].src;
 
 /** The sharpest file this screen can show and this connection can carry. */
-export function pickFilmFile(shape: FilmShape, boxWidth: number): string {
+export function pickFilmFile(shape: FilmShape): string {
   const files = FILES[shape];
   const connection = (navigator as Navigator & { connection?: Connection }).connection;
+  // A film in a small frame may still go full screen, so only a slow connection gets the light copy up front.
   if (connection?.saveData || /2g|3g/.test(connection?.effectiveType ?? "")) return files[0].src;
 
-  const ratio = window.devicePixelRatio || 1;
-  // Full screen on a laptop, desktop or TV is where 4K shows; a phone screen has no pixels left for it.
-  const large = files.find((file) => file.type);
-  if (
-    large?.type &&
-    Math.max(screen.width, screen.height) * ratio >= 2500 &&
-    (navigator.hardwareConcurrency ?? 4) >= 4 &&
-    (connection?.downlink ?? 0) >= 10 &&
-    document.createElement("video").canPlayType(large.type) === "probably"
-  ) {
-    return large.src;
-  }
+  return files[1].src;
+}
 
-  // On a computer the film may go full screen, so it starts at 1080p at least.
-  return shape === "vertical" && boxWidth * ratio <= files[0].width ? files[0].src : files[1].src;
+const CHECK_MS = 1000;
+/** Share of frames a device may miss in one second before that second counts as rough. */
+const ROUGH = 0.12;
+
+/**
+ * Watches a playing film and calls `onRough` once when this device keeps missing frames, or when the
+ * connection keeps running dry. Returns the clean-up.
+ */
+export function watchFilmPlayback(video: HTMLVideoElement, onRough: () => void): () => void {
+  let total = 0;
+  let dropped = 0;
+  let rough = 0;
+  let stalls = 0;
+  let done = false;
+
+  const giveUp = () => {
+    if (done) return;
+    done = true;
+    stop();
+    onRough();
+  };
+  const onWaiting = () => {
+    // The wait before the first frame and the one after a seek are normal.
+    if (video.currentTime > 0.5 && !video.seeking && ++stalls >= 2) giveUp();
+  };
+  const timer = window.setInterval(() => {
+    const quality = video.getVideoPlaybackQuality?.();
+    if (!quality) return;
+    const seen = quality.totalVideoFrames - total;
+    const missed = quality.droppedVideoFrames - dropped;
+    total = quality.totalVideoFrames;
+    dropped = quality.droppedVideoFrames;
+    if (video.paused || video.seeking || document.hidden || seen < 15) return;
+    rough = missed / seen > ROUGH ? rough + 1 : Math.max(0, rough - 1);
+    if (rough >= 2) giveUp();
+  }, CHECK_MS);
+  const stop = () => {
+    window.clearInterval(timer);
+    video.removeEventListener("waiting", onWaiting);
+  };
+
+  video.addEventListener("waiting", onWaiting);
+  return stop;
+}
+
+/** The frame on screen right now, to hold while another file loads. */
+export function filmStill(video: HTMLVideoElement): string | null {
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.min(1280, video.videoWidth);
+  canvas.height = Math.round((canvas.width * video.videoHeight) / video.videoWidth);
+  try {
+    canvas.getContext("2d")?.drawImage(video, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", 0.85);
+  } catch {
+    return null;
+  }
 }
 
 export const siteFilmJsonLd = () => ({

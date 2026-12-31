@@ -99,10 +99,10 @@ export const fixedRouteMeta = [
         name: "The half second before a spin wheel stops",
         description:
           "A 39-second film about Online Spin Wheel: type your names, spin, and see who it lands on. Free, no sign-up, on any screen.",
-        thumbnailUrl: [`${SITE}/film/poster.webp`],
+        thumbnailUrl: [`${SITE}/film/poster-2.webp`],
         uploadDate: "2026-12-31T00:00:00+05:00",
         duration: "PT39S",
-        contentUrl: `${SITE}/film/spin-wheel-film-1080.mp4`,
+        contentUrl: `${SITE}/film/spin-wheel-film-1080p60.mp4`,
         inLanguage: "en",
         isFamilyFriendly: true,
       },

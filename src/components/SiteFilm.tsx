@@ -1,35 +1,54 @@
-import { useCallback, useRef, useState } from "react";
-import { SITE_FILM, pickFilmFile, type FilmShape } from "@/lib/siteFilm";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { SITE_FILM, filmStill, lightFilmFile, pickFilmFile, watchFilmPlayback, type FilmShape } from "@/lib/siteFilm";
+
+/** `from` is where to carry on, for the light copy that takes over on a device that cannot keep up. */
+type Playing = { src: string; shape: FilmShape; poster: string; from: number };
 
 /**
  * The 39-second site film. Until someone presses play this is a single lazy picture: no <video> element,
- * no player script and not one byte of video. On play, the file that suits the screen is chosen.
+ * no player script and not one byte of video. On play it starts in 1080p at 60 frames a second; if the
+ * device or the connection cannot keep up, a lighter copy takes over at the same moment of the film.
  */
 export const SiteFilm = ({ className = "" }: { className?: string }) => {
-  const [file, setFile] = useState<{ src: string; shape: FilmShape } | null>(null);
+  const [file, setFile] = useState<Playing | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
 
   const play = useCallback(() => {
     const shape: FilmShape = window.matchMedia("(max-width: 639px)").matches ? "vertical" : "landscape";
-    setFile({ src: pickFilmFile(shape, boxRef.current?.clientWidth ?? window.innerWidth), shape });
+    setFile({ src: pickFilmFile(shape), shape, poster: SITE_FILM.poster[shape], from: 0 });
   }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !file || file.src === lightFilmFile(file.shape)) return;
+    return watchFilmPlayback(video, () => {
+      if (video.ended) return;
+      setFile({ src: lightFilmFile(file.shape), shape: file.shape, poster: filmStill(video) ?? file.poster, from: video.currentTime });
+    });
+  }, [file]);
+
+  const onLoadedMetadata = () => {
+    const video = videoRef.current;
+    if (!video || !file) return;
+    if (file.from > 0) video.currentTime = file.from;
+    else video.focus({ preventScroll: true });
+  };
 
   return (
     <figure className={`dz-film mx-auto ${className}`}>
-      <div ref={boxRef} className="dz-film__frame">
+      <div className="dz-film__frame">
         {file ? (
           <video
             ref={videoRef}
             className="dz-film__media"
             src={file.src}
-            poster={SITE_FILM.poster[file.shape]}
+            poster={file.poster}
             controls
             autoPlay
             playsInline
             preload="auto"
             aria-label={SITE_FILM.name}
-            onLoadedMetadata={() => videoRef.current?.focus({ preventScroll: true })}
+            onLoadedMetadata={onLoadedMetadata}
           >
             <track kind="captions" src={SITE_FILM.captions} srcLang="en" label="English" />
           </video>
