@@ -32,7 +32,7 @@ export function RandomStudentPickerWheel({
   );
 
   return (
-    <div className={fullscreen ? "fixed inset-0 z-50 bg-background p-4 overflow-auto" : "space-y-4"}>
+    <div className={fullscreen ? "dz-fullscreen fixed inset-0 z-50 bg-background p-4 overflow-auto" : "space-y-4"}>
       <Card className="p-4 md:p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-primary font-semibold">
           <GraduationCap className="h-5 w-5" />

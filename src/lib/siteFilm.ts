@@ -1,29 +1,32 @@
 const BASE = "/film";
 const SITE = "https://onlinespinwheel.fun";
 
-export type FilmShape = "landscape" | "vertical";
+export type FilmShape = "landscape" | "portrait";
 
 type FilmFile = { width: number; src: string };
 
 /** Light copy (30 fps) first, then the 60 fps one. All H.264, which phones and laptops decode in hardware. */
 const FILES: Record<FilmShape, FilmFile[]> = {
   landscape: [
-    { width: 1280, src: `${BASE}/spin-wheel-film-720p30.mp4` },
-    { width: 1920, src: `${BASE}/spin-wheel-film-1080p60.mp4` },
+    { width: 1280, src: `${BASE}/site-tour-720p30.mp4` },
+    { width: 1920, src: `${BASE}/site-tour-1080p60.mp4` },
   ],
-  vertical: [
-    { width: 720, src: `${BASE}/spin-wheel-film-vertical-720p30.mp4` },
-    { width: 1080, src: `${BASE}/spin-wheel-film-vertical-1080p60.mp4` },
+  portrait: [
+    { width: 720, src: `${BASE}/site-tour-portrait-720p30.mp4` },
+    { width: 1080, src: `${BASE}/site-tour-portrait-1080p60.mp4` },
   ],
 };
 
 export const SITE_FILM = {
-  name: "The half second before a spin wheel stops",
+  name: "Online Spin Wheel: everything you can do, in 68 seconds",
   description:
-    "A 39-second film about Online Spin Wheel: type your names, spin, and see who it lands on. Free, no sign-up, on any screen.",
-  poster: { landscape: `${BASE}/poster-2.webp`, vertical: `${BASE}/poster-vertical-2.webp` } as Record<FilmShape, string>,
-  captions: `${BASE}/captions-en.vtt`,
+    "A 68-second tour of Online Spin Wheel: paste your names, set the spin time, pick a winner, share the wheel, and try 33 more wheels for teachers, creators, Secret Santa and everyday choices. Free, no sign-up, on any screen.",
+  poster: { landscape: `${BASE}/site-tour.webp`, portrait: `${BASE}/site-tour-portrait.webp` } as Record<FilmShape, string>,
+  captions: `${BASE}/site-tour-en.vtt`,
 };
+
+/** Phones held upright get the 4:5 film. Everything else, a phone on its side included, gets the 16:9 one. */
+export const PORTRAIT_QUERY = "(max-width: 639px) and (orientation: portrait)";
 
 type Connection = { saveData?: boolean; effectiveType?: string };
 
@@ -103,8 +106,8 @@ export const siteFilmJsonLd = () => ({
   name: SITE_FILM.name,
   description: SITE_FILM.description,
   thumbnailUrl: [`${SITE}${SITE_FILM.poster.landscape}`],
-  uploadDate: "2026-12-31T00:00:00+05:00",
-  duration: "PT39S",
+  uploadDate: "2027-01-01T00:00:00+05:00",
+  duration: "PT1M8S",
   contentUrl: `${SITE}${FILES.landscape[1].src}`,
   inLanguage: "en",
   isFamilyFriendly: true,

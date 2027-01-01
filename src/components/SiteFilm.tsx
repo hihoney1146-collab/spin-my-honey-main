@@ -1,30 +1,51 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { SITE_FILM, filmStill, lightFilmFile, pickFilmFile, watchFilmPlayback, type FilmShape } from "@/lib/siteFilm";
+import { PORTRAIT_QUERY, SITE_FILM, filmStill, lightFilmFile, pickFilmFile, watchFilmPlayback, type FilmShape } from "@/lib/siteFilm";
 
-/** `from` is where to carry on, for the light copy that takes over on a device that cannot keep up. */
-type Playing = { src: string; shape: FilmShape; poster: string; from: number };
+/** `from` is where to carry on when another file takes over; `paused` keeps a paused film paused. */
+type Playing = { src: string; shape: FilmShape; poster: string; from: number; paused?: boolean };
+
+const shapeForScreen = (): FilmShape => (window.matchMedia(PORTRAIT_QUERY).matches ? "portrait" : "landscape");
 
 /**
- * The 39-second site film. Until someone presses play this is a single lazy picture: no <video> element,
- * no player script and not one byte of video. On play it starts in 1080p at 60 frames a second; if the
- * device or the connection cannot keep up, a lighter copy takes over at the same moment of the film.
+ * The 68-second tour of the site. Until someone presses play this is a single lazy picture: no <video>
+ * element, no player script and not one byte of video. On play it starts in 1080p at 60 frames a second; if
+ * the device or the connection cannot keep up, a lighter copy takes over at the same moment of the film.
+ * Turning a phone swaps in the film made for that shape, so nothing is ever cut off.
  */
 export const SiteFilm = ({ className = "" }: { className?: string }) => {
   const [file, setFile] = useState<Playing | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const play = useCallback(() => {
-    const shape: FilmShape = window.matchMedia("(max-width: 639px)").matches ? "vertical" : "landscape";
+    const shape = shapeForScreen();
     setFile({ src: pickFilmFile(shape), shape, poster: SITE_FILM.poster[shape], from: 0 });
   }, []);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !file || file.src === lightFilmFile(file.shape)) return;
-    return watchFilmPlayback(video, () => {
-      if (video.ended) return;
-      setFile({ src: lightFilmFile(file.shape), shape: file.shape, poster: filmStill(video) ?? file.poster, from: video.currentTime });
-    });
+    if (!video || !file) return;
+
+    const swapTo = (src: string, shape: FilmShape) => {
+      const from = video.ended ? 0 : video.currentTime || file.from;
+      setFile({ src, shape, poster: filmStill(video) ?? SITE_FILM.poster[shape], from, paused: video.paused });
+    };
+    const isLight = file.src === lightFilmFile(file.shape);
+
+    const stopWatching = isLight ? undefined : watchFilmPlayback(video, () => swapTo(lightFilmFile(file.shape), file.shape));
+
+    const query = window.matchMedia(PORTRAIT_QUERY);
+    const onTurn = () => {
+      const shape = shapeForScreen();
+      // In full screen the whole film stays in view whatever its shape, and a swap would interrupt it.
+      if (shape === file.shape || document.fullscreenElement) return;
+      swapTo(isLight ? lightFilmFile(shape) : pickFilmFile(shape), shape);
+    };
+    query.addEventListener?.("change", onTurn);
+
+    return () => {
+      stopWatching?.();
+      query.removeEventListener?.("change", onTurn);
+    };
   }, [file]);
 
   const onLoadedMetadata = () => {
@@ -35,16 +56,16 @@ export const SiteFilm = ({ className = "" }: { className?: string }) => {
   };
 
   return (
-    <figure className={`dz-film mx-auto ${className}`}>
+    <figure className={`dz-film mx-auto ${className}`} data-shape={file?.shape}>
       <div className="dz-film__frame">
         {file ? (
           <video
             ref={videoRef}
-            className="dz-film__media"
+            className="dz-film__media dz-film__video"
             src={file.src}
             poster={file.poster}
             controls
-            autoPlay
+            autoPlay={!file.paused}
             playsInline
             preload="auto"
             aria-label={SITE_FILM.name}
@@ -53,12 +74,12 @@ export const SiteFilm = ({ className = "" }: { className?: string }) => {
             <track kind="captions" src={SITE_FILM.captions} srcLang="en" label="English" />
           </video>
         ) : (
-          <button type="button" onClick={play} className="dz-film__play" aria-label={`Play video: ${SITE_FILM.name}, 39 seconds, with sound`}>
+          <button type="button" onClick={play} className="dz-film__play" aria-label={`Play video: ${SITE_FILM.name}, with sound`}>
             <picture>
-              <source media="(max-width: 639px)" srcSet={SITE_FILM.poster.vertical} width={810} height={1440} />
+              <source media={PORTRAIT_QUERY} srcSet={SITE_FILM.poster.portrait} width={1080} height={1350} />
               <img
                 src={SITE_FILM.poster.landscape}
-                alt="Close-up of the site's spin wheel, stopped on the line between Mudabber and Jahangir"
+                alt="Online Spin Wheel, a free random picker, open in a browser with seven names on the wheel"
                 width={1600}
                 height={900}
                 loading="lazy"
@@ -73,7 +94,7 @@ export const SiteFilm = ({ className = "" }: { className?: string }) => {
                 </svg>
               </span>
               <span className="dz-film__label">
-                Watch <span className="dz-film__time">0:39</span>
+                Watch <span className="dz-film__time">1:08</span>
               </span>
             </span>
           </button>

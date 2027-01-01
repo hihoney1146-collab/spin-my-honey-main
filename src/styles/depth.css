@@ -1329,16 +1329,43 @@ svg.text-primary {
 /* The site film: a picture until someone presses play                                         */
 /* ------------------------------------------------------------------------------------------ */
 
+/* The frame takes the film's own shape and never grows taller than the screen below the header, so the whole
+   film and its controls are in view on a phone held either way, a tablet or a short laptop. */
 .dz-film {
+  --film-w: 16;
+  --film-h: 9;
+  --film-room: calc(100vh - var(--dz-header) - 2.5rem);
+  width: 100%;
   max-width: 72rem;
+}
+
+@supports (height: 100svh) {
+  .dz-film {
+    --film-room: calc(100svh - var(--dz-header) - 2.5rem);
+  }
+}
+
+@media (max-width: 639px) and (orientation: portrait) {
+  .dz-film:not([data-shape]) {
+    --film-w: 4;
+    --film-h: 5;
+  }
+}
+
+.dz-film[data-shape="portrait"] {
+  --film-w: 4;
+  --film-h: 5;
 }
 
 .dz-film__frame {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-width: max(15rem, calc(var(--film-room) * var(--film-w) / var(--film-h)));
+  margin-inline: auto;
+  aspect-ratio: var(--film-w) / var(--film-h);
   border-radius: 1.5rem;
-  background: #0b1024;
+  background: #121a30;
   box-shadow: 0 0 0 6px hsl(var(--card)), 0 30px 60px -24px rgb(90 50 0 / 0.45);
 }
 
@@ -1359,6 +1386,11 @@ svg.text-primary {
   object-fit: cover;
 }
 
+.dz-film__media.dz-film__video,
+.dz-film__video:fullscreen {
+  object-fit: contain;
+}
+
 .dz-film__play .dz-film__media {
   transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -1371,14 +1403,14 @@ svg.text-primary {
 
 .dz-film__badge {
   position: absolute;
-  left: 87%;
-  top: 43%;
+  left: 70%;
+  top: 52%;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.6rem;
   white-space: nowrap;
-  color: #fffaeb;
+  color: #121a30;
   font-family: Gabarito, "Gabarito Fallback", ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(0.95rem, 1.7vw, 1.4rem);
   font-weight: 700;
@@ -1388,17 +1420,24 @@ svg.text-primary {
 .dz-film__disc {
   display: grid;
   place-items: center;
-  width: clamp(3.5rem, 9vw, 6.75rem);
+  width: clamp(3.25rem, 9vw, 6.5rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  color: #121a30;
-  background: #ffcf3d;
-  box-shadow: 0 0 0 0.4rem rgb(255 255 255 / 0.16), 0 14px 34px -8px rgb(0 0 0 / 0.7);
+  color: #fff;
+  background: #dd1a63;
+  box-shadow: 0 0 0 0.45rem #fff, 0 18px 38px -6px rgb(60 20 0 / 0.55);
   transition: transform 250ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .dz-film__disc svg {
   width: 44%;
+}
+
+.dz-film__label {
+  padding: 0.3em 0.85em 0.38em;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 12px 24px -10px rgb(60 20 0 / 0.5);
 }
 
 .dz-film__time {
@@ -1420,25 +1459,15 @@ svg.text-primary {
   transform: scale(0.94);
 }
 
-@media (max-width: 639px) {
-  .dz-film__frame {
-    max-width: 22.5rem;
-    margin-inline: auto;
-    aspect-ratio: 9 / 16;
-  }
-
+@media (max-width: 639px) and (orientation: portrait) {
   .dz-film__badge {
     left: 50%;
-    top: auto;
-    bottom: 2.25%;
-    flex-direction: row;
-    gap: 0.85rem;
-    font-size: 1.2rem;
-    transform: translateX(-50%);
+    top: 80%;
+    font-size: 1.15rem;
   }
 
   .dz-film__disc {
-    width: clamp(2.4rem, 13vw, 3.25rem);
+    width: clamp(3.5rem, 19vw, 4.75rem);
   }
 }
 
@@ -1447,4 +1476,9 @@ svg.text-primary {
   .dz-film__disc {
     transition: none;
   }
+}
+
+/* A tool opened full screen sits inside the page's own stacking order, so the site header would cover its top bar. */
+body:has(.dz-fullscreen) .dz-header {
+  visibility: hidden;
 }

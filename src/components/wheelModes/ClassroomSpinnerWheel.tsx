@@ -62,7 +62,7 @@ export function ClassroomSpinnerWheel({
       : formatCountdown(timerMinutes, timerSeconds);
 
   const shellClass = fullscreen
-    ? "fixed inset-0 z-50 bg-background p-4 overflow-auto"
+    ? "dz-fullscreen fixed inset-0 z-50 bg-background p-4 overflow-auto"
     : "space-y-4";
 
   return (
